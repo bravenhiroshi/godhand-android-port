@@ -50,23 +50,19 @@ void sceVu0InversMatrix_0x30a3f8(uint8_t* __restrict rdram, R5900Context* __rest
 
 
     // 0x30a3f8: 0x78a80000  lq          $t0, 0x0($a1)
-    ctx->pc = 0x30a3f8u;
-    SET_GPR_VEC(ctx, 8, READ128(ADD32(GPR_U32(ctx, 5), 0)));
+    SET_GPR_VEC(ctx, 8, READ128_PC(ADD32(GPR_U32(ctx, 5), 0), 0x30a3f8u));
     // 0x30a3fc: 0x78a90010  lq          $t1, 0x10($a1)
-    ctx->pc = 0x30a3fcu;
-    SET_GPR_VEC(ctx, 9, READ128(ADD32(GPR_U32(ctx, 5), 16)));
+    SET_GPR_VEC(ctx, 9, READ128_PC(ADD32(GPR_U32(ctx, 5), 16), 0x30a3fcu));
     // 0x30a400: 0x78aa0020  lq          $t2, 0x20($a1)
-    ctx->pc = 0x30a400u;
-    SET_GPR_VEC(ctx, 10, READ128(ADD32(GPR_U32(ctx, 5), 32)));
+    SET_GPR_VEC(ctx, 10, READ128_PC(ADD32(GPR_U32(ctx, 5), 32), 0x30a400u));
     // 0x30a404: 0xd8a40030  lqc2        $vf4, 0x30($a1)
-    ctx->pc = 0x30a404u;
-    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 48)));
+    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 5), 48), 0x30a404u));
     // 0x30a408: 0x4be5233c  vmove.xyzw  $vf5, $vf4
-    { __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], ctx->vu0_vf[4], _mm_castsi128_ps(mask)); }
+    ctx->vu0_vf[5] = ctx->vu0_vf[4];
     // 0x30a40c: 0x4bc4212c  vsub.xyz    $vf4, $vf4, $vf4
-    { __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[4]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[4] = PS2_VBLEND(ctx->vu0_vf[4], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[4]); ctx->vu0_vf[4] = ps2VuBlendMask<0xEu>(ctx->vu0_vf[4], res); }
     // 0x30a410: 0x4be9233c  vmove.xyzw  $vf9, $vf4
-    { __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[9] = _mm_blendv_ps(ctx->vu0_vf[9], ctx->vu0_vf[4], _mm_castsi128_ps(mask)); }
+    ctx->vu0_vf[9] = ctx->vu0_vf[4];
     // 0x30a414: 0x482b2000  qmfc2.ni    $t3, $vf4
     SET_GPR_VEC(ctx, 11, _mm_castps_si128(ctx->vu0_vf[4]));
     // 0x30a418: 0x71286488  pextlw      $t4, $t1, $t0
@@ -90,27 +86,23 @@ void sceVu0InversMatrix_0x30a3f8(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x30a43c: 0x48aa4000  qmtc2.ni    $t2, $vf8
     ctx->vu0_vf[8] = _mm_castsi128_ps(GPR_VEC(ctx, 10));
     // 0x30a440: 0x4bc531bc  vmulax.xyz  $ACC, $vf6, $vf5x
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[6], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, -1, -1, -1))); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[6], ps2VuBcast<0>(ctx->vu0_vf[5])); ctx->vu0_acc = ps2VuBlendMask<0xEu>(ctx->vu0_acc, res); }
     // 0x30a444: 0x4bc538bd  vmadday.xyz $ACC, $vf7, $vf5y
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, -1, -1, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<1>(ctx->vu0_vf[5])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = ps2VuBlendMask<0xEu>(ctx->vu0_acc, res); }
     // 0x30a448: 0x4bc5410a  vmaddz.xyz  $vf4, $vf8, $vf5z
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[8], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[4] = _mm_blendv_ps(ctx->vu0_vf[4], res, _mm_castsi128_ps(mask)); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[8], ps2VuBcast<2>(ctx->vu0_vf[5])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_vf[4] = ps2VuBlendMask<0xEu>(ctx->vu0_vf[4], res); }
     // 0x30a44c: 0x4bc4492c  vsub.xyz    $vf4, $vf9, $vf4
-    { __m128 res = PS2_VSUB(ctx->vu0_vf[9], ctx->vu0_vf[4]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[4] = PS2_VBLEND(ctx->vu0_vf[4], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VSUB(ctx->vu0_vf[9], ctx->vu0_vf[4]); ctx->vu0_vf[4] = ps2VuBlendMask<0xEu>(ctx->vu0_vf[4], res); }
     // 0x30a450: 0x7c880000  sq          $t0, 0x0($a0)
-    ctx->pc = 0x30a450u;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 0), GPR_VEC(ctx, 8));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 0), GPR_VEC(ctx, 8), 0x30a450u);
     // 0x30a454: 0x7c890010  sq          $t1, 0x10($a0)
-    ctx->pc = 0x30a454u;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 16), GPR_VEC(ctx, 9));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 16), GPR_VEC(ctx, 9), 0x30a454u);
     // 0x30a458: 0x7c8a0020  sq          $t2, 0x20($a0)
-    ctx->pc = 0x30a458u;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 32), GPR_VEC(ctx, 10));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 32), GPR_VEC(ctx, 10), 0x30a458u);
     // 0x30a45c: 0xf8840030  sqc2        $vf4, 0x30($a0)
     ctx->pc = 0x30a45cu;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 48), _mm_castps_si128(ctx->vu0_vf[4]));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 48), _mm_castps_si128(ctx->vu0_vf[4]), 0x30a45cu);
     // 0x30a460: 0x3e00008  jr          $ra
-    ctx->pc = 0x30A460u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

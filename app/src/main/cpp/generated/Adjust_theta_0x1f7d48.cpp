@@ -18,56 +18,71 @@ void Adjust_theta_0x1f7d48(uint8_t* __restrict rdram, R5900Context* __restrict c
     PS_LOG_ENTRY("Adjust_theta_0x1f7d48");
 #endif
 
+    ctx->pc = 0x1f7d48u;
 
-    // 0x1f7d48: 0x3c093ea2  lui         $t1, 0x3EA2
-    SET_GPR_S32(ctx, 9, (int32_t)((uint32_t)16034 << 16));
-    // 0x1f7d4c: 0x3c084049  lui         $t0, 0x4049
-    SET_GPR_S32(ctx, 8, (int32_t)((uint32_t)16457 << 16));
-    // 0x1f7d50: 0x3529f983  ori         $t1, $t1, 0xF983
-    SET_GPR_U64(ctx, 9, GPR_U64(ctx, 9) | (uint64_t)(uint16_t)63875);
-    // 0x1f7d54: 0x35080fdb  ori         $t0, $t0, 0xFDB
-    SET_GPR_U64(ctx, 8, GPR_U64(ctx, 8) | (uint64_t)(uint16_t)4059);
-    // 0x1f7d58: 0x44891000  mtc1        $t1, $f2
-    { uint32_t bits = GPR_U32(ctx, 9); std::memcpy(&ctx->f[2], &bits, sizeof(bits)); }
-    // 0x1f7d5c: 0x44880800  mtc1        $t0, $f1
-    { uint32_t bits = GPR_U32(ctx, 8); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
-    // 0x1f7d60: 0x460260c2  mul.s       $f3, $f12, $f2
-    ctx->f[3] = FPU_MUL_S(ctx->f[12], ctx->f[2]);
-    // 0x1f7d64: 0x44086000  mfc1        $t0, $f12
-    { uint32_t bits; std::memcpy(&bits, &ctx->f[12], sizeof(bits)); SET_GPR_U32(ctx, 8, bits); }
-    // 0x1f7d68: 0x460018e4  .word       0x460018E4                   # cvt.w.s     $f3, $f3 # 00000000 <InstrIdType: CPU_COP1_FPUS>
-    { int32_t tmp = FPU_CVT_W_S(ctx->f[3]); std::memcpy(&ctx->f[3], &tmp, sizeof(tmp)); }
-    // 0x1f7d6c: 0x8402a  slt         $t0, $zero, $t0
-    SET_GPR_U64(ctx, 8, ((int64_t)GPR_S64(ctx, 0) < (int64_t)GPR_S64(ctx, 8)) ? 1 : 0);
-    // 0x1f7d70: 0x44091800  mfc1        $t1, $f3
-    { uint32_t bits; std::memcpy(&bits, &ctx->f[3], sizeof(bits)); SET_GPR_U32(ctx, 9, bits); }
-    // 0x1f7d74: 0x240afffe  addiu       $t2, $zero, -0x2
-    SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967294));
+    {
+        uint64_t bb_r8 = 0;
+        uint64_t bb_r9 = 0;
+        float bb_f2 = 0.0f;
+        float bb_f3 = 0.0f;
+        const float bb_f12 = ctx->f[12];
+        // 0x1f7d48: 0x3c093ea2  lui         $t1, 0x3EA2
+        static_cast<void>(bb_r9 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)16034 << 16)))));
+        // 0x1f7d4c: 0x3c084049  lui         $t0, 0x4049
+        static_cast<void>(bb_r8 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)16457 << 16)))));
+        // 0x1f7d50: 0x3529f983  ori         $t1, $t1, 0xF983
+        static_cast<void>(bb_r9 = static_cast<uint64_t>(bb_r9 | (uint64_t)(uint16_t)63875));
+        // 0x1f7d54: 0x35080fdb  ori         $t0, $t0, 0xFDB
+        static_cast<void>(bb_r8 = static_cast<uint64_t>(bb_r8 | (uint64_t)(uint16_t)4059));
+        // 0x1f7d58: 0x44891000  mtc1        $t1, $f2
+        { uint32_t bits = static_cast<uint32_t>(bb_r9); std::memcpy(&bb_f2, &bits, sizeof(bits)); }
+        // 0x1f7d5c: 0x44880800  mtc1        $t0, $f1
+        { uint32_t bits = static_cast<uint32_t>(bb_r8); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
+        // 0x1f7d60: 0x460260c2  mul.s       $f3, $f12, $f2
+        bb_f3 = FPU_MUL_S(bb_f12, bb_f2);
+        // 0x1f7d64: 0x44086000  mfc1        $t0, $f12
+        { uint32_t bits; std::memcpy(&bits, &bb_f12, sizeof(bits)); static_cast<void>(bb_r8 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(bits)))); }
+        // 0x1f7d68: 0x460018e4  .word       0x460018E4                   # cvt.w.s     $f3, $f3 # 00000000 <InstrIdType: CPU_COP1_FPUS>
+        { int32_t tmp = FPU_CVT_W_S(bb_f3); std::memcpy(&bb_f3, &tmp, sizeof(tmp)); }
+        // 0x1f7d6c: 0x8402a  slt         $t0, $zero, $t0
+        static_cast<void>(bb_r8 = static_cast<uint64_t>(((int64_t)GPR_S64(ctx, 0) < (int64_t)static_cast<int64_t>(bb_r8)) ? 1 : 0));
+        // 0x1f7d70: 0x44091800  mfc1        $t1, $f3
+        { uint32_t bits; std::memcpy(&bits, &bb_f3, sizeof(bits)); static_cast<void>(bb_r9 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(bits)))); }
+        // 0x1f7d74: 0x240afffe  addiu       $t2, $zero, -0x2
+        SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967294));
+        Ps2SetGprScalar64(ctx, 8, static_cast<int64_t>(bb_r8));
+        Ps2SetGprScalar64(ctx, 9, static_cast<int64_t>(bb_r9));
+        ctx->f[2] = bb_f2;
+        ctx->f[3] = bb_f3;
+    }
     // 0x1f7d78: 0x1284820  add         $t1, $t1, $t0
     ctx->pc = 0x1f7d78u;
     {     int32_t rs_val = GPR_S32(ctx, 9);     int32_t rt_val = GPR_S32(ctx, 8);     int64_t result = (int64_t)rs_val + (int64_t)rt_val;     if (result > INT32_MAX || result < INT32_MIN) {         runtime->SignalException(ctx, EXCEPTION_INTEGER_OVERFLOW);     } else {         SET_GPR_S32(ctx, 9, (int32_t)result);     } }
-    // 0x1f7d7c: 0x12a4824  and         $t1, $t1, $t2
-    SET_GPR_U64(ctx, 9, GPR_U64(ctx, 9) & GPR_U64(ctx, 10));
-    // 0x1f7d80: 0x44891800  mtc1        $t1, $f3
-    { uint32_t bits = GPR_U32(ctx, 9); std::memcpy(&ctx->f[3], &bits, sizeof(bits)); }
-    // 0x1f7d84: 0x0  nop
-    // NOP
-    // 0x1f7d88: 0x468018e0  cvt.s.w     $f3, $f3
-    { int32_t tmp; std::memcpy(&tmp, &ctx->f[3], sizeof(tmp)); ctx->f[3] = FPU_CVT_S_W(tmp); }
-    // 0x1f7d8c: 0x460118c2  mul.s       $f3, $f3, $f1
-    ctx->f[3] = FPU_MUL_S(ctx->f[3], ctx->f[1]);
-    // 0x1f7d90: 0x46036301  sub.s       $f12, $f12, $f3
-    ctx->f[12] = FPU_SUB_S(ctx->f[12], ctx->f[3]);
+    {
+        uint64_t bb_r9 = Ps2GetGprU64(ctx, 9);
+        float bb_f3 = 0.0f;
+        float bb_f12 = ctx->f[12];
+        // 0x1f7d7c: 0x12a4824  and         $t1, $t1, $t2
+        static_cast<void>(bb_r9 = static_cast<uint64_t>(bb_r9 & GPR_U64(ctx, 10)));
+        // 0x1f7d80: 0x44891800  mtc1        $t1, $f3
+        { uint32_t bits = static_cast<uint32_t>(bb_r9); std::memcpy(&bb_f3, &bits, sizeof(bits)); }
+        // 0x1f7d84: 0x0  nop
+        // NOP
+        // 0x1f7d88: 0x468018e0  cvt.s.w     $f3, $f3
+        { int32_t tmp; std::memcpy(&tmp, &bb_f3, sizeof(tmp)); bb_f3 = FPU_CVT_S_W(tmp); }
+        // 0x1f7d8c: 0x460118c2  mul.s       $f3, $f3, $f1
+        bb_f3 = FPU_MUL_S(bb_f3, ctx->f[1]);
+        // 0x1f7d90: 0x46036301  sub.s       $f12, $f12, $f3
+        bb_f12 = FPU_SUB_S(bb_f12, bb_f3);
+        Ps2SetGprScalar64(ctx, 9, static_cast<int64_t>(bb_r9));
+        ctx->f[3] = bb_f3;
+        ctx->f[12] = bb_f12;
+    }
     // 0x1f7d94: 0x3e00008  jr          $ra
-    ctx->pc = 0x1F7D94u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x1F7D98u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1F7D94u;
         // 0x1f7d98: 0x46006006  mov.s       $f0, $f12 (Delay Slot)
         ctx->f[0] = FPU_MOV_S(ctx->f[12]);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x1F7D94u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

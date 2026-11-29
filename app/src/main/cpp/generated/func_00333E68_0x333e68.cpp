@@ -18,31 +18,33 @@ void func_00333E68_0x333e68(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_00333E68_0x333e68");
 #endif
 
+    ctx->pc = 0x333e68u;
 
-    // 0x333e68: 0x3c02003e  lui         $v0, 0x3E
-    SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)62 << 16));
-    // 0x333e6c: 0x3c03003e  lui         $v1, 0x3E
-    SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)62 << 16));
-    // 0x333e70: 0x24429dd0  addiu       $v0, $v0, -0x6230
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294942160));
-    // 0x333e74: 0xac679dd4  sw          $a3, -0x622C($v1)
-    ctx->pc = 0x333e74u;
-    do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 7)); ps2TraceGuestWrite(rdram, 0x3D9DD4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x3D9DD4u, _value); } while (0);
-    // 0x333e78: 0xa0460002  sb          $a2, 0x2($v0)
-    ctx->pc = 0x333e78u;
-    do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 6)); ps2TraceGuestWrite(rdram, 0x3D9DD2u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x3D9DD2u, _value); } while (0);
-    // 0x333e7c: 0xa0440000  sb          $a0, 0x0($v0)
-    ctx->pc = 0x333e7cu;
-    do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x3D9DD0u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x3D9DD0u, _value); } while (0);
+    {
+        uint64_t bb_r2 = 0;
+        // 0x333e68: 0x3c02003e  lui         $v0, 0x3E
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)62 << 16)))));
+        // 0x333e6c: 0x3c03003e  lui         $v1, 0x3E
+        SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)62 << 16));
+        // 0x333e70: 0x24429dd0  addiu       $v0, $v0, -0x6230
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r2), 4294942160)))));
+        // 0x333e74: 0xac679dd4  sw          $a3, -0x622C($v1)
+        do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 7)); ps2TraceGuestWrite(rdram, 0x3D9DD4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x3D9DD4u, _value); } while (0);
+        // 0x333e78: 0xa0460002  sb          $a2, 0x2($v0)
+        do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 6)); ps2TraceGuestWrite(rdram, 0x3D9DD2u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x3D9DD2u, _value); } while (0);
+        // 0x333e7c: 0xa0440000  sb          $a0, 0x0($v0)
+        do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x3D9DD0u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x3D9DD0u, _value); } while (0);
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
     // 0x333e80: 0x3e00008  jr          $ra
-    ctx->pc = 0x333E80u;
+    ctx->pc = 0x333e80u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x333E84u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x333E80u;
         // 0x333e84: 0xa0450001  sb          $a1, 0x1($v0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 2), 1), (uint8_t)GPR_U32(ctx, 5));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 2), 1), (uint8_t)GPR_U32(ctx, 5), 0x333e84u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

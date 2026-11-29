@@ -22,17 +22,16 @@ void cOm5a_setFaceOpen_0x1adae8(uint8_t* __restrict rdram, R5900Context* __restr
     // 0x1adae8: 0x24020001  addiu       $v0, $zero, 0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x1adaec: 0xac800604  sw          $zero, 0x604($a0)
-    ctx->pc = 0x1adaecu;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 1540), GPR_U32(ctx, 0));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 1540), GPR_U32(ctx, 0), 0x1adaecu);
     // 0x1adaf0: 0x3e00008  jr          $ra
-    ctx->pc = 0x1ADAF0u;
+    ctx->pc = 0x1adaf0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1ADAF4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1ADAF0u;
         // 0x1adaf4: 0xac820608  sw          $v0, 0x608($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 1544), GPR_U32(ctx, 2));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 1544), GPR_U32(ctx, 2), 0x1adaf4u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

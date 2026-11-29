@@ -19,9 +19,9 @@ void quitPlay__14cEventObjLight_0x7b0928(uint8_t* __restrict rdram, R5900Context
     PS_LOG_ENTRY("quitPlay__14cEventObjLight_0x7b0928");
 #endif
 
+    ctx->pc = 0x7b0928u;
 
     // 0x7b0928: 0x3e00008  jr          $ra
-    ctx->pc = 0x7B0928u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

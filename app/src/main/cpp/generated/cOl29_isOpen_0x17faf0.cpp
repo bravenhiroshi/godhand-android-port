@@ -20,14 +20,14 @@ void cOl29_isOpen_0x17faf0(uint8_t* __restrict rdram, R5900Context* __restrict c
 
 
     // 0x17faf0: 0x3e00008  jr          $ra
-    ctx->pc = 0x17FAF0u;
+    ctx->pc = 0x17faf0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x17FAF4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x17FAF0u;
         // 0x17faf4: 0x90820764  lbu         $v0, 0x764($a0) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 1892)));
+        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 1892), 0x17faf4u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

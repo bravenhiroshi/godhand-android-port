@@ -18,28 +18,28 @@ void func_0034D080_0x34d080(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_0034D080_0x34d080");
 #endif
 
-
-    // 0x34d080: 0xac800090  sw          $zero, 0x90($a0)
     ctx->pc = 0x34d080u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 144), GPR_U32(ctx, 0));
-    // 0x34d084: 0xac800000  sw          $zero, 0x0($a0)
-    ctx->pc = 0x34d084u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 0));
-    // 0x34d088: 0xac800004  sw          $zero, 0x4($a0)
-    ctx->pc = 0x34d088u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 4), GPR_U32(ctx, 0));
-    // 0x34d08c: 0xac800008  sw          $zero, 0x8($a0)
-    ctx->pc = 0x34d08cu;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 8), GPR_U32(ctx, 0));
+
+    {
+        const uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x34d080: 0xac800090  sw          $zero, 0x90($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 144), GPR_U32(ctx, 0), ctx->pc = 0x34D080u);
+        // 0x34d084: 0xac800000  sw          $zero, 0x0($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 0), GPR_U32(ctx, 0), ctx->pc = 0x34D084u);
+        // 0x34d088: 0xac800004  sw          $zero, 0x4($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 4), GPR_U32(ctx, 0), ctx->pc = 0x34D088u);
+        // 0x34d08c: 0xac800008  sw          $zero, 0x8($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 8), GPR_U32(ctx, 0), ctx->pc = 0x34D08Cu);
+    }
     // 0x34d090: 0x3e00008  jr          $ra
-    ctx->pc = 0x34D090u;
+    ctx->pc = 0x34d090u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x34D094u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x34D090u;
         // 0x34d094: 0xac80000c  sw          $zero, 0xC($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 12), GPR_U32(ctx, 0));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 12), GPR_U32(ctx, 0), 0x34d094u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

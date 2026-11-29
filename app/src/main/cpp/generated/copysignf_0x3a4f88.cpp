@@ -18,29 +18,39 @@ void copysignf_0x3a4f88(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     PS_LOG_ENTRY("copysignf_0x3a4f88");
 #endif
 
+    ctx->pc = 0x3a4f88u;
 
-    // 0x3a4f88: 0x44056000  mfc1        $a1, $f12
-    { uint32_t bits; std::memcpy(&bits, &ctx->f[12], sizeof(bits)); SET_GPR_U32(ctx, 5, bits); }
-    // 0x3a4f8c: 0x44046800  mfc1        $a0, $f13
-    { uint32_t bits; std::memcpy(&bits, &ctx->f[13], sizeof(bits)); SET_GPR_U32(ctx, 4, bits); }
-    // 0x3a4f90: 0x80182d  daddu       $v1, $a0, $zero
-    SET_GPR_U64(ctx, 3, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-    // 0x3a4f94: 0x3c027fff  lui         $v0, 0x7FFF
-    SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)32767 << 16));
-    // 0x3a4f98: 0x3442ffff  ori         $v0, $v0, 0xFFFF
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)65535);
-    // 0x3a4f9c: 0x3c048000  lui         $a0, 0x8000
-    SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)32768 << 16));
-    // 0x3a4fa0: 0xa22824  and         $a1, $a1, $v0
-    SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) & GPR_U64(ctx, 2));
-    // 0x3a4fa4: 0x641824  and         $v1, $v1, $a0
-    SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 4));
-    // 0x3a4fa8: 0xa32825  or          $a1, $a1, $v1
-    SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) | GPR_U64(ctx, 3));
-    // 0x3a4fac: 0x44850000  mtc1        $a1, $f0
-    { uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        uint64_t bb_r4 = 0;
+        uint64_t bb_r5 = 0;
+        // 0x3a4f88: 0x44056000  mfc1        $a1, $f12
+        { uint32_t bits; std::memcpy(&bits, &ctx->f[12], sizeof(bits)); static_cast<void>(bb_r5 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(bits)))); }
+        // 0x3a4f8c: 0x44046800  mfc1        $a0, $f13
+        { uint32_t bits; std::memcpy(&bits, &ctx->f[13], sizeof(bits)); static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(bits)))); }
+        // 0x3a4f90: 0x80182d  daddu       $v1, $a0, $zero
+        static_cast<void>(bb_r3 = static_cast<uint64_t>((uint64_t)bb_r4 + (uint64_t)GPR_U64(ctx, 0)));
+        // 0x3a4f94: 0x3c027fff  lui         $v0, 0x7FFF
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)32767 << 16)))));
+        // 0x3a4f98: 0x3442ffff  ori         $v0, $v0, 0xFFFF
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 | (uint64_t)(uint16_t)65535));
+        // 0x3a4f9c: 0x3c048000  lui         $a0, 0x8000
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)32768 << 16)))));
+        // 0x3a4fa0: 0xa22824  and         $a1, $a1, $v0
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(bb_r5 & bb_r2));
+        // 0x3a4fa4: 0x641824  and         $v1, $v1, $a0
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(bb_r3 & bb_r4));
+        // 0x3a4fa8: 0xa32825  or          $a1, $a1, $v1
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(bb_r5 | bb_r3));
+        // 0x3a4fac: 0x44850000  mtc1        $a1, $f0
+        { uint32_t bits = static_cast<uint32_t>(bb_r5); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+        Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5));
+    }
     // 0x3a4fb0: 0x3e00008  jr          $ra
-    ctx->pc = 0x3A4FB0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

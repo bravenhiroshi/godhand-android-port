@@ -18,9 +18,9 @@ void NoOp_282D68_0x282d68(uint8_t* __restrict rdram, R5900Context* __restrict ct
     PS_LOG_ENTRY("NoOp_282D68_0x282d68");
 #endif
 
+    ctx->pc = 0x282d68u;
 
     // 0x282d68: 0x3e00008  jr          $ra
-    ctx->pc = 0x282D68u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

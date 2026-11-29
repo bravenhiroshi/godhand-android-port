@@ -18,17 +18,13 @@ void func_00355640_0x355640(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_00355640_0x355640");
 #endif
 
+    ctx->pc = 0x355640u;
 
     // 0x355640: 0x10800002  beqz        $a0, . + 4 + (0x2 << 2)
-    ctx->pc = 0x355640u;
     {
         const bool branch_taken_0x355640 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
-        ctx->pc = 0x355644u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x355640u;
         // 0x355644: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x355640) {
             ctx->pc = 0x35564Cu;
             goto label_35564c;
@@ -36,10 +32,9 @@ void func_00355640_0x355640(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
     // 0x355648: 0xac820000  sw          $v0, 0x0($a0)
     ctx->pc = 0x355648u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 2));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 2), 0x355648u);
 label_35564c:
     // 0x35564c: 0x3e00008  jr          $ra
-    ctx->pc = 0x35564Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

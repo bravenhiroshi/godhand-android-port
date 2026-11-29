@@ -18,22 +18,21 @@ void Obj38B8_GetFlag0_Bit9_0x38bb98(uint8_t* __restrict rdram, R5900Context* __r
     PS_LOG_ENTRY("Obj38B8_GetFlag0_Bit9_0x38bb98");
 #endif
 
-
-    // 0x38bb98: 0x8c820000  lw          $v0, 0x0($a0)
     ctx->pc = 0x38bb98u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
-    // 0x38bb9c: 0x21243  sra         $v0, $v0, 9
-    SET_GPR_S32(ctx, 2, SRA32(GPR_S32(ctx, 2), 9));
+
+    {
+        uint64_t bb_r2 = 0;
+        // 0x38bb98: 0x8c820000  lw          $v0, 0x0($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 0), ctx->pc = 0x38BB98u)))));
+        // 0x38bb9c: 0x21243  sra         $v0, $v0, 9
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(SRA32(static_cast<int32_t>(static_cast<uint32_t>(bb_r2)), 9)))));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
     // 0x38bba0: 0x3e00008  jr          $ra
-    ctx->pc = 0x38BBA0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x38BBA4u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x38BBA0u;
         // 0x38bba4: 0x30420001  andi        $v0, $v0, 0x1 (Delay Slot)
         SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x38BBA0u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

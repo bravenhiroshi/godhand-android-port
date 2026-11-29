@@ -21,9 +21,8 @@ void func_002D65A0_0x2d65a0(uint8_t* __restrict rdram, R5900Context* __restrict 
 
     // 0x2d65a0: 0x8c820004  lw          $v0, 0x4($a0)
     ctx->pc = 0x2d65a0u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 4)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 4), 0x2d65a0u));
     // 0x2d65a4: 0x10400005  beqz        $v0, . + 4 + (0x5 << 2)
-    ctx->pc = 0x2D65A4u;
     {
         const bool branch_taken_0x2d65a4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x2d65a4) {
@@ -31,18 +30,21 @@ void func_002D65A0_0x2d65a0(uint8_t* __restrict rdram, R5900Context* __restrict 
             goto label_2d65bc;
         }
     }
-    // 0x2d65ac: 0x44850000  mtc1        $a1, $f0
-    { uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-    // 0x2d65b0: 0x0  nop
-    // NOP
-    // 0x2d65b4: 0x46800020  cvt.s.w     $f0, $f0
-    { int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
-    // 0x2d65b8: 0xe440006c  swc1        $f0, 0x6C($v0)
-    ctx->pc = 0x2d65b8u;
-    { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 108), bits); }
+    ctx->pc = 0x2D65ACu;
+    {
+        float bb_f0 = 0.0f;
+        // 0x2d65ac: 0x44850000  mtc1        $a1, $f0
+        { uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&bb_f0, &bits, sizeof(bits)); }
+        // 0x2d65b0: 0x0  nop
+        // NOP
+        // 0x2d65b4: 0x46800020  cvt.s.w     $f0, $f0
+        { int32_t tmp; std::memcpy(&tmp, &bb_f0, sizeof(tmp)); bb_f0 = FPU_CVT_S_W(tmp); }
+        // 0x2d65b8: 0xe440006c  swc1        $f0, 0x6C($v0)
+        { float f = bb_f0; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC_EX(ADD32(GPR_U32(ctx, 2), 108), bits, ctx->f[0] = bb_f0; ctx->pc = 0x2D65B8u); }
+        ctx->f[0] = bb_f0;
+    }
 label_2d65bc:
     // 0x2d65bc: 0x3e00008  jr          $ra
-    ctx->pc = 0x2D65BCu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

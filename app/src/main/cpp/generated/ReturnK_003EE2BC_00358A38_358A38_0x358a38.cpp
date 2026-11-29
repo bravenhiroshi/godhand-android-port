@@ -22,14 +22,14 @@ void ReturnK_003EE2BC_00358A38_358A38_0x358a38(uint8_t* __restrict rdram, R5900C
     // 0x358a38: 0x3c03003f  lui         $v1, 0x3F
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)63 << 16));
     // 0x358a3c: 0x3e00008  jr          $ra
-    ctx->pc = 0x358A3Cu;
+    ctx->pc = 0x358a3cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x358A40u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x358A3Cu;
         // 0x358a40: 0x8c62e2bc  lw          $v0, -0x1D44($v1) (Delay Slot)
-        SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 4294959804)));
+        SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 3), 4294959804), 0x358a40u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

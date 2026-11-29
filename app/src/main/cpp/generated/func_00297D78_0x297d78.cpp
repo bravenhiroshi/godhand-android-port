@@ -20,17 +20,16 @@ void func_00297D78_0x297d78(uint8_t* __restrict rdram, R5900Context* __restrict 
 
 
     // 0x297d78: 0xac860014  sw          $a2, 0x14($a0)
-    ctx->pc = 0x297d78u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 20), GPR_U32(ctx, 6));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 20), GPR_U32(ctx, 6), 0x297d78u);
     // 0x297d7c: 0x3e00008  jr          $ra
-    ctx->pc = 0x297D7Cu;
+    ctx->pc = 0x297d7cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x297D80u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x297D7Cu;
         // 0x297d80: 0xac850010  sw          $a1, 0x10($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 16), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 16), GPR_U32(ctx, 5), 0x297d80u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

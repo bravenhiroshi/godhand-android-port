@@ -21,17 +21,12 @@ void cEmManage_CkPlSorry_0x293120(uint8_t* __restrict rdram, R5900Context* __res
 
     // 0x293120: 0x8082053d  lb          $v0, 0x53D($a0)
     ctx->pc = 0x293120u;
-    SET_GPR_S32(ctx, 2, (int8_t)READ8(ADD32(GPR_U32(ctx, 4), 1341)));
+    SET_GPR_S32(ctx, 2, (int8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 1341), 0x293120u));
     // 0x293124: 0x3e00008  jr          $ra
-    ctx->pc = 0x293124u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x293128u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x293124u;
         // 0x293128: 0x2102b  sltu        $v0, $zero, $v0 (Delay Slot)
         SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 0) < (uint64_t)GPR_U64(ctx, 2)) ? 1 : 0);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x293124u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

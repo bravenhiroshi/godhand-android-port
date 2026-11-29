@@ -19,9 +19,9 @@ void Move__5cR503_0x799428(uint8_t* __restrict rdram, R5900Context* __restrict c
     PS_LOG_ENTRY("Move__5cR503_0x799428");
 #endif
 
+    ctx->pc = 0x799428u;
 
     // 0x799428: 0x3e00008  jr          $ra
-    ctx->pc = 0x799428u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

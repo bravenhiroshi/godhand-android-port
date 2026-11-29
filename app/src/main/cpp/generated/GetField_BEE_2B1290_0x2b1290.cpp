@@ -24,14 +24,14 @@ void GetField_BEE_2B1290_0x2b1290(uint8_t* __restrict rdram, R5900Context* __res
     // 0x2b1294: 0x8c4323a4  lw          $v1, 0x23A4($v0)
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C23A4u));
     // 0x2b1298: 0x3e00008  jr          $ra
-    ctx->pc = 0x2B1298u;
+    ctx->pc = 0x2b1298u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2B129Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2B1298u;
         // 0x2b129c: 0x94620bee  lhu         $v0, 0xBEE($v1) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint16_t)READ16(ADD32(GPR_U32(ctx, 3), 3054)));
+        SET_GPR_ZE32(ctx, 2, (uint16_t)READ16_PC(ADD32(GPR_U32(ctx, 3), 3054), 0x2b129cu));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

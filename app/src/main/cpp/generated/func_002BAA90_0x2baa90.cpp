@@ -18,19 +18,25 @@ void func_002BAA90_0x2baa90(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_002BAA90_0x2baa90");
 #endif
 
+    ctx->pc = 0x2baa90u;
 
-    // 0x2baa90: 0x80102d  daddu       $v0, $a0, $zero
-    SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-    // 0x2baa94: 0x24a50110  addiu       $a1, $a1, 0x110
-    SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 272));
-    // 0x2baa98: 0xd8a40000  lqc2        $vf4, 0x0($a1)
-    ctx->pc = 0x2baa98u;
-    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 0)));
-    // 0x2baa9c: 0xf8440000  sqc2        $vf4, 0x0($v0)
-    ctx->pc = 0x2baa9cu;
-    WRITE128(ADD32(GPR_U32(ctx, 2), 0), _mm_castps_si128(ctx->vu0_vf[4]));
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r5 = Ps2GetGprU64(ctx, 5);
+        __m128 bb_vf4 = _mm_setzero_ps();
+        // 0x2baa90: 0x80102d  daddu       $v0, $a0, $zero
+        static_cast<void>(bb_r2 = static_cast<uint64_t>((uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0)));
+        // 0x2baa94: 0x24a50110  addiu       $a1, $a1, 0x110
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r5), 272)))));
+        // 0x2baa98: 0xd8a40000  lqc2        $vf4, 0x0($a1)
+        bb_vf4 = _mm_castsi128_ps(READ128_PC_EX(ADD32(static_cast<uint32_t>(bb_r5), 0), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5)); ctx->pc = 0x2BAA98u));
+        // 0x2baa9c: 0xf8440000  sqc2        $vf4, 0x0($v0)
+        WRITE128_PC_EX(ADD32(static_cast<uint32_t>(bb_r2), 0), _mm_castps_si128(bb_vf4), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5)); ctx->vu0_vf[4] = bb_vf4; ctx->pc = 0x2BAA9Cu);
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5));
+        ctx->vu0_vf[4] = bb_vf4;
+    }
     // 0x2baaa0: 0x3e00008  jr          $ra
-    ctx->pc = 0x2BAAA0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

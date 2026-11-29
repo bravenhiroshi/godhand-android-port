@@ -18,17 +18,13 @@ void GetField0OrZero_346828_0x346828(uint8_t* __restrict rdram, R5900Context* __
     PS_LOG_ENTRY("GetField0OrZero_346828_0x346828");
 #endif
 
+    ctx->pc = 0x346828u;
 
     // 0x346828: 0x10800002  beqz        $a0, . + 4 + (0x2 << 2)
-    ctx->pc = 0x346828u;
     {
         const bool branch_taken_0x346828 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
-        ctx->pc = 0x34682Cu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x346828u;
         // 0x34682c: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
         SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x346828) {
             ctx->pc = 0x346834u;
             goto label_346834;
@@ -36,10 +32,9 @@ void GetField0OrZero_346828_0x346828(uint8_t* __restrict rdram, R5900Context* __
     }
     // 0x346830: 0x8c820000  lw          $v0, 0x0($a0)
     ctx->pc = 0x346830u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 0), 0x346830u));
 label_346834:
     // 0x346834: 0x3e00008  jr          $ra
-    ctx->pc = 0x346834u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;
@@ -51,11 +46,16 @@ label_346834:
         return;
         #endif
     }
-    // 0x34683c: 0x0  nop
-    // NOP
-    // 0x346840: 0x27bd0020  addiu       $sp, $sp, 0x20
-    SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
-    // 0x346844: 0x0  nop
-    // NOP
-    ctx->pc = 0x346848u;
+    ctx->pc = 0x34683Cu;
+    {
+        uint64_t bb_r29 = Ps2GetGprU64(ctx, 29);
+        // 0x34683c: 0x0  nop
+        // NOP
+        // 0x346840: 0x27bd0020  addiu       $sp, $sp, 0x20
+        static_cast<void>(bb_r29 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r29), 32)))));
+        // 0x346844: 0x0  nop
+        // NOP
+        ctx->pc = 0x346848u;
+        Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29));
+    }
 }

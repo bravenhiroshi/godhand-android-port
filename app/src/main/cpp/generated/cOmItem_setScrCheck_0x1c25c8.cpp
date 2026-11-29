@@ -22,14 +22,14 @@ void cOmItem_setScrCheck_0x1c25c8(uint8_t* __restrict rdram, R5900Context* __res
     // 0x1c25c8: 0x24020001  addiu       $v0, $zero, 0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x1c25cc: 0x14a20004  bne         $a1, $v0, . + 4 + (0x4 << 2)
-    ctx->pc = 0x1C25CCu;
+    ctx->pc = 0x1c25ccu;
     {
         const bool branch_taken_0x1c25cc = (GPR_U64(ctx, 5) != GPR_U64(ctx, 2));
         ctx->pc = 0x1C25D0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1C25CCu;
         // 0x1c25d0: 0x90820676  lbu         $v0, 0x676($a0) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 1654)));
+        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 1654), 0x1c25d0u));
         ctx->in_delay_slot = false;
         if (branch_taken_0x1c25cc) {
             ctx->pc = 0x1C25E0u;
@@ -39,14 +39,14 @@ void cOmItem_setScrCheck_0x1c25c8(uint8_t* __restrict rdram, R5900Context* __res
     // 0x1c25d4: 0x34420001  ori         $v0, $v0, 0x1
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)1);
     // 0x1c25d8: 0x3e00008  jr          $ra
-    ctx->pc = 0x1C25D8u;
+    ctx->pc = 0x1c25d8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1C25DCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1C25D8u;
         // 0x1c25dc: 0xa0820676  sb          $v0, 0x676($a0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 4), 1654), (uint8_t)GPR_U32(ctx, 2));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 4), 1654), (uint8_t)GPR_U32(ctx, 2), 0x1c25dcu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
@@ -61,14 +61,14 @@ label_1c25e0:
     // 0x1c25e0: 0x304200fe  andi        $v0, $v0, 0xFE
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)254);
     // 0x1c25e4: 0x3e00008  jr          $ra
-    ctx->pc = 0x1C25E4u;
+    ctx->pc = 0x1c25e4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1C25E8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1C25E4u;
         // 0x1c25e8: 0xa0820676  sb          $v0, 0x676($a0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 4), 1654), (uint8_t)GPR_U32(ctx, 2));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 4), 1654), (uint8_t)GPR_U32(ctx, 2), 0x1c25e8u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

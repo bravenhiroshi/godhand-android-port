@@ -20,17 +20,16 @@ void ClearBytes_764_765_17F6B0_0x17f6b0(uint8_t* __restrict rdram, R5900Context*
 
 
     // 0x17f6b0: 0xa0800764  sb          $zero, 0x764($a0)
-    ctx->pc = 0x17f6b0u;
-    WRITE8(ADD32(GPR_U32(ctx, 4), 1892), (uint8_t)GPR_U32(ctx, 0));
+    WRITE8_PC(ADD32(GPR_U32(ctx, 4), 1892), (uint8_t)GPR_U32(ctx, 0), 0x17f6b0u);
     // 0x17f6b4: 0x3e00008  jr          $ra
-    ctx->pc = 0x17F6B4u;
+    ctx->pc = 0x17f6b4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x17F6B8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x17F6B4u;
         // 0x17f6b8: 0xa0800765  sb          $zero, 0x765($a0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 4), 1893), (uint8_t)GPR_U32(ctx, 0));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 4), 1893), (uint8_t)GPR_U32(ctx, 0), 0x17f6b8u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

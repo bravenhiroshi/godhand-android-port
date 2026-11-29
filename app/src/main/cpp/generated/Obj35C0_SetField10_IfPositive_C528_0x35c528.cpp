@@ -20,23 +20,22 @@ void Obj35C0_SetField10_IfPositive_C528_0x35c528(uint8_t* __restrict rdram, R590
 
 
     // 0x35c528: 0x5ca00001  bgtzl       $a1, . + 4 + (0x1 << 2)
-    ctx->pc = 0x35C528u;
+    ctx->pc = 0x35c528u;
     {
         const bool branch_taken_0x35c528 = (GPR_S64(ctx, 5) > 0);
         if (branch_taken_0x35c528) {
-            ctx->pc = 0x35C52Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x35C528u;
             // 0x35c52c: 0xac850010  sw          $a1, 0x10($a0) (Delay Slot)
-            WRITE32(ADD32(GPR_U32(ctx, 4), 16), GPR_U32(ctx, 5));
+            WRITE32_PC(ADD32(GPR_U32(ctx, 4), 16), GPR_U32(ctx, 5), 0x35c52cu);
             ctx->in_delay_slot = false;
             ctx->pc = 0x35C530u;
             goto label_35c530;
         }
     }
+    ctx->pc = 0x35C530u;
 label_35c530:
     // 0x35c530: 0x3e00008  jr          $ra
-    ctx->pc = 0x35C530u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

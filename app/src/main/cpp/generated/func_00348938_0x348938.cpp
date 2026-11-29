@@ -18,13 +18,20 @@ void func_00348938_0x348938(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_00348938_0x348938");
 #endif
 
+    ctx->pc = 0x348938u;
 
-    // 0x348938: 0x420c0  sll         $a0, $a0, 3
-    SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 4), 3));
-    // 0x34893c: 0x3c02003f  lui         $v0, 0x3F
-    SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)63 << 16));
-    // 0x348940: 0x441021  addu        $v0, $v0, $a0
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 4)));
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x348938: 0x420c0  sll         $a0, $a0, 3
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SLL32(static_cast<uint32_t>(bb_r4), 3)))));
+        // 0x34893c: 0x3c02003f  lui         $v0, 0x3F
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)63 << 16)))));
+        // 0x348940: 0x441021  addu        $v0, $v0, $a0
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r2), static_cast<uint32_t>(bb_r4))))));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+    }
     // 0x348944: 0x3e00008  jr          $ra
     ctx->pc = 0x348944u;
     {
@@ -33,7 +40,7 @@ void func_00348938_0x348938(uint8_t* __restrict rdram, R5900Context* __restrict 
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x348944u;
         // 0x348948: 0x8c42e088  lw          $v0, -0x1F78($v0) (Delay Slot)
-        SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4294959240)));
+        SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 2), 4294959240), 0x348948u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

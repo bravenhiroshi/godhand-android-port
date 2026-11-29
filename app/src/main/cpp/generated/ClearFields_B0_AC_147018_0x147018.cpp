@@ -22,8 +22,7 @@ void ClearFields_B0_AC_147018_0x147018(uint8_t* __restrict rdram, R5900Context* 
     // 0x147018: 0x3402ffff  ori         $v0, $zero, 0xFFFF
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)65535);
     // 0x14701c: 0xac8000b0  sw          $zero, 0xB0($a0)
-    ctx->pc = 0x14701cu;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 176), GPR_U32(ctx, 0));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 176), GPR_U32(ctx, 0), 0x14701cu);
     // 0x147020: 0x3e00008  jr          $ra
     ctx->pc = 0x147020u;
     {
@@ -32,7 +31,7 @@ void ClearFields_B0_AC_147018_0x147018(uint8_t* __restrict rdram, R5900Context* 
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x147020u;
         // 0x147024: 0xa48200ac  sh          $v0, 0xAC($a0) (Delay Slot)
-        WRITE16(ADD32(GPR_U32(ctx, 4), 172), (uint16_t)GPR_U32(ctx, 2));
+        WRITE16_PC(ADD32(GPR_U32(ctx, 4), 172), (uint16_t)GPR_U32(ctx, 2), 0x147024u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

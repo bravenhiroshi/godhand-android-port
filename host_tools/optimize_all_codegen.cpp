@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cstdint>
+#include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -376,16 +377,216 @@ bool isTopLevelPcAssign(const std::string& line) {
 }
 
 bool hasNonFastMemOp(const std::string& line) {
-    for (const char* kw : {"READ", "WRITE"}) {
+    for (const char* kw : {"READ8(", "READ16(", "READ32(", "READ64(", "READ128(",
+                           "WRITE8(", "WRITE16(", "WRITE32(", "WRITE64(", "WRITE128("}) {
         size_t pos = 0;
         while ((pos = line.find(kw, pos)) != std::string::npos) {
             const bool isFastPrefix = (pos >= 5 && line.compare(pos - 5, 5, "FAST_") == 0);
             const bool prevIdent = (pos > 0 && (std::isalnum(static_cast<unsigned char>(line[pos - 1])) || line[pos - 1] == '_'));
             if (!isFastPrefix && !prevIdent) return true;
-            pos += 4;
+            pos += 5;
         }
     }
     return false;
+}
+
+size_t findClosingParenBalancedAll(const std::string& text, size_t openPos) {
+    if (openPos >= text.size() || text[openPos] != '(') return std::string::npos;
+    int depth = 1;
+    bool inStr = false, inChar = false;
+    for (size_t i = openPos + 1; i < text.size(); ++i) {
+        char c = text[i];
+        if (inStr) {
+            if (c == '\\' && i + 1 < text.size()) { ++i; continue; }
+            if (c == '"') inStr = false;
+            continue;
+        }
+        if (inChar) {
+            if (c == '\\' && i + 1 < text.size()) { ++i; continue; }
+            if (c == '\'') inChar = false;
+            continue;
+        }
+        if (c == '"') { inStr = true; continue; }
+        if (c == '\'') { inChar = true; continue; }
+        if (c == '(') ++depth;
+        else if (c == ')') {
+            if (--depth == 0) return i;
+        }
+    }
+    return std::string::npos;
+}
+
+std::string rewriteMemCallsWithPcAll(const std::string& line, uint32_t pcVal, bool& didRewrite) {
+    std::string out;
+    out.reserve(line.size() + 32);
+    char pcBuf[32];
+    std::snprintf(pcBuf, sizeof(pcBuf), "0x%xu", pcVal);
+
+    bool inStr = false, inChar = false;
+    for (size_t i = 0; i < line.size();) {
+        char c = line[i];
+        if (inStr) {
+            if (c == '\\' && i + 1 < line.size()) { out.push_back(line[i]); out.push_back(line[i + 1]); i += 2; continue; }
+            if (c == '"') inStr = false;
+            out.push_back(c); ++i; continue;
+        }
+        if (inChar) {
+            if (c == '\\' && i + 1 < line.size()) { out.push_back(line[i]); out.push_back(line[i + 1]); i += 2; continue; }
+            if (c == '\'') inChar = false;
+            out.push_back(c); ++i; continue;
+        }
+        if (c == '"') { inStr = true; out.push_back(c); ++i; continue; }
+        if (c == '\'') { inChar = true; out.push_back(c); ++i; continue; }
+        if (c == '/' && i + 1 < line.size() && line[i + 1] == '/') {
+            out.append(line.substr(i));
+            break;
+        }
+
+        const bool prevIdent = (i > 0 && (std::isalnum(static_cast<unsigned char>(line[i - 1])) || line[i - 1] == '_'));
+        if (!prevIdent && (line.compare(i, 4, "READ") == 0 || line.compare(i, 5, "WRITE") == 0)) {
+            const bool isWrite = (line[i] == 'W');
+            const size_t pfxLen = isWrite ? 5 : 4;
+            size_t dEnd = pfxLen;
+            while (i + dEnd < line.size() && std::isdigit(static_cast<unsigned char>(line[i + dEnd]))) ++dEnd;
+            const std::string width = line.substr(i + pfxLen, dEnd - pfxLen);
+            if ((width == "8" || width == "16" || width == "32" || width == "64" || width == "128") &&
+                i + dEnd < line.size() && line[i + dEnd] == '(') {
+                const size_t closeP = findClosingParenBalancedAll(line, i + dEnd);
+                if (closeP != std::string::npos) {
+                    bool subChanged = false;
+                    std::string inner = rewriteMemCallsWithPcAll(line.substr(i + dEnd + 1, closeP - (i + dEnd + 1)), pcVal, subChanged);
+                    out += (isWrite ? "WRITE" : "READ") + width + "_PC(" + inner + ", " + pcBuf + ")";
+                    didRewrite = true;
+                    i = closeP + 1;
+                    continue;
+                }
+            }
+        }
+        out.push_back(c);
+        ++i;
+    }
+    return out;
+}
+
+bool hasManualHookTokenAll(const std::string& s) {
+    return s.find("ps2xPatchFlag") != std::string::npos ||
+           s.find("CheatsEngine") != std::string::npos ||
+           s.find("godhand::mobile") != std::string::npos ||
+           s.find("kamite::") != std::string::npos ||
+           s.find("ps2xHostHook") != std::string::npos;
+}
+
+std::string trimViewStrAll(const std::string& s) {
+    size_t a = 0;
+    while (a < s.size() && (s[a] == ' ' || s[a] == '\t')) ++a;
+    size_t b = s.size();
+    while (b > a && (s[b - 1] == ' ' || s[b - 1] == '\t')) --b;
+    return s.substr(a, b - a);
+}
+
+bool promoteMemOpsToColdPc(std::string& src, size_t& outUpgraded) {
+    std::vector<std::string> lines;
+    lines.reserve(512);
+    size_t pos = 0;
+    while (pos < src.size()) {
+        size_t nl = src.find('\n', pos);
+        if (nl == std::string::npos) nl = src.size();
+        std::string line = src.substr(pos, nl - pos);
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        lines.push_back(std::move(line));
+        pos = nl + 1;
+    }
+
+    bool any = false;
+    int preDepth = 0;
+    int manualDepth = 0;
+    bool inBody = false;
+
+    for (size_t i = 0; i < lines.size(); ++i) {
+        const std::string tr = trimViewStrAll(lines[i]);
+        if (!inBody) {
+            if (tr.rfind("void ", 0) == 0 && tr.find("(uint8_t") != std::string::npos) {
+                inBody = true;
+            }
+            continue;
+        }
+        if (tr.rfind("#if", 0) == 0 && tr.find("PS2_FUNCTION_LOG_TRACKER") == std::string::npos &&
+            tr.find("PS2X_STRICT_RETURN_DIAGNOSTICS") == std::string::npos) {
+            ++preDepth;
+            continue;
+        }
+        if (tr.rfind("#endif", 0) == 0 && preDepth > 0) {
+            --preDepth;
+            continue;
+        }
+        if (preDepth > 0) continue;
+
+        if (manualDepth > 0) {
+            for (char c : lines[i]) {
+                if (c == '{') ++manualDepth;
+                else if (c == '}') --manualDepth;
+            }
+            if (manualDepth < 0) manualDepth = 0;
+            continue;
+        }
+        if (hasManualHookTokenAll(tr)) {
+            int delta = 0;
+            for (char c : lines[i]) {
+                if (c == '{') ++delta;
+                else if (c == '}') --delta;
+            }
+            if (delta > 0) manualDepth = delta;
+            continue;
+        }
+
+        if (tr.rfind("ctx->pc = 0x", 0) != 0) continue;
+        size_t semi = tr.find(';');
+        if (semi == std::string::npos || semi + 1 != tr.size()) continue;
+        uint32_t pcVal = 0;
+        if (!parseU32HexToken(tr.substr(10, semi - 10), pcVal)) continue;
+
+        size_t k = i + 1;
+        while (k < lines.size()) {
+            const std::string tk = trimViewStrAll(lines[k]);
+            if (tk.empty() || tk.rfind("//", 0) == 0 ||
+                tk == "ctx->in_delay_slot = true;" ||
+                tk.rfind("ctx->branch_pc = ", 0) == 0) {
+                ++k;
+                continue;
+            }
+            break;
+        }
+        if (k >= lines.size()) continue;
+        const std::string tk = trimViewStrAll(lines[k]);
+        if (tk.empty() || tk[0] == '#' || hasManualHookTokenAll(tk) ||
+            tk.find("runtime->") != std::string::npos || tk.find("throw") != std::string::npos ||
+            tk.find("ctx->pc") != std::string::npos || tk.find("if ") != std::string::npos ||
+            tk.find("if(") != std::string::npos || tk.find("else") != std::string::npos ||
+            tk.find("goto ") != std::string::npos || tk.find("return") != std::string::npos ||
+            tk.find("switch") != std::string::npos || tk.find("label_") != std::string::npos ||
+            tk.find("_PC") != std::string::npos) {
+            continue;
+        }
+        if (!hasNonFastMemOp(lines[k])) continue;
+
+        bool didRewrite = false;
+        std::string updated = rewriteMemCallsWithPcAll(lines[k], pcVal, didRewrite);
+        if (didRewrite) {
+            lines[k] = std::move(updated);
+            ++outUpgraded;
+            any = true;
+        }
+    }
+
+    if (!any) return false;
+    std::string out;
+    out.reserve(src.size() + outUpgraded * 16);
+    for (size_t i = 0; i < lines.size(); ++i) {
+        out += lines[i];
+        if (i + 1 < lines.size() || (!src.empty() && src.back() == '\n')) out += '\n';
+    }
+    src = std::move(out);
+    return true;
 }
 
 bool isTopLevelFastCall(const std::string& line) {
@@ -555,7 +756,7 @@ int main(int argc, char** argv) {
     size_t bootCallsDevirt = 0;
     size_t bootIndirectDevirt = 0;
     auto bootFiles = collectIncludedCpps(genUnityDir, "gh_unity_batch_");
-    size_t bootDeadPc = 0, bootChanged = 0;
+    size_t bootDeadPc = 0, bootChanged = 0, bootMemPcUpgraded = 0;
     for (const auto& f : bootFiles) {
         if (f.filename() == "register_functions.cpp") continue;
         bool crlf = false;
@@ -566,6 +767,7 @@ int main(int argc, char** argv) {
         }
         convertDirectCalls(cur, excluded, relocCallSites, addrToSym, nullptr, false, bootCallsDevirt);
         convertIndirectCalls(cur, bootIndirectDevirt);
+        promoteMemOpsToColdPc(cur, bootMemPcUpgraded);
         eliminateDeadPcAssignments(cur, bootDeadPc);
         if (writeFileIfChanged(f, cur, orig, crlf)) {
             ++bootChanged;
@@ -592,7 +794,7 @@ int main(int argc, char** argv) {
     }
 
     auto modFiles = collectIncludedCpps(modUnityDir, "gh_mod_unity_");
-    size_t modChanged = 0, modSwGuarded = 0, modCallsDevirt = 0, modIndirectDevirt = 0, modDeadPc = 0;
+    size_t modChanged = 0, modSwGuarded = 0, modCallsDevirt = 0, modIndirectDevirt = 0, modMemPcUpgraded = 0, modDeadPc = 0;
     for (const auto& f : modFiles) {
         const std::string fn = f.filename().string();
         if (fn.size() >= 9 && fn.substr(fn.size() - 9) == "_pack.cpp") continue;
@@ -609,6 +811,7 @@ int main(int argc, char** argv) {
         const auto* sameModSyms = (modIt != modSymsByName.end()) ? &modIt->second : nullptr;
         convertDirectCalls(cur, excluded, relocCallSites, addrToSym, sameModSyms, true, modCallsDevirt);
         convertIndirectCalls(cur, modIndirectDevirt);
+        promoteMemOpsToColdPc(cur, modMemPcUpgraded);
         eliminateDeadPcAssignments(cur, modDeadPc);
         if (writeFileIfChanged(f, cur, orig, crlf)) ++modChanged;
     }
@@ -618,6 +821,7 @@ int main(int argc, char** argv) {
               << ", (__restrict): " << bootRestrictChanged
               << ", direct calls: " << bootCallsDevirt
               << ", indirect calls: " << bootIndirectDevirt
+              << ", cold-PC mem upgrades: " << bootMemPcUpgraded
               << ", dead ctx->pc stripped: " << bootDeadPc << "\n";
     std::cout << "Module headers modified: " << modHeaderChanged << "\n";
     std::cout << "Module files inspected: " << modFiles.size()
@@ -625,6 +829,7 @@ int main(int argc, char** argv) {
               << ", switch-guarded: " << modSwGuarded
               << ", direct calls: " << modCallsDevirt
               << ", indirect calls: " << modIndirectDevirt
+              << ", cold-PC mem upgrades: " << modMemPcUpgraded
               << ", dead ctx->pc stripped: " << modDeadPc << "\n";
     return 0;
 }

@@ -18,9 +18,9 @@ void Obj33F8_NoOp_FCA0_0x33fca0(uint8_t* __restrict rdram, R5900Context* __restr
     PS_LOG_ENTRY("Obj33F8_NoOp_FCA0_0x33fca0");
 #endif
 
+    ctx->pc = 0x33fca0u;
 
     // 0x33fca0: 0x3e00008  jr          $ra
-    ctx->pc = 0x33FCA0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

@@ -20,9 +20,9 @@ void func_00158FB8_0x158fb8(uint8_t* __restrict rdram, R5900Context* __restrict 
 
 
     // 0x158fb8: 0x44800000  mtc1        $zero, $f0
+    ctx->pc = 0x158fb8u;
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x158fbc: 0x3e00008  jr          $ra
-    ctx->pc = 0x158FBCu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

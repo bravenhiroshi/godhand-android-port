@@ -25,48 +25,56 @@ void DIntr_0x3b63a0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2
         }
     }
 
+    ctx->pc = 0x3b63a0u;
 
-    // 0x3b63a0: 0x40036000  mfc0        $v1, Status
-    SET_GPR_S32(ctx, 3, (int32_t)ctx->cop0_status);
-    // 0x3b63a4: 0x3c020001  lui         $v0, 0x1
-    SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)1 << 16));
-    // 0x3b63a8: 0x621824  and         $v1, $v1, $v0
-    SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 2));
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        // 0x3b63a0: 0x40036000  mfc0        $v1, Status
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ctx->cop0_status))));
+        // 0x3b63a4: 0x3c020001  lui         $v0, 0x1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)1 << 16)))));
+        // 0x3b63a8: 0x621824  and         $v1, $v1, $v0
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(bb_r3 & bb_r2));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+    }
     // 0x3b63ac: 0x1060000d  beqz        $v1, . + 4 + (0xD << 2)
-    ctx->pc = 0x3B63ACu;
     {
         const bool branch_taken_0x3b63ac = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
-        ctx->pc = 0x3B63B0u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x3B63ACu;
         // 0x3b63b0: 0x3202b  sltu        $a0, $zero, $v1 (Delay Slot)
         SET_GPR_U64(ctx, 4, ((uint64_t)GPR_U64(ctx, 0) < (uint64_t)GPR_U64(ctx, 3)) ? 1 : 0);
-        ctx->in_delay_slot = false;
         if (branch_taken_0x3b63ac) {
             ctx->pc = 0x3B63E4u;
             goto label_3b63e4;
         }
     }
     // 0x3b63b4: 0x0  nop
+    ctx->pc = 0x3b63b4u;
     // NOP
 label_3b63b8:
-    // 0x3b63b8: 0x42000039  di
-    ctx->cop0_status &= ~0x10000; // Disable interrupts
-    // 0x3b63bc: 0x40f  sync.p
-    // SYNC instruction - memory barrier
-// In recompiled code, we don't need explicit memory barriers
-    // 0x3b63c0: 0x40026000  mfc0        $v0, Status
-    SET_GPR_S32(ctx, 2, (int32_t)ctx->cop0_status);
-    // 0x3b63c4: 0x3c030001  lui         $v1, 0x1
-    SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)1 << 16));
-    // 0x3b63c8: 0x431024  and         $v0, $v0, $v1
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 3));
-    // 0x3b63cc: 0x0  nop
-    // NOP
-    // 0x3b63d0: 0x0  nop
-    // NOP
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        // 0x3b63b8: 0x42000039  di
+        ctx->cop0_status &= ~0x10000; // Disable interrupts
+        // 0x3b63bc: 0x40f  sync.p
+        // SYNC instruction - memory barrier
+    // In recompiled code, we don't need explicit memory barriers
+        // 0x3b63c0: 0x40026000  mfc0        $v0, Status
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ctx->cop0_status))));
+        // 0x3b63c4: 0x3c030001  lui         $v1, 0x1
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)1 << 16)))));
+        // 0x3b63c8: 0x431024  and         $v0, $v0, $v1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 & bb_r3));
+        // 0x3b63cc: 0x0  nop
+        // NOP
+        // 0x3b63d0: 0x0  nop
+        // NOP
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+    }
     // 0x3b63d4: 0x1440fff8  bnez        $v0, . + 4 + (-0x8 << 2)
-    ctx->pc = 0x3B63D4u;
     {
         const bool branch_taken_0x3b63d4 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3b63d4) {
@@ -77,16 +85,12 @@ label_3b63b8:
             goto label_3b63b8;
         }
     }
-    // 0x3b63dc: 0x3e00008  jr          $ra
     ctx->pc = 0x3B63DCu;
+    // 0x3b63dc: 0x3e00008  jr          $ra
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x3B63E0u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x3B63DCu;
         // 0x3b63e0: 0x80102d  daddu       $v0, $a0, $zero (Delay Slot)
         SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x3B63DCu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
@@ -98,17 +102,13 @@ label_3b63b8:
     }
 label_3b63e4:
     // 0x3b63e4: 0x202d  daddu       $a0, $zero, $zero
+    ctx->pc = 0x3b63e4u;
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3b63e8: 0x3e00008  jr          $ra
-    ctx->pc = 0x3B63E8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x3B63ECu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x3B63E8u;
         // 0x3b63ec: 0x80102d  daddu       $v0, $a0, $zero (Delay Slot)
         SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x3B63E8u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

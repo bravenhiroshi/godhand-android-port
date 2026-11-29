@@ -35,7 +35,6 @@ if (!runtime->handleSyscall(rdram, ctx, 0x0u)) {
 }
 label_3af988:
     // 0x3af988: 0x3e00008  jr          $ra
-    ctx->pc = 0x3AF988u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

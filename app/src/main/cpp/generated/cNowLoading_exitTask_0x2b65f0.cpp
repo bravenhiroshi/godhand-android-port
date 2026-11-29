@@ -24,14 +24,14 @@ void cNowLoading_exitTask_0x2b65f0(uint8_t* __restrict rdram, R5900Context* __re
     // 0x2b65f4: 0x24020001  addiu       $v0, $zero, 0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x2b65f8: 0x3e00008  jr          $ra
-    ctx->pc = 0x2B65F8u;
+    ctx->pc = 0x2b65f8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2B65FCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2B65F8u;
         // 0x2b65fc: 0xa0622555  sb          $v0, 0x2555($v1) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 3), 9557), (uint8_t)GPR_U32(ctx, 2));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 3), 9557), (uint8_t)GPR_U32(ctx, 2), 0x2b65fcu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

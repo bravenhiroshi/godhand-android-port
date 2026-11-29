@@ -20,17 +20,13 @@ void Obj0000_Get_D_0045A1B0_360790_0x360790(uint8_t* __restrict rdram, R5900Cont
 
 
     // 0x360790: 0x3c020046  lui         $v0, 0x46
+    ctx->pc = 0x360790u;
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)70 << 16));
     // 0x360794: 0x3e00008  jr          $ra
-    ctx->pc = 0x360794u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x360798u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x360794u;
         // 0x360798: 0x2442a1b0  addiu       $v0, $v0, -0x5E50 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294943152));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x360794u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

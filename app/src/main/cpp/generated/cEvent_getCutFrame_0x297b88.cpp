@@ -22,14 +22,14 @@ void cEvent_getCutFrame_0x297b88(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x297b88: 0x3c020000  lui         $v0, 0x0
     /* runtime-relocated */ SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x297B88u) & 0xFFFFu)) << 16));
     // 0x297b8c: 0x3e00008  jr          $ra
-    ctx->pc = 0x297B8Cu;
+    ctx->pc = 0x297b8cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x297B90u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x297B8Cu;
         // 0x297b90: 0xc4400014  lwc1        $f0, 0x14($v0) (Delay Slot)
-        /* runtime-relocated */ { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), ((uint32_t)(int32_t)(int16_t)(FAST_READ32(0x297B90u) & 0xFFFFu)))); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+        /* runtime-relocated */ { uint32_t bits = READ32_PC(ADD32(GPR_U32(ctx, 2), ((uint32_t)(int32_t)(int16_t)(FAST_READ32(0x297B90u) & 0xFFFFu))), 0x297b90u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

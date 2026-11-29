@@ -21,9 +21,8 @@ void CustomIDWork_ResetMoveOffsetPos_0x2d6870(uint8_t* __restrict rdram, R5900Co
 
     // 0x2d6870: 0x8c820004  lw          $v0, 0x4($a0)
     ctx->pc = 0x2d6870u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 4)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 4), 0x2d6870u));
     // 0x2d6874: 0x10400005  beqz        $v0, . + 4 + (0x5 << 2)
-    ctx->pc = 0x2D6874u;
     {
         const bool branch_taken_0x2d6874 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x2d6874) {
@@ -31,21 +30,22 @@ void CustomIDWork_ResetMoveOffsetPos_0x2d6870(uint8_t* __restrict rdram, R5900Co
             goto label_2d688c;
         }
     }
-    // 0x2d687c: 0xac800028  sw          $zero, 0x28($a0)
-    ctx->pc = 0x2d687cu;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 40), GPR_U32(ctx, 0));
-    // 0x2d6880: 0xac400030  sw          $zero, 0x30($v0)
-    ctx->pc = 0x2d6880u;
-    WRITE32(ADD32(GPR_U32(ctx, 2), 48), GPR_U32(ctx, 0));
-    // 0x2d6884: 0x8c820004  lw          $v0, 0x4($a0)
-    ctx->pc = 0x2d6884u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 4)));
-    // 0x2d6888: 0xac400034  sw          $zero, 0x34($v0)
-    ctx->pc = 0x2d6888u;
-    WRITE32(ADD32(GPR_U32(ctx, 2), 52), GPR_U32(ctx, 0));
+    ctx->pc = 0x2D687Cu;
+    {
+        uint64_t bb_r2 = Ps2GetGprU64(ctx, 2);
+        const uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x2d687c: 0xac800028  sw          $zero, 0x28($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 40), GPR_U32(ctx, 0), ctx->pc = 0x2D687Cu);
+        // 0x2d6880: 0xac400030  sw          $zero, 0x30($v0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r2), 48), GPR_U32(ctx, 0), ctx->pc = 0x2D6880u);
+        // 0x2d6884: 0x8c820004  lw          $v0, 0x4($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 4), ctx->pc = 0x2D6884u)))));
+        // 0x2d6888: 0xac400034  sw          $zero, 0x34($v0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r2), 52), GPR_U32(ctx, 0), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); ctx->pc = 0x2D6888u);
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
 label_2d688c:
     // 0x2d688c: 0x3e00008  jr          $ra
-    ctx->pc = 0x2D688Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

@@ -20,14 +20,14 @@ void cWorldTime_gameInit_0x2d9bc0(uint8_t* __restrict rdram, R5900Context* __res
 
 
     // 0x2d9bc0: 0x3e00008  jr          $ra
-    ctx->pc = 0x2D9BC0u;
+    ctx->pc = 0x2d9bc0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2D9BC4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2D9BC0u;
         // 0x2d9bc4: 0xac800000  sw          $zero, 0x0($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 0));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 0), 0x2d9bc4u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

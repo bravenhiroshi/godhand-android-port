@@ -18,17 +18,19 @@ void func_0039C218_0x39c218(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_0039C218_0x39c218");
 #endif
 
+    ctx->pc = 0x39c218u;
 
-    // 0x39c218: 0x80282d  daddu       $a1, $a0, $zero
-    SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-    // 0x39c21c: 0x3c040046  lui         $a0, 0x46
-    SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)70 << 16));
+    {
+        uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x39c218: 0x80282d  daddu       $a1, $a0, $zero
+        SET_GPR_U64(ctx, 5, (uint64_t)bb_r4 + (uint64_t)GPR_U64(ctx, 0));
+        // 0x39c21c: 0x3c040046  lui         $a0, 0x46
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)70 << 16)))));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+    }
     // 0x39c220: 0x80ec7ca  j           func_3B1F28
-    ctx->in_delay_slot = true;
-    ctx->branch_pc = 0x39C220u;
     // 0x39c224: 0x2484e630  addiu       $a0, $a0, -0x19D0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294960688));
-    ctx->in_delay_slot = false;
     ctx->pc = 0x3B1F28u;
     if (!runtime->dispatchGuestBranch(rdram, ctx, 0x3B1F28u, 0x39C220u, 0x0u, PS2Runtime::GuestBranchKind::DirectJump, "J")) {
         return;

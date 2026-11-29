@@ -21,17 +21,12 @@ void func_00294A68_0x294a68(uint8_t* __restrict rdram, R5900Context* __restrict 
 
     // 0x294a68: 0x80820540  lb          $v0, 0x540($a0)
     ctx->pc = 0x294a68u;
-    SET_GPR_S32(ctx, 2, (int8_t)READ8(ADD32(GPR_U32(ctx, 4), 1344)));
+    SET_GPR_S32(ctx, 2, (int8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 1344), 0x294a68u));
     // 0x294a6c: 0x3e00008  jr          $ra
-    ctx->pc = 0x294A6Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x294A70u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x294A6Cu;
         // 0x294a70: 0x2102b  sltu        $v0, $zero, $v0 (Delay Slot)
         SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 0) < (uint64_t)GPR_U64(ctx, 2)) ? 1 : 0);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x294A6Cu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

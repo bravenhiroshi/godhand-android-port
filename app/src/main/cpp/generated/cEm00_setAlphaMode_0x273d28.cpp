@@ -20,14 +20,14 @@ void cEm00_setAlphaMode_0x273d28(uint8_t* __restrict rdram, R5900Context* __rest
 
 
     // 0x273d28: 0x3e00008  jr          $ra
-    ctx->pc = 0x273D28u;
+    ctx->pc = 0x273d28u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x273D2Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x273D28u;
         // 0x273d2c: 0xa0851868  sb          $a1, 0x1868($a0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 4), 6248), (uint8_t)GPR_U32(ctx, 5));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 4), 6248), (uint8_t)GPR_U32(ctx, 5), 0x273d2cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

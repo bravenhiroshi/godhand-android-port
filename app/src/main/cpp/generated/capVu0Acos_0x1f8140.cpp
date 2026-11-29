@@ -1,4 +1,3 @@
-#include <cmath>
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
@@ -7,6 +6,7 @@
 
 #include "ps2_syscalls.h"
 #include "ps2_stubs.h"
+#include <cmath>
 #include "sdk_arm64_fast.h"
 
 #ifdef PS2_FUNCTION_LOG_TRACKER
@@ -51,8 +51,7 @@ void capVu0Acos_0x1f8140(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     // 0x1f8150: 0x44816000  mtc1        $at, $f12
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x1f8154: 0xffbf0000  sd          $ra, 0x0($sp)
-    ctx->pc = 0x1f8154u;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
+    WRITE64_PC(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31), 0x1f8154u);
     // 0x1f8158: 0x46006301  sub.s       $f12, $f12, $f0
     ctx->f[12] = FPU_SUB_S(ctx->f[12], ctx->f[0]);
     // 0x1f815c: 0x0  nop
@@ -69,17 +68,12 @@ void capVu0Acos_0x1f8140(uint8_t* __restrict rdram, R5900Context* __restrict ctx
 label_1f8170:
     // 0x1f8170: 0xdfbf0000  ld          $ra, 0x0($sp)
     ctx->pc = 0x1f8170u;
-    SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
+    SET_GPR_U64(ctx, 31, READ64_PC(ADD32(GPR_U32(ctx, 29), 0), 0x1f8170u));
     // 0x1f8174: 0x3e00008  jr          $ra
-    ctx->pc = 0x1F8174u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x1F8178u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1F8174u;
         // 0x1f8178: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)
         SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x1F8174u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

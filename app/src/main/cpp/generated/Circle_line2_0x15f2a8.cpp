@@ -18,9 +18,9 @@ void Circle_line2_0x15f2a8(uint8_t* __restrict rdram, R5900Context* __restrict c
     PS_LOG_ENTRY("Circle_line2_0x15f2a8");
 #endif
 
+    ctx->pc = 0x15f2a8u;
 
     // 0x15f2a8: 0x3e00008  jr          $ra
-    ctx->pc = 0x15F2A8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

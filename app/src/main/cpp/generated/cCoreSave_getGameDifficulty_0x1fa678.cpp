@@ -21,17 +21,12 @@ void cCoreSave_getGameDifficulty_0x1fa678(uint8_t* __restrict rdram, R5900Contex
 
     // 0x1fa678: 0x8c840000  lw          $a0, 0x0($a0)
     ctx->pc = 0x1fa678u;
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+    SET_GPR_S32(ctx, 4, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 0), 0x1fa678u));
     // 0x1fa67c: 0x10800002  beqz        $a0, . + 4 + (0x2 << 2)
-    ctx->pc = 0x1FA67Cu;
     {
         const bool branch_taken_0x1fa67c = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
-        ctx->pc = 0x1FA680u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1FA67Cu;
         // 0x1fa680: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x1fa67c) {
             ctx->pc = 0x1FA688u;
             goto label_1fa688;
@@ -39,10 +34,9 @@ void cCoreSave_getGameDifficulty_0x1fa678(uint8_t* __restrict rdram, R5900Contex
     }
     // 0x1fa684: 0x8082001f  lb          $v0, 0x1F($a0)
     ctx->pc = 0x1fa684u;
-    SET_GPR_S32(ctx, 2, (int8_t)READ8(ADD32(GPR_U32(ctx, 4), 31)));
+    SET_GPR_S32(ctx, 2, (int8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 31), 0x1fa684u));
 label_1fa688:
     // 0x1fa688: 0x3e00008  jr          $ra
-    ctx->pc = 0x1FA688u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

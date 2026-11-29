@@ -37,9 +37,9 @@ label_2d4da4:
     // 0x2d4dac: 0x0  nop
     // NOP
     // 0x2d4db0: 0x0  nop
+    ctx->pc = 0x2d4db0u;
     // NOP
     // 0x2d4db4: 0x4100fffb  bc0f        . + 4 + (-0x5 << 2)
-    ctx->pc = 0x2D4DB4u;
     {
         const bool branch_taken_0x2d4db4 = (false);
         if (branch_taken_0x2d4db4) {
@@ -51,9 +51,9 @@ label_2d4da4:
         }
     }
     // 0x2d4dbc: 0x0  nop
+    ctx->pc = 0x2d4dbcu;
     // NOP
     // 0x2d4dc0: 0x3e00008  jr          $ra
-    ctx->pc = 0x2D4DC0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

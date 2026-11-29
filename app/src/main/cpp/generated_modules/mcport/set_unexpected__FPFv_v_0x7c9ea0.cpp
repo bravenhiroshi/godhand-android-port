@@ -25,14 +25,14 @@ void set_unexpected__FPFv_v_0x7c9ea0(uint8_t* __restrict rdram, R5900Context* __
     // 0x7c9ea4: 0x8c62f908  lw          $v0, -0x6F8($v1)
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7CF908u));
     // 0x7c9ea8: 0x3e00008  jr          $ra
-    ctx->pc = 0x7C9EA8u;
+    ctx->pc = 0x7c9ea8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x7C9EACu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x7C9EA8u;
         // 0x7c9eac: 0xac64f908  sw          $a0, -0x6F8($v1) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 3), 4294965512), GPR_U32(ctx, 4));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 3), 4294965512), GPR_U32(ctx, 4), 0x7c9eacu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

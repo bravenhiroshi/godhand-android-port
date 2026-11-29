@@ -21,17 +21,16 @@ void getReserveRoomNo__6cEvent_0x799588(uint8_t* __restrict rdram, R5900Context*
 
 
     // 0x799588: 0x8c830038  lw          $v1, 0x38($a0)
-    ctx->pc = 0x799588u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 56)));
+    SET_GPR_S32(ctx, 3, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 56), 0x799588u));
     // 0x79958c: 0x3e00008  jr          $ra
-    ctx->pc = 0x79958Cu;
+    ctx->pc = 0x79958cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x799590u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x79958Cu;
         // 0x799590: 0x94620008  lhu         $v0, 0x8($v1) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint16_t)READ16(ADD32(GPR_U32(ctx, 3), 8)));
+        SET_GPR_ZE32(ctx, 2, (uint16_t)READ16_PC(ADD32(GPR_U32(ctx, 3), 8), 0x799590u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

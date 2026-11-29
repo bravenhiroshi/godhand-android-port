@@ -25,12 +25,16 @@ void Tramp__IO_file_sync_38EFE0_0x38efe0(uint8_t* __restrict rdram, R5900Context
         }
     }
 
+    ctx->pc = 0x38efe0u;
 
-    // 0x38efe0: 0x27bdfff0  addiu       $sp, $sp, -0x10
-    SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
-    // 0x38efe4: 0xffbf0000  sd          $ra, 0x0($sp)
-    ctx->pc = 0x38efe4u;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
+    {
+        uint64_t bb_r29 = Ps2GetGprU64(ctx, 29);
+        // 0x38efe0: 0x27bdfff0  addiu       $sp, $sp, -0x10
+        static_cast<void>(bb_r29 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r29), 4294967280)))));
+        // 0x38efe4: 0xffbf0000  sd          $ra, 0x0($sp)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 0), GPR_U64(ctx, 31), Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x38EFE4u);
+        Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29));
+    }
     // 0x38efe8: 0xc0e4b92  jal         func_392E48
     SET_GPR_U32(ctx, 31, 0x38EFF0u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2__IO_file_sync_0x392e48, 0x392e48u, 0x38eff0u)) {
@@ -39,17 +43,12 @@ void Tramp__IO_file_sync_38EFE0_0x38efe0(uint8_t* __restrict rdram, R5900Context
 label_38eff0:
     // 0x38eff0: 0xdfbf0000  ld          $ra, 0x0($sp)
     ctx->pc = 0x38eff0u;
-    SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
+    SET_GPR_U64(ctx, 31, READ64_PC(ADD32(GPR_U32(ctx, 29), 0), 0x38eff0u));
     // 0x38eff4: 0x3e00008  jr          $ra
-    ctx->pc = 0x38EFF4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x38EFF8u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x38EFF4u;
         // 0x38eff8: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)
         SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x38EFF4u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

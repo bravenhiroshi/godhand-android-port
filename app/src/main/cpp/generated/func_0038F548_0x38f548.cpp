@@ -18,9 +18,9 @@ void func_0038F548_0x38f548(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_0038F548_0x38f548");
 #endif
 
+    ctx->pc = 0x38f548u;
 
     // 0x38f548: 0x10800006  beqz        $a0, . + 4 + (0x6 << 2)
-    ctx->pc = 0x38F548u;
     {
         const bool branch_taken_0x38f548 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
         if (branch_taken_0x38f548) {
@@ -30,9 +30,8 @@ void func_0038F548_0x38f548(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
     // 0x38f550: 0x8482000c  lh          $v0, 0xC($a0)
     ctx->pc = 0x38f550u;
-    SET_GPR_S32(ctx, 2, (int16_t)READ16(ADD32(GPR_U32(ctx, 4), 12)));
+    SET_GPR_S32(ctx, 2, (int16_t)READ16_PC(ADD32(GPR_U32(ctx, 4), 12), 0x38f550u));
     // 0x38f554: 0x14400003  bnez        $v0, . + 4 + (0x3 << 2)
-    ctx->pc = 0x38F554u;
     {
         const bool branch_taken_0x38f554 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x38f554) {
@@ -41,13 +40,13 @@ void func_0038F548_0x38f548(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x38f55c: 0x80e9f30  j           func_3A7CC0
-    ctx->pc = 0x3A7CC0u;
+    ctx->pc = 0x3a7cc0u;
     if (!runtime->dispatchGuestBranch(rdram, ctx, 0x3A7CC0u, 0x38F55Cu, 0x0u, PS2Runtime::GuestBranchKind::DirectJump, "J")) {
         return;
     }
+    ctx->pc = 0x38F564u;
 label_38f564:
     // 0x38f564: 0x3e00008  jr          $ra
-    ctx->pc = 0x38F564u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

@@ -18,25 +18,26 @@ void cOm1f_setMoveRange_0x195b70(uint8_t* __restrict rdram, R5900Context* __rest
     PS_LOG_ENTRY("cOm1f_setMoveRange_0x195b70");
 #endif
 
-
-    // 0x195b70: 0xe48f0b04  swc1        $f15, 0xB04($a0)
     ctx->pc = 0x195b70u;
-    { float f = ctx->f[15]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 2820), bits); }
-    // 0x195b74: 0xe48c0af8  swc1        $f12, 0xAF8($a0)
-    ctx->pc = 0x195b74u;
-    { float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 2808), bits); }
-    // 0x195b78: 0xe48d0afc  swc1        $f13, 0xAFC($a0)
-    ctx->pc = 0x195b78u;
-    { float f = ctx->f[13]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 2812), bits); }
+
+    {
+        const uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x195b70: 0xe48f0b04  swc1        $f15, 0xB04($a0)
+        { float f = ctx->f[15]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 2820), bits, ctx->pc = 0x195B70u); }
+        // 0x195b74: 0xe48c0af8  swc1        $f12, 0xAF8($a0)
+        { float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 2808), bits, ctx->pc = 0x195B74u); }
+        // 0x195b78: 0xe48d0afc  swc1        $f13, 0xAFC($a0)
+        { float f = ctx->f[13]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 2812), bits, ctx->pc = 0x195B78u); }
+    }
     // 0x195b7c: 0x3e00008  jr          $ra
-    ctx->pc = 0x195B7Cu;
+    ctx->pc = 0x195b7cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x195B80u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x195B7Cu;
         // 0x195b80: 0xe48e0b00  swc1        $f14, 0xB00($a0) (Delay Slot)
-        { float f = ctx->f[14]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 2816), bits); }
+        { float f = ctx->f[14]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC(ADD32(GPR_U32(ctx, 4), 2816), bits, 0x195b80u); }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

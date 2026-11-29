@@ -23,30 +23,26 @@ void WriteFileCloseCheck__7cMcSavei_0x7c7008(uint8_t* __restrict rdram, R5900Con
     // 0x7c7008: 0x2402ffff  addiu       $v0, $zero, -0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     // 0x7c700c: 0x14a00003  bnez        $a1, . + 4 + (0x3 << 2)
-    ctx->pc = 0x7C700Cu;
+    ctx->pc = 0x7c700cu;
     {
         const bool branch_taken_0x7c700c = (GPR_U64(ctx, 5) != GPR_U64(ctx, 0));
         ctx->pc = 0x7C7010u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x7C700Cu;
         // 0x7c7010: 0xac82007c  sw          $v0, 0x7C($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 124), GPR_U32(ctx, 2));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 124), GPR_U32(ctx, 2), 0x7c7010u);
         ctx->in_delay_slot = false;
         if (branch_taken_0x7c700c) {
             ctx->pc = 0x7C701Cu;
             goto label_7c701c;
         }
     }
-    // 0x7c7014: 0x3e00008  jr          $ra
     ctx->pc = 0x7C7014u;
+    // 0x7c7014: 0x3e00008  jr          $ra
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x7C7018u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x7C7014u;
         // 0x7c7018: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x7C7014u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
@@ -58,35 +54,27 @@ void WriteFileCloseCheck__7cMcSavei_0x7c7008(uint8_t* __restrict rdram, R5900Con
     }
 label_7c701c:
     // 0x7c701c: 0x2402fffc  addiu       $v0, $zero, -0x4
+    ctx->pc = 0x7c701cu;
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967292));
     // 0x7c7020: 0x10a20005  beq         $a1, $v0, . + 4 + (0x5 << 2)
-    ctx->pc = 0x7C7020u;
     {
         const bool branch_taken_0x7c7020 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 2));
-        ctx->pc = 0x7C7024u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x7C7020u;
         // 0x7c7024: 0x24020006  addiu       $v0, $zero, 0x6 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x7c7020) {
             ctx->pc = 0x7C7038u;
             goto label_7c7038;
         }
     }
     // 0x7c7028: 0x28a2fffd  slti        $v0, $a1, -0x3
+    ctx->pc = 0x7c7028u;
     SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 5) < (int64_t)(int32_t)4294967293) ? 1 : 0);
     // 0x7c702c: 0x50400001  beql        $v0, $zero, . + 4 + (0x1 << 2)
-    ctx->pc = 0x7C702Cu;
     {
         const bool branch_taken_0x7c702c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x7c702c) {
-            ctx->pc = 0x7C7030u;
-            ctx->in_delay_slot = true;
-            ctx->branch_pc = 0x7C702Cu;
             // 0x7c7030: 0x2402fffe  addiu       $v0, $zero, -0x2 (Delay Slot)
             SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967294));
-            ctx->in_delay_slot = false;
             ctx->pc = 0x7C7034u;
             goto label_7c7034;
         }
@@ -97,17 +85,12 @@ label_7c7034:
 label_7c7038:
     // 0x7c7038: 0xac82007c  sw          $v0, 0x7C($a0)
     ctx->pc = 0x7c7038u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 124), GPR_U32(ctx, 2));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 124), GPR_U32(ctx, 2), 0x7c7038u);
     // 0x7c703c: 0x3e00008  jr          $ra
-    ctx->pc = 0x7C703Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x7C7040u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x7C703Cu;
         // 0x7c7040: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
         SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x7C703Cu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

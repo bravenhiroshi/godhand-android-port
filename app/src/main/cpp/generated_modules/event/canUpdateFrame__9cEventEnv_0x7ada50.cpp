@@ -19,22 +19,21 @@ void canUpdateFrame__9cEventEnv_0x7ada50(uint8_t* __restrict rdram, R5900Context
     PS_LOG_ENTRY("canUpdateFrame__9cEventEnv_0x7ada50");
 #endif
 
-
-    // 0x7ada50: 0x90820029  lbu         $v0, 0x29($a0)
     ctx->pc = 0x7ada50u;
-    SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 41)));
-    // 0x7ada54: 0x30420001  andi        $v0, $v0, 0x1
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
+
+    {
+        uint64_t bb_r2 = 0;
+        // 0x7ada50: 0x90820029  lbu         $v0, 0x29($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<uint32_t>((uint8_t)READ8_PC_EX(ADD32(GPR_U32(ctx, 4), 41), ctx->pc = 0x7ADA50u))));
+        // 0x7ada54: 0x30420001  andi        $v0, $v0, 0x1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 & (uint64_t)(uint16_t)1));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
     // 0x7ada58: 0x3e00008  jr          $ra
-    ctx->pc = 0x7ADA58u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x7ADA5Cu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x7ADA58u;
         // 0x7ada5c: 0x38420001  xori        $v0, $v0, 0x1 (Delay Slot)
         SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) ^ (uint64_t)(uint16_t)1);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x7ADA58u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

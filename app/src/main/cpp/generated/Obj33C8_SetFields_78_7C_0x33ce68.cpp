@@ -20,17 +20,16 @@ void Obj33C8_SetFields_78_7C_0x33ce68(uint8_t* __restrict rdram, R5900Context* _
 
 
     // 0x33ce68: 0xac86007c  sw          $a2, 0x7C($a0)
-    ctx->pc = 0x33ce68u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 124), GPR_U32(ctx, 6));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 124), GPR_U32(ctx, 6), 0x33ce68u);
     // 0x33ce6c: 0x3e00008  jr          $ra
-    ctx->pc = 0x33CE6Cu;
+    ctx->pc = 0x33ce6cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x33CE70u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33CE6Cu;
         // 0x33ce70: 0xac850078  sw          $a1, 0x78($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 120), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 120), GPR_U32(ctx, 5), 0x33ce70u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
@@ -44,8 +43,7 @@ void Obj33C8_SetFields_78_7C_0x33ce68(uint8_t* __restrict rdram, R5900Context* _
     // 0x33ce74: 0x0  nop
     // NOP
     // 0x33ce78: 0xac850080  sw          $a1, 0x80($a0)
-    ctx->pc = 0x33ce78u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 128), GPR_U32(ctx, 5));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 128), GPR_U32(ctx, 5), 0x33ce78u);
     // 0x33ce7c: 0x0  nop
     // NOP
     ctx->pc = 0x33ce80u;

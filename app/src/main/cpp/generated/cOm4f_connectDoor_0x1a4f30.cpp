@@ -20,14 +20,14 @@ void cOm4f_connectDoor_0x1a4f30(uint8_t* __restrict rdram, R5900Context* __restr
 
 
     // 0x1a4f30: 0x3e00008  jr          $ra
-    ctx->pc = 0x1A4F30u;
+    ctx->pc = 0x1a4f30u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1A4F34u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1A4F30u;
         // 0x1a4f34: 0xac850790  sw          $a1, 0x790($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 1936), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 1936), GPR_U32(ctx, 5), 0x1a4f34u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

@@ -35,7 +35,6 @@ if (!runtime->handleSyscall(rdram, ctx, 0x0u)) {
 }
 label_3b64f0:
     // 0x3b64f0: 0x3e00008  jr          $ra
-    ctx->pc = 0x3B64F0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;
@@ -47,9 +46,14 @@ label_3b64f0:
         return;
         #endif
     }
-    // 0x3b64f8: 0x27bd0020  addiu       $sp, $sp, 0x20
-    SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
-    // 0x3b64fc: 0x0  nop
-    // NOP
-    ctx->pc = 0x3b6500u;
+    ctx->pc = 0x3B64F8u;
+    {
+        uint64_t bb_r29 = Ps2GetGprU64(ctx, 29);
+        // 0x3b64f8: 0x27bd0020  addiu       $sp, $sp, 0x20
+        static_cast<void>(bb_r29 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r29), 32)))));
+        // 0x3b64fc: 0x0  nop
+        // NOP
+        ctx->pc = 0x3b6500u;
+        Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29));
+    }
 }

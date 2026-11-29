@@ -19,9 +19,9 @@ void quitPlay__9cEventVib_0x7b2788(uint8_t* __restrict rdram, R5900Context* __re
     PS_LOG_ENTRY("quitPlay__9cEventVib_0x7b2788");
 #endif
 
+    ctx->pc = 0x7b2788u;
 
     // 0x7b2788: 0x3e00008  jr          $ra
-    ctx->pc = 0x7B2788u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

@@ -20,14 +20,14 @@ void Obj33C8_GetShort_E0_0x33cfa0(uint8_t* __restrict rdram, R5900Context* __res
 
 
     // 0x33cfa0: 0x3e00008  jr          $ra
-    ctx->pc = 0x33CFA0u;
+    ctx->pc = 0x33cfa0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x33CFA4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33CFA0u;
         // 0x33cfa4: 0x848200e0  lh          $v0, 0xE0($a0) (Delay Slot)
-        SET_GPR_S32(ctx, 2, (int16_t)READ16(ADD32(GPR_U32(ctx, 4), 224)));
+        SET_GPR_S32(ctx, 2, (int16_t)READ16_PC(ADD32(GPR_U32(ctx, 4), 224), 0x33cfa4u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

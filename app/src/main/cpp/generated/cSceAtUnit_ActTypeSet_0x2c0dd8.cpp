@@ -20,17 +20,16 @@ void cSceAtUnit_ActTypeSet_0x2c0dd8(uint8_t* __restrict rdram, R5900Context* __r
 
 
     // 0x2c0dd8: 0xa0860054  sb          $a2, 0x54($a0)
-    ctx->pc = 0x2c0dd8u;
-    WRITE8(ADD32(GPR_U32(ctx, 4), 84), (uint8_t)GPR_U32(ctx, 6));
+    WRITE8_PC(ADD32(GPR_U32(ctx, 4), 84), (uint8_t)GPR_U32(ctx, 6), 0x2c0dd8u);
     // 0x2c0ddc: 0x3e00008  jr          $ra
-    ctx->pc = 0x2C0DDCu;
+    ctx->pc = 0x2c0ddcu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2C0DE0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2C0DDCu;
         // 0x2c0de0: 0xa085003a  sb          $a1, 0x3A($a0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 4), 58), (uint8_t)GPR_U32(ctx, 5));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 4), 58), (uint8_t)GPR_U32(ctx, 5), 0x2c0de0u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

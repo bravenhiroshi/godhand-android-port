@@ -18,20 +18,25 @@ void func_001D0AD0_0x1d0ad0(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_001D0AD0_0x1d0ad0");
 #endif
 
+    ctx->pc = 0x1d0ad0u;
 
-    // 0x1d0ad0: 0x3c0143e1  lui         $at, 0x43E1
-    SET_GPR_S32(ctx, 1, (int32_t)((uint32_t)17377 << 16));
-    // 0x1d0ad4: 0x44810000  mtc1        $at, $f0
-    { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+    {
+        uint64_t bb_r1 = 0;
+        // 0x1d0ad0: 0x3c0143e1  lui         $at, 0x43E1
+        static_cast<void>(bb_r1 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)17377 << 16)))));
+        // 0x1d0ad4: 0x44810000  mtc1        $at, $f0
+        { uint32_t bits = static_cast<uint32_t>(bb_r1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+        Ps2SetGprScalar64(ctx, 1, static_cast<int64_t>(bb_r1));
+    }
     // 0x1d0ad8: 0x3e00008  jr          $ra
-    ctx->pc = 0x1D0AD8u;
+    ctx->pc = 0x1d0ad8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1D0ADCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1D0AD8u;
         // 0x1d0adc: 0xe480066c  swc1        $f0, 0x66C($a0) (Delay Slot)
-        { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 1644), bits); }
+        { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC(ADD32(GPR_U32(ctx, 4), 1644), bits, 0x1d0adcu); }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

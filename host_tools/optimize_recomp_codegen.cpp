@@ -199,27 +199,169 @@ static bool isObserverLine(const std::string& trimmed) {
     if (trimmed.find("runtime->") != std::string::npos) return true;
     if (trimmed.find("ps2TraceGuestWrite") != std::string::npos) return true;
     if (trimmed.find("SignalException") != std::string::npos) return true;
-    if (trimmed.find("READ8(") != std::string::npos || trimmed.find("READ16(") != std::string::npos ||
-        trimmed.find("READ32(") != std::string::npos || trimmed.find("READ64(") != std::string::npos ||
-        trimmed.find("READ128(") != std::string::npos || trimmed.find("WRITE8(") != std::string::npos ||
-        trimmed.find("WRITE16(") != std::string::npos || trimmed.find("WRITE32(") != std::string::npos ||
-        trimmed.find("WRITE64(") != std::string::npos || trimmed.find("WRITE128(") != std::string::npos) {
-        if (trimmed.find("FAST_READ") == std::string::npos && trimmed.find("FAST_WRITE") == std::string::npos) {
-            return true;
+    // Un-upgraded READ*/WRITE* still observe ctx->pc on misses; READ*_PC* / WRITE*_PC* carry their own PC.
+    for (const char* kw : {"READ8(", "READ16(", "READ32(", "READ64(", "READ128(",
+                           "WRITE8(", "WRITE16(", "WRITE32(", "WRITE64(", "WRITE128("}) {
+        size_t pos = 0;
+        while ((pos = trimmed.find(kw, pos)) != std::string::npos) {
+            const bool isFastPrefix = (pos >= 5 && trimmed.compare(pos - 5, 5, "FAST_") == 0);
+            const bool prevIdent = (pos > 0 && (std::isalnum(static_cast<unsigned char>(trimmed[pos - 1])) || trimmed[pos - 1] == '_'));
+            if (!isFastPrefix && !prevIdent) return true;
+            pos += 4;
         }
-        // Still check if a non-FAST READ/WRITE appears alongside a FAST_ call on the same line:
-        for (const char* kw : {"READ8(", "READ16(", "READ32(", "READ64(", "READ128(",
-                               "WRITE8(", "WRITE16(", "WRITE32(", "WRITE64(", "WRITE128("}) {
-            size_t pos = 0;
-            while ((pos = trimmed.find(kw, pos)) != std::string::npos) {
-                if (pos < 5 || trimmed.compare(pos - 5, 5, "FAST_") != 0) return true;
-                pos += 5;
-            }
-        }
-        return false;
     }
     if (trimmed.find("ctx->pc") != std::string::npos) return true;
     return false;
+}
+
+static size_t findClosingParenBalanced(const std::string& text, size_t openPos) {
+    if (openPos >= text.size() || text[openPos] != '(') return std::string::npos;
+    int depth = 1;
+    bool inStr = false, inChar = false;
+    for (size_t i = openPos + 1; i < text.size(); ++i) {
+        char c = text[i];
+        if (inStr) {
+            if (c == '\\' && i + 1 < text.size()) { ++i; continue; }
+            if (c == '"') inStr = false;
+            continue;
+        }
+        if (inChar) {
+            if (c == '\\' && i + 1 < text.size()) { ++i; continue; }
+            if (c == '\'') inChar = false;
+            continue;
+        }
+        if (c == '"') { inStr = true; continue; }
+        if (c == '\'') { inChar = true; continue; }
+        if (c == '(') ++depth;
+        else if (c == ')') {
+            if (--depth == 0) return i;
+        }
+    }
+    return std::string::npos;
+}
+
+static std::string rewriteMemCallsWithPc(const std::string& line, uint32_t pcVal, bool& didRewrite) {
+    std::string out;
+    out.reserve(line.size() + 32);
+    char pcBuf[32];
+    std::snprintf(pcBuf, sizeof(pcBuf), "0x%xu", pcVal);
+
+    bool inStr = false, inChar = false;
+    for (size_t i = 0; i < line.size();) {
+        char c = line[i];
+        if (inStr) {
+            if (c == '\\' && i + 1 < line.size()) { out.push_back(line[i]); out.push_back(line[i + 1]); i += 2; continue; }
+            if (c == '"') inStr = false;
+            out.push_back(c); ++i; continue;
+        }
+        if (inChar) {
+            if (c == '\\' && i + 1 < line.size()) { out.push_back(line[i]); out.push_back(line[i + 1]); i += 2; continue; }
+            if (c == '\'') inChar = false;
+            out.push_back(c); ++i; continue;
+        }
+        if (c == '"') { inStr = true; out.push_back(c); ++i; continue; }
+        if (c == '\'') { inChar = true; out.push_back(c); ++i; continue; }
+        if (c == '/' && i + 1 < line.size() && line[i + 1] == '/') {
+            out.append(line.substr(i));
+            break;
+        }
+
+        const bool prevIdent = (i > 0 && (std::isalnum(static_cast<unsigned char>(line[i - 1])) || line[i - 1] == '_'));
+        if (!prevIdent && (line.compare(i, 4, "READ") == 0 || line.compare(i, 5, "WRITE") == 0)) {
+            const bool isWrite = (line[i] == 'W');
+            const size_t pfxLen = isWrite ? 5 : 4;
+            size_t dEnd = pfxLen;
+            while (i + dEnd < line.size() && std::isdigit(static_cast<unsigned char>(line[i + dEnd]))) ++dEnd;
+            const std::string width = line.substr(i + pfxLen, dEnd - pfxLen);
+            if ((width == "8" || width == "16" || width == "32" || width == "64" || width == "128") &&
+                i + dEnd < line.size() && line[i + dEnd] == '(') {
+                const size_t closeP = findClosingParenBalanced(line, i + dEnd);
+                if (closeP != std::string::npos) {
+                    bool subChanged = false;
+                    std::string inner = rewriteMemCallsWithPc(line.substr(i + dEnd + 1, closeP - (i + dEnd + 1)), pcVal, subChanged);
+                    out += (isWrite ? "WRITE" : "READ") + width + "_PC(" + inner + ", " + pcBuf + ")";
+                    didRewrite = true;
+                    i = closeP + 1;
+                    continue;
+                }
+            }
+        }
+        out.push_back(c);
+        ++i;
+    }
+    return out;
+}
+
+static bool hasManualHookToken(const std::string& s) {
+    return s.find("ps2xPatchFlag") != std::string::npos ||
+           s.find("CheatsEngine") != std::string::npos ||
+           s.find("godhand::mobile") != std::string::npos ||
+           s.find("kamite::") != std::string::npos ||
+           s.find("ps2xHostHook") != std::string::npos;
+}
+
+static void promoteMemOpsToColdPcLines(std::vector<std::string>& lines, const std::vector<bool>& inPreprocBlock,
+                                       size_t fnBodyStart, bool& modified, uint64_t& memPcUpgraded) {
+    int manualDepth = 0;
+    for (size_t i = fnBodyStart; i < lines.size(); ++i) {
+        const std::string tr = trimBoth(lines[i]);
+        if (manualDepth > 0) {
+            for (char c : lines[i]) {
+                if (c == '{') ++manualDepth;
+                else if (c == '}') --manualDepth;
+            }
+            if (manualDepth < 0) manualDepth = 0;
+            continue;
+        }
+        if (hasManualHookToken(tr)) {
+            int delta = 0;
+            for (char c : lines[i]) {
+                if (c == '{') ++delta;
+                else if (c == '}') --delta;
+            }
+            if (delta > 0) manualDepth = delta;
+            continue;
+        }
+        if (inPreprocBlock[i]) continue;
+
+        uint32_t pcVal = 0;
+        if (!isStandalonePcAssign(tr, pcVal)) continue;
+
+        // Walk down across optional delay-slot setup & comment to the single instruction statement
+        size_t k = i + 1;
+        bool validChain = true;
+        while (k < lines.size()) {
+            const std::string tk = trimBoth(lines[k]);
+            if (tk.empty() || tk.rfind("//", 0) == 0 ||
+                tk == "ctx->in_delay_slot = true;" ||
+                tk.rfind("ctx->branch_pc = ", 0) == 0) {
+                ++k;
+                continue;
+            }
+            break;
+        }
+        if (!validChain || k >= lines.size() || inPreprocBlock[k]) continue;
+
+        const std::string tk = trimBoth(lines[k]);
+        if (tk.empty() || tk[0] == '#' || hasManualHookToken(tk) ||
+            tk.find("runtime->") != std::string::npos || tk.find("throw") != std::string::npos ||
+            tk.find("ctx->pc") != std::string::npos || tk.find("if ") != std::string::npos ||
+            tk.find("if(") != std::string::npos || tk.find("else") != std::string::npos ||
+            tk.find("goto ") != std::string::npos || tk.find("return") != std::string::npos ||
+            tk.find("switch") != std::string::npos || tk.find("label_") != std::string::npos ||
+            tk.find("_PC") != std::string::npos) {
+            continue;
+        }
+        if (tk.find("READ") == std::string::npos && tk.find("WRITE") == std::string::npos) continue;
+
+        bool didRewrite = false;
+        std::string updated = rewriteMemCallsWithPc(lines[k], pcVal, didRewrite);
+        if (didRewrite) {
+            lines[k] = std::move(updated);
+            ++memPcUpgraded;
+            modified = true;
+        }
+    }
 }
 
 int main(int argc, char** argv) {
@@ -338,6 +480,7 @@ int main(int argc, char** argv) {
     uint64_t filesModified = 0;
     uint64_t switchesGuarded = 0;
     uint64_t directCallsConverted = 0;
+    uint64_t memPcUpgraded = 0;
     uint64_t deadPcRemoved = 0;
 
     for (const auto& cppPath : targetCppFiles) {
@@ -484,6 +627,9 @@ int main(int argc, char** argv) {
             }
         }
 
+        // Pass 2.5: Upgrade single-instruction `ctx->pc = 0x...u;` + READ*/WRITE* to READ*_PC / WRITE*_PC
+        promoteMemOpsToColdPcLines(lines, inPreprocBlock, fnBodyStart, modified, memPcUpgraded);
+
         // Pass 3: Backward liveness elimination of redundant `ctx->pc = 0x...u;` statements
         bool pcLive = true;
         for (size_t i = lines.size(); i-- > livenessStart;) {
@@ -534,6 +680,7 @@ int main(int argc, char** argv) {
               << "  Files modified:         " << filesModified << "\n"
               << "  Entry switches guarded: " << switchesGuarded << "\n"
               << "  Direct static JALs:     " << directCallsConverted << "\n"
+              << "  Cold-PC mem upgrades:   " << memPcUpgraded << "\n"
               << "  Dead ctx->pc eliminated:" << deadPcRemoved << "\n";
     return 0;
 }

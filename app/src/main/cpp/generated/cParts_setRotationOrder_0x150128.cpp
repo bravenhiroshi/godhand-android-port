@@ -27,7 +27,7 @@ void cParts_setRotationOrder_0x150128(uint8_t* __restrict rdram, R5900Context* _
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x150128u;
         // 0x15012c: 0xa0850140  sb          $a1, 0x140($a0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 4), 320), (uint8_t)GPR_U32(ctx, 5));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 4), 320), (uint8_t)GPR_U32(ctx, 5), 0x15012cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
@@ -38,9 +38,14 @@ void cParts_setRotationOrder_0x150128(uint8_t* __restrict rdram, R5900Context* _
         return;
         #endif
     }
-    // 0x150130: 0x27bd0050  addiu       $sp, $sp, 0x50
-    SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 80));
-    // 0x150134: 0x0  nop
-    // NOP
-    ctx->pc = 0x150138u;
+    ctx->pc = 0x150130u;
+    {
+        uint64_t bb_r29 = Ps2GetGprU64(ctx, 29);
+        // 0x150130: 0x27bd0050  addiu       $sp, $sp, 0x50
+        static_cast<void>(bb_r29 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r29), 80)))));
+        // 0x150134: 0x0  nop
+        // NOP
+        ctx->pc = 0x150138u;
+        Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29));
+    }
 }

@@ -20,14 +20,14 @@ void GetField_68C_1D0C10_0x1d0c10(uint8_t* __restrict rdram, R5900Context* __res
 
 
     // 0x1d0c10: 0x3e00008  jr          $ra
-    ctx->pc = 0x1D0C10u;
+    ctx->pc = 0x1d0c10u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1D0C14u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1D0C10u;
         // 0x1d0c14: 0x8c82068c  lw          $v0, 0x68C($a0) (Delay Slot)
-        SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 1676)));
+        SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 1676), 0x1d0c14u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

@@ -19,9 +19,9 @@ void movePlayActorDirect__C12cEventVertexiPC15cEventSeqVertex_0x7b23e0(uint8_t* 
     PS_LOG_ENTRY("movePlayActorDirect__C12cEventVertexiPC15cEventSeqVertex_0x7b23e0");
 #endif
 
+    ctx->pc = 0x7b23e0u;
 
     // 0x7b23e0: 0x3e00008  jr          $ra
-    ctx->pc = 0x7B23E0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

@@ -18,22 +18,21 @@ void cOmBase_canCarry_0x1b79d0(uint8_t* __restrict rdram, R5900Context* __restri
     PS_LOG_ENTRY("cOmBase_canCarry_0x1b79d0");
 #endif
 
-
-    // 0x1b79d0: 0x9c8205b0  lwu         $v0, 0x5B0($a0)
     ctx->pc = 0x1b79d0u;
-    SET_GPR_ZE32(ctx, 2, READ32(ADD32(GPR_U32(ctx, 4), 1456)));
-    // 0x1b79d4: 0x210fb  dsra        $v0, $v0, 3
-    SET_GPR_S64(ctx, 2, GPR_S64(ctx, 2) >> 3);
+
+    {
+        uint64_t bb_r2 = 0;
+        // 0x1b79d0: 0x9c8205b0  lwu         $v0, 0x5B0($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<uint32_t>(READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 1456), ctx->pc = 0x1B79D0u))));
+        // 0x1b79d4: 0x210fb  dsra        $v0, $v0, 3
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(bb_r2) >> 3));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
     // 0x1b79d8: 0x3e00008  jr          $ra
-    ctx->pc = 0x1B79D8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x1B79DCu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1B79D8u;
         // 0x1b79dc: 0x30420001  andi        $v0, $v0, 0x1 (Delay Slot)
         SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)1);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x1B79D8u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

@@ -20,31 +20,33 @@ void func_002949C8_0x2949c8(uint8_t* __restrict rdram, R5900Context* __restrict 
 
 
     // 0x2949c8: 0x8082053e  lb          $v0, 0x53E($a0)
-    ctx->pc = 0x2949c8u;
-    SET_GPR_S32(ctx, 2, (int8_t)READ8(ADD32(GPR_U32(ctx, 4), 1342)));
+    SET_GPR_S32(ctx, 2, (int8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 1342), 0x2949c8u));
     // 0x2949cc: 0x10400003  beqz        $v0, . + 4 + (0x3 << 2)
-    ctx->pc = 0x2949CCu;
+    ctx->pc = 0x2949ccu;
     {
         const bool branch_taken_0x2949cc = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         ctx->pc = 0x2949D0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2949CCu;
         // 0x2949d0: 0x9083053e  lbu         $v1, 0x53E($a0) (Delay Slot)
-        SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 1342)));
+        SET_GPR_ZE32(ctx, 3, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 1342), 0x2949d0u));
         ctx->in_delay_slot = false;
         if (branch_taken_0x2949cc) {
             ctx->pc = 0x2949DCu;
             goto label_2949dc;
         }
     }
-    // 0x2949d4: 0x2462ffff  addiu       $v0, $v1, -0x1
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 3), 4294967295));
-    // 0x2949d8: 0xa082053e  sb          $v0, 0x53E($a0)
-    ctx->pc = 0x2949d8u;
-    WRITE8(ADD32(GPR_U32(ctx, 4), 1342), (uint8_t)GPR_U32(ctx, 2));
+    ctx->pc = 0x2949D4u;
+    {
+        uint64_t bb_r2 = 0;
+        // 0x2949d4: 0x2462ffff  addiu       $v0, $v1, -0x1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(GPR_U32(ctx, 3), 4294967295)))));
+        // 0x2949d8: 0xa082053e  sb          $v0, 0x53E($a0)
+        WRITE8_PC_EX(ADD32(GPR_U32(ctx, 4), 1342), (uint8_t)static_cast<uint32_t>(bb_r2), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); ctx->pc = 0x2949D8u);
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
 label_2949dc:
     // 0x2949dc: 0x3e00008  jr          $ra
-    ctx->pc = 0x2949DCu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

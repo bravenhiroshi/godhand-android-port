@@ -22,14 +22,14 @@ void SetField_9E0_1AA500_0x1aa500(uint8_t* __restrict rdram, R5900Context* __res
     // 0x1aa500: 0x24020008  addiu       $v0, $zero, 0x8
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
     // 0x1aa504: 0x3e00008  jr          $ra
-    ctx->pc = 0x1AA504u;
+    ctx->pc = 0x1aa504u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1AA508u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1AA504u;
         // 0x1aa508: 0xac8209e0  sw          $v0, 0x9E0($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 2528), GPR_U32(ctx, 2));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 2528), GPR_U32(ctx, 2), 0x1aa508u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

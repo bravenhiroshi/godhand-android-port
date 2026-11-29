@@ -20,17 +20,16 @@ void func_002BA570_0x2ba570(uint8_t* __restrict rdram, R5900Context* __restrict 
 
 
     // 0x2ba570: 0xc4800110  lwc1        $f0, 0x110($a0)
-    ctx->pc = 0x2ba570u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 272)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+    { uint32_t bits = READ32_PC(ADD32(GPR_U32(ctx, 4), 272), 0x2ba570u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x2ba574: 0x3e00008  jr          $ra
-    ctx->pc = 0x2BA574u;
+    ctx->pc = 0x2ba574u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2BA578u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2BA574u;
         // 0x2ba578: 0xe48000e4  swc1        $f0, 0xE4($a0) (Delay Slot)
-        { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 228), bits); }
+        { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC(ADD32(GPR_U32(ctx, 4), 228), bits, 0x2ba578u); }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

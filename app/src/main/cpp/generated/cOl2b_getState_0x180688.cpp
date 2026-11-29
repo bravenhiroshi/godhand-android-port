@@ -27,7 +27,7 @@ void cOl2b_getState_0x180688(uint8_t* __restrict rdram, R5900Context* __restrict
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x180688u;
         // 0x18068c: 0x8c820a24  lw          $v0, 0xA24($a0) (Delay Slot)
-        SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 2596)));
+        SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 2596), 0x18068cu));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

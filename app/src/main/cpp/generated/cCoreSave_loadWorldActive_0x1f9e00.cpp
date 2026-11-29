@@ -18,23 +18,21 @@ void cCoreSave_loadWorldActive_0x1f9e00(uint8_t* __restrict rdram, R5900Context*
     PS_LOG_ENTRY("cCoreSave_loadWorldActive_0x1f9e00");
 #endif
 
-
-    // 0x1f9e00: 0x8c820000  lw          $v0, 0x0($a0)
     ctx->pc = 0x1f9e00u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
-    // 0x1f9e04: 0x8c430174  lw          $v1, 0x174($v0)
-    ctx->pc = 0x1f9e04u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 372)));
+
+    {
+        uint64_t bb_r2 = 0;
+        // 0x1f9e00: 0x8c820000  lw          $v0, 0x0($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 0), ctx->pc = 0x1F9E00u)))));
+        // 0x1f9e04: 0x8c430174  lw          $v1, 0x174($v0)
+        SET_GPR_S32(ctx, 3, (int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r2), 372), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); ctx->pc = 0x1F9E04u));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
     // 0x1f9e08: 0x10600005  beqz        $v1, . + 4 + (0x5 << 2)
-    ctx->pc = 0x1F9E08u;
     {
         const bool branch_taken_0x1f9e08 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
-        ctx->pc = 0x1F9E0Cu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1F9E08u;
         // 0x1f9e0c: 0x3c02005f  lui         $v0, 0x5F (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)95 << 16));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x1f9e08) {
             ctx->pc = 0x1F9E20u;
             goto label_1f9e20;
@@ -45,14 +43,14 @@ void cCoreSave_loadWorldActive_0x1f9e00(uint8_t* __restrict rdram, R5900Context*
     // 0x1f9e14: 0x24020001  addiu       $v0, $zero, 0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x1f9e18: 0x3e00008  jr          $ra
-    ctx->pc = 0x1F9E18u;
+    ctx->pc = 0x1f9e18u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1F9E1Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1F9E18u;
         // 0x1f9e1c: 0xa06285f8  sb          $v0, -0x7A08($v1) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 3), 4294936056), (uint8_t)GPR_U32(ctx, 2));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 3), 4294936056), (uint8_t)GPR_U32(ctx, 2), 0x1f9e1cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
@@ -65,14 +63,14 @@ void cCoreSave_loadWorldActive_0x1f9e00(uint8_t* __restrict rdram, R5900Context*
     }
 label_1f9e20:
     // 0x1f9e20: 0x3e00008  jr          $ra
-    ctx->pc = 0x1F9E20u;
+    ctx->pc = 0x1f9e20u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1F9E24u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1F9E20u;
         // 0x1f9e24: 0xa04085f8  sb          $zero, -0x7A08($v0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 2), 4294936056), (uint8_t)GPR_U32(ctx, 0));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 2), 4294936056), (uint8_t)GPR_U32(ctx, 0), 0x1f9e24u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

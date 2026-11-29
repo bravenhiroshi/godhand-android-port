@@ -19,9 +19,9 @@ void GameTaskSuspend__6cMcSys_0x7c8c78(uint8_t* __restrict rdram, R5900Context* 
     PS_LOG_ENTRY("GameTaskSuspend__6cMcSys_0x7c8c78");
 #endif
 
+    ctx->pc = 0x7c8c78u;
 
     // 0x7c8c78: 0x3e00008  jr          $ra
-    ctx->pc = 0x7C8C78u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

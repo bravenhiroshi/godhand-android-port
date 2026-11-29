@@ -22,8 +22,6 @@ void sceVu0ApplyMatrix_0x30a2b0(uint8_t* __restrict rdram, R5900Context* __restr
     PS_LOG_ENTRY("sceVu0ApplyMatrix_0x30a2b0");
 #endif
 
-    ctx->pc = 0x30a2b0u;
-
 #if defined(__aarch64__) || defined(_M_ARM64)
     const uint32_t a0 = GPR_U32(ctx, 4);
     const uint32_t a1 = GPR_U32(ctx, 5);
@@ -67,34 +65,30 @@ void sceVu0ApplyMatrix_0x30a2b0(uint8_t* __restrict rdram, R5900Context* __restr
     return;
     #endif
 #else
+
+
     // 0x30a2b0: 0xd8a40000  lqc2        $vf4, 0x0($a1)
-    ctx->pc = 0x30a2b0u;
-    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 0)));
+    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 5), 0), 0x30a2b0u));
     // 0x30a2b4: 0xd8a50010  lqc2        $vf5, 0x10($a1)
-    ctx->pc = 0x30a2b4u;
-    ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 16)));
+    ctx->vu0_vf[5] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 5), 16), 0x30a2b4u));
     // 0x30a2b8: 0xd8a60020  lqc2        $vf6, 0x20($a1)
-    ctx->pc = 0x30a2b8u;
-    ctx->vu0_vf[6] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 32)));
+    ctx->vu0_vf[6] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 5), 32), 0x30a2b8u));
     // 0x30a2bc: 0xd8a70030  lqc2        $vf7, 0x30($a1)
-    ctx->pc = 0x30a2bcu;
-    ctx->vu0_vf[7] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 48)));
+    ctx->vu0_vf[7] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 5), 48), 0x30a2bcu));
     // 0x30a2c0: 0xd8c80000  lqc2        $vf8, 0x0($a2)
-    ctx->pc = 0x30a2c0u;
-    ctx->vu0_vf[8] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 6), 0)));
+    ctx->vu0_vf[8] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 6), 0), 0x30a2c0u));
     // 0x30a2c4: 0x4be821bc  vmulax.xyzw $ACC, $vf4, $vf8x
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[4], ps2VuBcast<0>(ctx->vu0_vf[8])); ctx->vu0_acc = res; }
     // 0x30a2c8: 0x4be828bd  vmadday.xyzw $ACC, $vf5, $vf8y
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(1,1,1,1))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[5], ps2VuBcast<1>(ctx->vu0_vf[8])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = res; }
     // 0x30a2cc: 0x4be830be  vmaddaz.xyzw $ACC, $vf6, $vf8z
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[6], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(2,2,2,2))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[6], ps2VuBcast<2>(ctx->vu0_vf[8])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = res; }
     // 0x30a2d0: 0x4be83a4b  vmaddw.xyzw $vf9, $vf7, $vf8w
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(3,3,3,3))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[9] = _mm_blendv_ps(ctx->vu0_vf[9], res, _mm_castsi128_ps(mask)); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<3>(ctx->vu0_vf[8])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_vf[9] = res; }
     // 0x30a2d4: 0xf8890000  sqc2        $vf9, 0x0($a0)
     ctx->pc = 0x30a2d4u;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[9]));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[9]), 0x30a2d4u);
     // 0x30a2d8: 0x3e00008  jr          $ra
-    ctx->pc = 0x30A2D8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;
@@ -106,6 +100,6 @@ void sceVu0ApplyMatrix_0x30a2b0(uint8_t* __restrict rdram, R5900Context* __restr
         return;
         #endif
     }
-#endif
     ctx->pc = 0x30A2E0u;
+#endif
 }

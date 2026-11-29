@@ -21,17 +21,12 @@ void cCoreSave_getContinueNum_0x1fbf48(uint8_t* __restrict rdram, R5900Context* 
 
     // 0x1fbf48: 0x8c840000  lw          $a0, 0x0($a0)
     ctx->pc = 0x1fbf48u;
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+    SET_GPR_S32(ctx, 4, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 0), 0x1fbf48u));
     // 0x1fbf4c: 0x10800002  beqz        $a0, . + 4 + (0x2 << 2)
-    ctx->pc = 0x1FBF4Cu;
     {
         const bool branch_taken_0x1fbf4c = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
-        ctx->pc = 0x1FBF50u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1FBF4Cu;
         // 0x1fbf50: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
         SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x1fbf4c) {
             ctx->pc = 0x1FBF58u;
             goto label_1fbf58;
@@ -39,10 +34,9 @@ void cCoreSave_getContinueNum_0x1fbf48(uint8_t* __restrict rdram, R5900Context* 
     }
     // 0x1fbf54: 0x94820012  lhu         $v0, 0x12($a0)
     ctx->pc = 0x1fbf54u;
-    SET_GPR_ZE32(ctx, 2, (uint16_t)READ16(ADD32(GPR_U32(ctx, 4), 18)));
+    SET_GPR_ZE32(ctx, 2, (uint16_t)READ16_PC(ADD32(GPR_U32(ctx, 4), 18), 0x1fbf54u));
 label_1fbf58:
     // 0x1fbf58: 0x3e00008  jr          $ra
-    ctx->pc = 0x1FBF58u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

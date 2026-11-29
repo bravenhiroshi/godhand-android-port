@@ -18,22 +18,21 @@ void Obj0000_IsSet_Field_16D0_Bit_1_26ECC0_0x26ecc0(uint8_t* __restrict rdram, R
     PS_LOG_ENTRY("Obj0000_IsSet_Field_16D0_Bit_1_26ECC0_0x26ecc0");
 #endif
 
-
-    // 0x26ecc0: 0x8c8216d0  lw          $v0, 0x16D0($a0)
     ctx->pc = 0x26ecc0u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 5840)));
-    // 0x26ecc4: 0x30420002  andi        $v0, $v0, 0x2
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)2);
+
+    {
+        uint64_t bb_r2 = 0;
+        // 0x26ecc0: 0x8c8216d0  lw          $v0, 0x16D0($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 5840), ctx->pc = 0x26ECC0u)))));
+        // 0x26ecc4: 0x30420002  andi        $v0, $v0, 0x2
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 & (uint64_t)(uint16_t)2));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
     // 0x26ecc8: 0x3e00008  jr          $ra
-    ctx->pc = 0x26ECC8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x26ECCCu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x26ECC8u;
         // 0x26eccc: 0x2102b  sltu        $v0, $zero, $v0 (Delay Slot)
         SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 0) < (uint64_t)GPR_U64(ctx, 2)) ? 1 : 0);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x26ECC8u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

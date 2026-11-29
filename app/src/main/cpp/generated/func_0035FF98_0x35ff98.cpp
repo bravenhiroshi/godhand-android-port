@@ -18,28 +18,28 @@ void func_0035FF98_0x35ff98(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_0035FF98_0x35ff98");
 #endif
 
-
-    // 0x35ff98: 0xac800004  sw          $zero, 0x4($a0)
     ctx->pc = 0x35ff98u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 4), GPR_U32(ctx, 0));
-    // 0x35ff9c: 0xac80003c  sw          $zero, 0x3C($a0)
-    ctx->pc = 0x35ff9cu;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 60), GPR_U32(ctx, 0));
-    // 0x35ffa0: 0xac800040  sw          $zero, 0x40($a0)
-    ctx->pc = 0x35ffa0u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 64), GPR_U32(ctx, 0));
-    // 0x35ffa4: 0xac800044  sw          $zero, 0x44($a0)
-    ctx->pc = 0x35ffa4u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 68), GPR_U32(ctx, 0));
+
+    {
+        const uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x35ff98: 0xac800004  sw          $zero, 0x4($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 4), GPR_U32(ctx, 0), ctx->pc = 0x35FF98u);
+        // 0x35ff9c: 0xac80003c  sw          $zero, 0x3C($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 60), GPR_U32(ctx, 0), ctx->pc = 0x35FF9Cu);
+        // 0x35ffa0: 0xac800040  sw          $zero, 0x40($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 64), GPR_U32(ctx, 0), ctx->pc = 0x35FFA0u);
+        // 0x35ffa4: 0xac800044  sw          $zero, 0x44($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 68), GPR_U32(ctx, 0), ctx->pc = 0x35FFA4u);
+    }
     // 0x35ffa8: 0x3e00008  jr          $ra
-    ctx->pc = 0x35FFA8u;
+    ctx->pc = 0x35ffa8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x35FFACu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x35FFA8u;
         // 0x35ffac: 0xac800048  sw          $zero, 0x48($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 72), GPR_U32(ctx, 0));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 72), GPR_U32(ctx, 0), 0x35ffacu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

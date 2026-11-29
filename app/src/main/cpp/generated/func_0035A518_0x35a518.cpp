@@ -18,40 +18,36 @@ void func_0035A518_0x35a518(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_0035A518_0x35a518");
 #endif
 
-
-    // 0x35a518: 0xa480001e  sh          $zero, 0x1E($a0)
     ctx->pc = 0x35a518u;
-    WRITE16(ADD32(GPR_U32(ctx, 4), 30), (uint16_t)GPR_U32(ctx, 0));
-    // 0x35a51c: 0xac800000  sw          $zero, 0x0($a0)
-    ctx->pc = 0x35a51cu;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 0));
-    // 0x35a520: 0xac800004  sw          $zero, 0x4($a0)
-    ctx->pc = 0x35a520u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 4), GPR_U32(ctx, 0));
-    // 0x35a524: 0xac800008  sw          $zero, 0x8($a0)
-    ctx->pc = 0x35a524u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 8), GPR_U32(ctx, 0));
-    // 0x35a528: 0xac80000c  sw          $zero, 0xC($a0)
-    ctx->pc = 0x35a528u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 12), GPR_U32(ctx, 0));
-    // 0x35a52c: 0xac800010  sw          $zero, 0x10($a0)
-    ctx->pc = 0x35a52cu;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 16), GPR_U32(ctx, 0));
-    // 0x35a530: 0xac800014  sw          $zero, 0x14($a0)
-    ctx->pc = 0x35a530u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 20), GPR_U32(ctx, 0));
-    // 0x35a534: 0xac800018  sw          $zero, 0x18($a0)
-    ctx->pc = 0x35a534u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 24), GPR_U32(ctx, 0));
+
+    {
+        const uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x35a518: 0xa480001e  sh          $zero, 0x1E($a0)
+        WRITE16_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 30), (uint16_t)GPR_U32(ctx, 0), ctx->pc = 0x35A518u);
+        // 0x35a51c: 0xac800000  sw          $zero, 0x0($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 0), GPR_U32(ctx, 0), ctx->pc = 0x35A51Cu);
+        // 0x35a520: 0xac800004  sw          $zero, 0x4($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 4), GPR_U32(ctx, 0), ctx->pc = 0x35A520u);
+        // 0x35a524: 0xac800008  sw          $zero, 0x8($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 8), GPR_U32(ctx, 0), ctx->pc = 0x35A524u);
+        // 0x35a528: 0xac80000c  sw          $zero, 0xC($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 12), GPR_U32(ctx, 0), ctx->pc = 0x35A528u);
+        // 0x35a52c: 0xac800010  sw          $zero, 0x10($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 16), GPR_U32(ctx, 0), ctx->pc = 0x35A52Cu);
+        // 0x35a530: 0xac800014  sw          $zero, 0x14($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 20), GPR_U32(ctx, 0), ctx->pc = 0x35A530u);
+        // 0x35a534: 0xac800018  sw          $zero, 0x18($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 24), GPR_U32(ctx, 0), ctx->pc = 0x35A534u);
+    }
     // 0x35a538: 0x3e00008  jr          $ra
-    ctx->pc = 0x35A538u;
+    ctx->pc = 0x35a538u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x35A53Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x35A538u;
         // 0x35a53c: 0xa480001c  sh          $zero, 0x1C($a0) (Delay Slot)
-        WRITE16(ADD32(GPR_U32(ctx, 4), 28), (uint16_t)GPR_U32(ctx, 0));
+        WRITE16_PC(ADD32(GPR_U32(ctx, 4), 28), (uint16_t)GPR_U32(ctx, 0), 0x35a53cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

@@ -19,22 +19,21 @@ void GetInfoDataAddr__6cMcSysi_0x7c8f48(uint8_t* __restrict rdram, R5900Context*
     PS_LOG_ENTRY("GetInfoDataAddr__6cMcSysi_0x7c8f48");
 #endif
 
-
-    // 0x7c8f48: 0x8c820080  lw          $v0, 0x80($a0)
     ctx->pc = 0x7c8f48u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 128)));
-    // 0x7c8f4c: 0x52a80  sll         $a1, $a1, 10
-    SET_GPR_S32(ctx, 5, (int32_t)SLL32(GPR_U32(ctx, 5), 10));
+
+    {
+        uint64_t bb_r5 = Ps2GetGprU64(ctx, 5);
+        // 0x7c8f48: 0x8c820080  lw          $v0, 0x80($a0)
+        SET_GPR_S32(ctx, 2, (int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 128), ctx->pc = 0x7C8F48u));
+        // 0x7c8f4c: 0x52a80  sll         $a1, $a1, 10
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SLL32(static_cast<uint32_t>(bb_r5), 10)))));
+        Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5));
+    }
     // 0x7c8f50: 0x3e00008  jr          $ra
-    ctx->pc = 0x7C8F50u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x7C8F54u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x7C8F50u;
         // 0x7c8f54: 0x451021  addu        $v0, $v0, $a1 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 5)));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x7C8F50u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

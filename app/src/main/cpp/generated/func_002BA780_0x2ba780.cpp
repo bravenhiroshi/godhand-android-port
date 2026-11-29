@@ -20,14 +20,14 @@ void func_002BA780_0x2ba780(uint8_t* __restrict rdram, R5900Context* __restrict 
 
 
     // 0x2ba780: 0x3e00008  jr          $ra
-    ctx->pc = 0x2BA780u;
+    ctx->pc = 0x2ba780u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2BA784u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2BA780u;
         // 0x2ba784: 0xc4800110  lwc1        $f0, 0x110($a0) (Delay Slot)
-        { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 272)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+        { uint32_t bits = READ32_PC(ADD32(GPR_U32(ctx, 4), 272), 0x2ba784u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

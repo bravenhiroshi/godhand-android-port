@@ -25,19 +25,23 @@ void func_00133408_0x133408(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
 
-
-    // 0x133408: 0xc4c10000  lwc1        $f1, 0x0($a2)
     ctx->pc = 0x133408u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-    // 0x13340c: 0xc4e00000  lwc1        $f0, 0x0($a3)
-    ctx->pc = 0x13340cu;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 7), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-    // 0x133410: 0x46000834  c.lt.s      $f1, $f0
-    ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-    // 0x133414: 0x0  nop
-    // NOP
+
+    {
+        float bb_f0 = 0.0f;
+        float bb_f1 = 0.0f;
+        // 0x133408: 0xc4c10000  lwc1        $f1, 0x0($a2)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 6), 0), ctx->pc = 0x133408u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f1 = f; }
+        // 0x13340c: 0xc4e00000  lwc1        $f0, 0x0($a3)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 7), 0), ctx->f[1] = bb_f1; ctx->pc = 0x13340Cu); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f0 = f; }
+        // 0x133410: 0x46000834  c.lt.s      $f1, $f0
+        ctx->fcr31 = (FPU_C_OLT_S(bb_f1, bb_f0)) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+        // 0x133414: 0x0  nop
+        // NOP
+        ctx->f[0] = bb_f0;
+        ctx->f[1] = bb_f1;
+    }
     // 0x133418: 0x45010007  bc1t        . + 4 + (0x7 << 2)
-    ctx->pc = 0x133418u;
     {
         const bool branch_taken_0x133418 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x133418) {
@@ -45,42 +49,42 @@ void func_00133408_0x133408(uint8_t* __restrict rdram, R5900Context* __restrict 
             goto label_133438;
         }
     }
-    // 0x133420: 0xc4a10000  lwc1        $f1, 0x0($a1)
     ctx->pc = 0x133420u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-    // 0x133424: 0xc5000000  lwc1        $f0, 0x0($t0)
-    ctx->pc = 0x133424u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 8), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-    // 0x133428: 0x46010034  c.lt.s      $f0, $f1
-    ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-    // 0x13342c: 0x0  nop
-    // NOP
+    {
+        float bb_f0 = 0.0f;
+        float bb_f1 = 0.0f;
+        // 0x133420: 0xc4a10000  lwc1        $f1, 0x0($a1)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 5), 0), ctx->pc = 0x133420u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f1 = f; }
+        // 0x133424: 0xc5000000  lwc1        $f0, 0x0($t0)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 8), 0), ctx->f[1] = bb_f1; ctx->pc = 0x133424u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f0 = f; }
+        // 0x133428: 0x46010034  c.lt.s      $f0, $f1
+        ctx->fcr31 = (FPU_C_OLT_S(bb_f0, bb_f1)) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+        // 0x13342c: 0x0  nop
+        // NOP
+        ctx->f[0] = bb_f0;
+        ctx->f[1] = bb_f1;
+    }
     // 0x133430: 0x45020003  bc1fl       . + 4 + (0x3 << 2)
     ctx->pc = 0x133430u;
     {
         const bool branch_taken_0x133430 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x133430) {
-            ctx->pc = 0x133434u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x133430u;
             // 0x133434: 0xc4c10008  lwc1        $f1, 0x8($a2) (Delay Slot)
-            { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
+            { uint32_t bits = READ32_PC(ADD32(GPR_U32(ctx, 6), 8), 0x133434u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
             ctx->in_delay_slot = false;
             ctx->pc = 0x133440u;
             goto label_133440;
         }
     }
+    ctx->pc = 0x133438u;
 label_133438:
     // 0x133438: 0x3e00008  jr          $ra
-    ctx->pc = 0x133438u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x13343Cu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x133438u;
         // 0x13343c: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
         SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x133438u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
@@ -90,16 +94,19 @@ label_133438:
         return;
         #endif
     }
-label_133440:
-    // 0x133440: 0xc4e00008  lwc1        $f0, 0x8($a3)
     ctx->pc = 0x133440u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 7), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-    // 0x133444: 0x46000834  c.lt.s      $f1, $f0
-    ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-    // 0x133448: 0x0  nop
-    // NOP
+label_133440:
+    {
+        float bb_f0 = 0.0f;
+        // 0x133440: 0xc4e00008  lwc1        $f0, 0x8($a3)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 7), 8), ctx->pc = 0x133440u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f0 = f; }
+        // 0x133444: 0x46000834  c.lt.s      $f1, $f0
+        ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], bb_f0)) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+        // 0x133448: 0x0  nop
+        // NOP
+        ctx->f[0] = bb_f0;
+    }
     // 0x13344c: 0x4501fffa  bc1t        . + 4 + (-0x6 << 2)
-    ctx->pc = 0x13344Cu;
     {
         const bool branch_taken_0x13344c = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x13344c) {
@@ -110,18 +117,22 @@ label_133440:
             goto label_133438;
         }
     }
-    // 0x133454: 0xc4a10008  lwc1        $f1, 0x8($a1)
     ctx->pc = 0x133454u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-    // 0x133458: 0xc5000008  lwc1        $f0, 0x8($t0)
-    ctx->pc = 0x133458u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 8), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-    // 0x13345c: 0x46010034  c.lt.s      $f0, $f1
-    ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-    // 0x133460: 0x0  nop
-    // NOP
+    {
+        float bb_f0 = 0.0f;
+        float bb_f1 = 0.0f;
+        // 0x133454: 0xc4a10008  lwc1        $f1, 0x8($a1)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 5), 8), ctx->pc = 0x133454u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f1 = f; }
+        // 0x133458: 0xc5000008  lwc1        $f0, 0x8($t0)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 8), 8), ctx->f[1] = bb_f1; ctx->pc = 0x133458u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f0 = f; }
+        // 0x13345c: 0x46010034  c.lt.s      $f0, $f1
+        ctx->fcr31 = (FPU_C_OLT_S(bb_f0, bb_f1)) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+        // 0x133460: 0x0  nop
+        // NOP
+        ctx->f[0] = bb_f0;
+        ctx->f[1] = bb_f1;
+    }
     // 0x133464: 0x4501fff4  bc1t        . + 4 + (-0xC << 2)
-    ctx->pc = 0x133464u;
     {
         const bool branch_taken_0x133464 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x133464) {
@@ -132,18 +143,22 @@ label_133440:
             goto label_133438;
         }
     }
-    // 0x13346c: 0xc4c10004  lwc1        $f1, 0x4($a2)
-    ctx->pc = 0x13346cu;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 6), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-    // 0x133470: 0xc4e00004  lwc1        $f0, 0x4($a3)
-    ctx->pc = 0x133470u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 7), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-    // 0x133474: 0x46000834  c.lt.s      $f1, $f0
-    ctx->fcr31 = (FPU_C_OLT_S(ctx->f[1], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-    // 0x133478: 0x0  nop
-    // NOP
+    ctx->pc = 0x13346Cu;
+    {
+        float bb_f0 = 0.0f;
+        float bb_f1 = 0.0f;
+        // 0x13346c: 0xc4c10004  lwc1        $f1, 0x4($a2)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 6), 4), ctx->pc = 0x13346Cu); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f1 = f; }
+        // 0x133470: 0xc4e00004  lwc1        $f0, 0x4($a3)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 7), 4), ctx->f[1] = bb_f1; ctx->pc = 0x133470u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f0 = f; }
+        // 0x133474: 0x46000834  c.lt.s      $f1, $f0
+        ctx->fcr31 = (FPU_C_OLT_S(bb_f1, bb_f0)) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+        // 0x133478: 0x0  nop
+        // NOP
+        ctx->f[0] = bb_f0;
+        ctx->f[1] = bb_f1;
+    }
     // 0x13347c: 0x4501ffee  bc1t        . + 4 + (-0x12 << 2)
-    ctx->pc = 0x13347Cu;
     {
         const bool branch_taken_0x13347c = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x13347c) {
@@ -154,26 +169,26 @@ label_133440:
             goto label_133438;
         }
     }
-    // 0x133484: 0xc4a10004  lwc1        $f1, 0x4($a1)
     ctx->pc = 0x133484u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-    // 0x133488: 0xc5000004  lwc1        $f0, 0x4($t0)
-    ctx->pc = 0x133488u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 8), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-    // 0x13348c: 0x46010034  c.lt.s      $f0, $f1
-    ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
-    // 0x133490: 0x0  nop
-    // NOP
+    {
+        float bb_f0 = 0.0f;
+        float bb_f1 = 0.0f;
+        // 0x133484: 0xc4a10004  lwc1        $f1, 0x4($a1)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 5), 4), ctx->pc = 0x133484u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f1 = f; }
+        // 0x133488: 0xc5000004  lwc1        $f0, 0x4($t0)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 8), 4), ctx->f[1] = bb_f1; ctx->pc = 0x133488u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f0 = f; }
+        // 0x13348c: 0x46010034  c.lt.s      $f0, $f1
+        ctx->fcr31 = (FPU_C_OLT_S(bb_f0, bb_f1)) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
+        // 0x133490: 0x0  nop
+        // NOP
+        ctx->f[0] = bb_f0;
+        ctx->f[1] = bb_f1;
+    }
     // 0x133494: 0x4501ffe8  bc1t        . + 4 + (-0x18 << 2)
-    ctx->pc = 0x133494u;
     {
         const bool branch_taken_0x133494 = ((ctx->fcr31 & 0x800000));
-        ctx->pc = 0x133498u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x133494u;
         // 0x133498: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x133494) {
             ctx->pc = 0x133438u;
             if (runtime->eeCheckpointDue()) {
@@ -182,8 +197,8 @@ label_133440:
             goto label_133438;
         }
     }
-    // 0x13349c: 0x3e00008  jr          $ra
     ctx->pc = 0x13349Cu;
+    // 0x13349c: 0x3e00008  jr          $ra
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

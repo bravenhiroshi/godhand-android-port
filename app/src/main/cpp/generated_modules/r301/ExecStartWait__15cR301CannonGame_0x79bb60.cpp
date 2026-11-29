@@ -19,9 +19,9 @@ void ExecStartWait__15cR301CannonGame_0x79bb60(uint8_t* __restrict rdram, R5900C
     PS_LOG_ENTRY("ExecStartWait__15cR301CannonGame_0x79bb60");
 #endif
 
+    ctx->pc = 0x79bb60u;
 
     // 0x79bb60: 0x3e00008  jr          $ra
-    ctx->pc = 0x79BB60u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

@@ -18,22 +18,23 @@ void cCoreSave_setLevelPoint_0x1fa638(uint8_t* __restrict rdram, R5900Context* _
     PS_LOG_ENTRY("cCoreSave_setLevelPoint_0x1fa638");
 #endif
 
+    ctx->pc = 0x1fa638u;
 
-    // 0x1fa638: 0x52c00  sll         $a1, $a1, 16
-    SET_GPR_S32(ctx, 5, (int32_t)SLL32(GPR_U32(ctx, 5), 16));
-    // 0x1fa63c: 0x8c840000  lw          $a0, 0x0($a0)
-    ctx->pc = 0x1fa63cu;
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+    {
+        uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        uint64_t bb_r5 = Ps2GetGprU64(ctx, 5);
+        // 0x1fa638: 0x52c00  sll         $a1, $a1, 16
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SLL32(static_cast<uint32_t>(bb_r5), 16)))));
+        // 0x1fa63c: 0x8c840000  lw          $a0, 0x0($a0)
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 0), Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5)); ctx->pc = 0x1FA63Cu)))));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+        Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5));
+    }
     // 0x1fa640: 0x10800002  beqz        $a0, . + 4 + (0x2 << 2)
-    ctx->pc = 0x1FA640u;
     {
         const bool branch_taken_0x1fa640 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
-        ctx->pc = 0x1FA644u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1FA640u;
         // 0x1fa644: 0x52c03  sra         $a1, $a1, 16 (Delay Slot)
         SET_GPR_S32(ctx, 5, SRA32(GPR_S32(ctx, 5), 16));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x1fa640) {
             ctx->pc = 0x1FA64Cu;
             goto label_1fa64c;
@@ -41,10 +42,9 @@ void cCoreSave_setLevelPoint_0x1fa638(uint8_t* __restrict rdram, R5900Context* _
     }
     // 0x1fa648: 0xa485001c  sh          $a1, 0x1C($a0)
     ctx->pc = 0x1fa648u;
-    WRITE16(ADD32(GPR_U32(ctx, 4), 28), (uint16_t)GPR_U32(ctx, 5));
+    WRITE16_PC(ADD32(GPR_U32(ctx, 4), 28), (uint16_t)GPR_U32(ctx, 5), 0x1fa648u);
 label_1fa64c:
     // 0x1fa64c: 0x3e00008  jr          $ra
-    ctx->pc = 0x1FA64Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

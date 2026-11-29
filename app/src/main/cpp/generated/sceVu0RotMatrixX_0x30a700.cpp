@@ -61,9 +61,9 @@ void sceVu0RotMatrixX_0x30a700(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x30a710: 0x34210fdb  ori         $at, $at, 0xFDB
     SET_GPR_U64(ctx, 1, GPR_U64(ctx, 1) | (uint64_t)(uint16_t)4059);
     // 0x30a714: 0x44810000  mtc1        $at, $f0
+    ctx->pc = 0x30a714u;
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x30a718: 0x45000005  bc1f        . + 4 + (0x5 << 2)
-    ctx->pc = 0x30A718u;
     {
         const bool branch_taken_0x30a718 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x30a718) {
@@ -99,44 +99,42 @@ label_30a74c:
     // 0x30a74c: 0xc0f82d  daddu       $ra, $a2, $zero
     SET_GPR_U64(ctx, 31, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
     // 0x30a750: 0x4be62b3c  vmove.xyzw  $vf6, $vf5
-    { __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], ctx->vu0_vf[5], _mm_castsi128_ps(mask)); }
+    ctx->vu0_vf[6] = ctx->vu0_vf[5];
     // 0x30a754: 0x4be72b3c  vmove.xyzw  $vf7, $vf5
-    { __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[7] = _mm_blendv_ps(ctx->vu0_vf[7], ctx->vu0_vf[5], _mm_castsi128_ps(mask)); }
+    ctx->vu0_vf[7] = ctx->vu0_vf[5];
     // 0x30a758: 0x4be82b3c  vmove.xyzw  $vf8, $vf5
-    { __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[8] = _mm_blendv_ps(ctx->vu0_vf[8], ctx->vu0_vf[5], _mm_castsi128_ps(mask)); }
+    ctx->vu0_vf[8] = ctx->vu0_vf[5];
     // 0x30a75c: 0x4be92b3c  vmove.xyzw  $vf9, $vf5
-    { __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[9] = _mm_blendv_ps(ctx->vu0_vf[9], ctx->vu0_vf[5], _mm_castsi128_ps(mask)); }
+    ctx->vu0_vf[9] = ctx->vu0_vf[5];
     // 0x30a760: 0x4b002983  vaddw.x     $vf6, $vf5, $vf0w
-    { __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[0], ctx->vu0_vf[0], _MM_SHUFFLE(3,3,3,3))); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VADD(ctx->vu0_vf[5], ps2VuBcast<3>(ctx->vu0_vf[0])); ctx->vu0_vf[6] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[6], res); }
     // 0x30a764: 0x4a202a43  vaddw.w     $vf9, $vf5, $vf0w
-    { __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[0], ctx->vu0_vf[0], _MM_SHUFFLE(3,3,3,3))); __m128i mask = _mm_set_epi32(-1, 0, 0, 0); ctx->vu0_vf[9] = _mm_blendv_ps(ctx->vu0_vf[9], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VADD(ctx->vu0_vf[5], ps2VuBcast<3>(ctx->vu0_vf[0])); ctx->vu0_vf[9] = ps2VuBlendMask<0x1u>(ctx->vu0_vf[9], res); }
     // 0x30a768: 0x4a64212c  vsub.zw     $vf4, $vf4, $vf4
-    { __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[4]); __m128i mask = _mm_set_epi32(-1, -1, 0, 0); ctx->vu0_vf[4] = PS2_VBLEND(ctx->vu0_vf[4], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[4]); ctx->vu0_vf[4] = ps2VuBlendMask<0x3u>(ctx->vu0_vf[4], res); }
     // 0x30a76c: 0x4a4429c0  vaddx.z     $vf7, $vf5, $vf4x
-    { __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(0, -1, 0, 0); ctx->vu0_vf[7] = _mm_blendv_ps(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VADD(ctx->vu0_vf[5], ps2VuBcast<0>(ctx->vu0_vf[4])); ctx->vu0_vf[7] = ps2VuBlendMask<0x2u>(ctx->vu0_vf[7], res); }
     // 0x30a770: 0x4a8429c1  vaddy.y     $vf7, $vf5, $vf4y
-    { __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, 0, -1, 0); ctx->vu0_vf[7] = _mm_blendv_ps(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VADD(ctx->vu0_vf[5], ps2VuBcast<1>(ctx->vu0_vf[4])); ctx->vu0_vf[7] = ps2VuBlendMask<0x4u>(ctx->vu0_vf[7], res); }
     // 0x30a774: 0x4a842a04  vsubx.y     $vf8, $vf5, $vf4x
-    { __m128 res = PS2_VSUB(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(0, 0, -1, 0); ctx->vu0_vf[8] = _mm_blendv_ps(ctx->vu0_vf[8], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VSUB(ctx->vu0_vf[5], ps2VuBcast<0>(ctx->vu0_vf[4])); ctx->vu0_vf[8] = ps2VuBlendMask<0x4u>(ctx->vu0_vf[8], res); }
     // 0x30a778: 0x4a442a01  vaddy.z     $vf8, $vf5, $vf4y
-    { __m128 res = PS2_VADD(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(1,1,1,1))); __m128i mask = _mm_set_epi32(0, -1, 0, 0); ctx->vu0_vf[8] = _mm_blendv_ps(ctx->vu0_vf[8], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VADD(ctx->vu0_vf[5], ps2VuBcast<1>(ctx->vu0_vf[4])); ctx->vu0_vf[8] = ps2VuBlendMask<0x2u>(ctx->vu0_vf[8], res); }
     // 0x30a77c: 0x24070004  addiu       $a3, $zero, 0x4
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
 label_30a780:
     // 0x30a780: 0xd8a40000  lqc2        $vf4, 0x0($a1)
-    ctx->pc = 0x30a780u;
-    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 0)));
+    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 5), 0), 0x30a780u));
     // 0x30a784: 0x4be431bc  vmulax.xyzw $ACC, $vf6, $vf4x
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[6], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[6], ps2VuBcast<0>(ctx->vu0_vf[4])); ctx->vu0_acc = res; }
     // 0x30a788: 0x4be438bd  vmadday.xyzw $ACC, $vf7, $vf4y
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(1,1,1,1))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<1>(ctx->vu0_vf[4])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = res; }
     // 0x30a78c: 0x4be440be  vmaddaz.xyzw $ACC, $vf8, $vf4z
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[8], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(2,2,2,2))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[8], ps2VuBcast<2>(ctx->vu0_vf[4])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = res; }
     // 0x30a790: 0x4be4494b  vmaddw.xyzw $vf5, $vf9, $vf4w
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[9], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(3,3,3,3))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[5] = _mm_blendv_ps(ctx->vu0_vf[5], res, _mm_castsi128_ps(mask)); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[9], ps2VuBcast<3>(ctx->vu0_vf[4])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_vf[5] = res; }
     // 0x30a794: 0xf8850000  sqc2        $vf5, 0x0($a0)
-    ctx->pc = 0x30a794u;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[5]));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[5]), 0x30a794u);
     // 0x30a798: 0x20e7ffff  addi        $a3, $a3, -0x1
     ctx->pc = 0x30a798u;
     { uint32_t tmp; bool ov; ADD32_OV(GPR_U32(ctx, 7), (int32_t)4294967295, tmp, ov); if (ov) runtime->SignalException(ctx, EXCEPTION_INTEGER_OVERFLOW); else SET_GPR_S32(ctx, 7, (int32_t)tmp); }
@@ -147,7 +145,6 @@ label_30a780:
     ctx->pc = 0x30a7a0u;
     { uint32_t tmp; bool ov; ADD32_OV(GPR_U32(ctx, 4), (int32_t)16, tmp, ov); if (ov) runtime->SignalException(ctx, EXCEPTION_INTEGER_OVERFLOW); else SET_GPR_S32(ctx, 4, (int32_t)tmp); }
     // 0x30a7a4: 0x1407fff6  bne         $zero, $a3, . + 4 + (-0xA << 2)
-    ctx->pc = 0x30A7A4u;
     {
         const bool branch_taken_0x30a7a4 = (GPR_U64(ctx, 0) != GPR_U64(ctx, 7));
         if (branch_taken_0x30a7a4) {
@@ -158,8 +155,8 @@ label_30a780:
             goto label_30a780;
         }
     }
-    // 0x30a7ac: 0x3e00008  jr          $ra
     ctx->pc = 0x30A7ACu;
+    // 0x30a7ac: 0x3e00008  jr          $ra
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

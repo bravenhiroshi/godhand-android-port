@@ -124,6 +124,107 @@ namespace ps2recomp
         return code;
     }
 
+    bool ControlFlowEmitter::isPureNonTrappingDelaySlot() const
+    {
+        if (!hasRealDelaySlot() || !m_delaySlotOverride.empty())
+        {
+            return false;
+        }
+        const uint8_t op = m_delaySlot.opcode;
+        if (op == OPCODE_ADDIU || op == OPCODE_DADDIU || op == OPCODE_SLTI || op == OPCODE_SLTIU ||
+            op == OPCODE_ANDI || op == OPCODE_ORI || op == OPCODE_XORI || op == OPCODE_LUI)
+        {
+            return true;
+        }
+        if (op == OPCODE_SPECIAL)
+        {
+            switch (m_delaySlot.function)
+            {
+            case SPECIAL_SLL:
+            case SPECIAL_SRL:
+            case SPECIAL_SRA:
+            case SPECIAL_SLLV:
+            case SPECIAL_SRLV:
+            case SPECIAL_SRAV:
+            case SPECIAL_MOVZ:
+            case SPECIAL_MOVN:
+            case SPECIAL_SYNC:
+            case SPECIAL_MFHI:
+            case SPECIAL_MTHI:
+            case SPECIAL_MFLO:
+            case SPECIAL_MTLO:
+            case SPECIAL_DSLLV:
+            case SPECIAL_DSRLV:
+            case SPECIAL_DSRAV:
+            case SPECIAL_MULT:
+            case SPECIAL_MULTU:
+            case SPECIAL_ADDU:
+            case SPECIAL_SUBU:
+            case SPECIAL_AND:
+            case SPECIAL_OR:
+            case SPECIAL_XOR:
+            case SPECIAL_NOR:
+            case SPECIAL_MFSA:
+            case SPECIAL_MTSA:
+            case SPECIAL_SLT:
+            case SPECIAL_SLTU:
+            case SPECIAL_DADDU:
+            case SPECIAL_DSUBU:
+            case SPECIAL_DSLL:
+            case SPECIAL_DSRL:
+            case SPECIAL_DSRA:
+            case SPECIAL_DSLL32:
+            case SPECIAL_DSRL32:
+            case SPECIAL_DSRA32:
+                return true;
+            default:
+                return false;
+            }
+        }
+        if (op == OPCODE_COP1)
+        {
+            if (m_delaySlot.rs == COP1_MF || m_delaySlot.rs == COP1_MT)
+            {
+                return true;
+            }
+            if (m_delaySlot.rs == COP1_S)
+            {
+                switch (m_delaySlot.function)
+                {
+                case COP1_S_ADD:
+                case COP1_S_SUB:
+                case COP1_S_MUL:
+                case COP1_S_ABS:
+                case COP1_S_MOV:
+                case COP1_S_NEG:
+                case COP1_S_ROUND_W:
+                case COP1_S_TRUNC_W:
+                case COP1_S_CEIL_W:
+                case COP1_S_FLOOR_W:
+                case COP1_S_CVT_W:
+                case COP1_S_ADDA:
+                case COP1_S_SUBA:
+                case COP1_S_MULA:
+                case COP1_S_MADD:
+                case COP1_S_MSUB:
+                case COP1_S_MADDA:
+                case COP1_S_MSUBA:
+                case COP1_S_MAX:
+                case COP1_S_MIN:
+                case COP1_S_C_F:
+                case COP1_S_C_UN:
+                case COP1_S_C_EQ:
+                case COP1_S_C_LT:
+                case COP1_S_C_LE:
+                    return true;
+                default:
+                    return false;
+                }
+            }
+        }
+        return false;
+    }
+
     void ControlFlowEmitter::emitDelaySlot(std::string_view indent)
     {
         if (!hasRealDelaySlot())
@@ -131,9 +232,13 @@ namespace ps2recomp
             return;
         }
 
-        m_ss << fmt::format("{}ctx->pc = 0x{:X}u;\n", indent, delayPc());
-        m_ss << fmt::format("{}ctx->in_delay_slot = true;\n", indent);
-        m_ss << fmt::format("{}ctx->branch_pc = 0x{:X}u;\n", indent, branchPc());
+        const bool trackDelayState = !isPureNonTrappingDelaySlot();
+        if (trackDelayState)
+        {
+            m_ss << fmt::format("{}ctx->pc = 0x{:X}u;\n", indent, delayPc());
+            m_ss << fmt::format("{}ctx->in_delay_slot = true;\n", indent);
+            m_ss << fmt::format("{}ctx->branch_pc = 0x{:X}u;\n", indent, branchPc());
+        }
 
         const std::string code = delaySlotCode();
         std::istringstream lines(code);
@@ -146,7 +251,10 @@ namespace ps2recomp
             }
         }
 
-        m_ss << fmt::format("{}ctx->in_delay_slot = false;\n", indent);
+        if (trackDelayState)
+        {
+            m_ss << fmt::format("{}ctx->in_delay_slot = false;\n", indent);
+        }
     }
 
     void ControlFlowEmitter::emitResumeFromDelaySlotEntry()
@@ -577,7 +685,12 @@ namespace ps2recomp
     {
         (void)m_function;
         emitResumeFromDelaySlotEntry();
-        m_ss << fmt::format("    ctx->pc = 0x{:X}u;\n", branchPc());
+        const bool isPureCondSafe = !conditionalBranchExpression().empty() &&
+                                    (!hasRealDelaySlot() || isPureNonTrappingDelaySlot());
+        if (!isPureCondSafe)
+        {
+            m_ss << fmt::format("    ctx->pc = 0x{:X}u;\n", branchPc());
+        }
 
         if (m_branchInst.opcode == OPCODE_J || m_branchInst.opcode == OPCODE_JAL)
         {

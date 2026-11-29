@@ -19,9 +19,9 @@ void ps2___unwinding_cleanup_0x7cbbb0(uint8_t* __restrict rdram, R5900Context* _
     PS_LOG_ENTRY("ps2___unwinding_cleanup_0x7cbbb0");
 #endif
 
+    ctx->pc = 0x7cbbb0u;
 
     // 0x7cbbb0: 0x3e00008  jr          $ra
-    ctx->pc = 0x7CBBB0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

@@ -18,27 +18,36 @@ void Obj38B8_MaskedSetField0_0x38bd90(uint8_t* __restrict rdram, R5900Context* _
     PS_LOG_ENTRY("Obj38B8_MaskedSetField0_0x38bd90");
 #endif
 
-
-    // 0x38bd90: 0x8c820000  lw          $v0, 0x0($a0)
     ctx->pc = 0x38bd90u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
-    // 0x38bd94: 0x61827  nor         $v1, $zero, $a2
-    SET_GPR_U64(ctx, 3, ~(GPR_U64(ctx, 0) | GPR_U64(ctx, 6)));
-    // 0x38bd98: 0xa62824  and         $a1, $a1, $a2
-    SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) & GPR_U64(ctx, 6));
-    // 0x38bd9c: 0x431024  and         $v0, $v0, $v1
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 3));
-    // 0x38bda0: 0x451025  or          $v0, $v0, $a1
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | GPR_U64(ctx, 5));
+
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        uint64_t bb_r5 = Ps2GetGprU64(ctx, 5);
+        const uint64_t bb_r6 = Ps2GetGprU64(ctx, 6);
+        // 0x38bd90: 0x8c820000  lw          $v0, 0x0($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 0), ctx->pc = 0x38BD90u)))));
+        // 0x38bd94: 0x61827  nor         $v1, $zero, $a2
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(~(GPR_U64(ctx, 0) | bb_r6)));
+        // 0x38bd98: 0xa62824  and         $a1, $a1, $a2
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(bb_r5 & bb_r6));
+        // 0x38bd9c: 0x431024  and         $v0, $v0, $v1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 & bb_r3));
+        // 0x38bda0: 0x451025  or          $v0, $v0, $a1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 | bb_r5));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+        Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5));
+    }
     // 0x38bda4: 0x3e00008  jr          $ra
-    ctx->pc = 0x38BDA4u;
+    ctx->pc = 0x38bda4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x38BDA8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38BDA4u;
         // 0x38bda8: 0xac820000  sw          $v0, 0x0($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 2));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 2), 0x38bda8u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

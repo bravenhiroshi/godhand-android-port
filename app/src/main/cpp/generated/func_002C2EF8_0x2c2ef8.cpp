@@ -18,9 +18,9 @@ void func_002C2EF8_0x2c2ef8(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_002C2EF8_0x2c2ef8");
 #endif
 
+    ctx->pc = 0x2c2ef8u;
 
     // 0x2c2ef8: 0x3e00008  jr          $ra
-    ctx->pc = 0x2C2EF8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;
@@ -33,8 +33,7 @@ void func_002C2EF8_0x2c2ef8(uint8_t* __restrict rdram, R5900Context* __restrict 
         #endif
     }
     // 0x2c2f00: 0xe5430004  swc1        $f3, 0x4($t2)
-    ctx->pc = 0x2c2f00u;
-    { float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 10), 4), bits); }
+    { float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC(ADD32(GPR_U32(ctx, 10), 4), bits, 0x2c2f00u); }
     // 0x2c2f04: 0x0  nop
     // NOP
     ctx->pc = 0x2c2f08u;

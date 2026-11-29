@@ -19,9 +19,9 @@ void MainControl__7cMcPort_0x7c31e8(uint8_t* __restrict rdram, R5900Context* __r
     PS_LOG_ENTRY("MainControl__7cMcPort_0x7c31e8");
 #endif
 
+    ctx->pc = 0x7c31e8u;
 
     // 0x7c31e8: 0x3e00008  jr          $ra
-    ctx->pc = 0x7C31E8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

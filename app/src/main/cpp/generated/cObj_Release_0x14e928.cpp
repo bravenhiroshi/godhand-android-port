@@ -18,9 +18,9 @@ void cObj_Release_0x14e928(uint8_t* __restrict rdram, R5900Context* __restrict c
     PS_LOG_ENTRY("cObj_Release_0x14e928");
 #endif
 
+    ctx->pc = 0x14e928u;
 
     // 0x14e928: 0x3e00008  jr          $ra
-    ctx->pc = 0x14E928u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

@@ -21,17 +21,12 @@ void cSndBgmNode_IsActive_0x2cc568(uint8_t* __restrict rdram, R5900Context* __re
 
     // 0x2cc568: 0x8c820094  lw          $v0, 0x94($a0)
     ctx->pc = 0x2cc568u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 148)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 148), 0x2cc568u));
     // 0x2cc56c: 0x3e00008  jr          $ra
-    ctx->pc = 0x2CC56Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x2CC570u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x2CC56Cu;
         // 0x2cc570: 0x2102b  sltu        $v0, $zero, $v0 (Delay Slot)
         SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 0) < (uint64_t)GPR_U64(ctx, 2)) ? 1 : 0);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x2CC56Cu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

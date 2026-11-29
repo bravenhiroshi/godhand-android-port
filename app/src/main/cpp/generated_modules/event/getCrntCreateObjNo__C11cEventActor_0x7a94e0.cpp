@@ -21,14 +21,14 @@ void getCrntCreateObjNo__C11cEventActor_0x7a94e0(uint8_t* __restrict rdram, R590
 
 
     // 0x7a94e0: 0x3e00008  jr          $ra
-    ctx->pc = 0x7A94E0u;
+    ctx->pc = 0x7a94e0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x7A94E4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x7A94E0u;
         // 0x7a94e4: 0x90820008  lbu         $v0, 0x8($a0) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 8)));
+        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 8), 0x7a94e4u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

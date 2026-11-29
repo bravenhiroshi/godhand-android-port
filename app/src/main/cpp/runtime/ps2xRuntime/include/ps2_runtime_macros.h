@@ -418,6 +418,173 @@ inline float ps2VuRsqrt(uint16_t &status, float numerator, float value)
 #define PS2_VMULQ(a, q) ps2VuClampVector(_mm_mul_ps((__m128)(a), _mm_set1_ps(q)))
 #define PS2_VBLEND(a, b, mask) PS2_BLENDV_PS((__m128)(a), (__m128)(b), (__m128)(mask))
 
+// Baseline ARMv8-A NEON VU0 primitives (eliminates SIMDe per-lane shuffle/mask emulation)
+#if defined(__aarch64__) || defined(_M_ARM64)
+#include <arm_neon.h>
+
+template <typename Vec>
+static PS2_FORCEINLINE Vec ps2FromM128(__m128 v) noexcept
+{
+    Vec out;
+    std::memcpy(&out, &v, sizeof(out));
+    return out;
+}
+
+template <typename Vec>
+static PS2_FORCEINLINE __m128 ps2ToM128(Vec v) noexcept
+{
+    __m128 out;
+    std::memcpy(&out, &v, sizeof(out));
+    return out;
+}
+
+template <int Lane>
+static PS2_FORCEINLINE __m128 ps2VuBcast(__m128 v) noexcept
+{
+    static_assert(Lane >= 0 && Lane < 4, "VU broadcast lane out of range");
+    return ps2ToM128(vdupq_laneq_f32(ps2FromM128<float32x4_t>(v), Lane));
+}
+
+template <uint8_t Mask>
+static PS2_FORCEINLINE __m128 ps2VuBlendMask(__m128 orig, __m128 res) noexcept
+{
+    constexpr uint8_t m = Mask & 0xFu;
+    if constexpr (m == 0xFu)
+        return res;
+    else if constexpr (m == 0x0u)
+        return orig;
+    const float32x4_t o = ps2FromM128<float32x4_t>(orig);
+    const float32x4_t r = ps2FromM128<float32x4_t>(res);
+    if constexpr (m == 0x8u)
+        return ps2ToM128(vsetq_lane_f32(vgetq_lane_f32(r, 0), o, 0));
+    else if constexpr (m == 0x4u)
+        return ps2ToM128(vsetq_lane_f32(vgetq_lane_f32(r, 1), o, 1));
+    else if constexpr (m == 0x2u)
+        return ps2ToM128(vsetq_lane_f32(vgetq_lane_f32(r, 2), o, 2));
+    else if constexpr (m == 0x1u)
+        return ps2ToM128(vsetq_lane_f32(vgetq_lane_f32(r, 3), o, 3));
+    else
+    {
+        const uint32x4_t sel = {
+            (m & 0x8u) ? 0xFFFFFFFFu : 0u,
+            (m & 0x4u) ? 0xFFFFFFFFu : 0u,
+            (m & 0x2u) ? 0xFFFFFFFFu : 0u,
+            (m & 0x1u) ? 0xFFFFFFFFu : 0u,
+        };
+        return ps2ToM128(vbslq_f32(sel, r, o));
+    }
+}
+
+template <int Lane>
+static PS2_FORCEINLINE float ps2VuLaneF32(__m128 v) noexcept
+{
+    static_assert(Lane >= 0 && Lane < 4, "VU lane out of range");
+    return vgetq_lane_f32(ps2FromM128<float32x4_t>(v), Lane);
+}
+
+template <int Lane>
+static PS2_FORCEINLINE uint32_t ps2VuLaneU32(__m128 v) noexcept
+{
+    static_assert(Lane >= 0 && Lane < 4, "VU lane out of range");
+    return vgetq_lane_u32(ps2FromM128<uint32x4_t>(v), Lane);
+}
+
+static PS2_FORCEINLINE __m128 ps2VuBroadcastF32(float x) noexcept
+{
+    return ps2ToM128(vdupq_n_f32(x));
+}
+
+static PS2_FORCEINLINE __m128 ps2VuSwizzleYzx(__m128 v) noexcept
+{
+    const float32x4_t f = ps2FromM128<float32x4_t>(v);
+#if defined(__clang__)
+    return ps2ToM128(__builtin_shufflevector(f, f, 1, 2, 0, 3));
+#else
+    return _mm_shuffle_ps(v, v, _MM_SHUFFLE(3, 0, 2, 1));
+#endif
+}
+
+static PS2_FORCEINLINE __m128 ps2VuSwizzleZxy(__m128 v) noexcept
+{
+    const float32x4_t f = ps2FromM128<float32x4_t>(v);
+#if defined(__clang__)
+    return ps2ToM128(__builtin_shufflevector(f, f, 2, 0, 1, 3));
+#else
+    return _mm_shuffle_ps(v, v, _MM_SHUFFLE(3, 1, 0, 2));
+#endif
+}
+
+static PS2_FORCEINLINE __m128 ps2VuRotateRight32(__m128 v) noexcept
+{
+    const float32x4_t f = ps2FromM128<float32x4_t>(v);
+    return ps2ToM128(vextq_f32(f, f, 1));
+}
+
+#else
+
+template <int Lane>
+static PS2_FORCEINLINE __m128 ps2VuBcast(__m128 v) noexcept
+{
+    static_assert(Lane >= 0 && Lane < 4, "VU broadcast lane out of range");
+    return _mm_shuffle_ps(v, v, _MM_SHUFFLE(Lane, Lane, Lane, Lane));
+}
+
+template <uint8_t Mask>
+static PS2_FORCEINLINE __m128 ps2VuBlendMask(__m128 orig, __m128 res) noexcept
+{
+    constexpr uint8_t m = Mask & 0xFu;
+    if constexpr (m == 0xFu)
+        return res;
+    else if constexpr (m == 0x0u)
+        return orig;
+    const __m128i maskVec = _mm_set_epi32(
+        (m & 0x1u) ? -1 : 0,
+        (m & 0x2u) ? -1 : 0,
+        (m & 0x4u) ? -1 : 0,
+        (m & 0x8u) ? -1 : 0);
+    return _mm_blendv_ps(orig, res, _mm_castsi128_ps(maskVec));
+}
+
+template <int Lane>
+static PS2_FORCEINLINE float ps2VuLaneF32(__m128 v) noexcept
+{
+    static_assert(Lane >= 0 && Lane < 4, "VU lane out of range");
+    float lanes[4];
+    std::memcpy(lanes, &v, sizeof(lanes));
+    return lanes[Lane];
+}
+
+template <int Lane>
+static PS2_FORCEINLINE uint32_t ps2VuLaneU32(__m128 v) noexcept
+{
+    static_assert(Lane >= 0 && Lane < 4, "VU lane out of range");
+    uint32_t lanes[4];
+    std::memcpy(lanes, &v, sizeof(lanes));
+    return lanes[Lane];
+}
+
+static PS2_FORCEINLINE __m128 ps2VuBroadcastF32(float x) noexcept
+{
+    return _mm_set1_ps(x);
+}
+
+static PS2_FORCEINLINE __m128 ps2VuSwizzleYzx(__m128 v) noexcept
+{
+    return _mm_shuffle_ps(v, v, _MM_SHUFFLE(3, 0, 2, 1));
+}
+
+static PS2_FORCEINLINE __m128 ps2VuSwizzleZxy(__m128 v) noexcept
+{
+    return _mm_shuffle_ps(v, v, _MM_SHUFFLE(3, 1, 0, 2));
+}
+
+static PS2_FORCEINLINE __m128 ps2VuRotateRight32(__m128 v) noexcept
+{
+    return _mm_shuffle_ps(v, v, _MM_SHUFFLE(0, 3, 2, 1));
+}
+
+#endif
+
 // Memory access helpers - Hybrid Fast/Slow Path
 // Fast path: Direct RDRAM access (masked).
 // Slow path: Full runtime->Load/Store
@@ -450,6 +617,129 @@ static PS2_FORCEINLINE Byte *ps2TryResolveFastPtr(Byte *__restrict rdram, uint32
         return static_cast<Byte *>(g_ps2ScratchpadHostPtr) + (addr & 0x3FFFu);
     return nullptr;
 }
+
+// Cold-miss PC/flush memory accessors: hot RAM/Scratchpad path performs zero ctx->pc writes or local spills.
+#define READ8_PC_EX(addr, onColdMiss) ([&]() -> uint8_t {                      \
+    const uint32_t _addr = static_cast<uint32_t>(addr);                        \
+    const uint8_t* _ptr = ps2TryResolveFastPtr(rdram, _addr);                  \
+    if (__builtin_expect(_ptr != nullptr, 1))                                  \
+        return *_ptr;                                                          \
+    onColdMiss;                                                                \
+    return runtime->Load8(rdram, ctx, _addr);                                  \
+}())
+#define READ16_PC_EX(addr, onColdMiss) ([&]() -> uint16_t {                    \
+    const uint32_t _addr = static_cast<uint32_t>(addr);                        \
+    const uint8_t* _ptr = ps2TryResolveFastPtr(rdram, _addr);                  \
+    if (__builtin_expect(_ptr != nullptr, 1)) {                                \
+        uint16_t _val;                                                         \
+        std::memcpy(&_val, _ptr, sizeof(_val));                                \
+        return _val;                                                           \
+    }                                                                          \
+    onColdMiss;                                                                \
+    return runtime->Load16(rdram, ctx, _addr);                                 \
+}())
+#define READ32_PC_EX(addr, onColdMiss) ([&]() -> uint32_t {                    \
+    const uint32_t _addr = static_cast<uint32_t>(addr);                        \
+    const uint8_t* _ptr = ps2TryResolveFastPtr(rdram, _addr);                  \
+    if (__builtin_expect(_ptr != nullptr, 1)) {                                \
+        uint32_t _val;                                                         \
+        std::memcpy(&_val, _ptr, sizeof(_val));                                \
+        return _val;                                                           \
+    }                                                                          \
+    onColdMiss;                                                                \
+    return runtime->Load32(rdram, ctx, _addr);                                 \
+}())
+#define READ64_PC_EX(addr, onColdMiss) ([&]() -> uint64_t {                    \
+    const uint32_t _addr = static_cast<uint32_t>(addr);                        \
+    const uint8_t* _ptr = ps2TryResolveFastPtr(rdram, _addr);                  \
+    if (__builtin_expect(_ptr != nullptr, 1)) {                                \
+        uint64_t _val;                                                         \
+        std::memcpy(&_val, _ptr, sizeof(_val));                                \
+        return _val;                                                           \
+    }                                                                          \
+    onColdMiss;                                                                \
+    return runtime->Load64(rdram, ctx, _addr);                                 \
+}())
+#define READ128_PC_EX(addr, onColdMiss) ([&]() -> __m128i {                    \
+    const uint32_t _addr = static_cast<uint32_t>(addr);                        \
+    const uint32_t _aligned = _addr & ~0xFu;                                   \
+    const uint8_t* _ptr = ps2TryResolveFastPtr(rdram, _aligned);               \
+    if (__builtin_expect(_ptr != nullptr, 1)) {                                \
+        __m128i _val;                                                          \
+        std::memcpy(&_val, _ptr, sizeof(_val));                                \
+        return _val;                                                           \
+    }                                                                          \
+    onColdMiss;                                                                \
+    return runtime->Load128(rdram, ctx, _addr);                                \
+}())
+
+#define WRITE8_PC_EX(addr, val, onColdMiss) do {                               \
+    const uint32_t _addr = static_cast<uint32_t>(addr);                        \
+    const uint8_t _value = static_cast<uint8_t>(val);                          \
+    uint8_t* _ptr = ps2TryResolveFastPtr(rdram, _addr);                        \
+    if (__builtin_expect(_ptr != nullptr, 1)) {                                \
+        *_ptr = _value;                                                        \
+    } else {                                                                   \
+        onColdMiss;                                                            \
+        runtime->Store8(rdram, ctx, _addr, _value);                            \
+    }                                                                          \
+} while (0)
+#define WRITE16_PC_EX(addr, val, onColdMiss) do {                              \
+    const uint32_t _addr = static_cast<uint32_t>(addr);                        \
+    const uint16_t _value = static_cast<uint16_t>(val);                        \
+    uint8_t* _ptr = ps2TryResolveFastPtr(rdram, _addr);                        \
+    if (__builtin_expect(_ptr != nullptr, 1)) {                                \
+        std::memcpy(_ptr, &_value, sizeof(_value));                            \
+    } else {                                                                   \
+        onColdMiss;                                                            \
+        runtime->Store16(rdram, ctx, _addr, _value);                           \
+    }                                                                          \
+} while (0)
+#define WRITE32_PC_EX(addr, val, onColdMiss) do {                              \
+    const uint32_t _addr = static_cast<uint32_t>(addr);                        \
+    const uint32_t _value = static_cast<uint32_t>(val);                        \
+    uint8_t* _ptr = ps2TryResolveFastPtr(rdram, _addr);                        \
+    if (__builtin_expect(_ptr != nullptr, 1)) {                                \
+        std::memcpy(_ptr, &_value, sizeof(_value));                            \
+    } else {                                                                   \
+        onColdMiss;                                                            \
+        runtime->Store32(rdram, ctx, _addr, _value);                           \
+    }                                                                          \
+} while (0)
+#define WRITE64_PC_EX(addr, val, onColdMiss) do {                              \
+    const uint32_t _addr = static_cast<uint32_t>(addr);                        \
+    const uint64_t _value = static_cast<uint64_t>(val);                        \
+    uint8_t* _ptr = ps2TryResolveFastPtr(rdram, _addr);                        \
+    if (__builtin_expect(_ptr != nullptr, 1)) {                                \
+        std::memcpy(_ptr, &_value, sizeof(_value));                            \
+    } else {                                                                   \
+        onColdMiss;                                                            \
+        runtime->Store64(rdram, ctx, _addr, _value);                           \
+    }                                                                          \
+} while (0)
+#define WRITE128_PC_EX(addr, val, onColdMiss) do {                             \
+    const uint32_t _addr = static_cast<uint32_t>(addr);                        \
+    const uint32_t _aligned = _addr & ~0xFu;                                   \
+    const __m128i _value = (__m128i)(val);                                     \
+    uint8_t* _ptr = ps2TryResolveFastPtr(rdram, _aligned);                     \
+    if (__builtin_expect(_ptr != nullptr, 1)) {                                \
+        std::memcpy(_ptr, &_value, sizeof(_value));                            \
+    } else {                                                                   \
+        onColdMiss;                                                            \
+        runtime->Store128(rdram, ctx, _addr, _value);                          \
+    }                                                                          \
+} while (0)
+
+#define READ8_PC(addr, pcVal) READ8_PC_EX((addr), ctx->pc = (pcVal))
+#define READ16_PC(addr, pcVal) READ16_PC_EX((addr), ctx->pc = (pcVal))
+#define READ32_PC(addr, pcVal) READ32_PC_EX((addr), ctx->pc = (pcVal))
+#define READ64_PC(addr, pcVal) READ64_PC_EX((addr), ctx->pc = (pcVal))
+#define READ128_PC(addr, pcVal) READ128_PC_EX((addr), ctx->pc = (pcVal))
+#define WRITE8_PC(addr, val, pcVal) WRITE8_PC_EX((addr), (val), ctx->pc = (pcVal))
+#define WRITE16_PC(addr, val, pcVal) WRITE16_PC_EX((addr), (val), ctx->pc = (pcVal))
+#define WRITE32_PC(addr, val, pcVal) WRITE32_PC_EX((addr), (val), ctx->pc = (pcVal))
+#define WRITE64_PC(addr, val, pcVal) WRITE64_PC_EX((addr), (val), ctx->pc = (pcVal))
+#define WRITE128_PC(addr, val, pcVal) WRITE128_PC_EX((addr), (val), ctx->pc = (pcVal))
 
 // Fast inline check: true if addr is in 32MB RDRAM (including KSEG0/KSEG1/Uncached mirrors 0x00/0x20/0x30/0x80/0xA0)
 static PS2_FORCEINLINE bool Ps2IsFastRamAddress(uint32_t addr) noexcept

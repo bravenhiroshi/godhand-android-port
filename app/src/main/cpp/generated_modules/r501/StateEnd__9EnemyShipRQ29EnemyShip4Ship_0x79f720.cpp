@@ -19,9 +19,9 @@ void StateEnd__9EnemyShipRQ29EnemyShip4Ship_0x79f720(uint8_t* __restrict rdram, 
     PS_LOG_ENTRY("StateEnd__9EnemyShipRQ29EnemyShip4Ship_0x79f720");
 #endif
 
+    ctx->pc = 0x79f720u;
 
     // 0x79f720: 0x3e00008  jr          $ra
-    ctx->pc = 0x79F720u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

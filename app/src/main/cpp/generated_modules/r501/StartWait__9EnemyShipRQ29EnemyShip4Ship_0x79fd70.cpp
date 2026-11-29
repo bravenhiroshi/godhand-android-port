@@ -21,14 +21,14 @@ void StartWait__9EnemyShipRQ29EnemyShip4Ship_0x79fd70(uint8_t* __restrict rdram,
 
 
     // 0x79fd70: 0x3e00008  jr          $ra
-    ctx->pc = 0x79FD70u;
+    ctx->pc = 0x79fd70u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x79FD74u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x79FD70u;
         // 0x79fd74: 0xac80006c  sw          $zero, 0x6C($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 108), GPR_U32(ctx, 0));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 108), GPR_U32(ctx, 0), 0x79fd74u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

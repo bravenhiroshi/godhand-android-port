@@ -18,22 +18,24 @@ void func_0031BE78_0x31be78(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_0031BE78_0x31be78");
 #endif
 
-
-    // 0x31be78: 0xac800018  sw          $zero, 0x18($a0)
     ctx->pc = 0x31be78u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 24), GPR_U32(ctx, 0));
-    // 0x31be7c: 0xac800008  sw          $zero, 0x8($a0)
-    ctx->pc = 0x31be7cu;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 8), GPR_U32(ctx, 0));
+
+    {
+        const uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x31be78: 0xac800018  sw          $zero, 0x18($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 24), GPR_U32(ctx, 0), ctx->pc = 0x31BE78u);
+        // 0x31be7c: 0xac800008  sw          $zero, 0x8($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 8), GPR_U32(ctx, 0), ctx->pc = 0x31BE7Cu);
+    }
     // 0x31be80: 0x3e00008  jr          $ra
-    ctx->pc = 0x31BE80u;
+    ctx->pc = 0x31be80u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x31BE84u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x31BE80u;
         // 0x31be84: 0xac800010  sw          $zero, 0x10($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 16), GPR_U32(ctx, 0));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 16), GPR_U32(ctx, 0), 0x31be84u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

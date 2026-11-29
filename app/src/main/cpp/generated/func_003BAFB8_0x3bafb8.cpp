@@ -18,19 +18,21 @@ void func_003BAFB8_0x3bafb8(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_003BAFB8_0x3bafb8");
 #endif
 
+    ctx->pc = 0x3bafb8u;
 
-    // 0x3bafb8: 0x3c040040  lui         $a0, 0x40
-    SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)64 << 16));
-    // 0x3bafbc: 0x3c050078  lui         $a1, 0x78
-    SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)120 << 16));
-    // 0x3bafc0: 0x2484c9b4  addiu       $a0, $a0, -0x364C
-    SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294953396));
+    {
+        uint64_t bb_r4 = 0;
+        // 0x3bafb8: 0x3c040040  lui         $a0, 0x40
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)64 << 16)))));
+        // 0x3bafbc: 0x3c050078  lui         $a1, 0x78
+        SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)120 << 16));
+        // 0x3bafc0: 0x2484c9b4  addiu       $a0, $a0, -0x364C
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r4), 4294953396)))));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+    }
     // 0x3bafc4: 0x80c8934  j           func_3224D0
-    ctx->in_delay_slot = true;
-    ctx->branch_pc = 0x3BAFC4u;
     // 0x3bafc8: 0x24a554b0  addiu       $a1, $a1, 0x54B0 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 21680));
-    ctx->in_delay_slot = false;
     ctx->pc = 0x3224D0u;
     if (!runtime->dispatchGuestBranch(rdram, ctx, 0x3224D0u, 0x3BAFC4u, 0x0u, PS2Runtime::GuestBranchKind::DirectJump, "J")) {
         return;

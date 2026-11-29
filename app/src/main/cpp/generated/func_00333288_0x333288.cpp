@@ -18,30 +18,31 @@ void func_00333288_0x333288(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_00333288_0x333288");
 #endif
 
-
-    // 0x333288: 0x8c820014  lw          $v0, 0x14($a0)
     ctx->pc = 0x333288u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 20)));
-    // 0x33328c: 0x3c03ffff  lui         $v1, 0xFFFF
-    SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)65535 << 16));
-    // 0x333290: 0x3183e  dsrl32      $v1, $v1, 0
-    SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) >> (32 + 0));
-    // 0x333294: 0x212f8  dsll        $v0, $v0, 11
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) << 11);
-    // 0x333298: 0x431024  and         $v0, $v0, $v1
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 3));
-    // 0x33329c: 0x2103c  dsll32      $v0, $v0, 0
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) << (32 + 0));
+
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        // 0x333288: 0x8c820014  lw          $v0, 0x14($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 20), ctx->pc = 0x333288u)))));
+        // 0x33328c: 0x3c03ffff  lui         $v1, 0xFFFF
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)65535 << 16)))));
+        // 0x333290: 0x3183e  dsrl32      $v1, $v1, 0
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(bb_r3 >> (32 + 0)));
+        // 0x333294: 0x212f8  dsll        $v0, $v0, 11
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 << 11));
+        // 0x333298: 0x431024  and         $v0, $v0, $v1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 & bb_r3));
+        // 0x33329c: 0x2103c  dsll32      $v0, $v0, 0
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 << (32 + 0)));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+    }
     // 0x3332a0: 0x3e00008  jr          $ra
-    ctx->pc = 0x3332A0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x3332A4u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x3332A0u;
         // 0x3332a4: 0x2103f  dsra32      $v0, $v0, 0 (Delay Slot)
         SET_GPR_S64(ctx, 2, GPR_S64(ctx, 2) >> (32 + 0));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x3332A0u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

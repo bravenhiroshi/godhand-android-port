@@ -29,7 +29,7 @@ void cEmManage_SetPlSorry_0x293110(uint8_t* __restrict rdram, R5900Context* __re
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x293114u;
         // 0x293118: 0xa082053d  sb          $v0, 0x53D($a0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 4), 1341), (uint8_t)GPR_U32(ctx, 2));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 4), 1341), (uint8_t)GPR_U32(ctx, 2), 0x293118u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

@@ -21,17 +21,16 @@ void setActorInfo__11cEventActorP15cEventActorInfoi_0x7a88e0(uint8_t* __restrict
 
 
     // 0x7a88e0: 0xac860004  sw          $a2, 0x4($a0)
-    ctx->pc = 0x7a88e0u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 4), GPR_U32(ctx, 6));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 4), GPR_U32(ctx, 6), 0x7a88e0u);
     // 0x7a88e4: 0x3e00008  jr          $ra
-    ctx->pc = 0x7A88E4u;
+    ctx->pc = 0x7a88e4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x7A88E8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x7A88E4u;
         // 0x7a88e8: 0xac85000c  sw          $a1, 0xC($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 12), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 12), GPR_U32(ctx, 5), 0x7a88e8u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

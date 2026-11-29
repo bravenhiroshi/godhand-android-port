@@ -18,17 +18,13 @@ void Obj0000_Get_Low16_2006B0_0x2006b0(uint8_t* __restrict rdram, R5900Context* 
     PS_LOG_ENTRY("Obj0000_Get_Low16_2006B0_0x2006b0");
 #endif
 
+    ctx->pc = 0x2006b0u;
 
     // 0x2006b0: 0x3e00008  jr          $ra
-    ctx->pc = 0x2006B0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x2006B4u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x2006B0u;
         // 0x2006b4: 0x3082ffff  andi        $v0, $a0, 0xFFFF (Delay Slot)
         SET_GPR_U64(ctx, 2, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)65535);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x2006B0u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

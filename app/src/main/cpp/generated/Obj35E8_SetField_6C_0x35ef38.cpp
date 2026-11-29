@@ -20,14 +20,14 @@ void Obj35E8_SetField_6C_0x35ef38(uint8_t* __restrict rdram, R5900Context* __res
 
 
     // 0x35ef38: 0x3e00008  jr          $ra
-    ctx->pc = 0x35EF38u;
+    ctx->pc = 0x35ef38u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x35EF3Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x35EF38u;
         // 0x35ef3c: 0xac85006c  sw          $a1, 0x6C($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 108), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 108), GPR_U32(ctx, 5), 0x35ef3cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

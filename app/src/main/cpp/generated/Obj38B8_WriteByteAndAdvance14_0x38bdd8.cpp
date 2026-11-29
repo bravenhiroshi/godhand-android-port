@@ -18,24 +18,27 @@ void Obj38B8_WriteByteAndAdvance14_0x38bdd8(uint8_t* __restrict rdram, R5900Cont
     PS_LOG_ENTRY("Obj38B8_WriteByteAndAdvance14_0x38bdd8");
 #endif
 
-
-    // 0x38bdd8: 0x8c820014  lw          $v0, 0x14($a0)
     ctx->pc = 0x38bdd8u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 20)));
-    // 0x38bddc: 0xa0450000  sb          $a1, 0x0($v0)
-    ctx->pc = 0x38bddcu;
-    WRITE8(ADD32(GPR_U32(ctx, 2), 0), (uint8_t)GPR_U32(ctx, 5));
-    // 0x38bde0: 0x24420001  addiu       $v0, $v0, 0x1
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 1));
+
+    {
+        uint64_t bb_r2 = 0;
+        // 0x38bdd8: 0x8c820014  lw          $v0, 0x14($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 20), ctx->pc = 0x38BDD8u)))));
+        // 0x38bddc: 0xa0450000  sb          $a1, 0x0($v0)
+        WRITE8_PC_EX(ADD32(static_cast<uint32_t>(bb_r2), 0), (uint8_t)GPR_U32(ctx, 5), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); ctx->pc = 0x38BDDCu);
+        // 0x38bde0: 0x24420001  addiu       $v0, $v0, 0x1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r2), 1)))));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
     // 0x38bde4: 0x3e00008  jr          $ra
-    ctx->pc = 0x38BDE4u;
+    ctx->pc = 0x38bde4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x38BDE8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38BDE4u;
         // 0x38bde8: 0xac820014  sw          $v0, 0x14($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 20), GPR_U32(ctx, 2));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 20), GPR_U32(ctx, 2), 0x38bde8u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

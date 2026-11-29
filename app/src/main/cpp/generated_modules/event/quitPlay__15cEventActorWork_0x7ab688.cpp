@@ -19,9 +19,9 @@ void quitPlay__15cEventActorWork_0x7ab688(uint8_t* __restrict rdram, R5900Contex
     PS_LOG_ENTRY("quitPlay__15cEventActorWork_0x7ab688");
 #endif
 
+    ctx->pc = 0x7ab688u;
 
     // 0x7ab688: 0x3e00008  jr          $ra
-    ctx->pc = 0x7AB688u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

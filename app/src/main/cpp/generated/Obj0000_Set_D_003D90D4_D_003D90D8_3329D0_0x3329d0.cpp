@@ -24,17 +24,16 @@ void Obj0000_Set_D_003D90D4_D_003D90D8_3329D0_0x3329d0(uint8_t* __restrict rdram
     // 0x3329d4: 0x3c03003e  lui         $v1, 0x3E
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)62 << 16));
     // 0x3329d8: 0xac4490d4  sw          $a0, -0x6F2C($v0)
-    ctx->pc = 0x3329d8u;
     do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x3D90D4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x3D90D4u, _value); } while (0);
     // 0x3329dc: 0x3e00008  jr          $ra
-    ctx->pc = 0x3329DCu;
+    ctx->pc = 0x3329dcu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x3329E0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x3329DCu;
         // 0x3329e0: 0xac6590d8  sw          $a1, -0x6F28($v1) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 3), 4294938840), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 3), 4294938840), GPR_U32(ctx, 5), 0x3329e0u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

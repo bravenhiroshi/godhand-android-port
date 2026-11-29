@@ -21,9 +21,8 @@ void IsByte2F5Eq7_WhenByte2F4Zero_10B670_0x10b670(uint8_t* __restrict rdram, R59
 
     // 0x10b670: 0x908202f4  lbu         $v0, 0x2F4($a0)
     ctx->pc = 0x10b670u;
-    SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 756)));
+    SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 756), 0x10b670u));
     // 0x10b674: 0x14400005  bnez        $v0, . + 4 + (0x5 << 2)
-    ctx->pc = 0x10B674u;
     {
         const bool branch_taken_0x10b674 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x10b674) {
@@ -31,21 +30,20 @@ void IsByte2F5Eq7_WhenByte2F4Zero_10B670_0x10b670(uint8_t* __restrict rdram, R59
             goto label_10b68c;
         }
     }
-    // 0x10b67c: 0x908202f5  lbu         $v0, 0x2F5($a0)
-    ctx->pc = 0x10b67cu;
-    SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 757)));
-    // 0x10b680: 0x38420007  xori        $v0, $v0, 0x7
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) ^ (uint64_t)(uint16_t)7);
+    ctx->pc = 0x10B67Cu;
+    {
+        uint64_t bb_r2 = 0;
+        // 0x10b67c: 0x908202f5  lbu         $v0, 0x2F5($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<uint32_t>((uint8_t)READ8_PC_EX(ADD32(GPR_U32(ctx, 4), 757), ctx->pc = 0x10B67Cu))));
+        // 0x10b680: 0x38420007  xori        $v0, $v0, 0x7
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 ^ (uint64_t)(uint16_t)7));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
     // 0x10b684: 0x3e00008  jr          $ra
-    ctx->pc = 0x10B684u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x10B688u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x10B684u;
         // 0x10b688: 0x2c420001  sltiu       $v0, $v0, 0x1 (Delay Slot)
         SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 2) < (uint64_t)(int64_t)(int32_t)1) ? 1 : 0);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x10B684u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
@@ -55,17 +53,13 @@ void IsByte2F5Eq7_WhenByte2F4Zero_10B670_0x10b670(uint8_t* __restrict rdram, R59
         return;
         #endif
     }
+    ctx->pc = 0x10B68Cu;
 label_10b68c:
     // 0x10b68c: 0x3e00008  jr          $ra
-    ctx->pc = 0x10B68Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x10B690u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x10B68Cu;
         // 0x10b690: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
         SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x10B68Cu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

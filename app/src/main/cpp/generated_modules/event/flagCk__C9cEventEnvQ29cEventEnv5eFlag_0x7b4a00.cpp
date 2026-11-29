@@ -19,22 +19,21 @@ void flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00(uint8_t* __restrict rdram, R
     PS_LOG_ENTRY("flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00");
 #endif
 
-
-    // 0x7b4a00: 0x8c820028  lw          $v0, 0x28($a0)
     ctx->pc = 0x7b4a00u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 40)));
-    // 0x7b4a04: 0x451024  and         $v0, $v0, $a1
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 5));
+
+    {
+        uint64_t bb_r2 = 0;
+        // 0x7b4a00: 0x8c820028  lw          $v0, 0x28($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 40), ctx->pc = 0x7B4A00u)))));
+        // 0x7b4a04: 0x451024  and         $v0, $v0, $a1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 & GPR_U64(ctx, 5)));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
     // 0x7b4a08: 0x3e00008  jr          $ra
-    ctx->pc = 0x7B4A08u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x7B4A0Cu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x7B4A08u;
         // 0x7b4a0c: 0x2102b  sltu        $v0, $zero, $v0 (Delay Slot)
         SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 0) < (uint64_t)GPR_U64(ctx, 2)) ? 1 : 0);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x7B4A08u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

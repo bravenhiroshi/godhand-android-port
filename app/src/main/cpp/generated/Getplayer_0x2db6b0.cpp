@@ -22,14 +22,14 @@ void Getplayer_0x2db6b0(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     // 0x2db6b0: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x2db6b4: 0x3e00008  jr          $ra
-    ctx->pc = 0x2DB6B4u;
+    ctx->pc = 0x2db6b4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2DB6B8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2DB6B4u;
         // 0x2db6b8: 0x8c627a94  lw          $v0, 0x7A94($v1) (Delay Slot)
-        SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 31380)));
+        SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 3), 31380), 0x2db6b8u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

@@ -20,14 +20,14 @@ void cOmWeapon_ckGetEnable_0x1d07e0(uint8_t* __restrict rdram, R5900Context* __r
 
 
     // 0x1d07e0: 0x3e00008  jr          $ra
-    ctx->pc = 0x1D07E0u;
+    ctx->pc = 0x1d07e0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1D07E4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1D07E0u;
         // 0x1d07e4: 0x90820664  lbu         $v0, 0x664($a0) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 1636)));
+        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 1636), 0x1d07e4u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

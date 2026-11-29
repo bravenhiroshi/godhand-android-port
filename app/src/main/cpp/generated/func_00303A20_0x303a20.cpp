@@ -20,19 +20,18 @@ void func_00303A20_0x303a20(uint8_t* __restrict rdram, R5900Context* __restrict 
 
 
     // 0x303a20: 0x94830210  lhu         $v1, 0x210($a0)
-    ctx->pc = 0x303a20u;
-    SET_GPR_ZE32(ctx, 3, (uint16_t)READ16(ADD32(GPR_U32(ctx, 4), 528)));
+    SET_GPR_ZE32(ctx, 3, (uint16_t)READ16_PC(ADD32(GPR_U32(ctx, 4), 528), 0x303a20u));
     // 0x303a24: 0x24020001  addiu       $v0, $zero, 0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x303a28: 0x3e00008  jr          $ra
-    ctx->pc = 0x303A28u;
+    ctx->pc = 0x303a28u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x303A2Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x303A28u;
         // 0x303a2c: 0xa4830224  sh          $v1, 0x224($a0) (Delay Slot)
-        WRITE16(ADD32(GPR_U32(ctx, 4), 548), (uint16_t)GPR_U32(ctx, 3));
+        WRITE16_PC(ADD32(GPR_U32(ctx, 4), 548), (uint16_t)GPR_U32(ctx, 3), 0x303a2cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

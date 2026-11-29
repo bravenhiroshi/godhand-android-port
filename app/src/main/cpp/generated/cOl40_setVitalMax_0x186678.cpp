@@ -18,28 +18,26 @@ void cOl40_setVitalMax_0x186678(uint8_t* __restrict rdram, R5900Context* __restr
     PS_LOG_ENTRY("cOl40_setVitalMax_0x186678");
 #endif
 
-
-    // 0x186678: 0xa4850624  sh          $a1, 0x624($a0)
     ctx->pc = 0x186678u;
-    WRITE16(ADD32(GPR_U32(ctx, 4), 1572), (uint16_t)GPR_U32(ctx, 5));
-    // 0x18667c: 0xa485062c  sh          $a1, 0x62C($a0)
-    ctx->pc = 0x18667cu;
-    WRITE16(ADD32(GPR_U32(ctx, 4), 1580), (uint16_t)GPR_U32(ctx, 5));
-    // 0x186680: 0xa485061e  sh          $a1, 0x61E($a0)
-    ctx->pc = 0x186680u;
-    WRITE16(ADD32(GPR_U32(ctx, 4), 1566), (uint16_t)GPR_U32(ctx, 5));
-    // 0x186684: 0xa485062e  sh          $a1, 0x62E($a0)
-    ctx->pc = 0x186684u;
-    WRITE16(ADD32(GPR_U32(ctx, 4), 1582), (uint16_t)GPR_U32(ctx, 5));
-    // 0x186688: 0xa4850620  sh          $a1, 0x620($a0)
-    ctx->pc = 0x186688u;
-    WRITE16(ADD32(GPR_U32(ctx, 4), 1568), (uint16_t)GPR_U32(ctx, 5));
-    // 0x18668c: 0xa4850630  sh          $a1, 0x630($a0)
-    ctx->pc = 0x18668cu;
-    WRITE16(ADD32(GPR_U32(ctx, 4), 1584), (uint16_t)GPR_U32(ctx, 5));
-    // 0x186690: 0xa4850622  sh          $a1, 0x622($a0)
-    ctx->pc = 0x186690u;
-    WRITE16(ADD32(GPR_U32(ctx, 4), 1570), (uint16_t)GPR_U32(ctx, 5));
+
+    {
+        const uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        const uint64_t bb_r5 = Ps2GetGprU64(ctx, 5);
+        // 0x186678: 0xa4850624  sh          $a1, 0x624($a0)
+        WRITE16_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 1572), (uint16_t)static_cast<uint32_t>(bb_r5), ctx->pc = 0x186678u);
+        // 0x18667c: 0xa485062c  sh          $a1, 0x62C($a0)
+        WRITE16_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 1580), (uint16_t)static_cast<uint32_t>(bb_r5), ctx->pc = 0x18667Cu);
+        // 0x186680: 0xa485061e  sh          $a1, 0x61E($a0)
+        WRITE16_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 1566), (uint16_t)static_cast<uint32_t>(bb_r5), ctx->pc = 0x186680u);
+        // 0x186684: 0xa485062e  sh          $a1, 0x62E($a0)
+        WRITE16_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 1582), (uint16_t)static_cast<uint32_t>(bb_r5), ctx->pc = 0x186684u);
+        // 0x186688: 0xa4850620  sh          $a1, 0x620($a0)
+        WRITE16_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 1568), (uint16_t)static_cast<uint32_t>(bb_r5), ctx->pc = 0x186688u);
+        // 0x18668c: 0xa4850630  sh          $a1, 0x630($a0)
+        WRITE16_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 1584), (uint16_t)static_cast<uint32_t>(bb_r5), ctx->pc = 0x18668Cu);
+        // 0x186690: 0xa4850622  sh          $a1, 0x622($a0)
+        WRITE16_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 1570), (uint16_t)static_cast<uint32_t>(bb_r5), ctx->pc = 0x186690u);
+    }
     // 0x186694: 0x3e00008  jr          $ra
     ctx->pc = 0x186694u;
     {
@@ -48,7 +46,7 @@ void cOl40_setVitalMax_0x186678(uint8_t* __restrict rdram, R5900Context* __restr
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x186694u;
         // 0x186698: 0xa4850632  sh          $a1, 0x632($a0) (Delay Slot)
-        WRITE16(ADD32(GPR_U32(ctx, 4), 1586), (uint16_t)GPR_U32(ctx, 5));
+        WRITE16_PC(ADD32(GPR_U32(ctx, 4), 1586), (uint16_t)GPR_U32(ctx, 5), 0x186698u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

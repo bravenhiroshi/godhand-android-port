@@ -23,36 +23,31 @@ void ps2___main_0x799df8(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     // 0x799df8: 0x3c03007a  lui         $v1, 0x7A
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)122 << 16));
     // 0x799dfc: 0x8c62a050  lw          $v0, -0x5FB0($v1)
+    ctx->pc = 0x799dfcu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x79A050u));
     // 0x799e00: 0x14400003  bnez        $v0, . + 4 + (0x3 << 2)
-    ctx->pc = 0x799E00u;
     {
         const bool branch_taken_0x799e00 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-        ctx->pc = 0x799E04u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x799E00u;
         // 0x799e04: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x799e00) {
             ctx->pc = 0x799E10u;
             goto label_799e10;
         }
     }
     // 0x799e08: 0x81e6752  j           func_799D48
-    ctx->pc = 0x799E0Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x799E08u;
     // 0x799e0c: 0xac62a050  sw          $v0, -0x5FB0($v1) (Delay Slot)
-    WRITE32(ADD32(GPR_U32(ctx, 3), 4294942800), GPR_U32(ctx, 2));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 3), 4294942800), GPR_U32(ctx, 2), 0x799e0cu);
     ctx->in_delay_slot = false;
     ctx->pc = 0x799D48u;
     if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799D48u, 0x799E08u, 0x0u, PS2Runtime::GuestBranchKind::DirectJump, "J")) {
         return;
     }
+    ctx->pc = 0x799E10u;
 label_799e10:
     // 0x799e10: 0x3e00008  jr          $ra
-    ctx->pc = 0x799E10u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

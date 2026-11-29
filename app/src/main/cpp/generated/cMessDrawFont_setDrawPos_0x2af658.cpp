@@ -18,22 +18,24 @@ void cMessDrawFont_setDrawPos_0x2af658(uint8_t* __restrict rdram, R5900Context* 
     PS_LOG_ENTRY("cMessDrawFont_setDrawPos_0x2af658");
 #endif
 
-
-    // 0x2af658: 0xac850028  sw          $a1, 0x28($a0)
     ctx->pc = 0x2af658u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 40), GPR_U32(ctx, 5));
-    // 0x2af65c: 0xe48c0020  swc1        $f12, 0x20($a0)
-    ctx->pc = 0x2af65cu;
-    { float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 32), bits); }
+
+    {
+        const uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x2af658: 0xac850028  sw          $a1, 0x28($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 40), GPR_U32(ctx, 5), ctx->pc = 0x2AF658u);
+        // 0x2af65c: 0xe48c0020  swc1        $f12, 0x20($a0)
+        { float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 32), bits, ctx->pc = 0x2AF65Cu); }
+    }
     // 0x2af660: 0x3e00008  jr          $ra
-    ctx->pc = 0x2AF660u;
+    ctx->pc = 0x2af660u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2AF664u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2AF660u;
         // 0x2af664: 0xe48d0024  swc1        $f13, 0x24($a0) (Delay Slot)
-        { float f = ctx->f[13]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 36), bits); }
+        { float f = ctx->f[13]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC(ADD32(GPR_U32(ctx, 4), 36), bits, 0x2af664u); }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

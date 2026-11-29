@@ -22,14 +22,14 @@ void cEmManage_SetPlCatched_0x2930f0(uint8_t* __restrict rdram, R5900Context* __
     // 0x2930f0: 0x24020002  addiu       $v0, $zero, 0x2
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     // 0x2930f4: 0x3e00008  jr          $ra
-    ctx->pc = 0x2930F4u;
+    ctx->pc = 0x2930f4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2930F8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2930F4u;
         // 0x2930f8: 0xa082053c  sb          $v0, 0x53C($a0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 4), 1340), (uint8_t)GPR_U32(ctx, 2));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 4), 1340), (uint8_t)GPR_U32(ctx, 2), 0x2930f8u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

@@ -18,22 +18,21 @@ void pl00_ckMotionCam_0x124fc8(uint8_t* __restrict rdram, R5900Context* __restri
     PS_LOG_ENTRY("pl00_ckMotionCam_0x124fc8");
 #endif
 
-
-    // 0x124fc8: 0x8c8215f4  lw          $v0, 0x15F4($a0)
     ctx->pc = 0x124fc8u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 5620)));
-    // 0x124fcc: 0x30420002  andi        $v0, $v0, 0x2
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)2);
+
+    {
+        uint64_t bb_r2 = 0;
+        // 0x124fc8: 0x8c8215f4  lw          $v0, 0x15F4($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 5620), ctx->pc = 0x124FC8u)))));
+        // 0x124fcc: 0x30420002  andi        $v0, $v0, 0x2
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 & (uint64_t)(uint16_t)2));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
     // 0x124fd0: 0x3e00008  jr          $ra
-    ctx->pc = 0x124FD0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x124FD4u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x124FD0u;
         // 0x124fd4: 0x2102b  sltu        $v0, $zero, $v0 (Delay Slot)
         SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 0) < (uint64_t)GPR_U64(ctx, 2)) ? 1 : 0);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x124FD0u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

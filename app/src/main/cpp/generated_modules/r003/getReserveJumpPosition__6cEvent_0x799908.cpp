@@ -19,22 +19,27 @@ void getReserveJumpPosition__6cEvent_0x799908(uint8_t* __restrict rdram, R5900Co
     PS_LOG_ENTRY("getReserveJumpPosition__6cEvent_0x799908");
 #endif
 
-
-    // 0x799908: 0x8ca30038  lw          $v1, 0x38($a1)
     ctx->pc = 0x799908u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 56)));
-    // 0x79990c: 0x80102d  daddu       $v0, $a0, $zero
-    SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-    // 0x799910: 0x24630010  addiu       $v1, $v1, 0x10
-    SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 16));
-    // 0x799914: 0xd8640000  lqc2        $vf4, 0x0($v1)
-    ctx->pc = 0x799914u;
-    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 3), 0)));
-    // 0x799918: 0xf8440000  sqc2        $vf4, 0x0($v0)
-    ctx->pc = 0x799918u;
-    WRITE128(ADD32(GPR_U32(ctx, 2), 0), _mm_castps_si128(ctx->vu0_vf[4]));
+
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        __m128 bb_vf4 = _mm_setzero_ps();
+        // 0x799908: 0x8ca30038  lw          $v1, 0x38($a1)
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 5), 56), ctx->pc = 0x799908u)))));
+        // 0x79990c: 0x80102d  daddu       $v0, $a0, $zero
+        static_cast<void>(bb_r2 = static_cast<uint64_t>((uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0)));
+        // 0x799910: 0x24630010  addiu       $v1, $v1, 0x10
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r3), 16)))));
+        // 0x799914: 0xd8640000  lqc2        $vf4, 0x0($v1)
+        bb_vf4 = _mm_castsi128_ps(READ128_PC_EX(ADD32(static_cast<uint32_t>(bb_r3), 0), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); ctx->pc = 0x799914u));
+        // 0x799918: 0xf8440000  sqc2        $vf4, 0x0($v0)
+        WRITE128_PC_EX(ADD32(static_cast<uint32_t>(bb_r2), 0), _mm_castps_si128(bb_vf4), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); ctx->vu0_vf[4] = bb_vf4; ctx->pc = 0x799918u);
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+        ctx->vu0_vf[4] = bb_vf4;
+    }
     // 0x79991c: 0x3e00008  jr          $ra
-    ctx->pc = 0x79991Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

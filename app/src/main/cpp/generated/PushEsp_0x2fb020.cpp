@@ -18,45 +18,57 @@ void PushEsp_0x2fb020(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     PS_LOG_ENTRY("PushEsp_0x2fb020");
 #endif
 
+    ctx->pc = 0x2fb020u;
 
-    // 0x2fb020: 0x3c020062  lui         $v0, 0x62
-    SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)98 << 16));
-    // 0x2fb024: 0x3c060072  lui         $a2, 0x72
-    SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)114 << 16));
-    // 0x2fb028: 0x2442b7c0  addiu       $v0, $v0, -0x4840
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294948800));
-    // 0x2fb02c: 0x24c6b840  addiu       $a2, $a2, -0x47C0
-    SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 4294948928));
-    // 0x2fb030: 0x822023  subu        $a0, $a0, $v0
-    SET_GPR_S32(ctx, 4, (int32_t)SUB32(GPR_U32(ctx, 4), GPR_U32(ctx, 2)));
-    // 0x2fb034: 0x3c058000  lui         $a1, 0x8000
-    SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)32768 << 16));
-    // 0x2fb038: 0x41bc2  srl         $v1, $a0, 15
-    SET_GPR_S32(ctx, 3, (int32_t)SRL32(GPR_U32(ctx, 4), 15));
-    // 0x2fb03c: 0x31880  sll         $v1, $v1, 2
-    SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 3), 2));
-    // 0x2fb040: 0x42282  srl         $a0, $a0, 10
-    SET_GPR_S32(ctx, 4, (int32_t)SRL32(GPR_U32(ctx, 4), 10));
-    // 0x2fb044: 0x661821  addu        $v1, $v1, $a2
-    SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 6)));
-    // 0x2fb048: 0x3084001f  andi        $a0, $a0, 0x1F
-    SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)31);
-    // 0x2fb04c: 0x8c620000  lw          $v0, 0x0($v1)
-    ctx->pc = 0x2fb04cu;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 0)));
-    // 0x2fb050: 0x852806  srlv        $a1, $a1, $a0
-    SET_GPR_S32(ctx, 5, (int32_t)SRL32(GPR_U32(ctx, 5), GPR_U32(ctx, 4) & 0x1F));
-    // 0x2fb054: 0x451025  or          $v0, $v0, $a1
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | GPR_U64(ctx, 5));
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        uint64_t bb_r5 = 0;
+        uint64_t bb_r6 = 0;
+        // 0x2fb020: 0x3c020062  lui         $v0, 0x62
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)98 << 16)))));
+        // 0x2fb024: 0x3c060072  lui         $a2, 0x72
+        static_cast<void>(bb_r6 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)114 << 16)))));
+        // 0x2fb028: 0x2442b7c0  addiu       $v0, $v0, -0x4840
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r2), 4294948800)))));
+        // 0x2fb02c: 0x24c6b840  addiu       $a2, $a2, -0x47C0
+        static_cast<void>(bb_r6 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r6), 4294948928)))));
+        // 0x2fb030: 0x822023  subu        $a0, $a0, $v0
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SUB32(static_cast<uint32_t>(bb_r4), static_cast<uint32_t>(bb_r2))))));
+        // 0x2fb034: 0x3c058000  lui         $a1, 0x8000
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)32768 << 16)))));
+        // 0x2fb038: 0x41bc2  srl         $v1, $a0, 15
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SRL32(static_cast<uint32_t>(bb_r4), 15)))));
+        // 0x2fb03c: 0x31880  sll         $v1, $v1, 2
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SLL32(static_cast<uint32_t>(bb_r3), 2)))));
+        // 0x2fb040: 0x42282  srl         $a0, $a0, 10
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SRL32(static_cast<uint32_t>(bb_r4), 10)))));
+        // 0x2fb044: 0x661821  addu        $v1, $v1, $a2
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r3), static_cast<uint32_t>(bb_r6))))));
+        // 0x2fb048: 0x3084001f  andi        $a0, $a0, 0x1F
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(bb_r4 & (uint64_t)(uint16_t)31));
+        // 0x2fb04c: 0x8c620000  lw          $v0, 0x0($v1)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r3), 0), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5)); Ps2SetGprScalar64(ctx, 6, static_cast<int64_t>(bb_r6)); ctx->pc = 0x2FB04Cu)))));
+        // 0x2fb050: 0x852806  srlv        $a1, $a1, $a0
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SRL32(static_cast<uint32_t>(bb_r5), static_cast<uint32_t>(bb_r4) & 0x1F)))));
+        // 0x2fb054: 0x451025  or          $v0, $v0, $a1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 | bb_r5));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+        Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5));
+        Ps2SetGprScalar64(ctx, 6, static_cast<int64_t>(bb_r6));
+    }
     // 0x2fb058: 0x3e00008  jr          $ra
-    ctx->pc = 0x2FB058u;
+    ctx->pc = 0x2fb058u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2FB05Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2FB058u;
         // 0x2fb05c: 0xac620000  sw          $v0, 0x0($v1) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 3), 0), GPR_U32(ctx, 2));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 3), 0), GPR_U32(ctx, 2), 0x2fb05cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

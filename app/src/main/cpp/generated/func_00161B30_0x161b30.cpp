@@ -21,39 +21,30 @@ void func_00161B30_0x161b30(uint8_t* __restrict rdram, R5900Context* __restrict 
 
     // 0x161b30: 0x90830064  lbu         $v1, 0x64($a0)
     ctx->pc = 0x161b30u;
-    SET_GPR_ZE32(ctx, 3, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 100)));
+    SET_GPR_ZE32(ctx, 3, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 100), 0x161b30u));
     // 0x161b34: 0x10600005  beqz        $v1, . + 4 + (0x5 << 2)
-    ctx->pc = 0x161B34u;
     {
         const bool branch_taken_0x161b34 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
-        ctx->pc = 0x161B38u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x161B34u;
         // 0x161b38: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x161b34) {
             ctx->pc = 0x161B4Cu;
             goto label_161b4c;
         }
     }
-    // 0x161b3c: 0x10620006  beq         $v1, $v0, . + 4 + (0x6 << 2)
     ctx->pc = 0x161B3Cu;
+    // 0x161b3c: 0x10620006  beq         $v1, $v0, . + 4 + (0x6 << 2)
     {
         const bool branch_taken_0x161b3c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
-        ctx->pc = 0x161B40u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x161B3Cu;
         // 0x161b40: 0x2402ffff  addiu       $v0, $zero, -0x1 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x161b3c) {
             ctx->pc = 0x161B58u;
             goto label_161b58;
         }
     }
-    // 0x161b44: 0x3e00008  jr          $ra
     ctx->pc = 0x161B44u;
+    // 0x161b44: 0x3e00008  jr          $ra
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;
@@ -69,14 +60,14 @@ label_161b4c:
     // 0x161b4c: 0x2402000a  addiu       $v0, $zero, 0xA
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
     // 0x161b50: 0x3e00008  jr          $ra
-    ctx->pc = 0x161B50u;
+    ctx->pc = 0x161b50u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x161B54u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x161B50u;
         // 0x161b54: 0xac820060  sw          $v0, 0x60($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 96), GPR_U32(ctx, 2));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 96), GPR_U32(ctx, 2), 0x161b54u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
@@ -89,14 +80,14 @@ label_161b4c:
     }
 label_161b58:
     // 0x161b58: 0x3e00008  jr          $ra
-    ctx->pc = 0x161B58u;
+    ctx->pc = 0x161b58u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x161B5Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x161B58u;
         // 0x161b5c: 0xac820060  sw          $v0, 0x60($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 96), GPR_U32(ctx, 2));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 96), GPR_U32(ctx, 2), 0x161b5cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

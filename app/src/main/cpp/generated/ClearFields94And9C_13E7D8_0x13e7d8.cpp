@@ -20,17 +20,16 @@ void ClearFields94And9C_13E7D8_0x13e7d8(uint8_t* __restrict rdram, R5900Context*
 
 
     // 0x13e7d8: 0xac80009c  sw          $zero, 0x9C($a0)
-    ctx->pc = 0x13e7d8u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 156), GPR_U32(ctx, 0));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 156), GPR_U32(ctx, 0), 0x13e7d8u);
     // 0x13e7dc: 0x3e00008  jr          $ra
-    ctx->pc = 0x13E7DCu;
+    ctx->pc = 0x13e7dcu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x13E7E0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x13E7DCu;
         // 0x13e7e0: 0xac800094  sw          $zero, 0x94($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 148), GPR_U32(ctx, 0));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 148), GPR_U32(ctx, 0), 0x13e7e0u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

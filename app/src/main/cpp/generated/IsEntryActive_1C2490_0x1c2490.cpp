@@ -21,17 +21,12 @@ void IsEntryActive_1C2490_0x1c2490(uint8_t* __restrict rdram, R5900Context* __re
 
     // 0x1c2490: 0x90820660  lbu         $v0, 0x660($a0)
     ctx->pc = 0x1c2490u;
-    SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 1632)));
+    SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 1632), 0x1c2490u));
     // 0x1c2494: 0x3e00008  jr          $ra
-    ctx->pc = 0x1C2494u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x1C2498u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1C2494u;
         // 0x1c2498: 0x2102b  sltu        $v0, $zero, $v0 (Delay Slot)
         SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 0) < (uint64_t)GPR_U64(ctx, 2)) ? 1 : 0);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x1C2494u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

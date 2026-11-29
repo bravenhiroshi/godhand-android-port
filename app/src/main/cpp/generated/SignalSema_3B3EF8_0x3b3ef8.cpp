@@ -22,11 +22,10 @@ void SignalSema_3B3EF8_0x3b3ef8(uint8_t* __restrict rdram, R5900Context* __restr
     // 0x3b3ef8: 0x3c020040  lui         $v0, 0x40
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)64 << 16));
     // 0x3b3efc: 0x80ebf30  j           func_3AFCC0
-    ctx->pc = 0x3B3F00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B3EFCu;
     // 0x3b3f00: 0x8c44aee4  lw          $a0, -0x511C($v0) (Delay Slot)
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4294946532)));
+    SET_GPR_S32(ctx, 4, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 2), 4294946532), 0x3b3f00u));
     ctx->in_delay_slot = false;
     ctx->pc = 0x3AFCC0u;
     if (!runtime->dispatchGuestBranch(rdram, ctx, 0x3AFCC0u, 0x3B3EFCu, 0x0u, PS2Runtime::GuestBranchKind::DirectJump, "J")) {

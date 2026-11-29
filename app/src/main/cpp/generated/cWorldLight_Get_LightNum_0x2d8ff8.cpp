@@ -20,14 +20,14 @@ void cWorldLight_Get_LightNum_0x2d8ff8(uint8_t* __restrict rdram, R5900Context* 
 
 
     // 0x2d8ff8: 0x3e00008  jr          $ra
-    ctx->pc = 0x2D8FF8u;
+    ctx->pc = 0x2d8ff8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2D8FFCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2D8FF8u;
         // 0x2d8ffc: 0x8c820078  lw          $v0, 0x78($a0) (Delay Slot)
-        SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 120)));
+        SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 120), 0x2d8ffcu));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

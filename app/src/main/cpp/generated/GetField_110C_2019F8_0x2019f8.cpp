@@ -20,14 +20,14 @@ void GetField_110C_2019F8_0x2019f8(uint8_t* __restrict rdram, R5900Context* __re
 
 
     // 0x2019f8: 0x3e00008  jr          $ra
-    ctx->pc = 0x2019F8u;
+    ctx->pc = 0x2019f8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2019FCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2019F8u;
         // 0x2019fc: 0x9082110c  lbu         $v0, 0x110C($a0) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 4364)));
+        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 4364), 0x2019fcu));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

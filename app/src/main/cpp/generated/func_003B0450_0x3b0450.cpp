@@ -18,25 +18,24 @@ void func_003B0450_0x3b0450(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_003B0450_0x3b0450");
 #endif
 
+    ctx->pc = 0x3b0450u;
 
-    // 0x3b0450: 0x24022000  addiu       $v0, $zero, 0x2000
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 8192));
-    // 0x3b0454: 0xfca00048  sd          $zero, 0x48($a1)
-    ctx->pc = 0x3b0454u;
-    WRITE64(ADD32(GPR_U32(ctx, 5), 72), GPR_U64(ctx, 0));
-    // 0x3b0458: 0xaca20004  sw          $v0, 0x4($a1)
-    ctx->pc = 0x3b0458u;
-    WRITE32(ADD32(GPR_U32(ctx, 5), 4), GPR_U32(ctx, 2));
+    {
+        uint64_t bb_r2 = 0;
+        const uint64_t bb_r5 = Ps2GetGprU64(ctx, 5);
+        // 0x3b0450: 0x24022000  addiu       $v0, $zero, 0x2000
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(GPR_U32(ctx, 0), 8192)))));
+        // 0x3b0454: 0xfca00048  sd          $zero, 0x48($a1)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r5), 72), GPR_U64(ctx, 0), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); ctx->pc = 0x3B0454u);
+        // 0x3b0458: 0xaca20004  sw          $v0, 0x4($a1)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r5), 4), static_cast<uint32_t>(bb_r2), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); ctx->pc = 0x3B0458u);
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
     // 0x3b045c: 0x3e00008  jr          $ra
-    ctx->pc = 0x3B045Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x3B0460u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x3B045Cu;
         // 0x3b0460: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
         SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x3B045Cu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

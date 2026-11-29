@@ -18,9 +18,9 @@ void Obj1F20_NoOp_2420_0x1f2420(uint8_t* __restrict rdram, R5900Context* __restr
     PS_LOG_ENTRY("Obj1F20_NoOp_2420_0x1f2420");
 #endif
 
+    ctx->pc = 0x1f2420u;
 
     // 0x1f2420: 0x3e00008  jr          $ra
-    ctx->pc = 0x1F2420u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

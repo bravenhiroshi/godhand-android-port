@@ -20,17 +20,16 @@ void cMessDrawFont_setDrawCounter_0x2af648(uint8_t* __restrict rdram, R5900Conte
 
 
     // 0x2af648: 0xac86001c  sw          $a2, 0x1C($a0)
-    ctx->pc = 0x2af648u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 28), GPR_U32(ctx, 6));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 28), GPR_U32(ctx, 6), 0x2af648u);
     // 0x2af64c: 0x3e00008  jr          $ra
-    ctx->pc = 0x2AF64Cu;
+    ctx->pc = 0x2af64cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2AF650u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2AF64Cu;
         // 0x2af650: 0xac850018  sw          $a1, 0x18($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 24), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 24), GPR_U32(ctx, 5), 0x2af650u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

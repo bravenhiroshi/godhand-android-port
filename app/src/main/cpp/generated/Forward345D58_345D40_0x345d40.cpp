@@ -18,21 +18,23 @@ void Forward345D58_345D40_0x345d40(uint8_t* __restrict rdram, R5900Context* __re
     PS_LOG_ENTRY("Forward345D58_345D40_0x345d40");
 #endif
 
+    ctx->pc = 0x345d40u;
 
-    // 0x345d40: 0x27bdfff0  addiu       $sp, $sp, -0x10
-    SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
-    // 0x345d44: 0xffbf0000  sd          $ra, 0x0($sp)
-    ctx->pc = 0x345d44u;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
-    // 0x345d48: 0xdfbf0000  ld          $ra, 0x0($sp)
-    ctx->pc = 0x345d48u;
-    SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
+    {
+        uint64_t bb_r29 = Ps2GetGprU64(ctx, 29);
+        uint64_t bb_r31 = Ps2GetGprU64(ctx, 31);
+        // 0x345d40: 0x27bdfff0  addiu       $sp, $sp, -0x10
+        static_cast<void>(bb_r29 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r29), 4294967280)))));
+        // 0x345d44: 0xffbf0000  sd          $ra, 0x0($sp)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 0), bb_r31, Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x345D44u);
+        // 0x345d48: 0xdfbf0000  ld          $ra, 0x0($sp)
+        static_cast<void>(bb_r31 = static_cast<uint64_t>(READ64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 0), Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x345D48u)));
+        Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29));
+        Ps2SetGprScalar64(ctx, 31, static_cast<int64_t>(bb_r31));
+    }
     // 0x345d4c: 0x80d1756  j           func_345D58
-    ctx->in_delay_slot = true;
-    ctx->branch_pc = 0x345D4Cu;
     // 0x345d50: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
-    ctx->in_delay_slot = false;
     ctx->pc = 0x345D58u;
     if (!runtime->dispatchGuestBranch(rdram, ctx, 0x345D58u, 0x345D4Cu, 0x0u, PS2Runtime::GuestBranchKind::DirectJump, "J")) {
         return;

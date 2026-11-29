@@ -20,17 +20,13 @@ void Cmp_a1_Eq_0x37B0_0x34db50(uint8_t* __restrict rdram, R5900Context* __restri
 
 
     // 0x34db50: 0x38a237b0  xori        $v0, $a1, 0x37B0
+    ctx->pc = 0x34db50u;
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 5) ^ (uint64_t)(uint16_t)14256);
     // 0x34db54: 0x3e00008  jr          $ra
-    ctx->pc = 0x34DB54u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x34DB58u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x34DB54u;
         // 0x34db58: 0x2c420001  sltiu       $v0, $v0, 0x1 (Delay Slot)
         SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 2) < (uint64_t)(int64_t)(int32_t)1) ? 1 : 0);
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x34DB54u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

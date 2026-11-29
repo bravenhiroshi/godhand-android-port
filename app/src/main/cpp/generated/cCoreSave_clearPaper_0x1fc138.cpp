@@ -20,26 +20,24 @@ void cCoreSave_clearPaper_0x1fc138(uint8_t* __restrict rdram, R5900Context* __re
 
 
     // 0x1fc138: 0x8c840000  lw          $a0, 0x0($a0)
-    ctx->pc = 0x1fc138u;
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+    SET_GPR_S32(ctx, 4, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 0), 0x1fc138u));
     // 0x1fc13c: 0x54800001  bnel        $a0, $zero, . + 4 + (0x1 << 2)
-    ctx->pc = 0x1FC13Cu;
+    ctx->pc = 0x1fc13cu;
     {
         const bool branch_taken_0x1fc13c = (GPR_U64(ctx, 4) != GPR_U64(ctx, 0));
         if (branch_taken_0x1fc13c) {
-            ctx->pc = 0x1FC140u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1FC13Cu;
             // 0x1fc140: 0xa0800157  sb          $zero, 0x157($a0) (Delay Slot)
-            WRITE8(ADD32(GPR_U32(ctx, 4), 343), (uint8_t)GPR_U32(ctx, 0));
+            WRITE8_PC(ADD32(GPR_U32(ctx, 4), 343), (uint8_t)GPR_U32(ctx, 0), 0x1fc140u);
             ctx->in_delay_slot = false;
             ctx->pc = 0x1FC144u;
             goto label_1fc144;
         }
     }
+    ctx->pc = 0x1FC144u;
 label_1fc144:
     // 0x1fc144: 0x3e00008  jr          $ra
-    ctx->pc = 0x1FC144u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

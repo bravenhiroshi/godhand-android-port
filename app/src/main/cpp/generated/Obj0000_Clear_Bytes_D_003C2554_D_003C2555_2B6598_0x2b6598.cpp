@@ -24,17 +24,16 @@ void Obj0000_Clear_Bytes_D_003C2554_D_003C2555_2B6598_0x2b6598(uint8_t* __restri
     // 0x2b659c: 0x3c03003c  lui         $v1, 0x3C
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)60 << 16));
     // 0x2b65a0: 0xa0402555  sb          $zero, 0x2555($v0)
-    ctx->pc = 0x2b65a0u;
     do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x3C2555u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x3C2555u, _value); } while (0);
     // 0x2b65a4: 0x3e00008  jr          $ra
-    ctx->pc = 0x2B65A4u;
+    ctx->pc = 0x2b65a4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2B65A8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2B65A4u;
         // 0x2b65a8: 0xa0602554  sb          $zero, 0x2554($v1) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 3), 9556), (uint8_t)GPR_U32(ctx, 0));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 3), 9556), (uint8_t)GPR_U32(ctx, 0), 0x2b65a8u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

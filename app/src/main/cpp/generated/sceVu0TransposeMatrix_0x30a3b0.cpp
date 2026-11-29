@@ -42,17 +42,13 @@ void sceVu0TransposeMatrix_0x30a3b0(uint8_t* __restrict rdram, R5900Context* __r
 
 
     // 0x30a3b0: 0x78a80000  lq          $t0, 0x0($a1)
-    ctx->pc = 0x30a3b0u;
-    SET_GPR_VEC(ctx, 8, READ128(ADD32(GPR_U32(ctx, 5), 0)));
+    SET_GPR_VEC(ctx, 8, READ128_PC(ADD32(GPR_U32(ctx, 5), 0), 0x30a3b0u));
     // 0x30a3b4: 0x78a90010  lq          $t1, 0x10($a1)
-    ctx->pc = 0x30a3b4u;
-    SET_GPR_VEC(ctx, 9, READ128(ADD32(GPR_U32(ctx, 5), 16)));
+    SET_GPR_VEC(ctx, 9, READ128_PC(ADD32(GPR_U32(ctx, 5), 16), 0x30a3b4u));
     // 0x30a3b8: 0x78aa0020  lq          $t2, 0x20($a1)
-    ctx->pc = 0x30a3b8u;
-    SET_GPR_VEC(ctx, 10, READ128(ADD32(GPR_U32(ctx, 5), 32)));
+    SET_GPR_VEC(ctx, 10, READ128_PC(ADD32(GPR_U32(ctx, 5), 32), 0x30a3b8u));
     // 0x30a3bc: 0x78ab0030  lq          $t3, 0x30($a1)
-    ctx->pc = 0x30a3bcu;
-    SET_GPR_VEC(ctx, 11, READ128(ADD32(GPR_U32(ctx, 5), 48)));
+    SET_GPR_VEC(ctx, 11, READ128_PC(ADD32(GPR_U32(ctx, 5), 48), 0x30a3bcu));
     // 0x30a3c0: 0x71286488  pextlw      $t4, $t1, $t0
     SET_GPR_VEC(ctx, 12, PS2_PEXTLW(GPR_VEC(ctx, 9), GPR_VEC(ctx, 8)));
     // 0x30a3c4: 0x71286ca8  pextuw      $t5, $t1, $t0
@@ -70,19 +66,15 @@ void sceVu0TransposeMatrix_0x30a3b0(uint8_t* __restrict rdram, R5900Context* __r
     // 0x30a3dc: 0x71af5ba9  pcpyud      $t3, $t5, $t7
     SET_GPR_VEC(ctx, 11, _mm_unpackhi_epi64(GPR_VEC(ctx, 13), GPR_VEC(ctx, 15)));
     // 0x30a3e0: 0x7c880000  sq          $t0, 0x0($a0)
-    ctx->pc = 0x30a3e0u;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 0), GPR_VEC(ctx, 8));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 0), GPR_VEC(ctx, 8), 0x30a3e0u);
     // 0x30a3e4: 0x7c890010  sq          $t1, 0x10($a0)
-    ctx->pc = 0x30a3e4u;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 16), GPR_VEC(ctx, 9));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 16), GPR_VEC(ctx, 9), 0x30a3e4u);
     // 0x30a3e8: 0x7c8a0020  sq          $t2, 0x20($a0)
-    ctx->pc = 0x30a3e8u;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 32), GPR_VEC(ctx, 10));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 32), GPR_VEC(ctx, 10), 0x30a3e8u);
     // 0x30a3ec: 0x7c8b0030  sq          $t3, 0x30($a0)
     ctx->pc = 0x30a3ecu;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 48), GPR_VEC(ctx, 11));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 48), GPR_VEC(ctx, 11), 0x30a3ecu);
     // 0x30a3f0: 0x3e00008  jr          $ra
-    ctx->pc = 0x30A3F0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

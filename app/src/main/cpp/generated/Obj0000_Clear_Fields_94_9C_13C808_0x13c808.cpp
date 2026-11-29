@@ -20,17 +20,16 @@ void Obj0000_Clear_Fields_94_9C_13C808_0x13c808(uint8_t* __restrict rdram, R5900
 
 
     // 0x13c808: 0xac80009c  sw          $zero, 0x9C($a0)
-    ctx->pc = 0x13c808u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 156), GPR_U32(ctx, 0));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 156), GPR_U32(ctx, 0), 0x13c808u);
     // 0x13c80c: 0x3e00008  jr          $ra
-    ctx->pc = 0x13C80Cu;
+    ctx->pc = 0x13c80cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x13C810u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x13C80Cu;
         // 0x13c810: 0xac800094  sw          $zero, 0x94($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 148), GPR_U32(ctx, 0));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 148), GPR_U32(ctx, 0), 0x13c810u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

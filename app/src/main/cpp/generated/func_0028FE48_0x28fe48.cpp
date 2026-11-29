@@ -18,9 +18,9 @@ void func_0028FE48_0x28fe48(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_0028FE48_0x28fe48");
 #endif
 
+    ctx->pc = 0x28fe48u;
 
     // 0x28fe48: 0x3e00008  jr          $ra
-    ctx->pc = 0x28FE48u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

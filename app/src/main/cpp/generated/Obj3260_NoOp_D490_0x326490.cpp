@@ -18,9 +18,9 @@ void Obj3260_NoOp_D490_0x326490(uint8_t* __restrict rdram, R5900Context* __restr
     PS_LOG_ENTRY("Obj3260_NoOp_D490_0x326490");
 #endif
 
+    ctx->pc = 0x326490u;
 
     // 0x326490: 0x3e00008  jr          $ra
-    ctx->pc = 0x326490u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

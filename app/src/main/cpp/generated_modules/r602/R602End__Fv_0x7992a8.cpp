@@ -19,9 +19,9 @@ void R602End__Fv_0x7992a8(uint8_t* __restrict rdram, R5900Context* __restrict ct
     PS_LOG_ENTRY("R602End__Fv_0x7992a8");
 #endif
 
+    ctx->pc = 0x7992a8u;
 
     // 0x7992a8: 0x3e00008  jr          $ra
-    ctx->pc = 0x7992A8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

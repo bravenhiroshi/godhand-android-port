@@ -20,17 +20,16 @@ void cOmb3_SetPointTbl_0x1b5180(uint8_t* __restrict rdram, R5900Context* __restr
 
 
     // 0x1b5180: 0xa4860608  sh          $a2, 0x608($a0)
-    ctx->pc = 0x1b5180u;
-    WRITE16(ADD32(GPR_U32(ctx, 4), 1544), (uint16_t)GPR_U32(ctx, 6));
+    WRITE16_PC(ADD32(GPR_U32(ctx, 4), 1544), (uint16_t)GPR_U32(ctx, 6), 0x1b5180u);
     // 0x1b5184: 0x3e00008  jr          $ra
-    ctx->pc = 0x1B5184u;
+    ctx->pc = 0x1b5184u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1B5188u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1B5184u;
         // 0x1b5188: 0xac850604  sw          $a1, 0x604($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 1540), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 1540), GPR_U32(ctx, 5), 0x1b5188u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

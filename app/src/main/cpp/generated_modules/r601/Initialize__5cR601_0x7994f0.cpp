@@ -19,9 +19,9 @@ void Initialize__5cR601_0x7994f0(uint8_t* __restrict rdram, R5900Context* __rest
     PS_LOG_ENTRY("Initialize__5cR601_0x7994f0");
 #endif
 
+    ctx->pc = 0x7994f0u;
 
     // 0x7994f0: 0x3e00008  jr          $ra
-    ctx->pc = 0x7994F0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

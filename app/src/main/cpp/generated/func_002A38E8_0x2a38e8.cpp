@@ -18,47 +18,58 @@ void func_002A38E8_0x2a38e8(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_002A38E8_0x2a38e8");
 #endif
 
-
-    // 0x2a38e8: 0xd8a40000  lqc2        $vf4, 0x0($a1)
     ctx->pc = 0x2a38e8u;
-    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 0)));
-    // 0x2a38ec: 0xd8a50010  lqc2        $vf5, 0x10($a1)
-    ctx->pc = 0x2a38ecu;
-    ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 16)));
-    // 0x2a38f0: 0xd8a60020  lqc2        $vf6, 0x20($a1)
-    ctx->pc = 0x2a38f0u;
-    ctx->vu0_vf[6] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 32)));
-    // 0x2a38f4: 0xd8a70030  lqc2        $vf7, 0x30($a1)
-    ctx->pc = 0x2a38f4u;
-    ctx->vu0_vf[7] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 48)));
-    // 0x2a38f8: 0xd8c80000  lqc2        $vf8, 0x0($a2)
-    ctx->pc = 0x2a38f8u;
-    ctx->vu0_vf[8] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 6), 0)));
-    // 0x2a38fc: 0x4be821bc  vmulax.xyzw $ACC, $vf4, $vf8x
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
-    // 0x2a3900: 0x4be828bd  vmadday.xyzw $ACC, $vf5, $vf8y
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(1,1,1,1))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
-    // 0x2a3904: 0x4be830be  vmaddaz.xyzw $ACC, $vf6, $vf8z
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[6], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(2,2,2,2))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
-    // 0x2a3908: 0x4be03b0b  vmaddw.xyzw $vf12, $vf7, $vf0w
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[0], ctx->vu0_vf[0], _MM_SHUFFLE(3,3,3,3))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[12] = _mm_blendv_ps(ctx->vu0_vf[12], res, _mm_castsi128_ps(mask)); }
-    // 0x2a390c: 0x4bcc61ff  .word       0x4BCC61FF                   # vclipw.xyz  $vf12, $vf12w # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>
-    { uint32_t fs_bits[4]; std::memcpy(fs_bits, &ctx->vu0_vf[12], sizeof(fs_bits)); float ft_w = _mm_cvtss_f32(_mm_shuffle_ps(ctx->vu0_vf[12], ctx->vu0_vf[12], _MM_SHUFFLE(3,3,3,3))); uint32_t w_bits; std::memcpy(&w_bits, &ft_w, sizeof(w_bits)); const int32_t limit = (w_bits & 0x7F800000u) != 0u ? (int32_t)(w_bits & 0x7FFFFFFFu) : 0x007FFFFF; uint32_t flags = 0u; for (uint32_t c = 0; c < 3u; ++c) { if ((int32_t)fs_bits[c] > limit) flags |= 1u << (c * 2u); if ((int32_t)(fs_bits[c] ^ 0x80000000u) > limit) flags |= 2u << (c * 2u); } ctx->vu0_clip_flags = ((ctx->vu0_clip_flags << 6) | flags) & 0xFFFFFF; }
-    // 0x2a3910: 0x4a0002ff  vnop
-    // NOP operation, no action needed for VU0
-    // 0x2a3914: 0x4a0002ff  vnop
-    // NOP operation, no action needed for VU0
-    // 0x2a3918: 0x4a0002ff  vnop
-    // NOP operation, no action needed for VU0
-    // 0x2a391c: 0xf88c0000  sqc2        $vf12, 0x0($a0)
-    ctx->pc = 0x2a391cu;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[12]));
-    // 0x2a3920: 0x4a0002ff  vnop
-    // NOP operation, no action needed for VU0
-    // 0x2a3924: 0x48429000  cfc2.ni     $v0, $vi18
-    SET_GPR_U32(ctx, 2, ctx->vu0_clip_flags & 0x00FFFFFFu);
+
+    {
+        const uint64_t bb_r5 = Ps2GetGprU64(ctx, 5);
+        __m128 bb_vf4 = _mm_setzero_ps();
+        __m128 bb_vf5 = _mm_setzero_ps();
+        __m128 bb_vf6 = _mm_setzero_ps();
+        __m128 bb_vf7 = _mm_setzero_ps();
+        __m128 bb_vf8 = _mm_setzero_ps();
+        __m128 bb_vf12 = _mm_setzero_ps();
+        __m128 bb_vacc = _mm_setzero_ps();
+        // 0x2a38e8: 0xd8a40000  lqc2        $vf4, 0x0($a1)
+        bb_vf4 = _mm_castsi128_ps(READ128_PC_EX(ADD32(static_cast<uint32_t>(bb_r5), 0), ctx->pc = 0x2A38E8u));
+        // 0x2a38ec: 0xd8a50010  lqc2        $vf5, 0x10($a1)
+        bb_vf5 = _mm_castsi128_ps(READ128_PC_EX(ADD32(static_cast<uint32_t>(bb_r5), 16), ctx->vu0_vf[4] = bb_vf4; ctx->pc = 0x2A38ECu));
+        // 0x2a38f0: 0xd8a60020  lqc2        $vf6, 0x20($a1)
+        bb_vf6 = _mm_castsi128_ps(READ128_PC_EX(ADD32(static_cast<uint32_t>(bb_r5), 32), ctx->vu0_vf[4] = bb_vf4; ctx->vu0_vf[5] = bb_vf5; ctx->pc = 0x2A38F0u));
+        // 0x2a38f4: 0xd8a70030  lqc2        $vf7, 0x30($a1)
+        bb_vf7 = _mm_castsi128_ps(READ128_PC_EX(ADD32(static_cast<uint32_t>(bb_r5), 48), ctx->vu0_vf[4] = bb_vf4; ctx->vu0_vf[5] = bb_vf5; ctx->vu0_vf[6] = bb_vf6; ctx->pc = 0x2A38F4u));
+        // 0x2a38f8: 0xd8c80000  lqc2        $vf8, 0x0($a2)
+        bb_vf8 = _mm_castsi128_ps(READ128_PC_EX(ADD32(GPR_U32(ctx, 6), 0), ctx->vu0_vf[4] = bb_vf4; ctx->vu0_vf[5] = bb_vf5; ctx->vu0_vf[6] = bb_vf6; ctx->vu0_vf[7] = bb_vf7; ctx->pc = 0x2A38F8u));
+        // 0x2a38fc: 0x4be821bc  vmulax.xyzw $ACC, $vf4, $vf8x
+        { __m128 res = PS2_VMUL(bb_vf4, ps2VuBcast<0>(bb_vf8)); bb_vacc = res; }
+        // 0x2a3900: 0x4be828bd  vmadday.xyzw $ACC, $vf5, $vf8y
+        { __m128 mul_res = PS2_VMUL(bb_vf5, ps2VuBcast<1>(bb_vf8)); __m128 res = PS2_VADD(bb_vacc, mul_res); bb_vacc = res; }
+        // 0x2a3904: 0x4be830be  vmaddaz.xyzw $ACC, $vf6, $vf8z
+        { __m128 mul_res = PS2_VMUL(bb_vf6, ps2VuBcast<2>(bb_vf8)); __m128 res = PS2_VADD(bb_vacc, mul_res); bb_vacc = res; }
+        // 0x2a3908: 0x4be03b0b  vmaddw.xyzw $vf12, $vf7, $vf0w
+        { __m128 mul_res = PS2_VMUL(bb_vf7, ps2VuBcast<3>(ctx->vu0_vf[0])); __m128 res = PS2_VADD(bb_vacc, mul_res); bb_vf12 = res; }
+        // 0x2a390c: 0x4bcc61ff  .word       0x4BCC61FF                   # vclipw.xyz  $vf12, $vf12w # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>
+        { uint32_t fs_bits[4]; std::memcpy(fs_bits, &bb_vf12, sizeof(fs_bits)); uint32_t w_bits = ps2VuLaneU32<3>(bb_vf12); const int32_t limit = (w_bits & 0x7F800000u) != 0u ? (int32_t)(w_bits & 0x7FFFFFFFu) : 0x007FFFFF; uint32_t flags = 0u; for (uint32_t c = 0; c < 3u; ++c) { if ((int32_t)fs_bits[c] > limit) flags |= 1u << (c * 2u); if ((int32_t)(fs_bits[c] ^ 0x80000000u) > limit) flags |= 2u << (c * 2u); } ctx->vu0_clip_flags = ((ctx->vu0_clip_flags << 6) | flags) & 0xFFFFFF; }
+        // 0x2a3910: 0x4a0002ff  vnop
+        // NOP operation, no action needed for VU0
+        // 0x2a3914: 0x4a0002ff  vnop
+        // NOP operation, no action needed for VU0
+        // 0x2a3918: 0x4a0002ff  vnop
+        // NOP operation, no action needed for VU0
+        // 0x2a391c: 0xf88c0000  sqc2        $vf12, 0x0($a0)
+        WRITE128_PC_EX(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(bb_vf12), ctx->vu0_vf[4] = bb_vf4; ctx->vu0_vf[5] = bb_vf5; ctx->vu0_vf[6] = bb_vf6; ctx->vu0_vf[7] = bb_vf7; ctx->vu0_vf[8] = bb_vf8; ctx->vu0_vf[12] = bb_vf12; ctx->vu0_acc = bb_vacc; ctx->pc = 0x2A391Cu);
+        // 0x2a3920: 0x4a0002ff  vnop
+        // NOP operation, no action needed for VU0
+        // 0x2a3924: 0x48429000  cfc2.ni     $v0, $vi18
+        SET_GPR_U32(ctx, 2, ctx->vu0_clip_flags & 0x00FFFFFFu);
+        ctx->vu0_vf[4] = bb_vf4;
+        ctx->vu0_vf[5] = bb_vf5;
+        ctx->vu0_vf[6] = bb_vf6;
+        ctx->vu0_vf[7] = bb_vf7;
+        ctx->vu0_vf[8] = bb_vf8;
+        ctx->vu0_vf[12] = bb_vf12;
+        ctx->vu0_acc = bb_vacc;
+    }
     // 0x2a3928: 0x3e00008  jr          $ra
-    ctx->pc = 0x2A3928u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

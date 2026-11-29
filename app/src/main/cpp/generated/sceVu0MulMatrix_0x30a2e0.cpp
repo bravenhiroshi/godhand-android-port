@@ -6,6 +6,7 @@
 
 #include "ps2_syscalls.h"
 #include "ps2_stubs.h"
+#include "sdk_arm64_fast.h"
 
 #ifdef PS2_FUNCTION_LOG_TRACKER
 #include "ps2_log.h"
@@ -22,6 +23,7 @@ void sceVu0MulMatrix_0x30a2e0(uint8_t* __restrict rdram, R5900Context* __restric
 #ifdef PS2_FUNCTION_LOG_TRACKER
     PS_LOG_ENTRY("sceVu0MulMatrix_0x30a2e0");
 #endif
+
 
 #if defined(__aarch64__) || defined(_M_ARM64)
     if (__builtin_expect(ctx->pc == 0x30a2e0u, 1)) {
@@ -109,40 +111,38 @@ void sceVu0MulMatrix_0x30a2e0(uint8_t* __restrict rdram, R5900Context* __restric
     return;
     #endif
 #else
-    switch (ctx->pc) {
-        case 0x30a2f4u: goto label_30a2f4;
-        default: break;
+
+    if (__builtin_expect(ctx->pc != 0x30a2e0u, 0)) {
+        switch (ctx->pc) {
+            case 0x30a2f4u: goto label_30a2f4;
+            default: break;
+        }
     }
 
+
     // 0x30a2e0: 0xd8a40000  lqc2        $vf4, 0x0($a1)
-    ctx->pc = 0x30a2e0u;
-    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 0)));
+    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 5), 0), 0x30a2e0u));
     // 0x30a2e4: 0xd8a50010  lqc2        $vf5, 0x10($a1)
-    ctx->pc = 0x30a2e4u;
-    ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 16)));
+    ctx->vu0_vf[5] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 5), 16), 0x30a2e4u));
     // 0x30a2e8: 0xd8a60020  lqc2        $vf6, 0x20($a1)
-    ctx->pc = 0x30a2e8u;
-    ctx->vu0_vf[6] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 32)));
+    ctx->vu0_vf[6] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 5), 32), 0x30a2e8u));
     // 0x30a2ec: 0xd8a70030  lqc2        $vf7, 0x30($a1)
-    ctx->pc = 0x30a2ecu;
-    ctx->vu0_vf[7] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 48)));
+    ctx->vu0_vf[7] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 5), 48), 0x30a2ecu));
     // 0x30a2f0: 0x24070004  addiu       $a3, $zero, 0x4
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
 label_30a2f4:
     // 0x30a2f4: 0xd8c80000  lqc2        $vf8, 0x0($a2)
-    ctx->pc = 0x30a2f4u;
-    ctx->vu0_vf[8] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 6), 0)));
+    ctx->vu0_vf[8] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 6), 0), 0x30a2f4u));
     // 0x30a2f8: 0x4be821bc  vmulax.xyzw $ACC, $vf4, $vf8x
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[4], ps2VuBcast<0>(ctx->vu0_vf[8])); ctx->vu0_acc = res; }
     // 0x30a2fc: 0x4be828bd  vmadday.xyzw $ACC, $vf5, $vf8y
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[5], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(1,1,1,1))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[5], ps2VuBcast<1>(ctx->vu0_vf[8])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = res; }
     // 0x30a300: 0x4be830be  vmaddaz.xyzw $ACC, $vf6, $vf8z
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[6], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(2,2,2,2))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(-1, -1, -1, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[6], ps2VuBcast<2>(ctx->vu0_vf[8])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = res; }
     // 0x30a304: 0x4be83a4b  vmaddw.xyzw $vf9, $vf7, $vf8w
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(3,3,3,3))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); __m128i mask = _mm_set_epi32(-1, -1, -1, -1); ctx->vu0_vf[9] = _mm_blendv_ps(ctx->vu0_vf[9], res, _mm_castsi128_ps(mask)); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<3>(ctx->vu0_vf[8])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_vf[9] = res; }
     // 0x30a308: 0xf8890000  sqc2        $vf9, 0x0($a0)
-    ctx->pc = 0x30a308u;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[9]));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[9]), 0x30a308u);
     // 0x30a30c: 0x20e7ffff  addi        $a3, $a3, -0x1
     ctx->pc = 0x30a30cu;
     { uint32_t tmp; bool ov; ADD32_OV(GPR_U32(ctx, 7), (int32_t)4294967295, tmp, ov); if (ov) runtime->SignalException(ctx, EXCEPTION_INTEGER_OVERFLOW); else SET_GPR_S32(ctx, 7, (int32_t)tmp); }
@@ -153,7 +153,6 @@ label_30a2f4:
     ctx->pc = 0x30a314u;
     { uint32_t tmp; bool ov; ADD32_OV(GPR_U32(ctx, 4), (int32_t)16, tmp, ov); if (ov) runtime->SignalException(ctx, EXCEPTION_INTEGER_OVERFLOW); else SET_GPR_S32(ctx, 4, (int32_t)tmp); }
     // 0x30a318: 0x1407fff6  bne         $zero, $a3, . + 4 + (-0xA << 2)
-    ctx->pc = 0x30A318u;
     {
         const bool branch_taken_0x30a318 = (GPR_U64(ctx, 0) != GPR_U64(ctx, 7));
         if (branch_taken_0x30a318) {
@@ -164,8 +163,8 @@ label_30a2f4:
             goto label_30a2f4;
         }
     }
-    // 0x30a320: 0x3e00008  jr          $ra
     ctx->pc = 0x30A320u;
+    // 0x30a320: 0x3e00008  jr          $ra
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;
@@ -177,6 +176,6 @@ label_30a2f4:
         return;
         #endif
     }
-#endif
     ctx->pc = 0x30A328u;
+#endif
 }

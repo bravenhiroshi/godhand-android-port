@@ -21,17 +21,16 @@ void getReserveJumpAngY__6cEvent_0x7998f8(uint8_t* __restrict rdram, R5900Contex
 
 
     // 0x7998f8: 0x8c820038  lw          $v0, 0x38($a0)
-    ctx->pc = 0x7998f8u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 56)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 56), 0x7998f8u));
     // 0x7998fc: 0x3e00008  jr          $ra
-    ctx->pc = 0x7998FCu;
+    ctx->pc = 0x7998fcu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x799900u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x7998FCu;
         // 0x799900: 0xc4400020  lwc1        $f0, 0x20($v0) (Delay Slot)
-        { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 32)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
+        { uint32_t bits = READ32_PC(ADD32(GPR_U32(ctx, 2), 32), 0x799900u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

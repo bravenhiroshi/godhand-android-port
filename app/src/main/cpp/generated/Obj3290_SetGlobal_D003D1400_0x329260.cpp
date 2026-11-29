@@ -29,7 +29,7 @@ void Obj3290_SetGlobal_D003D1400_0x329260(uint8_t* __restrict rdram, R5900Contex
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x329264u;
         // 0x329268: 0xac441400  sw          $a0, 0x1400($v0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 2), 5120), GPR_U32(ctx, 4));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 2), 5120), GPR_U32(ctx, 4), 0x329268u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
@@ -43,8 +43,7 @@ void Obj3290_SetGlobal_D003D1400_0x329260(uint8_t* __restrict rdram, R5900Contex
     // 0x32926c: 0x0  nop
     // NOP
     // 0x329270: 0x8c620030  lw          $v0, 0x30($v1)
-    ctx->pc = 0x329270u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 48)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 3), 48), 0x329270u));
     // 0x329274: 0x0  nop
     // NOP
     ctx->pc = 0x329278u;

@@ -18,33 +18,33 @@ void func_00355790_0x355790(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_00355790_0x355790");
 #endif
 
+    ctx->pc = 0x355790u;
 
     // 0x355790: 0x10800004  beqz        $a0, . + 4 + (0x4 << 2)
-    ctx->pc = 0x355790u;
     {
         const bool branch_taken_0x355790 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
-        ctx->pc = 0x355794u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x355790u;
         // 0x355794: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x355790) {
             ctx->pc = 0x3557A4u;
             goto label_3557a4;
         }
     }
-    // 0x355798: 0x8c830038  lw          $v1, 0x38($a0)
     ctx->pc = 0x355798u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 56)));
-    // 0x35579c: 0x8ca20038  lw          $v0, 0x38($a1)
-    ctx->pc = 0x35579cu;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 56)));
-    // 0x3557a0: 0x43102a  slt         $v0, $v0, $v1
-    SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 2) < (int64_t)GPR_S64(ctx, 3)) ? 1 : 0);
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        // 0x355798: 0x8c830038  lw          $v1, 0x38($a0)
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 56), ctx->pc = 0x355798u)))));
+        // 0x35579c: 0x8ca20038  lw          $v0, 0x38($a1)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 5), 56), Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); ctx->pc = 0x35579Cu)))));
+        // 0x3557a0: 0x43102a  slt         $v0, $v0, $v1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(((int64_t)static_cast<int64_t>(bb_r2) < (int64_t)static_cast<int64_t>(bb_r3)) ? 1 : 0));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+    }
 label_3557a4:
     // 0x3557a4: 0x3e00008  jr          $ra
-    ctx->pc = 0x3557A4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

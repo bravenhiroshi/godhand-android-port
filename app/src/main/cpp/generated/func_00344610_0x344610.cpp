@@ -18,56 +18,58 @@ void func_00344610_0x344610(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_00344610_0x344610");
 #endif
 
+    ctx->pc = 0x344610u;
 
-    // 0x344610: 0x248401ec  addiu       $a0, $a0, 0x1EC
-    SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 492));
-    // 0x344614: 0x8c83000c  lw          $v1, 0xC($a0)
-    ctx->pc = 0x344614u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 12)));
-    // 0x344618: 0x8c820004  lw          $v0, 0x4($a0)
-    ctx->pc = 0x344618u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 4)));
-    // 0x34461c: 0x651821  addu        $v1, $v1, $a1
-    SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 5)));
-    // 0x344620: 0x43102b  sltu        $v0, $v0, $v1
-    SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 2) < (uint64_t)GPR_U64(ctx, 3)) ? 1 : 0);
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x344610: 0x248401ec  addiu       $a0, $a0, 0x1EC
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r4), 492)))));
+        // 0x344614: 0x8c83000c  lw          $v1, 0xC($a0)
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 12), Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); ctx->pc = 0x344614u)))));
+        // 0x344618: 0x8c820004  lw          $v0, 0x4($a0)
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 4), Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); ctx->pc = 0x344618u)))));
+        // 0x34461c: 0x651821  addu        $v1, $v1, $a1
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r3), GPR_U32(ctx, 5))))));
+        // 0x344620: 0x43102b  sltu        $v0, $v0, $v1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(((uint64_t)bb_r2 < (uint64_t)bb_r3) ? 1 : 0));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+    }
     // 0x344624: 0x14400005  bnez        $v0, . + 4 + (0x5 << 2)
-    ctx->pc = 0x344624u;
     {
         const bool branch_taken_0x344624 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
-        ctx->pc = 0x344628u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x344624u;
         // 0x344628: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
         SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x344624) {
             ctx->pc = 0x34463Cu;
             goto label_34463c;
         }
     }
-    // 0x34462c: 0x8c860008  lw          $a2, 0x8($a0)
-    ctx->pc = 0x34462cu;
-    SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 8)));
-    // 0x344630: 0xac83000c  sw          $v1, 0xC($a0)
-    ctx->pc = 0x344630u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 12), GPR_U32(ctx, 3));
-    // 0x344634: 0xc51021  addu        $v0, $a2, $a1
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 6), GPR_U32(ctx, 5)));
-    // 0x344638: 0xac820008  sw          $v0, 0x8($a0)
-    ctx->pc = 0x344638u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 8), GPR_U32(ctx, 2));
+    ctx->pc = 0x34462Cu;
+    {
+        uint64_t bb_r2 = 0;
+        const uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        uint64_t bb_r6 = 0;
+        // 0x34462c: 0x8c860008  lw          $a2, 0x8($a0)
+        static_cast<void>(bb_r6 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 8), ctx->pc = 0x34462Cu)))));
+        // 0x344630: 0xac83000c  sw          $v1, 0xC($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 12), GPR_U32(ctx, 3), Ps2SetGprScalar64(ctx, 6, static_cast<int64_t>(bb_r6)); ctx->pc = 0x344630u);
+        // 0x344634: 0xc51021  addu        $v0, $a2, $a1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r6), GPR_U32(ctx, 5))))));
+        // 0x344638: 0xac820008  sw          $v0, 0x8($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 8), static_cast<uint32_t>(bb_r2), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 6, static_cast<int64_t>(bb_r6)); ctx->pc = 0x344638u);
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 6, static_cast<int64_t>(bb_r6));
+    }
 label_34463c:
     // 0x34463c: 0x3e00008  jr          $ra
-    ctx->pc = 0x34463Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x344640u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x34463Cu;
         // 0x344640: 0xc0102d  daddu       $v0, $a2, $zero (Delay Slot)
         SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x34463Cu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

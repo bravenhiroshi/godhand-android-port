@@ -20,26 +20,24 @@ void CustomIDWork_SetNumber_0x2d6548(uint8_t* __restrict rdram, R5900Context* __
 
 
     // 0x2d6548: 0x8c820004  lw          $v0, 0x4($a0)
-    ctx->pc = 0x2d6548u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 4)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 4), 0x2d6548u));
     // 0x2d654c: 0x54400001  bnel        $v0, $zero, . + 4 + (0x1 << 2)
-    ctx->pc = 0x2D654Cu;
+    ctx->pc = 0x2d654cu;
     {
         const bool branch_taken_0x2d654c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x2d654c) {
-            ctx->pc = 0x2D6550u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2D654Cu;
             // 0x2d6550: 0xac450084  sw          $a1, 0x84($v0) (Delay Slot)
-            WRITE32(ADD32(GPR_U32(ctx, 2), 132), GPR_U32(ctx, 5));
+            WRITE32_PC(ADD32(GPR_U32(ctx, 2), 132), GPR_U32(ctx, 5), 0x2d6550u);
             ctx->in_delay_slot = false;
             ctx->pc = 0x2D6554u;
             goto label_2d6554;
         }
     }
+    ctx->pc = 0x2D6554u;
 label_2d6554:
     // 0x2d6554: 0x3e00008  jr          $ra
-    ctx->pc = 0x2D6554u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

@@ -18,28 +18,28 @@ void Set_Fields_1884_1894_2609F8_0x2609f8(uint8_t* __restrict rdram, R5900Contex
     PS_LOG_ENTRY("Set_Fields_1884_1894_2609F8_0x2609f8");
 #endif
 
-
-    // 0x2609f8: 0xa4891894  sh          $t1, 0x1894($a0)
     ctx->pc = 0x2609f8u;
-    WRITE16(ADD32(GPR_U32(ctx, 4), 6292), (uint16_t)GPR_U32(ctx, 9));
-    // 0x2609fc: 0xac851888  sw          $a1, 0x1888($a0)
-    ctx->pc = 0x2609fcu;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 6280), GPR_U32(ctx, 5));
-    // 0x260a00: 0xac861884  sw          $a2, 0x1884($a0)
-    ctx->pc = 0x260a00u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 6276), GPR_U32(ctx, 6));
-    // 0x260a04: 0xac87188c  sw          $a3, 0x188C($a0)
-    ctx->pc = 0x260a04u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 6284), GPR_U32(ctx, 7));
+
+    {
+        const uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x2609f8: 0xa4891894  sh          $t1, 0x1894($a0)
+        WRITE16_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 6292), (uint16_t)GPR_U32(ctx, 9), ctx->pc = 0x2609F8u);
+        // 0x2609fc: 0xac851888  sw          $a1, 0x1888($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 6280), GPR_U32(ctx, 5), ctx->pc = 0x2609FCu);
+        // 0x260a00: 0xac861884  sw          $a2, 0x1884($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 6276), GPR_U32(ctx, 6), ctx->pc = 0x260A00u);
+        // 0x260a04: 0xac87188c  sw          $a3, 0x188C($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 6284), GPR_U32(ctx, 7), ctx->pc = 0x260A04u);
+    }
     // 0x260a08: 0x3e00008  jr          $ra
-    ctx->pc = 0x260A08u;
+    ctx->pc = 0x260a08u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x260A0Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x260A08u;
         // 0x260a0c: 0xac881890  sw          $t0, 0x1890($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 6288), GPR_U32(ctx, 8));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 6288), GPR_U32(ctx, 8), 0x260a0cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

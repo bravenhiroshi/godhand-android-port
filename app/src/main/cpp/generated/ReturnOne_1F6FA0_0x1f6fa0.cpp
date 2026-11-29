@@ -18,17 +18,13 @@ void ReturnOne_1F6FA0_0x1f6fa0(uint8_t* __restrict rdram, R5900Context* __restri
     PS_LOG_ENTRY("ReturnOne_1F6FA0_0x1f6fa0");
 #endif
 
+    ctx->pc = 0x1f6fa0u;
 
     // 0x1f6fa0: 0x3e00008  jr          $ra
-    ctx->pc = 0x1F6FA0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x1F6FA4u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1F6FA0u;
         // 0x1f6fa4: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x1F6FA0u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

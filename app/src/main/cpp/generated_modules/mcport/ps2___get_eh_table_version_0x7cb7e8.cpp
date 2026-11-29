@@ -21,14 +21,14 @@ void ps2___get_eh_table_version_0x7cb7e8(uint8_t* __restrict rdram, R5900Context
 
 
     // 0x7cb7e8: 0x3e00008  jr          $ra
-    ctx->pc = 0x7CB7E8u;
+    ctx->pc = 0x7cb7e8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x7CB7ECu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x7CB7E8u;
         // 0x7cb7ec: 0x84820006  lh          $v0, 0x6($a0) (Delay Slot)
-        SET_GPR_S32(ctx, 2, (int16_t)READ16(ADD32(GPR_U32(ctx, 4), 6)));
+        SET_GPR_S32(ctx, 2, (int16_t)READ16_PC(ADD32(GPR_U32(ctx, 4), 6), 0x7cb7ecu));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

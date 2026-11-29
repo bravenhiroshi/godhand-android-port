@@ -20,14 +20,14 @@ void cOl2c_isFire_0x1815d8(uint8_t* __restrict rdram, R5900Context* __restrict c
 
 
     // 0x1815d8: 0x3e00008  jr          $ra
-    ctx->pc = 0x1815D8u;
+    ctx->pc = 0x1815d8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1815DCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1815D8u;
         // 0x1815dc: 0x90820771  lbu         $v0, 0x771($a0) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 1905)));
+        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 1905), 0x1815dcu));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

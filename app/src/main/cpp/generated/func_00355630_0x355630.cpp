@@ -24,19 +24,18 @@ void func_00355630_0x355630(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x355630 = (GPR_U64(ctx, 4) != GPR_U64(ctx, 0));
         if (branch_taken_0x355630) {
-            ctx->pc = 0x355634u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x355630u;
             // 0x355634: 0xac800000  sw          $zero, 0x0($a0) (Delay Slot)
-            WRITE32(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 0));
+            WRITE32_PC(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 0), 0x355634u);
             ctx->in_delay_slot = false;
             ctx->pc = 0x355638u;
             goto label_355638;
         }
     }
+    ctx->pc = 0x355638u;
 label_355638:
     // 0x355638: 0x3e00008  jr          $ra
-    ctx->pc = 0x355638u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

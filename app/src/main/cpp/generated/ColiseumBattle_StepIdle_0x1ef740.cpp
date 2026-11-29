@@ -18,9 +18,9 @@ void ColiseumBattle_StepIdle_0x1ef740(uint8_t* __restrict rdram, R5900Context* _
     PS_LOG_ENTRY("ColiseumBattle_StepIdle_0x1ef740");
 #endif
 
+    ctx->pc = 0x1ef740u;
 
     // 0x1ef740: 0x3e00008  jr          $ra
-    ctx->pc = 0x1EF740u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

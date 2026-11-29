@@ -1,4 +1,5 @@
 #include "ps2recomp/Emitters/function_emitter.h"
+#include "ps2recomp/Emitters/bb_register_promoter.h"
 #include "ps2recomp/code_generator.h"
 #include "ps2recomp/gif_dma_kick_analyzer.h"
 #include "ps2recomp/instructions.h"
@@ -234,6 +235,6 @@ namespace ps2recomp
         }
 
         ss << "}\n";
-        return ss.str();
+        return promoteBasicBlockRegisters(ss.str(), function);
     }
 }

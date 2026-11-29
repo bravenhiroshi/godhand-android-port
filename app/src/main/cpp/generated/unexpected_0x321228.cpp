@@ -18,41 +18,21 @@ void unexpected_0x321228(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     PS_LOG_ENTRY("unexpected_0x321228");
 #endif
 
-    if (__builtin_expect(ctx->pc != 0x321228u, 0)) {
-        switch (ctx->pc) {
-            case 0x321228u: goto label_321228;
-            case 0x32122cu: goto label_32122c;
-            case 0x321230u: goto label_321230;
-            case 0x321234u: goto label_321234;
-            case 0x321238u: goto label_321238;
-            case 0x32123cu: goto label_32123c;
-            default: break;
-        }
+    ctx->pc = 0x321228u;
+
+    {
+        uint64_t bb_r29 = Ps2GetGprU64(ctx, 29);
+        // 0x321228: 0x3c02003c  lui         $v0, 0x3C
+        SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
+        // 0x32122c: 0x27bdfff0  addiu       $sp, $sp, -0x10
+        static_cast<void>(bb_r29 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r29), 4294967280)))));
+        // 0x321230: 0x8c434f00  lw          $v1, 0x4F00($v0)
+        SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C4F00u));
+        // 0x321234: 0xffbf0000  sd          $ra, 0x0($sp)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 0), GPR_U64(ctx, 31), Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x321234u);
+        Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29));
     }
-
-
-label_321228:
-    // 0x321228: 0x3c02003c  lui         $v0, 0x3C
-    SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
-label_32122c:
-    // 0x32122c: 0x27bdfff0  addiu       $sp, $sp, -0x10
-    SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
-label_321230:
-    // 0x321230: 0x8c434f00  lw          $v1, 0x4F00($v0)
-    ctx->pc = 0x321230u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 20224)));
-label_321234:
-    // 0x321234: 0xffbf0000  sd          $ra, 0x0($sp)
-    ctx->pc = 0x321234u;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
-label_321238:
     // 0x321238: 0x60f809  jalr        $v1
-label_32123c:
-    if (ctx->pc == 0x32123Cu) {
-        ctx->pc = 0x321240u;
-        goto label_fallthrough_0x321238;
-    }
-    ctx->pc = 0x321238u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 3);
         SET_GPR_U32(ctx, 31, 0x321240u);
@@ -61,6 +41,5 @@ label_32123c:
             return;
         }
     }
-label_fallthrough_0x321238:
     ctx->pc = 0x321240u;
 }

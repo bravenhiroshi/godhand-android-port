@@ -20,14 +20,14 @@ void cSnd_SetBgmState_0x2d0ab8(uint8_t* __restrict rdram, R5900Context* __restri
 
 
     // 0x2d0ab8: 0x3e00008  jr          $ra
-    ctx->pc = 0x2D0AB8u;
+    ctx->pc = 0x2d0ab8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2D0ABCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2D0AB8u;
         // 0x2d0abc: 0xac85013c  sw          $a1, 0x13C($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 316), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 316), GPR_U32(ctx, 5), 0x2d0abcu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

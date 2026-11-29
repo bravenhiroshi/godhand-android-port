@@ -22,14 +22,14 @@ void cEvent_getCutNo_0x297b98(uint8_t* __restrict rdram, R5900Context* __restric
     // 0x297b98: 0x3c030000  lui         $v1, 0x0
     /* runtime-relocated */ SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x297B98u) & 0xFFFFu)) << 16));
     // 0x297b9c: 0x3e00008  jr          $ra
-    ctx->pc = 0x297B9Cu;
+    ctx->pc = 0x297b9cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x297BA0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x297B9Cu;
         // 0x297ba0: 0x8c620010  lw          $v0, 0x10($v1) (Delay Slot)
-        /* runtime-relocated */ SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), ((uint32_t)(int32_t)(int16_t)(FAST_READ32(0x297BA0u) & 0xFFFFu)))));
+        /* runtime-relocated */ SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 3), ((uint32_t)(int32_t)(int16_t)(FAST_READ32(0x297BA0u) & 0xFFFFu))), 0x297ba0u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

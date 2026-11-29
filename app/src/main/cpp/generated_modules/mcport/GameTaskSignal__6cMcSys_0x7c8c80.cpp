@@ -19,9 +19,9 @@ void GameTaskSignal__6cMcSys_0x7c8c80(uint8_t* __restrict rdram, R5900Context* _
     PS_LOG_ENTRY("GameTaskSignal__6cMcSys_0x7c8c80");
 #endif
 
+    ctx->pc = 0x7c8c80u;
 
     // 0x7c8c80: 0x3e00008  jr          $ra
-    ctx->pc = 0x7C8C80u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

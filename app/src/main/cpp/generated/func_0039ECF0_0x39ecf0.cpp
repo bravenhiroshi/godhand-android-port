@@ -20,7 +20,7 @@ void func_0039ECF0_0x39ecf0(uint8_t* __restrict rdram, R5900Context* __restrict 
 
 
     // 0x39ecf0: 0x80e7b08  j           func_39EC20
-    ctx->pc = 0x39EC20u;
+    ctx->pc = 0x39ec20u;
     if (!runtime->dispatchGuestBranch(rdram, ctx, 0x39EC20u, 0x39ECF0u, 0x0u, PS2Runtime::GuestBranchKind::DirectJump, "J")) {
         return;
     }

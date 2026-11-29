@@ -18,17 +18,13 @@ void Obj35D0_ReturnZero_D430_0x35d430(uint8_t* __restrict rdram, R5900Context* _
     PS_LOG_ENTRY("Obj35D0_ReturnZero_D430_0x35d430");
 #endif
 
+    ctx->pc = 0x35d430u;
 
     // 0x35d430: 0x3e00008  jr          $ra
-    ctx->pc = 0x35D430u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x35D434u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x35D430u;
         // 0x35d434: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
         SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x35D430u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

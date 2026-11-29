@@ -19,9 +19,9 @@ void DispReset__6cMcSys_0x7c8b10(uint8_t* __restrict rdram, R5900Context* __rest
     PS_LOG_ENTRY("DispReset__6cMcSys_0x7c8b10");
 #endif
 
+    ctx->pc = 0x7c8b10u;
 
     // 0x7c8b10: 0x3e00008  jr          $ra
-    ctx->pc = 0x7C8B10u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

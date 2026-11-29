@@ -22,14 +22,14 @@ void Obj0000_Get_Byte_D_0061B670_0x2f1a90(uint8_t* __restrict rdram, R5900Contex
     // 0x2f1a90: 0x3c030062  lui         $v1, 0x62
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)98 << 16));
     // 0x2f1a94: 0x3e00008  jr          $ra
-    ctx->pc = 0x2F1A94u;
+    ctx->pc = 0x2f1a94u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2F1A98u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2F1A94u;
         // 0x2f1a98: 0x9062b670  lbu         $v0, -0x4990($v1) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 3), 4294948464)));
+        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 3), 4294948464), 0x2f1a98u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

@@ -22,11 +22,8 @@ void func_003BAFD0_0x3bafd0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x3bafd0: 0x3c040040  lui         $a0, 0x40
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)64 << 16));
     // 0x3bafd4: 0x80c893e  j           func_3224F8
-    ctx->in_delay_slot = true;
-    ctx->branch_pc = 0x3BAFD4u;
     // 0x3bafd8: 0x2484c9b4  addiu       $a0, $a0, -0x364C (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294953396));
-    ctx->in_delay_slot = false;
     ctx->pc = 0x3224F8u;
     if (!runtime->dispatchGuestBranch(rdram, ctx, 0x3224F8u, 0x3BAFD4u, 0x0u, PS2Runtime::GuestBranchKind::DirectJump, "J")) {
         return;

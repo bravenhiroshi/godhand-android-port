@@ -33,13 +33,11 @@ void sceVu0CopyVector_0x30a538(uint8_t* __restrict rdram, R5900Context* __restri
 
 
     // 0x30a538: 0x78a60000  lq          $a2, 0x0($a1)
-    ctx->pc = 0x30a538u;
-    SET_GPR_VEC(ctx, 6, READ128(ADD32(GPR_U32(ctx, 5), 0)));
+    SET_GPR_VEC(ctx, 6, READ128_PC(ADD32(GPR_U32(ctx, 5), 0), 0x30a538u));
     // 0x30a53c: 0x7c860000  sq          $a2, 0x0($a0)
     ctx->pc = 0x30a53cu;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 0), GPR_VEC(ctx, 6));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 4), 0), GPR_VEC(ctx, 6), 0x30a53cu);
     // 0x30a540: 0x3e00008  jr          $ra
-    ctx->pc = 0x30A540u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

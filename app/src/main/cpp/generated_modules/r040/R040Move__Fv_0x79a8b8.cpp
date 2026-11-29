@@ -19,9 +19,9 @@ void R040Move__Fv_0x79a8b8(uint8_t* __restrict rdram, R5900Context* __restrict c
     PS_LOG_ENTRY("R040Move__Fv_0x79a8b8");
 #endif
 
+    ctx->pc = 0x79a8b8u;
 
     // 0x79a8b8: 0x3e00008  jr          $ra
-    ctx->pc = 0x79A8B8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

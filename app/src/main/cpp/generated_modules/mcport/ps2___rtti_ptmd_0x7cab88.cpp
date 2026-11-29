@@ -19,33 +19,32 @@ void ps2___rtti_ptmd_0x7cab88(uint8_t* __restrict rdram, R5900Context* __restric
     PS_LOG_ENTRY("ps2___rtti_ptmd_0x7cab88");
 #endif
 
+    ctx->pc = 0x7cab88u;
 
     // 0x7cab88: 0x10800004  beqz        $a0, . + 4 + (0x4 << 2)
-    ctx->pc = 0x7CAB88u;
     {
         const bool branch_taken_0x7cab88 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
-        ctx->pc = 0x7CAB8Cu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x7CAB88u;
         // 0x7cab8c: 0x3c02007d  lui         $v0, 0x7D (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)125 << 16));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x7cab88) {
             ctx->pc = 0x7CAB9Cu;
             goto label_7cab9c;
         }
     }
-    // 0x7cab90: 0xac850000  sw          $a1, 0x0($a0)
-    ctx->pc = 0x7cab90u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 5));
-    // 0x7cab94: 0x24421138  addiu       $v0, $v0, 0x1138
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4408));
-    // 0x7cab98: 0xac820004  sw          $v0, 0x4($a0)
-    ctx->pc = 0x7cab98u;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 4), GPR_U32(ctx, 2));
+    ctx->pc = 0x7CAB90u;
+    {
+        uint64_t bb_r2 = Ps2GetGprU64(ctx, 2);
+        const uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        // 0x7cab90: 0xac850000  sw          $a1, 0x0($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 0), GPR_U32(ctx, 5), ctx->pc = 0x7CAB90u);
+        // 0x7cab94: 0x24421138  addiu       $v0, $v0, 0x1138
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r2), 4408)))));
+        // 0x7cab98: 0xac820004  sw          $v0, 0x4($a0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r4), 4), static_cast<uint32_t>(bb_r2), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); ctx->pc = 0x7CAB98u);
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
 label_7cab9c:
     // 0x7cab9c: 0x3e00008  jr          $ra
-    ctx->pc = 0x7CAB9Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

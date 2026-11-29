@@ -20,8 +20,7 @@ void func_003766F8_0x3766f8(uint8_t* __restrict rdram, R5900Context* __restrict 
 
 
     // 0x3766f8: 0x8c830034  lw          $v1, 0x34($a0)
-    ctx->pc = 0x3766f8u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 52)));
+    SET_GPR_S32(ctx, 3, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 52), 0x3766f8u));
     // 0x3766fc: 0x24020001  addiu       $v0, $zero, 0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x376700: 0x3e00008  jr          $ra
@@ -32,7 +31,7 @@ void func_003766F8_0x3766f8(uint8_t* __restrict rdram, R5900Context* __restrict 
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x376700u;
         // 0x376704: 0xac830030  sw          $v1, 0x30($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 48), GPR_U32(ctx, 3));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 48), GPR_U32(ctx, 3), 0x376704u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

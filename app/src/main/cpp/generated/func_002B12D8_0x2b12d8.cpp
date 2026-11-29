@@ -18,17 +18,21 @@ void func_002B12D8_0x2b12d8(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_002B12D8_0x2b12d8");
 #endif
 
+    ctx->pc = 0x2b12d8u;
 
-    // 0x2b12d8: 0x3c030074  lui         $v1, 0x74
-    SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
-    // 0x2b12dc: 0x3c0141d0  lui         $at, 0x41D0
-    SET_GPR_S32(ctx, 1, (int32_t)((uint32_t)16848 << 16));
-    // 0x2b12e0: 0x44810000  mtc1        $at, $f0
-    { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
-    // 0x2b12e4: 0x8c627a0c  lw          $v0, 0x7A0C($v1)
-    SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A0Cu));
+    {
+        uint64_t bb_r1 = 0;
+        // 0x2b12d8: 0x3c030074  lui         $v1, 0x74
+        SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
+        // 0x2b12dc: 0x3c0141d0  lui         $at, 0x41D0
+        static_cast<void>(bb_r1 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)16848 << 16)))));
+        // 0x2b12e0: 0x44810000  mtc1        $at, $f0
+        { uint32_t bits = static_cast<uint32_t>(bb_r1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+        // 0x2b12e4: 0x8c627a0c  lw          $v0, 0x7A0C($v1)
+        SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A0Cu));
+        Ps2SetGprScalar64(ctx, 1, static_cast<int64_t>(bb_r1));
+    }
     // 0x2b12e8: 0x10400003  beqz        $v0, . + 4 + (0x3 << 2)
-    ctx->pc = 0x2B12E8u;
     {
         const bool branch_taken_0x2b12e8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x2b12e8) {
@@ -36,13 +40,17 @@ void func_002B12D8_0x2b12d8(uint8_t* __restrict rdram, R5900Context* __restrict 
             goto label_2b12f8;
         }
     }
-    // 0x2b12f0: 0x3c014200  lui         $at, 0x4200
-    SET_GPR_S32(ctx, 1, (int32_t)((uint32_t)16896 << 16));
-    // 0x2b12f4: 0x44810000  mtc1        $at, $f0
-    { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+    ctx->pc = 0x2B12F0u;
+    {
+        uint64_t bb_r1 = 0;
+        // 0x2b12f0: 0x3c014200  lui         $at, 0x4200
+        static_cast<void>(bb_r1 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)16896 << 16)))));
+        // 0x2b12f4: 0x44810000  mtc1        $at, $f0
+        { uint32_t bits = static_cast<uint32_t>(bb_r1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
+        Ps2SetGprScalar64(ctx, 1, static_cast<int64_t>(bb_r1));
+    }
 label_2b12f8:
     // 0x2b12f8: 0x3e00008  jr          $ra
-    ctx->pc = 0x2B12F8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

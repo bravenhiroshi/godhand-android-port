@@ -19,9 +19,9 @@ void StateFire__10CannonGameRQ210CannonGame6Cannon_0x79f290(uint8_t* __restrict 
     PS_LOG_ENTRY("StateFire__10CannonGameRQ210CannonGame6Cannon_0x79f290");
 #endif
 
+    ctx->pc = 0x79f290u;
 
     // 0x79f290: 0x3e00008  jr          $ra
-    ctx->pc = 0x79F290u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

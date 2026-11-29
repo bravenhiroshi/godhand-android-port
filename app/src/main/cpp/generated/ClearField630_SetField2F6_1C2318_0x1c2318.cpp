@@ -22,17 +22,16 @@ void ClearField630_SetField2F6_1C2318_0x1c2318(uint8_t* __restrict rdram, R5900C
     // 0x1c2318: 0x24020002  addiu       $v0, $zero, 0x2
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     // 0x1c231c: 0xac800630  sw          $zero, 0x630($a0)
-    ctx->pc = 0x1c231cu;
-    WRITE32(ADD32(GPR_U32(ctx, 4), 1584), GPR_U32(ctx, 0));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 4), 1584), GPR_U32(ctx, 0), 0x1c231cu);
     // 0x1c2320: 0x3e00008  jr          $ra
-    ctx->pc = 0x1C2320u;
+    ctx->pc = 0x1c2320u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1C2324u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1C2320u;
         // 0x1c2324: 0xa08202f6  sb          $v0, 0x2F6($a0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 4), 758), (uint8_t)GPR_U32(ctx, 2));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 4), 758), (uint8_t)GPR_U32(ctx, 2), 0x1c2324u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

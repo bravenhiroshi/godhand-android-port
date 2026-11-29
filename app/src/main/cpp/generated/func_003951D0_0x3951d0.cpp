@@ -20,9 +20,9 @@ void func_003951D0_0x3951d0(uint8_t* __restrict rdram, R5900Context* __restrict 
 
 
     // 0x3951d0: 0x0  nop
+    ctx->pc = 0x3951d0u;
     // NOP
     // 0x3951d4: 0x3e00008  jr          $ra
-    ctx->pc = 0x3951D4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;
@@ -34,19 +34,24 @@ void func_003951D0_0x3951d0(uint8_t* __restrict rdram, R5900Context* __restrict 
         return;
         #endif
     }
-    // 0x3951dc: 0x0  nop
-    // NOP
-    // 0x3951e0: 0x0  nop
-    // NOP
-    // 0x3951e4: 0x0  nop
-    // NOP
-    // 0x3951e8: 0x27bd0030  addiu       $sp, $sp, 0x30
-    SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 48));
-    // 0x3951ec: 0x0  nop
-    // NOP
-    // 0x3951f0: 0x27bd0010  addiu       $sp, $sp, 0x10
-    SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
-    // 0x3951f4: 0x0  nop
-    // NOP
-    ctx->pc = 0x3951f8u;
+    ctx->pc = 0x3951DCu;
+    {
+        uint64_t bb_r29 = Ps2GetGprU64(ctx, 29);
+        // 0x3951dc: 0x0  nop
+        // NOP
+        // 0x3951e0: 0x0  nop
+        // NOP
+        // 0x3951e4: 0x0  nop
+        // NOP
+        // 0x3951e8: 0x27bd0030  addiu       $sp, $sp, 0x30
+        static_cast<void>(bb_r29 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r29), 48)))));
+        // 0x3951ec: 0x0  nop
+        // NOP
+        // 0x3951f0: 0x27bd0010  addiu       $sp, $sp, 0x10
+        static_cast<void>(bb_r29 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r29), 16)))));
+        // 0x3951f4: 0x0  nop
+        // NOP
+        ctx->pc = 0x3951f8u;
+        Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29));
+    }
 }

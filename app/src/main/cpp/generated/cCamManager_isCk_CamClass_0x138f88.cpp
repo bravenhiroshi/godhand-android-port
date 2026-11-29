@@ -21,17 +21,12 @@ void cCamManager_isCk_CamClass_0x138f88(uint8_t* __restrict rdram, R5900Context*
 
     // 0x138f88: 0x8c821028  lw          $v0, 0x1028($a0)
     ctx->pc = 0x138f88u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 4136)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 4136), 0x138f88u));
     // 0x138f8c: 0x3e00008  jr          $ra
-    ctx->pc = 0x138F8Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x138F90u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x138F8Cu;
         // 0x138f90: 0xa21024  and         $v0, $a1, $v0 (Delay Slot)
         SET_GPR_U64(ctx, 2, GPR_U64(ctx, 5) & GPR_U64(ctx, 2));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x138F8Cu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

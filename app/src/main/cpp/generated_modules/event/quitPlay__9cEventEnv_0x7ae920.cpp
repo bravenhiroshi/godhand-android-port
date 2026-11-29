@@ -19,9 +19,9 @@ void quitPlay__9cEventEnv_0x7ae920(uint8_t* __restrict rdram, R5900Context* __re
     PS_LOG_ENTRY("quitPlay__9cEventEnv_0x7ae920");
 #endif
 
+    ctx->pc = 0x7ae920u;
 
     // 0x7ae920: 0x3e00008  jr          $ra
-    ctx->pc = 0x7AE920u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

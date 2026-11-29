@@ -18,22 +18,27 @@ void Obj0000_Set_Vtbl_00451288_3218E0_0x3218e0(uint8_t* __restrict rdram, R5900C
     PS_LOG_ENTRY("Obj0000_Set_Vtbl_00451288_3218E0_0x3218e0");
 #endif
 
+    ctx->pc = 0x3218e0u;
 
-    // 0x3218e0: 0x3c030045  lui         $v1, 0x45
-    SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)69 << 16));
-    // 0x3218e4: 0x80102d  daddu       $v0, $a0, $zero
-    SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-    // 0x3218e8: 0x24631288  addiu       $v1, $v1, 0x1288
-    SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4744));
+    {
+        uint64_t bb_r3 = 0;
+        // 0x3218e0: 0x3c030045  lui         $v1, 0x45
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)69 << 16)))));
+        // 0x3218e4: 0x80102d  daddu       $v0, $a0, $zero
+        SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
+        // 0x3218e8: 0x24631288  addiu       $v1, $v1, 0x1288
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r3), 4744)))));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+    }
     // 0x3218ec: 0x3e00008  jr          $ra
-    ctx->pc = 0x3218ECu;
+    ctx->pc = 0x3218ecu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x3218F0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x3218ECu;
         // 0x3218f0: 0xac830000  sw          $v1, 0x0($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 3));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 0), GPR_U32(ctx, 3), 0x3218f0u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

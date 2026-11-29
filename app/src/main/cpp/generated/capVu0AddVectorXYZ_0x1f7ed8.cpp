@@ -18,20 +18,23 @@ void capVu0AddVectorXYZ_0x1f7ed8(uint8_t* __restrict rdram, R5900Context* __rest
     PS_LOG_ENTRY("capVu0AddVectorXYZ_0x1f7ed8");
 #endif
 
-
-    // 0x1f7ed8: 0xd8a40000  lqc2        $vf4, 0x0($a1)
     ctx->pc = 0x1f7ed8u;
-    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 5), 0)));
-    // 0x1f7edc: 0xd8c50000  lqc2        $vf5, 0x0($a2)
-    ctx->pc = 0x1f7edcu;
-    ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 6), 0)));
-    // 0x1f7ee0: 0x4bc52128  vadd.xyz    $vf4, $vf4, $vf5
-    { __m128 res = PS2_VADD(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[4] = PS2_VBLEND(ctx->vu0_vf[4], res, _mm_castsi128_ps(mask)); }
-    // 0x1f7ee4: 0xf8840000  sqc2        $vf4, 0x0($a0)
-    ctx->pc = 0x1f7ee4u;
-    WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[4]));
+
+    {
+        __m128 bb_vf4 = _mm_setzero_ps();
+        __m128 bb_vf5 = _mm_setzero_ps();
+        // 0x1f7ed8: 0xd8a40000  lqc2        $vf4, 0x0($a1)
+        bb_vf4 = _mm_castsi128_ps(READ128_PC_EX(ADD32(GPR_U32(ctx, 5), 0), ctx->pc = 0x1F7ED8u));
+        // 0x1f7edc: 0xd8c50000  lqc2        $vf5, 0x0($a2)
+        bb_vf5 = _mm_castsi128_ps(READ128_PC_EX(ADD32(GPR_U32(ctx, 6), 0), ctx->vu0_vf[4] = bb_vf4; ctx->pc = 0x1F7EDCu));
+        // 0x1f7ee0: 0x4bc52128  vadd.xyz    $vf4, $vf4, $vf5
+        { __m128 res = PS2_VADD(bb_vf4, bb_vf5); bb_vf4 = ps2VuBlendMask<0xEu>(bb_vf4, res); }
+        // 0x1f7ee4: 0xf8840000  sqc2        $vf4, 0x0($a0)
+        WRITE128_PC_EX(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(bb_vf4), ctx->vu0_vf[4] = bb_vf4; ctx->vu0_vf[5] = bb_vf5; ctx->pc = 0x1F7EE4u);
+        ctx->vu0_vf[4] = bb_vf4;
+        ctx->vu0_vf[5] = bb_vf5;
+    }
     // 0x1f7ee8: 0x3e00008  jr          $ra
-    ctx->pc = 0x1F7EE8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

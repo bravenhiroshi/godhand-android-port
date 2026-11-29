@@ -27,7 +27,7 @@ void Obj3270_SetField_34_0x327718(uint8_t* __restrict rdram, R5900Context* __res
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x327718u;
         // 0x32771c: 0xac850034  sw          $a1, 0x34($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 52), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 52), GPR_U32(ctx, 5), 0x32771cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

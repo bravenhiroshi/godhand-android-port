@@ -20,14 +20,14 @@ void SetField_775_1BD778_0x1bd778(uint8_t* __restrict rdram, R5900Context* __res
 
 
     // 0x1bd778: 0x3e00008  jr          $ra
-    ctx->pc = 0x1BD778u;
+    ctx->pc = 0x1bd778u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1BD77Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1BD778u;
         // 0x1bd77c: 0xa0800775  sb          $zero, 0x775($a0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 4), 1909), (uint8_t)GPR_U32(ctx, 0));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 4), 1909), (uint8_t)GPR_U32(ctx, 0), 0x1bd77cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

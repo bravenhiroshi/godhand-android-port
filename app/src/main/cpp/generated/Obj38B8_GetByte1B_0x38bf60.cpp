@@ -20,14 +20,14 @@ void Obj38B8_GetByte1B_0x38bf60(uint8_t* __restrict rdram, R5900Context* __restr
 
 
     // 0x38bf60: 0x3e00008  jr          $ra
-    ctx->pc = 0x38BF60u;
+    ctx->pc = 0x38bf60u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x38BF64u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38BF60u;
         // 0x38bf64: 0x9082001b  lbu         $v0, 0x1B($a0) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 27)));
+        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 27), 0x38bf64u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

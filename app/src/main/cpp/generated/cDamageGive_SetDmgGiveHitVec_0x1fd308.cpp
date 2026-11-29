@@ -20,9 +20,9 @@ void cDamageGive_SetDmgGiveHitVec_0x1fd308(uint8_t* __restrict rdram, R5900Conte
 
 
     // 0x1fd308: 0x24820010  addiu       $v0, $a0, 0x10
+    ctx->pc = 0x1fd308u;
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 4), 16));
     // 0x1fd30c: 0x10450007  beq         $v0, $a1, . + 4 + (0x7 << 2)
-    ctx->pc = 0x1FD30Cu;
     {
         const bool branch_taken_0x1fd30c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 5));
         if (branch_taken_0x1fd30c) {
@@ -30,27 +30,29 @@ void cDamageGive_SetDmgGiveHitVec_0x1fd308(uint8_t* __restrict rdram, R5900Conte
             goto label_1fd32c;
         }
     }
-    // 0x1fd314: 0xc4a00000  lwc1        $f0, 0x0($a1)
-    ctx->pc = 0x1fd314u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-    // 0x1fd318: 0xe4800010  swc1        $f0, 0x10($a0)
-    ctx->pc = 0x1fd318u;
-    { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 16), bits); }
-    // 0x1fd31c: 0xc4a10004  lwc1        $f1, 0x4($a1)
-    ctx->pc = 0x1fd31cu;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
-    // 0x1fd320: 0xe4410004  swc1        $f1, 0x4($v0)
-    ctx->pc = 0x1fd320u;
-    { float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 4), bits); }
-    // 0x1fd324: 0xc4a00008  lwc1        $f0, 0x8($a1)
-    ctx->pc = 0x1fd324u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 5), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-    // 0x1fd328: 0xe4400008  swc1        $f0, 0x8($v0)
-    ctx->pc = 0x1fd328u;
-    { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 8), bits); }
+    ctx->pc = 0x1FD314u;
+    {
+        const uint64_t bb_r2 = Ps2GetGprU64(ctx, 2);
+        const uint64_t bb_r5 = Ps2GetGprU64(ctx, 5);
+        float bb_f0 = 0.0f;
+        float bb_f1 = 0.0f;
+        // 0x1fd314: 0xc4a00000  lwc1        $f0, 0x0($a1)
+        { uint32_t bits = READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r5), 0), ctx->pc = 0x1FD314u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f0 = f; }
+        // 0x1fd318: 0xe4800010  swc1        $f0, 0x10($a0)
+        { float f = bb_f0; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC_EX(ADD32(GPR_U32(ctx, 4), 16), bits, ctx->f[0] = bb_f0; ctx->pc = 0x1FD318u); }
+        // 0x1fd31c: 0xc4a10004  lwc1        $f1, 0x4($a1)
+        { uint32_t bits = READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r5), 4), ctx->f[0] = bb_f0; ctx->pc = 0x1FD31Cu); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f1 = f; }
+        // 0x1fd320: 0xe4410004  swc1        $f1, 0x4($v0)
+        { float f = bb_f1; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r2), 4), bits, ctx->f[0] = bb_f0; ctx->f[1] = bb_f1; ctx->pc = 0x1FD320u); }
+        // 0x1fd324: 0xc4a00008  lwc1        $f0, 0x8($a1)
+        { uint32_t bits = READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r5), 8), ctx->f[0] = bb_f0; ctx->f[1] = bb_f1; ctx->pc = 0x1FD324u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f0 = f; }
+        // 0x1fd328: 0xe4400008  swc1        $f0, 0x8($v0)
+        { float f = bb_f0; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r2), 8), bits, ctx->f[0] = bb_f0; ctx->f[1] = bb_f1; ctx->pc = 0x1FD328u); }
+        ctx->f[0] = bb_f0;
+        ctx->f[1] = bb_f1;
+    }
 label_1fd32c:
     // 0x1fd32c: 0x3e00008  jr          $ra
-    ctx->pc = 0x1FD32Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

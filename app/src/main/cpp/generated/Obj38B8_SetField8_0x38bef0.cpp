@@ -20,14 +20,14 @@ void Obj38B8_SetField8_0x38bef0(uint8_t* __restrict rdram, R5900Context* __restr
 
 
     // 0x38bef0: 0x3e00008  jr          $ra
-    ctx->pc = 0x38BEF0u;
+    ctx->pc = 0x38bef0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x38BEF4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38BEF0u;
         // 0x38bef4: 0xac850008  sw          $a1, 0x8($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 8), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 8), GPR_U32(ctx, 5), 0x38bef4u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

@@ -32,145 +32,151 @@ void func_00355F88_0x355f88(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
 
+    ctx->pc = 0x355f88u;
 
-    // 0x355f88: 0x27bdffc0  addiu       $sp, $sp, -0x40
-    SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967232));
-    // 0x355f8c: 0xffb00000  sd          $s0, 0x0($sp)
-    ctx->pc = 0x355f8cu;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 16));
-    // 0x355f90: 0x80802d  daddu       $s0, $a0, $zero
-    SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
-    // 0x355f94: 0xffb20010  sd          $s2, 0x10($sp)
-    ctx->pc = 0x355f94u;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 18));
-    // 0x355f98: 0xffb30018  sd          $s3, 0x18($sp)
-    ctx->pc = 0x355f98u;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 19));
-    // 0x355f9c: 0xffb40020  sd          $s4, 0x20($sp)
-    ctx->pc = 0x355f9cu;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 20));
-    // 0x355fa0: 0xffb50028  sd          $s5, 0x28($sp)
-    ctx->pc = 0x355fa0u;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 40), GPR_U64(ctx, 21));
-    // 0x355fa4: 0xffb60030  sd          $s6, 0x30($sp)
-    ctx->pc = 0x355fa4u;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 22));
-    // 0x355fa8: 0xffb10008  sd          $s1, 0x8($sp)
-    ctx->pc = 0x355fa8u;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 17));
-    // 0x355fac: 0xffbf0038  sd          $ra, 0x38($sp)
-    ctx->pc = 0x355facu;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 56), GPR_U64(ctx, 31));
+    {
+        uint64_t bb_r16 = Ps2GetGprU64(ctx, 16);
+        uint64_t bb_r29 = Ps2GetGprU64(ctx, 29);
+        // 0x355f88: 0x27bdffc0  addiu       $sp, $sp, -0x40
+        static_cast<void>(bb_r29 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r29), 4294967232)))));
+        // 0x355f8c: 0xffb00000  sd          $s0, 0x0($sp)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 0), bb_r16, Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x355F8Cu);
+        // 0x355f90: 0x80802d  daddu       $s0, $a0, $zero
+        static_cast<void>(bb_r16 = static_cast<uint64_t>((uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0)));
+        // 0x355f94: 0xffb20010  sd          $s2, 0x10($sp)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 16), GPR_U64(ctx, 18), Ps2SetGprScalar64(ctx, 16, static_cast<int64_t>(bb_r16)); Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x355F94u);
+        // 0x355f98: 0xffb30018  sd          $s3, 0x18($sp)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 24), GPR_U64(ctx, 19), Ps2SetGprScalar64(ctx, 16, static_cast<int64_t>(bb_r16)); Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x355F98u);
+        // 0x355f9c: 0xffb40020  sd          $s4, 0x20($sp)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 32), GPR_U64(ctx, 20), Ps2SetGprScalar64(ctx, 16, static_cast<int64_t>(bb_r16)); Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x355F9Cu);
+        // 0x355fa0: 0xffb50028  sd          $s5, 0x28($sp)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 40), GPR_U64(ctx, 21), Ps2SetGprScalar64(ctx, 16, static_cast<int64_t>(bb_r16)); Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x355FA0u);
+        // 0x355fa4: 0xffb60030  sd          $s6, 0x30($sp)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 48), GPR_U64(ctx, 22), Ps2SetGprScalar64(ctx, 16, static_cast<int64_t>(bb_r16)); Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x355FA4u);
+        // 0x355fa8: 0xffb10008  sd          $s1, 0x8($sp)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 8), GPR_U64(ctx, 17), Ps2SetGprScalar64(ctx, 16, static_cast<int64_t>(bb_r16)); Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x355FA8u);
+        // 0x355fac: 0xffbf0038  sd          $ra, 0x38($sp)
+        WRITE64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 56), GPR_U64(ctx, 31), Ps2SetGprScalar64(ctx, 16, static_cast<int64_t>(bb_r16)); Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29)); ctx->pc = 0x355FACu);
+        Ps2SetGprScalar64(ctx, 16, static_cast<int64_t>(bb_r16));
+        Ps2SetGprScalar64(ctx, 29, static_cast<int64_t>(bb_r29));
+    }
     // 0x355fb0: 0xc0ebf38  jal         func_3AFCE0
     SET_GPR_U32(ctx, 31, 0x355FB8u);
-    ctx->pc = 0x355FB4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x355FB0u;
     // 0x355fb4: 0x8e040040  lw          $a0, 0x40($s0) (Delay Slot)
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 64)));
+    SET_GPR_S32(ctx, 4, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 64), 0x355fb4u));
     ctx->in_delay_slot = false;
     if (!runtime->callDirectStatic(rdram, ctx, &WaitSema_0x3afce0, 0x3afce0u, 0x355fb8u)) {
         return;
     }
+    ctx->pc = 0x355FB8u;
 label_355fb8:
-    // 0x355fb8: 0x8e040038  lw          $a0, 0x38($s0)
-    ctx->pc = 0x355fb8u;
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 56)));
-    // 0x355fbc: 0x8e09001c  lw          $t1, 0x1C($s0)
-    ctx->pc = 0x355fbcu;
-    SET_GPR_S32(ctx, 9, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 28)));
-    // 0x355fc0: 0x41202  srl         $v0, $a0, 8
-    SET_GPR_S32(ctx, 2, (int32_t)SRL32(GPR_U32(ctx, 4), 8));
-    // 0x355fc4: 0x41c02  srl         $v1, $a0, 16
-    SET_GPR_S32(ctx, 3, (int32_t)SRL32(GPR_U32(ctx, 4), 16));
-    // 0x355fc8: 0x3042000f  andi        $v0, $v0, 0xF
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)15);
-    // 0x355fcc: 0x30630003  andi        $v1, $v1, 0x3
-    SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)3);
-    // 0x355fd0: 0x621821  addu        $v1, $v1, $v0
-    SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 2)));
-    // 0x355fd4: 0x8e070000  lw          $a3, 0x0($s0)
-    ctx->pc = 0x355fd4u;
-    SET_GPR_S32(ctx, 7, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-    // 0x355fd8: 0x31100  sll         $v0, $v1, 4
-    SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 3), 4));
-    // 0x355fdc: 0x8e050024  lw          $a1, 0x24($s0)
-    ctx->pc = 0x355fdcu;
-    SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 36)));
-    // 0x355fe0: 0x1229023  subu        $s2, $t1, $v0
-    SET_GPR_S32(ctx, 18, (int32_t)SUB32(GPR_U32(ctx, 9), GPR_U32(ctx, 2)));
-    // 0x355fe4: 0x8e0a0028  lw          $t2, 0x28($s0)
-    ctx->pc = 0x355fe4u;
-    SET_GPR_S32(ctx, 10, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 40)));
-    // 0x355fe8: 0x247102b  sltu        $v0, $s2, $a3
-    SET_GPR_U64(ctx, 2, ((uint64_t)GPR_U64(ctx, 18) < (uint64_t)GPR_U64(ctx, 7)) ? 1 : 0);
-    // 0x355fec: 0xa3a821  addu        $s5, $a1, $v1
-    SET_GPR_S32(ctx, 21, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 3)));
-    // 0x355ff0: 0x3096007f  andi        $s6, $a0, 0x7F
-    SET_GPR_U64(ctx, 22, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)127);
-    // 0x355ff4: 0x8e140020  lw          $s4, 0x20($s0)
-    ctx->pc = 0x355ff4u;
-    SET_GPR_S32(ctx, 20, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 32)));
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        uint64_t bb_r4 = 0;
+        uint64_t bb_r5 = 0;
+        uint64_t bb_r7 = 0;
+        uint64_t bb_r9 = 0;
+        const uint64_t bb_r16 = Ps2GetGprU64(ctx, 16);
+        uint64_t bb_r18 = 0;
+        // 0x355fb8: 0x8e040038  lw          $a0, 0x38($s0)
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 56), ctx->pc = 0x355FB8u)))));
+        // 0x355fbc: 0x8e09001c  lw          $t1, 0x1C($s0)
+        static_cast<void>(bb_r9 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 28), Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); ctx->pc = 0x355FBCu)))));
+        // 0x355fc0: 0x41202  srl         $v0, $a0, 8
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SRL32(static_cast<uint32_t>(bb_r4), 8)))));
+        // 0x355fc4: 0x41c02  srl         $v1, $a0, 16
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SRL32(static_cast<uint32_t>(bb_r4), 16)))));
+        // 0x355fc8: 0x3042000f  andi        $v0, $v0, 0xF
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 & (uint64_t)(uint16_t)15));
+        // 0x355fcc: 0x30630003  andi        $v1, $v1, 0x3
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(bb_r3 & (uint64_t)(uint16_t)3));
+        // 0x355fd0: 0x621821  addu        $v1, $v1, $v0
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r3), static_cast<uint32_t>(bb_r2))))));
+        // 0x355fd4: 0x8e070000  lw          $a3, 0x0($s0)
+        static_cast<void>(bb_r7 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 0), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); Ps2SetGprScalar64(ctx, 9, static_cast<int64_t>(bb_r9)); ctx->pc = 0x355FD4u)))));
+        // 0x355fd8: 0x31100  sll         $v0, $v1, 4
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SLL32(static_cast<uint32_t>(bb_r3), 4)))));
+        // 0x355fdc: 0x8e050024  lw          $a1, 0x24($s0)
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 36), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); Ps2SetGprScalar64(ctx, 7, static_cast<int64_t>(bb_r7)); Ps2SetGprScalar64(ctx, 9, static_cast<int64_t>(bb_r9)); ctx->pc = 0x355FDCu)))));
+        // 0x355fe0: 0x1229023  subu        $s2, $t1, $v0
+        static_cast<void>(bb_r18 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SUB32(static_cast<uint32_t>(bb_r9), static_cast<uint32_t>(bb_r2))))));
+        // 0x355fe4: 0x8e0a0028  lw          $t2, 0x28($s0)
+        SET_GPR_S32(ctx, 10, (int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 40), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5)); Ps2SetGprScalar64(ctx, 7, static_cast<int64_t>(bb_r7)); Ps2SetGprScalar64(ctx, 9, static_cast<int64_t>(bb_r9)); Ps2SetGprScalar64(ctx, 18, static_cast<int64_t>(bb_r18)); ctx->pc = 0x355FE4u));
+        // 0x355fe8: 0x247102b  sltu        $v0, $s2, $a3
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(((uint64_t)bb_r18 < (uint64_t)bb_r7) ? 1 : 0));
+        // 0x355fec: 0xa3a821  addu        $s5, $a1, $v1
+        SET_GPR_S32(ctx, 21, (int32_t)ADD32(static_cast<uint32_t>(bb_r5), static_cast<uint32_t>(bb_r3)));
+        // 0x355ff0: 0x3096007f  andi        $s6, $a0, 0x7F
+        SET_GPR_U64(ctx, 22, bb_r4 & (uint64_t)(uint16_t)127);
+        // 0x355ff4: 0x8e140020  lw          $s4, 0x20($s0)
+        SET_GPR_S32(ctx, 20, (int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 32), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5)); Ps2SetGprScalar64(ctx, 7, static_cast<int64_t>(bb_r7)); Ps2SetGprScalar64(ctx, 9, static_cast<int64_t>(bb_r9)); Ps2SetGprScalar64(ctx, 18, static_cast<int64_t>(bb_r18)); ctx->pc = 0x355FF4u));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+        Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5));
+        Ps2SetGprScalar64(ctx, 7, static_cast<int64_t>(bb_r7));
+        Ps2SetGprScalar64(ctx, 9, static_cast<int64_t>(bb_r9));
+        Ps2SetGprScalar64(ctx, 18, static_cast<int64_t>(bb_r18));
+    }
     // 0x355ff8: 0x1040002b  beqz        $v0, . + 4 + (0x2B << 2)
-    ctx->pc = 0x355FF8u;
     {
         const bool branch_taken_0x355ff8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-        ctx->pc = 0x355FFCu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x355FF8u;
         // 0x355ffc: 0x35530100  ori         $s3, $t2, 0x100 (Delay Slot)
         SET_GPR_U64(ctx, 19, GPR_U64(ctx, 10) | (uint64_t)(uint16_t)256);
-        ctx->in_delay_slot = false;
         if (branch_taken_0x355ff8) {
             ctx->pc = 0x3560A8u;
             goto label_3560a8;
         }
     }
-    // 0x356000: 0x8e060008  lw          $a2, 0x8($s0)
     ctx->pc = 0x356000u;
-    SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 8)));
-    // 0x356004: 0x3c020fff  lui         $v0, 0xFFF
-    SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)4095 << 16));
-    // 0x356008: 0x8e030004  lw          $v1, 0x4($s0)
-    ctx->pc = 0x356008u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-    // 0x35600c: 0xf22023  subu        $a0, $a3, $s2
-    SET_GPR_S32(ctx, 4, (int32_t)SUB32(GPR_U32(ctx, 7), GPR_U32(ctx, 18)));
-    // 0x356010: 0x642c0  sll         $t0, $a2, 11
-    SET_GPR_S32(ctx, 8, (int32_t)SLL32(GPR_U32(ctx, 6), 11));
-    // 0x356014: 0x3442ffff  ori         $v0, $v0, 0xFFFF
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)65535);
-    // 0x356018: 0x62a024  and         $s4, $v1, $v0
-    SET_GPR_U64(ctx, 20, GPR_U64(ctx, 3) & GPR_U64(ctx, 2));
-    // 0x35601c: 0x4a902  srl         $s5, $a0, 4
-    SET_GPR_S32(ctx, 21, (int32_t)SRL32(GPR_U32(ctx, 4), 4));
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        uint64_t bb_r4 = 0;
+        uint64_t bb_r6 = 0;
+        const uint64_t bb_r16 = Ps2GetGprU64(ctx, 16);
+        // 0x356000: 0x8e060008  lw          $a2, 0x8($s0)
+        static_cast<void>(bb_r6 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 8), ctx->pc = 0x356000u)))));
+        // 0x356004: 0x3c020fff  lui         $v0, 0xFFF
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)4095 << 16)))));
+        // 0x356008: 0x8e030004  lw          $v1, 0x4($s0)
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 4), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 6, static_cast<int64_t>(bb_r6)); ctx->pc = 0x356008u)))));
+        // 0x35600c: 0xf22023  subu        $a0, $a3, $s2
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SUB32(GPR_U32(ctx, 7), GPR_U32(ctx, 18))))));
+        // 0x356010: 0x642c0  sll         $t0, $a2, 11
+        SET_GPR_S32(ctx, 8, (int32_t)SLL32(static_cast<uint32_t>(bb_r6), 11));
+        // 0x356014: 0x3442ffff  ori         $v0, $v0, 0xFFFF
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 | (uint64_t)(uint16_t)65535));
+        // 0x356018: 0x62a024  and         $s4, $v1, $v0
+        SET_GPR_U64(ctx, 20, bb_r3 & bb_r2);
+        // 0x35601c: 0x4a902  srl         $s5, $a0, 4
+        SET_GPR_S32(ctx, 21, (int32_t)SRL32(static_cast<uint32_t>(bb_r4), 4));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+        Ps2SetGprScalar64(ctx, 6, static_cast<int64_t>(bb_r6));
+    }
     // 0x356020: 0x11270004  beq         $t1, $a3, . + 4 + (0x4 << 2)
-    ctx->pc = 0x356020u;
     {
         const bool branch_taken_0x356020 = (GPR_U64(ctx, 9) == GPR_U64(ctx, 7));
-        ctx->pc = 0x356024u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x356020u;
         // 0x356024: 0x2489021  addu        $s2, $s2, $t0 (Delay Slot)
         SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 18), GPR_U32(ctx, 8)));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x356020) {
             ctx->pc = 0x356034u;
             goto label_356034;
         }
     }
     // 0x356028: 0xe81021  addu        $v0, $a3, $t0
+    ctx->pc = 0x356028u;
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 7), GPR_U32(ctx, 8)));
     // 0x35602c: 0x15220002  bne         $t1, $v0, . + 4 + (0x2 << 2)
-    ctx->pc = 0x35602Cu;
     {
         const bool branch_taken_0x35602c = (GPR_U64(ctx, 9) != GPR_U64(ctx, 2));
-        ctx->pc = 0x356030u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x35602Cu;
         // 0x356030: 0x24040003  addiu       $a0, $zero, 0x3 (Delay Slot)
         SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x35602c) {
             ctx->pc = 0x356038u;
             goto label_356038;
@@ -178,29 +184,38 @@ label_355fb8:
     }
 label_356034:
     // 0x356034: 0x202d  daddu       $a0, $zero, $zero
+    ctx->pc = 0x356034u;
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
 label_356038:
-    // 0x356038: 0x8e03000c  lw          $v1, 0xC($s0)
-    ctx->pc = 0x356038u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 12)));
-    // 0x35603c: 0x3c020fff  lui         $v0, 0xFFF
-    SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)4095 << 16));
-    // 0x356040: 0x3442ffff  ori         $v0, $v0, 0xFFFF
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)65535);
-    // 0x356044: 0x42700  sll         $a0, $a0, 28
-    SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 4), 28));
-    // 0x356048: 0xc31823  subu        $v1, $a2, $v1
-    SET_GPR_S32(ctx, 3, (int32_t)SUB32(GPR_U32(ctx, 6), GPR_U32(ctx, 3)));
-    // 0x35604c: 0x1421024  and         $v0, $t2, $v0
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 10) & GPR_U64(ctx, 2));
-    // 0x356050: 0x66001a  div         $zero, $v1, $a2
-    { int32_t divisor = GPR_S32(ctx, 6);    int32_t dividend = GPR_S32(ctx, 3);    if (divisor != 0) {        if (divisor == -1 && dividend == INT32_MIN) {            ctx->lo = (uint64_t)(int64_t)INT32_MIN; ctx->hi = 0;        } else {            ctx->lo = (uint64_t)(int64_t)(dividend / divisor);            ctx->hi = (uint64_t)(int64_t)(dividend % divisor);        }    } else {        ctx->lo = (dividend < 0) ? 1ull : 0xFFFFFFFFFFFFFFFFull; ctx->hi = (uint64_t)(int64_t)dividend;    } }
-    // 0x356054: 0x441025  or          $v0, $v0, $a0
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | GPR_U64(ctx, 4));
-    // 0x356058: 0x34530100  ori         $s3, $v0, 0x100
-    SET_GPR_U64(ctx, 19, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)256);
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        const uint64_t bb_r6 = Ps2GetGprU64(ctx, 6);
+        // 0x356038: 0x8e03000c  lw          $v1, 0xC($s0)
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 16), 12), ctx->pc = 0x356038u)))));
+        // 0x35603c: 0x3c020fff  lui         $v0, 0xFFF
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)4095 << 16)))));
+        // 0x356040: 0x3442ffff  ori         $v0, $v0, 0xFFFF
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 | (uint64_t)(uint16_t)65535));
+        // 0x356044: 0x42700  sll         $a0, $a0, 28
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SLL32(static_cast<uint32_t>(bb_r4), 28)))));
+        // 0x356048: 0xc31823  subu        $v1, $a2, $v1
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SUB32(static_cast<uint32_t>(bb_r6), static_cast<uint32_t>(bb_r3))))));
+        // 0x35604c: 0x1421024  and         $v0, $t2, $v0
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(GPR_U64(ctx, 10) & bb_r2));
+        // 0x356050: 0x66001a  div         $zero, $v1, $a2
+        { int32_t divisor = static_cast<int32_t>(static_cast<uint32_t>(bb_r6));    int32_t dividend = static_cast<int32_t>(static_cast<uint32_t>(bb_r3));    if (divisor != 0) {        if (divisor == -1 && dividend == INT32_MIN) {            ctx->lo = (uint64_t)(int64_t)INT32_MIN; ctx->hi = 0;        } else {            ctx->lo = (uint64_t)(int64_t)(dividend / divisor);            ctx->hi = (uint64_t)(int64_t)(dividend % divisor);        }    } else {        ctx->lo = (dividend < 0) ? 1ull : 0xFFFFFFFFFFFFFFFFull; ctx->hi = (uint64_t)(int64_t)dividend;    } }
+        // 0x356054: 0x441025  or          $v0, $v0, $a0
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 | bb_r4));
+        // 0x356058: 0x34530100  ori         $s3, $v0, 0x100
+        SET_GPR_U64(ctx, 19, bb_r2 | (uint64_t)(uint16_t)256);
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+    }
     // 0x35605c: 0x50c00001  beql        $a2, $zero, . + 4 + (0x1 << 2)
-    ctx->pc = 0x35605Cu;
+    ctx->pc = 0x35605cu;
     {
         const bool branch_taken_0x35605c = (GPR_U64(ctx, 6) == GPR_U64(ctx, 0));
         if (branch_taken_0x35605c) {
@@ -222,11 +237,10 @@ label_356064:
     {
         const bool branch_taken_0x356068 = (GPR_S64(ctx, 5) < 0);
         if (branch_taken_0x356068) {
-            ctx->pc = 0x35606Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x356068u;
             // 0x35606c: 0x8e030010  lw          $v1, 0x10($s0) (Delay Slot)
-            SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 16)));
+            SET_GPR_S32(ctx, 3, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 16), 0x35606cu));
             ctx->in_delay_slot = false;
             ctx->pc = 0x356090u;
             goto label_356090;
@@ -247,37 +261,36 @@ label_356064:
             goto label_356078;
         }
     }
-label_356078:
-    // 0x356078: 0x8e030010  lw          $v1, 0x10($s0)
     ctx->pc = 0x356078u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 16)));
-    // 0x35607c: 0xa3102a  slt         $v0, $a1, $v1
-    SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 5) < (int64_t)GPR_S64(ctx, 3)) ? 1 : 0);
+label_356078:
+    {
+        uint64_t bb_r3 = 0;
+        // 0x356078: 0x8e030010  lw          $v1, 0x10($s0)
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 16), 16), ctx->pc = 0x356078u)))));
+        // 0x35607c: 0xa3102a  slt         $v0, $a1, $v1
+        SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 5) < (int64_t)static_cast<int64_t>(bb_r3)) ? 1 : 0);
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+    }
     // 0x356080: 0x54400043  bnel        $v0, $zero, . + 4 + (0x43 << 2)
     ctx->pc = 0x356080u;
     {
         const bool branch_taken_0x356080 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x356080) {
-            ctx->pc = 0x356084u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x356080u;
             // 0x356084: 0x8e03002c  lw          $v1, 0x2C($s0) (Delay Slot)
-            SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 44)));
+            SET_GPR_S32(ctx, 3, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 44), 0x356084u));
             ctx->in_delay_slot = false;
             ctx->pc = 0x356190u;
             goto label_356190;
         }
     }
-    // 0x356088: 0x10000002  b           . + 4 + (0x2 << 2)
     ctx->pc = 0x356088u;
+    // 0x356088: 0x10000002  b           . + 4 + (0x2 << 2)
     {
         const bool branch_taken_0x356088 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-        ctx->pc = 0x35608Cu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x356088u;
         // 0x35608c: 0x24c2ffff  addiu       $v0, $a2, -0x1 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 6), 4294967295));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x356088) {
             ctx->pc = 0x356094u;
             goto label_356094;
@@ -285,22 +298,26 @@ label_356078:
     }
 label_356090:
     // 0x356090: 0x24c2ffff  addiu       $v0, $a2, -0x1
+    ctx->pc = 0x356090u;
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 6), 4294967295));
 label_356094:
-    // 0x356094: 0x24630001  addiu       $v1, $v1, 0x1
-    SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 1));
-    // 0x356098: 0xae02000c  sw          $v0, 0xC($s0)
-    ctx->pc = 0x356098u;
-    WRITE32(ADD32(GPR_U32(ctx, 16), 12), GPR_U32(ctx, 2));
+    {
+        uint64_t bb_r3 = Ps2GetGprU64(ctx, 3);
+        // 0x356094: 0x24630001  addiu       $v1, $v1, 0x1
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r3), 1)))));
+        // 0x356098: 0xae02000c  sw          $v0, 0xC($s0)
+        WRITE32_PC_EX(ADD32(GPR_U32(ctx, 16), 12), GPR_U32(ctx, 2), Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); ctx->pc = 0x356098u);
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+    }
     // 0x35609c: 0x1000003b  b           . + 4 + (0x3B << 2)
-    ctx->pc = 0x35609Cu;
+    ctx->pc = 0x35609cu;
     {
         const bool branch_taken_0x35609c = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
         ctx->pc = 0x3560A0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x35609Cu;
         // 0x3560a0: 0xae030010  sw          $v1, 0x10($s0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 16), 16), GPR_U32(ctx, 3));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 16), 16), GPR_U32(ctx, 3), 0x3560a0u);
         ctx->in_delay_slot = false;
         if (branch_taken_0x35609c) {
             ctx->pc = 0x35618Cu;
@@ -314,11 +331,8 @@ label_3560a8:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 9) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3560ac: 0xc0d55f2  jal         func_3557C8
     SET_GPR_U32(ctx, 31, 0x3560B4u);
-    ctx->in_delay_slot = true;
-    ctx->branch_pc = 0x3560ACu;
     // 0x3560b0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
-    ctx->in_delay_slot = false;
     if (!runtime->callDirectStatic(rdram, ctx, &getFIFOindex_0x3557c8, 0x3557c8u, 0x3560b4u)) {
         return;
     }
@@ -329,47 +343,43 @@ label_3560b4:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3560bc: 0xc0d55f2  jal         func_3557C8
     SET_GPR_U32(ctx, 31, 0x3560C4u);
-    ctx->in_delay_slot = true;
-    ctx->branch_pc = 0x3560BCu;
     // 0x3560c0: 0x40882d  daddu       $s1, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
-    ctx->in_delay_slot = false;
     if (!runtime->callDirectStatic(rdram, ctx, &getFIFOindex_0x3557c8, 0x3557c8u, 0x3560c4u)) {
         return;
     }
 label_3560c4:
     // 0x3560c4: 0x40702d  daddu       $t6, $v0, $zero
+    ctx->pc = 0x3560c4u;
     SET_GPR_U64(ctx, 14, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3560c8: 0x122e0030  beq         $s1, $t6, . + 4 + (0x30 << 2)
-    ctx->pc = 0x3560C8u;
     {
         const bool branch_taken_0x3560c8 = (GPR_U64(ctx, 17) == GPR_U64(ctx, 14));
-        ctx->pc = 0x3560CCu;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x3560C8u;
         // 0x3560cc: 0x3c090fff  lui         $t1, 0xFFF (Delay Slot)
         SET_GPR_S32(ctx, 9, (int32_t)((uint32_t)4095 << 16));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x3560c8) {
             ctx->pc = 0x35618Cu;
             goto label_35618c;
         }
     }
-    // 0x3560d0: 0x8e0c0008  lw          $t4, 0x8($s0)
-    ctx->pc = 0x3560d0u;
-    SET_GPR_S32(ctx, 12, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 8)));
-    // 0x3560d4: 0x8e080000  lw          $t0, 0x0($s0)
-    ctx->pc = 0x3560d4u;
-    SET_GPR_S32(ctx, 8, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
-    // 0x3560d8: 0x240b0003  addiu       $t3, $zero, 0x3
-    SET_GPR_S32(ctx, 11, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
-    // 0x3560dc: 0x8e02001c  lw          $v0, 0x1C($s0)
-    ctx->pc = 0x3560dcu;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 28)));
-    // 0x3560e0: 0xc1ac0  sll         $v1, $t4, 11
-    SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 12), 11));
+    ctx->pc = 0x3560D0u;
+    {
+        uint64_t bb_r12 = 0;
+        const uint64_t bb_r16 = Ps2GetGprU64(ctx, 16);
+        // 0x3560d0: 0x8e0c0008  lw          $t4, 0x8($s0)
+        static_cast<void>(bb_r12 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 8), ctx->pc = 0x3560D0u)))));
+        // 0x3560d4: 0x8e080000  lw          $t0, 0x0($s0)
+        SET_GPR_S32(ctx, 8, (int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 0), Ps2SetGprScalar64(ctx, 12, static_cast<int64_t>(bb_r12)); ctx->pc = 0x3560D4u));
+        // 0x3560d8: 0x240b0003  addiu       $t3, $zero, 0x3
+        SET_GPR_S32(ctx, 11, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
+        // 0x3560dc: 0x8e02001c  lw          $v0, 0x1C($s0)
+        SET_GPR_S32(ctx, 2, (int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 28), Ps2SetGprScalar64(ctx, 12, static_cast<int64_t>(bb_r12)); ctx->pc = 0x3560DCu));
+        // 0x3560e0: 0xc1ac0  sll         $v1, $t4, 11
+        SET_GPR_S32(ctx, 3, (int32_t)SLL32(static_cast<uint32_t>(bb_r12), 11));
+        Ps2SetGprScalar64(ctx, 12, static_cast<int64_t>(bb_r12));
+    }
     // 0x3560e4: 0x50600001  beql        $v1, $zero, . + 4 + (0x1 << 2)
-    ctx->pc = 0x3560E4u;
+    ctx->pc = 0x3560e4u;
     {
         const bool branch_taken_0x3560e4 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
         if (branch_taken_0x3560e4) {
@@ -383,82 +393,98 @@ label_3560c4:
             goto label_3560ec;
         }
     }
+    ctx->pc = 0x3560ECu;
 label_3560ec:
-    // 0x3560ec: 0x8e04000c  lw          $a0, 0xC($s0)
-    ctx->pc = 0x3560ecu;
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 12)));
-    // 0x3560f0: 0x481023  subu        $v0, $v0, $t0
-    SET_GPR_S32(ctx, 2, (int32_t)SUB32(GPR_U32(ctx, 2), GPR_U32(ctx, 8)));
-    // 0x3560f4: 0x8e0d0010  lw          $t5, 0x10($s0)
-    ctx->pc = 0x3560f4u;
-    SET_GPR_S32(ctx, 13, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 16)));
-    // 0x3560f8: 0x43001b  divu        $zero, $v0, $v1
-    { uint32_t divisor = GPR_U32(ctx, 3); if (divisor != 0) { ctx->lo = (uint64_t)(int64_t)(int32_t)(GPR_U32(ctx, 2) / divisor); ctx->hi = (uint64_t)(int64_t)(int32_t)(GPR_U32(ctx, 2) % divisor); } else { ctx->lo = 0xFFFFFFFFFFFFFFFFull; ctx->hi = (uint64_t)(int64_t)(int32_t)GPR_U32(ctx,2); } }
-    // 0x3560fc: 0x111ac0  sll         $v1, $s1, 11
-    SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 17), 11));
-    // 0x356100: 0x8d1021  addu        $v0, $a0, $t5
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 13)));
-    // 0x356104: 0x1cc2821  addu        $a1, $t6, $t4
-    SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 14), GPR_U32(ctx, 12)));
-    // 0x356108: 0xa42823  subu        $a1, $a1, $a0
-    SET_GPR_S32(ctx, 5, (int32_t)SUB32(GPR_U32(ctx, 5), GPR_U32(ctx, 4)));
-    // 0x35610c: 0x1031821  addu        $v1, $t0, $v1
-    SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 8), GPR_U32(ctx, 3)));
-    // 0x356110: 0x8e040028  lw          $a0, 0x28($s0)
-    ctx->pc = 0x356110u;
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 40)));
-    // 0x356114: 0x8e0a0004  lw          $t2, 0x4($s0)
-    ctx->pc = 0x356114u;
-    SET_GPR_S32(ctx, 10, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
-    // 0x356118: 0x3529ffff  ori         $t1, $t1, 0xFFFF
-    SET_GPR_U64(ctx, 9, GPR_U64(ctx, 9) | (uint64_t)(uint16_t)65535);
-    // 0x35611c: 0x892024  and         $a0, $a0, $t1
-    SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) & GPR_U64(ctx, 9));
-    // 0x356120: 0x721823  subu        $v1, $v1, $s2
-    SET_GPR_S32(ctx, 3, (int32_t)SUB32(GPR_U32(ctx, 3), GPR_U32(ctx, 18)));
-    // 0x356124: 0x3a902  srl         $s5, $v1, 4
-    SET_GPR_S32(ctx, 21, (int32_t)SRL32(GPR_U32(ctx, 3), 4));
-    // 0x356128: 0x3010  mfhi        $a2
-    SET_GPR_U64(ctx, 6, ctx->hi);
-    // 0x35612c: 0x4c001a  div         $zero, $v0, $t4
-    { int32_t divisor = GPR_S32(ctx, 12);    int32_t dividend = GPR_S32(ctx, 2);    if (divisor != 0) {        if (divisor == -1 && dividend == INT32_MIN) {            ctx->lo = (uint64_t)(int64_t)INT32_MIN; ctx->hi = 0;        } else {            ctx->lo = (uint64_t)(int64_t)(dividend / divisor);            ctx->hi = (uint64_t)(int64_t)(dividend % divisor);        }    } else {        ctx->lo = (dividend < 0) ? 1ull : 0xFFFFFFFFFFFFFFFFull; ctx->hi = (uint64_t)(int64_t)dividend;    } }
-    // 0x356130: 0x1063021  addu        $a2, $t0, $a2
-    SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 8), GPR_U32(ctx, 6)));
-    // 0x356134: 0x111100  sll         $v0, $s1, 4
-    SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 17), 4));
-    // 0x356138: 0x4a1021  addu        $v0, $v0, $t2
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 10)));
-    // 0x35613c: 0x49a024  and         $s4, $v0, $t1
-    SET_GPR_U64(ctx, 20, GPR_U64(ctx, 2) & GPR_U64(ctx, 9));
-    // 0x356140: 0x3810  mfhi        $a3
-    SET_GPR_U64(ctx, 7, ctx->hi);
-    // 0x356144: 0xac001a  div         $zero, $a1, $t4
-    { int32_t divisor = GPR_S32(ctx, 12);    int32_t dividend = GPR_S32(ctx, 5);    if (divisor != 0) {        if (divisor == -1 && dividend == INT32_MIN) {            ctx->lo = (uint64_t)(int64_t)INT32_MIN; ctx->hi = 0;        } else {            ctx->lo = (uint64_t)(int64_t)(dividend / divisor);            ctx->hi = (uint64_t)(int64_t)(dividend % divisor);        }    } else {        ctx->lo = (dividend < 0) ? 1ull : 0xFFFFFFFFFFFFFFFFull; ctx->hi = (uint64_t)(int64_t)dividend;    } }
-    // 0x356148: 0x73ac0  sll         $a3, $a3, 11
-    SET_GPR_S32(ctx, 7, (int32_t)SLL32(GPR_U32(ctx, 7), 11));
-    // 0x35614c: 0x1074021  addu        $t0, $t0, $a3
-    SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 8), GPR_U32(ctx, 7)));
-    // 0x356150: 0xc83026  xor         $a2, $a2, $t0
-    SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) ^ GPR_U64(ctx, 8));
-    // 0x356154: 0x6580a  movz        $t3, $zero, $a2
-    ctx->pc = 0x356154u;
-    if (GPR_U64(ctx, 6) == 0) SET_GPR_VEC(ctx, 11, GPR_VEC(ctx, 0));
-    // 0x356158: 0xb5f00  sll         $t3, $t3, 28
-    SET_GPR_S32(ctx, 11, (int32_t)SLL32(GPR_U32(ctx, 11), 28));
-    // 0x35615c: 0x8b2025  or          $a0, $a0, $t3
-    SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | GPR_U64(ctx, 11));
-    // 0x356160: 0x1010  mfhi        $v0
-    SET_GPR_U64(ctx, 2, ctx->hi);
+    {
+        uint64_t bb_r2 = Ps2GetGprU64(ctx, 2);
+        uint64_t bb_r3 = Ps2GetGprU64(ctx, 3);
+        uint64_t bb_r4 = 0;
+        uint64_t bb_r5 = 0;
+        uint64_t bb_r6 = 0;
+        uint64_t bb_r7 = 0;
+        uint64_t bb_r8 = Ps2GetGprU64(ctx, 8);
+        uint64_t bb_r9 = Ps2GetGprU64(ctx, 9);
+        uint64_t bb_r10 = 0;
+        const uint64_t bb_r12 = Ps2GetGprU64(ctx, 12);
+        uint64_t bb_r13 = 0;
+        const uint64_t bb_r16 = Ps2GetGprU64(ctx, 16);
+        const uint64_t bb_r17 = Ps2GetGprU64(ctx, 17);
+        // 0x3560ec: 0x8e04000c  lw          $a0, 0xC($s0)
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 12), ctx->pc = 0x3560ECu)))));
+        // 0x3560f0: 0x481023  subu        $v0, $v0, $t0
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SUB32(static_cast<uint32_t>(bb_r2), static_cast<uint32_t>(bb_r8))))));
+        // 0x3560f4: 0x8e0d0010  lw          $t5, 0x10($s0)
+        static_cast<void>(bb_r13 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 16), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); ctx->pc = 0x3560F4u)))));
+        // 0x3560f8: 0x43001b  divu        $zero, $v0, $v1
+        { uint32_t divisor = static_cast<uint32_t>(bb_r3); if (divisor != 0) { ctx->lo = (uint64_t)(int64_t)(int32_t)(static_cast<uint32_t>(bb_r2) / divisor); ctx->hi = (uint64_t)(int64_t)(int32_t)(static_cast<uint32_t>(bb_r2) % divisor); } else { ctx->lo = 0xFFFFFFFFFFFFFFFFull; ctx->hi = (uint64_t)(int64_t)(int32_t)static_cast<uint32_t>(bb_r2); } }
+        // 0x3560fc: 0x111ac0  sll         $v1, $s1, 11
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SLL32(static_cast<uint32_t>(bb_r17), 11)))));
+        // 0x356100: 0x8d1021  addu        $v0, $a0, $t5
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r4), static_cast<uint32_t>(bb_r13))))));
+        // 0x356104: 0x1cc2821  addu        $a1, $t6, $t4
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(GPR_U32(ctx, 14), static_cast<uint32_t>(bb_r12))))));
+        // 0x356108: 0xa42823  subu        $a1, $a1, $a0
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SUB32(static_cast<uint32_t>(bb_r5), static_cast<uint32_t>(bb_r4))))));
+        // 0x35610c: 0x1031821  addu        $v1, $t0, $v1
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r8), static_cast<uint32_t>(bb_r3))))));
+        // 0x356110: 0x8e040028  lw          $a0, 0x28($s0)
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 40), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5)); Ps2SetGprScalar64(ctx, 13, static_cast<int64_t>(bb_r13)); ctx->pc = 0x356110u)))));
+        // 0x356114: 0x8e0a0004  lw          $t2, 0x4($s0)
+        static_cast<void>(bb_r10 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 4), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5)); Ps2SetGprScalar64(ctx, 13, static_cast<int64_t>(bb_r13)); ctx->pc = 0x356114u)))));
+        // 0x356118: 0x3529ffff  ori         $t1, $t1, 0xFFFF
+        static_cast<void>(bb_r9 = static_cast<uint64_t>(bb_r9 | (uint64_t)(uint16_t)65535));
+        // 0x35611c: 0x892024  and         $a0, $a0, $t1
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(bb_r4 & bb_r9));
+        // 0x356120: 0x721823  subu        $v1, $v1, $s2
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SUB32(static_cast<uint32_t>(bb_r3), GPR_U32(ctx, 18))))));
+        // 0x356124: 0x3a902  srl         $s5, $v1, 4
+        SET_GPR_S32(ctx, 21, (int32_t)SRL32(static_cast<uint32_t>(bb_r3), 4));
+        // 0x356128: 0x3010  mfhi        $a2
+        static_cast<void>(bb_r6 = static_cast<uint64_t>(ctx->hi));
+        // 0x35612c: 0x4c001a  div         $zero, $v0, $t4
+        { int32_t divisor = static_cast<int32_t>(static_cast<uint32_t>(bb_r12));    int32_t dividend = static_cast<int32_t>(static_cast<uint32_t>(bb_r2));    if (divisor != 0) {        if (divisor == -1 && dividend == INT32_MIN) {            ctx->lo = (uint64_t)(int64_t)INT32_MIN; ctx->hi = 0;        } else {            ctx->lo = (uint64_t)(int64_t)(dividend / divisor);            ctx->hi = (uint64_t)(int64_t)(dividend % divisor);        }    } else {        ctx->lo = (dividend < 0) ? 1ull : 0xFFFFFFFFFFFFFFFFull; ctx->hi = (uint64_t)(int64_t)dividend;    } }
+        // 0x356130: 0x1063021  addu        $a2, $t0, $a2
+        static_cast<void>(bb_r6 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r8), static_cast<uint32_t>(bb_r6))))));
+        // 0x356134: 0x111100  sll         $v0, $s1, 4
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SLL32(static_cast<uint32_t>(bb_r17), 4)))));
+        // 0x356138: 0x4a1021  addu        $v0, $v0, $t2
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r2), static_cast<uint32_t>(bb_r10))))));
+        // 0x35613c: 0x49a024  and         $s4, $v0, $t1
+        SET_GPR_U64(ctx, 20, bb_r2 & bb_r9);
+        // 0x356140: 0x3810  mfhi        $a3
+        static_cast<void>(bb_r7 = static_cast<uint64_t>(ctx->hi));
+        // 0x356144: 0xac001a  div         $zero, $a1, $t4
+        { int32_t divisor = static_cast<int32_t>(static_cast<uint32_t>(bb_r12));    int32_t dividend = static_cast<int32_t>(static_cast<uint32_t>(bb_r5));    if (divisor != 0) {        if (divisor == -1 && dividend == INT32_MIN) {            ctx->lo = (uint64_t)(int64_t)INT32_MIN; ctx->hi = 0;        } else {            ctx->lo = (uint64_t)(int64_t)(dividend / divisor);            ctx->hi = (uint64_t)(int64_t)(dividend % divisor);        }    } else {        ctx->lo = (dividend < 0) ? 1ull : 0xFFFFFFFFFFFFFFFFull; ctx->hi = (uint64_t)(int64_t)dividend;    } }
+        // 0x356148: 0x73ac0  sll         $a3, $a3, 11
+        static_cast<void>(bb_r7 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SLL32(static_cast<uint32_t>(bb_r7), 11)))));
+        // 0x35614c: 0x1074021  addu        $t0, $t0, $a3
+        static_cast<void>(bb_r8 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r8), static_cast<uint32_t>(bb_r7))))));
+        // 0x356150: 0xc83026  xor         $a2, $a2, $t0
+        static_cast<void>(bb_r6 = static_cast<uint64_t>(bb_r6 ^ bb_r8));
+        // 0x356154: 0x6580a  movz        $t3, $zero, $a2
+        if (bb_r6 == 0) SET_GPR_VEC(ctx, 11, GPR_VEC(ctx, 0));
+        // 0x356158: 0xb5f00  sll         $t3, $t3, 28
+        SET_GPR_S32(ctx, 11, (int32_t)SLL32(GPR_U32(ctx, 11), 28));
+        // 0x35615c: 0x8b2025  or          $a0, $a0, $t3
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(bb_r4 | GPR_U64(ctx, 11)));
+        // 0x356160: 0x1010  mfhi        $v0
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(ctx->hi));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+        Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5));
+        Ps2SetGprScalar64(ctx, 6, static_cast<int64_t>(bb_r6));
+        Ps2SetGprScalar64(ctx, 7, static_cast<int64_t>(bb_r7));
+        Ps2SetGprScalar64(ctx, 8, static_cast<int64_t>(bb_r8));
+        Ps2SetGprScalar64(ctx, 9, static_cast<int64_t>(bb_r9));
+        Ps2SetGprScalar64(ctx, 10, static_cast<int64_t>(bb_r10));
+        Ps2SetGprScalar64(ctx, 13, static_cast<int64_t>(bb_r13));
+    }
     // 0x356164: 0x4400006  bltz        $v0, . + 4 + (0x6 << 2)
-    ctx->pc = 0x356164u;
     {
         const bool branch_taken_0x356164 = (GPR_S64(ctx, 2) < 0);
-        ctx->pc = 0x356168u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x356164u;
         // 0x356168: 0x34930100  ori         $s3, $a0, 0x100 (Delay Slot)
         SET_GPR_U64(ctx, 19, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)256);
-        ctx->in_delay_slot = false;
         if (branch_taken_0x356164) {
             ctx->pc = 0x356180u;
             goto label_356180;
@@ -487,87 +513,84 @@ label_356178:
     {
         const bool branch_taken_0x356178 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x356178) {
-            ctx->pc = 0x35617Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x356178u;
             // 0x35617c: 0x8e03002c  lw          $v1, 0x2C($s0) (Delay Slot)
-            SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 44)));
+            SET_GPR_S32(ctx, 3, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 44), 0x35617cu));
             ctx->in_delay_slot = false;
             ctx->pc = 0x356190u;
             goto label_356190;
         }
     }
+    ctx->pc = 0x356180u;
 label_356180:
-    // 0x356180: 0x25a20001  addiu       $v0, $t5, 0x1
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 13), 1));
-    // 0x356184: 0xae0e000c  sw          $t6, 0xC($s0)
-    ctx->pc = 0x356184u;
-    WRITE32(ADD32(GPR_U32(ctx, 16), 12), GPR_U32(ctx, 14));
-    // 0x356188: 0xae020010  sw          $v0, 0x10($s0)
-    ctx->pc = 0x356188u;
-    WRITE32(ADD32(GPR_U32(ctx, 16), 16), GPR_U32(ctx, 2));
+    {
+        uint64_t bb_r2 = 0;
+        const uint64_t bb_r16 = Ps2GetGprU64(ctx, 16);
+        // 0x356180: 0x25a20001  addiu       $v0, $t5, 0x1
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(GPR_U32(ctx, 13), 1)))));
+        // 0x356184: 0xae0e000c  sw          $t6, 0xC($s0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 12), GPR_U32(ctx, 14), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); ctx->pc = 0x356184u);
+        // 0x356188: 0xae020010  sw          $v0, 0x10($s0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r16), 16), static_cast<uint32_t>(bb_r2), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); ctx->pc = 0x356188u);
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+    }
 label_35618c:
     // 0x35618c: 0x8e03002c  lw          $v1, 0x2C($s0)
     ctx->pc = 0x35618cu;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 44)));
+    SET_GPR_S32(ctx, 3, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 44), 0x35618cu));
 label_356190:
     // 0x356190: 0x5060000e  beql        $v1, $zero, . + 4 + (0xE << 2)
-    ctx->pc = 0x356190u;
     {
         const bool branch_taken_0x356190 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
         if (branch_taken_0x356190) {
-            ctx->in_delay_slot = true;
-            ctx->branch_pc = 0x356190u;
             // 0x356194: 0x3c031000  lui         $v1, 0x1000 (Delay Slot)
             SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)4096 << 16));
-            ctx->in_delay_slot = false;
             ctx->pc = 0x3561CCu;
             goto label_3561cc;
         }
     }
     // 0x356198: 0x8e020030  lw          $v0, 0x30($s0)
     ctx->pc = 0x356198u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 48)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 48), 0x356198u));
     // 0x35619c: 0x1040000a  beqz        $v0, . + 4 + (0xA << 2)
-    ctx->pc = 0x35619Cu;
     {
         const bool branch_taken_0x35619c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
-        ctx->pc = 0x3561A0u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x35619Cu;
         // 0x3561a0: 0x3c021000  lui         $v0, 0x1000 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)4096 << 16));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x35619c) {
             ctx->pc = 0x3561C8u;
             goto label_3561c8;
         }
     }
-    // 0x3561a4: 0x3c041000  lui         $a0, 0x1000
-    SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)4096 << 16));
-    // 0x3561a8: 0x3442b010  ori         $v0, $v0, 0xB010
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)45072);
-    // 0x3561ac: 0x3484b020  ori         $a0, $a0, 0xB020
-    SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)45088);
-    // 0x3561b0: 0xac430000  sw          $v1, 0x0($v0)
-    ctx->pc = 0x3561b0u;
-    WRITE32(ADD32(GPR_U32(ctx, 2), 0), GPR_U32(ctx, 3));
-    // 0x3561b4: 0x8e030030  lw          $v1, 0x30($s0)
-    ctx->pc = 0x3561b4u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 48)));
+    ctx->pc = 0x3561A4u;
+    {
+        uint64_t bb_r2 = Ps2GetGprU64(ctx, 2);
+        uint64_t bb_r3 = Ps2GetGprU64(ctx, 3);
+        uint64_t bb_r4 = 0;
+        // 0x3561a4: 0x3c041000  lui         $a0, 0x1000
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)4096 << 16)))));
+        // 0x3561a8: 0x3442b010  ori         $v0, $v0, 0xB010
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 | (uint64_t)(uint16_t)45072));
+        // 0x3561ac: 0x3484b020  ori         $a0, $a0, 0xB020
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(bb_r4 | (uint64_t)(uint16_t)45088));
+        // 0x3561b0: 0xac430000  sw          $v1, 0x0($v0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r2), 0), static_cast<uint32_t>(bb_r3), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); ctx->pc = 0x3561B0u);
+        // 0x3561b4: 0x8e030030  lw          $v1, 0x30($s0)
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 16), 48), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); ctx->pc = 0x3561B4u)))));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+    }
     // 0x3561b8: 0xac830000  sw          $v1, 0x0($a0)
     ctx->pc = 0x3561b8u;
     runtime->Store32(rdram, ctx, 0x1000B020u, GPR_U32(ctx, 3));
     // 0x3561bc: 0x8e040034  lw          $a0, 0x34($s0)
-    ctx->pc = 0x3561bcu;
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 52)));
+    SET_GPR_S32(ctx, 4, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 52), 0x3561bcu));
     // 0x3561c0: 0xc0d5606  jal         func_355818
     SET_GPR_U32(ctx, 31, 0x3561C8u);
-    ctx->in_delay_slot = true;
-    ctx->branch_pc = 0x3561C0u;
     // 0x3561c4: 0x34840100  ori         $a0, $a0, 0x100 (Delay Slot)
     SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)256);
-    ctx->in_delay_slot = false;
     if (!runtime->callDirectStatic(rdram, ctx, &setD3_CHCR_0x355818, 0x355818u, 0x3561c8u)) {
         return;
     }
@@ -579,8 +602,7 @@ label_3561cc:
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)8208);
 label_3561d0:
     // 0x3561d0: 0x8c620000  lw          $v0, 0x0($v1)
-    ctx->pc = 0x3561d0u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 0)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 3), 0), 0x3561d0u));
     // 0x3561d4: 0x0  nop
     // NOP
     // 0x3561d8: 0x0  nop
@@ -588,17 +610,13 @@ label_3561d0:
     // 0x3561dc: 0x0  nop
     // NOP
     // 0x3561e0: 0x0  nop
+    ctx->pc = 0x3561e0u;
     // NOP
     // 0x3561e4: 0x440fffa  bltz        $v0, . + 4 + (-0x6 << 2)
-    ctx->pc = 0x3561E4u;
     {
         const bool branch_taken_0x3561e4 = (GPR_S64(ctx, 2) < 0);
-        ctx->pc = 0x3561E8u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x3561E4u;
         // 0x3561e8: 0x3c021000  lui         $v0, 0x1000 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)4096 << 16));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x3561e4) {
             ctx->pc = 0x3561D0u;
             if (runtime->eeCheckpointDue()) {
@@ -607,21 +625,26 @@ label_3561d0:
             goto label_3561d0;
         }
     }
-    // 0x3561ec: 0x3c031000  lui         $v1, 0x1000
-    SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)4096 << 16));
-    // 0x3561f0: 0x34422000  ori         $v0, $v0, 0x2000
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)8192);
-    // 0x3561f4: 0x34632010  ori         $v1, $v1, 0x2010
-    SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)8208);
-    // 0x3561f8: 0xac560000  sw          $s6, 0x0($v0)
-    ctx->pc = 0x3561f8u;
-    WRITE32(ADD32(GPR_U32(ctx, 2), 0), GPR_U32(ctx, 22));
-    // 0x3561fc: 0x0  nop
-    // NOP
+    ctx->pc = 0x3561ECu;
+    {
+        uint64_t bb_r2 = Ps2GetGprU64(ctx, 2);
+        uint64_t bb_r3 = 0;
+        // 0x3561ec: 0x3c031000  lui         $v1, 0x1000
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)4096 << 16)))));
+        // 0x3561f0: 0x34422000  ori         $v0, $v0, 0x2000
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 | (uint64_t)(uint16_t)8192));
+        // 0x3561f4: 0x34632010  ori         $v1, $v1, 0x2010
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(bb_r3 | (uint64_t)(uint16_t)8208));
+        // 0x3561f8: 0xac560000  sw          $s6, 0x0($v0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r2), 0), GPR_U32(ctx, 22), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); ctx->pc = 0x3561F8u);
+        // 0x3561fc: 0x0  nop
+        // NOP
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+    }
 label_356200:
     // 0x356200: 0x8c620000  lw          $v0, 0x0($v1)
-    ctx->pc = 0x356200u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 0)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 3), 0), 0x356200u));
     // 0x356204: 0x0  nop
     // NOP
     // 0x356208: 0x0  nop
@@ -629,17 +652,13 @@ label_356200:
     // 0x35620c: 0x0  nop
     // NOP
     // 0x356210: 0x0  nop
+    ctx->pc = 0x356210u;
     // NOP
     // 0x356214: 0x440fffa  bltz        $v0, . + 4 + (-0x6 << 2)
-    ctx->pc = 0x356214u;
     {
         const bool branch_taken_0x356214 = (GPR_S64(ctx, 2) < 0);
-        ctx->pc = 0x356218u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x356214u;
         // 0x356218: 0x3c021000  lui         $v0, 0x1000 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)4096 << 16));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x356214) {
             ctx->pc = 0x356200u;
             if (runtime->eeCheckpointDue()) {
@@ -648,19 +667,27 @@ label_356200:
             goto label_356200;
         }
     }
-    // 0x35621c: 0x3c031000  lui         $v1, 0x1000
-    SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)4096 << 16));
-    // 0x356220: 0x3c041000  lui         $a0, 0x1000
-    SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)4096 << 16));
-    // 0x356224: 0x3442b410  ori         $v0, $v0, 0xB410
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)46096);
-    // 0x356228: 0x3463b430  ori         $v1, $v1, 0xB430
-    SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)46128);
-    // 0x35622c: 0x3484b420  ori         $a0, $a0, 0xB420
-    SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)46112);
-    // 0x356230: 0xac520000  sw          $s2, 0x0($v0)
-    ctx->pc = 0x356230u;
-    WRITE32(ADD32(GPR_U32(ctx, 2), 0), GPR_U32(ctx, 18));
+    ctx->pc = 0x35621Cu;
+    {
+        uint64_t bb_r2 = Ps2GetGprU64(ctx, 2);
+        uint64_t bb_r3 = 0;
+        uint64_t bb_r4 = 0;
+        // 0x35621c: 0x3c031000  lui         $v1, 0x1000
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)4096 << 16)))));
+        // 0x356220: 0x3c041000  lui         $a0, 0x1000
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)4096 << 16)))));
+        // 0x356224: 0x3442b410  ori         $v0, $v0, 0xB410
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 | (uint64_t)(uint16_t)46096));
+        // 0x356228: 0x3463b430  ori         $v1, $v1, 0xB430
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(bb_r3 | (uint64_t)(uint16_t)46128));
+        // 0x35622c: 0x3484b420  ori         $a0, $a0, 0xB420
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(bb_r4 | (uint64_t)(uint16_t)46112));
+        // 0x356230: 0xac520000  sw          $s2, 0x0($v0)
+        WRITE32_PC_EX(ADD32(static_cast<uint32_t>(bb_r2), 0), GPR_U32(ctx, 18), Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2)); Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3)); Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4)); ctx->pc = 0x356230u);
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+    }
     // 0x356234: 0xac740000  sw          $s4, 0x0($v1)
     ctx->pc = 0x356234u;
     runtime->Store32(rdram, ctx, 0x1000B430u, GPR_U32(ctx, 20));
@@ -668,18 +695,16 @@ label_356200:
     ctx->pc = 0x356238u;
     runtime->Store32(rdram, ctx, 0x1000B420u, GPR_U32(ctx, 21));
     // 0x35623c: 0x8e020010  lw          $v0, 0x10($s0)
-    ctx->pc = 0x35623cu;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 16)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 16), 0x35623cu));
     // 0x356240: 0x50400004  beql        $v0, $zero, . + 4 + (0x4 << 2)
     ctx->pc = 0x356240u;
     {
         const bool branch_taken_0x356240 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x356240) {
-            ctx->pc = 0x356244u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x356240u;
             // 0x356244: 0x8e02003c  lw          $v0, 0x3C($s0) (Delay Slot)
-            SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 60)));
+            SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 60), 0x356244u));
             ctx->in_delay_slot = false;
             ctx->pc = 0x356254u;
             goto label_356254;
@@ -687,79 +712,69 @@ label_356200:
     }
     // 0x356248: 0xc0d5620  jal         func_355880
     SET_GPR_U32(ctx, 31, 0x356250u);
-    ctx->in_delay_slot = true;
-    ctx->branch_pc = 0x356248u;
     // 0x35624c: 0x260202d  daddu       $a0, $s3, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
-    ctx->in_delay_slot = false;
     if (!runtime->callDirectStatic(rdram, ctx, &func_00355880_0x355880, 0x355880u, 0x356250u)) {
         return;
     }
 label_356250:
     // 0x356250: 0x8e02003c  lw          $v0, 0x3C($s0)
     ctx->pc = 0x356250u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 60)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 60), 0x356250u));
 label_356254:
-    // 0x356254: 0x3c031000  lui         $v1, 0x1000
-    SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)4096 << 16));
-    // 0x356258: 0x34632010  ori         $v1, $v1, 0x2010
-    SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)8208);
-    // 0x35625c: 0x24040001  addiu       $a0, $zero, 0x1
-    SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+    {
+        uint64_t bb_r3 = 0;
+        // 0x356254: 0x3c031000  lui         $v1, 0x1000
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)4096 << 16)))));
+        // 0x356258: 0x34632010  ori         $v1, $v1, 0x2010
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(bb_r3 | (uint64_t)(uint16_t)8208));
+        // 0x35625c: 0x24040001  addiu       $a0, $zero, 0x1
+        SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+    }
     // 0x356260: 0xac620000  sw          $v0, 0x0($v1)
     ctx->pc = 0x356260u;
     runtime->Store32(rdram, ctx, 0x10002010u, GPR_U32(ctx, 2));
     // 0x356264: 0xae040044  sw          $a0, 0x44($s0)
-    ctx->pc = 0x356264u;
-    WRITE32(ADD32(GPR_U32(ctx, 16), 68), GPR_U32(ctx, 4));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 16), 68), GPR_U32(ctx, 4), 0x356264u);
     // 0x356268: 0xc0ebf30  jal         func_3AFCC0
     SET_GPR_U32(ctx, 31, 0x356270u);
-    ctx->pc = 0x35626Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x356268u;
     // 0x35626c: 0x8e040040  lw          $a0, 0x40($s0) (Delay Slot)
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 64)));
+    SET_GPR_S32(ctx, 4, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 64), 0x35626cu));
     ctx->in_delay_slot = false;
     if (!runtime->callDirectStatic(rdram, ctx, &SignalSema_0x3afcc0, 0x3afcc0u, 0x356270u)) {
         return;
     }
+    ctx->pc = 0x356270u;
 label_356270:
-    // 0x356270: 0x24020001  addiu       $v0, $zero, 0x1
-    SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
-    // 0x356274: 0xdfb00000  ld          $s0, 0x0($sp)
-    ctx->pc = 0x356274u;
-    SET_GPR_U64(ctx, 16, READ64(ADD32(GPR_U32(ctx, 29), 0)));
-    // 0x356278: 0xdfb10008  ld          $s1, 0x8($sp)
-    ctx->pc = 0x356278u;
-    SET_GPR_U64(ctx, 17, READ64(ADD32(GPR_U32(ctx, 29), 8)));
-    // 0x35627c: 0xdfb20010  ld          $s2, 0x10($sp)
-    ctx->pc = 0x35627cu;
-    SET_GPR_U64(ctx, 18, READ64(ADD32(GPR_U32(ctx, 29), 16)));
-    // 0x356280: 0xdfb30018  ld          $s3, 0x18($sp)
-    ctx->pc = 0x356280u;
-    SET_GPR_U64(ctx, 19, READ64(ADD32(GPR_U32(ctx, 29), 24)));
-    // 0x356284: 0xdfb40020  ld          $s4, 0x20($sp)
-    ctx->pc = 0x356284u;
-    SET_GPR_U64(ctx, 20, READ64(ADD32(GPR_U32(ctx, 29), 32)));
-    // 0x356288: 0xdfb50028  ld          $s5, 0x28($sp)
-    ctx->pc = 0x356288u;
-    SET_GPR_U64(ctx, 21, READ64(ADD32(GPR_U32(ctx, 29), 40)));
-    // 0x35628c: 0xdfb60030  ld          $s6, 0x30($sp)
-    ctx->pc = 0x35628cu;
-    SET_GPR_U64(ctx, 22, READ64(ADD32(GPR_U32(ctx, 29), 48)));
-    // 0x356290: 0xdfbf0038  ld          $ra, 0x38($sp)
-    ctx->pc = 0x356290u;
-    SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 56)));
+    {
+        const uint64_t bb_r29 = Ps2GetGprU64(ctx, 29);
+        // 0x356270: 0x24020001  addiu       $v0, $zero, 0x1
+        SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
+        // 0x356274: 0xdfb00000  ld          $s0, 0x0($sp)
+        SET_GPR_U64(ctx, 16, READ64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 0), ctx->pc = 0x356274u));
+        // 0x356278: 0xdfb10008  ld          $s1, 0x8($sp)
+        SET_GPR_U64(ctx, 17, READ64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 8), ctx->pc = 0x356278u));
+        // 0x35627c: 0xdfb20010  ld          $s2, 0x10($sp)
+        SET_GPR_U64(ctx, 18, READ64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 16), ctx->pc = 0x35627Cu));
+        // 0x356280: 0xdfb30018  ld          $s3, 0x18($sp)
+        SET_GPR_U64(ctx, 19, READ64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 24), ctx->pc = 0x356280u));
+        // 0x356284: 0xdfb40020  ld          $s4, 0x20($sp)
+        SET_GPR_U64(ctx, 20, READ64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 32), ctx->pc = 0x356284u));
+        // 0x356288: 0xdfb50028  ld          $s5, 0x28($sp)
+        SET_GPR_U64(ctx, 21, READ64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 40), ctx->pc = 0x356288u));
+        // 0x35628c: 0xdfb60030  ld          $s6, 0x30($sp)
+        SET_GPR_U64(ctx, 22, READ64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 48), ctx->pc = 0x35628Cu));
+        // 0x356290: 0xdfbf0038  ld          $ra, 0x38($sp)
+        SET_GPR_U64(ctx, 31, READ64_PC_EX(ADD32(static_cast<uint32_t>(bb_r29), 56), ctx->pc = 0x356290u));
+    }
     // 0x356294: 0x3e00008  jr          $ra
-    ctx->pc = 0x356294u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x356298u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x356294u;
         // 0x356298: 0x27bd0040  addiu       $sp, $sp, 0x40 (Delay Slot)
         SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 64));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x356294u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

@@ -20,14 +20,14 @@ void cOm4f_setLock_0x1a4f28(uint8_t* __restrict rdram, R5900Context* __restrict 
 
 
     // 0x1a4f28: 0x3e00008  jr          $ra
-    ctx->pc = 0x1A4F28u;
+    ctx->pc = 0x1a4f28u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1A4F2Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1A4F28u;
         // 0x1a4f2c: 0xa0850762  sb          $a1, 0x762($a0) (Delay Slot)
-        WRITE8(ADD32(GPR_U32(ctx, 4), 1890), (uint8_t)GPR_U32(ctx, 5));
+        WRITE8_PC(ADD32(GPR_U32(ctx, 4), 1890), (uint8_t)GPR_U32(ctx, 5), 0x1a4f2cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

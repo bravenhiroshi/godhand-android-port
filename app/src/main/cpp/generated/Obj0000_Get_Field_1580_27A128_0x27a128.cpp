@@ -20,14 +20,14 @@ void Obj0000_Get_Field_1580_27A128_0x27a128(uint8_t* __restrict rdram, R5900Cont
 
 
     // 0x27a128: 0x3e00008  jr          $ra
-    ctx->pc = 0x27A128u;
+    ctx->pc = 0x27a128u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x27A12Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x27A128u;
         // 0x27a12c: 0x8c821580  lw          $v0, 0x1580($a0) (Delay Slot)
-        SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 5504)));
+        SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 5504), 0x27a12cu));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

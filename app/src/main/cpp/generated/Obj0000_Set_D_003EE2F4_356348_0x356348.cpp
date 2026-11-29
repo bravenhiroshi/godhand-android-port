@@ -22,14 +22,14 @@ void Obj0000_Set_D_003EE2F4_356348_0x356348(uint8_t* __restrict rdram, R5900Cont
     // 0x356348: 0x3c02003f  lui         $v0, 0x3F
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)63 << 16));
     // 0x35634c: 0x3e00008  jr          $ra
-    ctx->pc = 0x35634Cu;
+    ctx->pc = 0x35634cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x356350u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x35634Cu;
         // 0x356350: 0xac44e2f4  sw          $a0, -0x1D0C($v0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 2), 4294959860), GPR_U32(ctx, 4));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 2), 4294959860), GPR_U32(ctx, 4), 0x356350u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

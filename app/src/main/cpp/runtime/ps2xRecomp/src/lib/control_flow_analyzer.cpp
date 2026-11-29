@@ -124,9 +124,7 @@ namespace ps2recomp
         for (const auto &inst : instructions)
         {
             instructionAddresses.insert(inst.address);
-            if (inst.opcode == OPCODE_SPECIAL &&
-                ((inst.function == SPECIAL_JR && inst.rs != 31) ||
-                 inst.function == SPECIAL_JALR))
+            if (inst.opcode == OPCODE_SPECIAL && inst.function == SPECIAL_JR && inst.rs != 31)
             {
                 hasIndirectRegisterJump = true;
                 indirectJumps.push_back(&inst);
@@ -141,6 +139,10 @@ namespace ps2recomp
             if (inst.opcode == OPCODE_SPECIAL && inst.function == SPECIAL_SYSCALL)
             {
                 queueResumeEntryTarget(inst.address + 4u);
+            }
+            else if (inst.opcode == OPCODE_SPECIAL && inst.function == SPECIAL_JALR)
+            {
+                queueResumeEntryTarget(inst.address + 8u);
             }
 
             bool isStaticJump = (inst.opcode == OPCODE_J || inst.opcode == OPCODE_JAL);

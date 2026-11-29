@@ -20,26 +20,24 @@ void cCoreSave_setVital_0x1fac98(uint8_t* __restrict rdram, R5900Context* __rest
 
 
     // 0x1fac98: 0x8c840000  lw          $a0, 0x0($a0)
-    ctx->pc = 0x1fac98u;
-    SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
+    SET_GPR_S32(ctx, 4, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 0), 0x1fac98u));
     // 0x1fac9c: 0x54800001  bnel        $a0, $zero, . + 4 + (0x1 << 2)
-    ctx->pc = 0x1FAC9Cu;
+    ctx->pc = 0x1fac9cu;
     {
         const bool branch_taken_0x1fac9c = (GPR_U64(ctx, 4) != GPR_U64(ctx, 0));
         if (branch_taken_0x1fac9c) {
-            ctx->pc = 0x1FACA0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1FAC9Cu;
             // 0x1faca0: 0xac850084  sw          $a1, 0x84($a0) (Delay Slot)
-            WRITE32(ADD32(GPR_U32(ctx, 4), 132), GPR_U32(ctx, 5));
+            WRITE32_PC(ADD32(GPR_U32(ctx, 4), 132), GPR_U32(ctx, 5), 0x1faca0u);
             ctx->in_delay_slot = false;
             ctx->pc = 0x1FACA4u;
             goto label_1faca4;
         }
     }
+    ctx->pc = 0x1FACA4u;
 label_1faca4:
     // 0x1faca4: 0x3e00008  jr          $ra
-    ctx->pc = 0x1FACA4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

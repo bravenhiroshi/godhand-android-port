@@ -21,9 +21,8 @@ void func_002D65D0_0x2d65d0(uint8_t* __restrict rdram, R5900Context* __restrict 
 
     // 0x2d65d0: 0x8c820004  lw          $v0, 0x4($a0)
     ctx->pc = 0x2d65d0u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 4)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 4), 0x2d65d0u));
     // 0x2d65d4: 0x10400005  beqz        $v0, . + 4 + (0x5 << 2)
-    ctx->pc = 0x2D65D4u;
     {
         const bool branch_taken_0x2d65d4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x2d65d4) {
@@ -31,8 +30,8 @@ void func_002D65D0_0x2d65d0(uint8_t* __restrict rdram, R5900Context* __restrict 
             goto label_2d65ec;
         }
     }
-    // 0x2d65dc: 0x10a00003  beqz        $a1, . + 4 + (0x3 << 2)
     ctx->pc = 0x2D65DCu;
+    // 0x2d65dc: 0x10a00003  beqz        $a1, . + 4 + (0x3 << 2)
     {
         const bool branch_taken_0x2d65dc = (GPR_U64(ctx, 5) == GPR_U64(ctx, 0));
         if (branch_taken_0x2d65dc) {
@@ -40,15 +39,17 @@ void func_002D65D0_0x2d65d0(uint8_t* __restrict rdram, R5900Context* __restrict 
             goto label_2d65ec;
         }
     }
-    // 0x2d65e4: 0xc440006c  lwc1        $f0, 0x6C($v0)
-    ctx->pc = 0x2d65e4u;
-    { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 108)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
-    // 0x2d65e8: 0xe4a00000  swc1        $f0, 0x0($a1)
-    ctx->pc = 0x2d65e8u;
-    { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 5), 0), bits); }
+    ctx->pc = 0x2D65E4u;
+    {
+        float bb_f0 = 0.0f;
+        // 0x2d65e4: 0xc440006c  lwc1        $f0, 0x6C($v0)
+        { uint32_t bits = READ32_PC_EX(ADD32(GPR_U32(ctx, 2), 108), ctx->pc = 0x2D65E4u); float f; std::memcpy(&f, &bits, sizeof(f)); bb_f0 = f; }
+        // 0x2d65e8: 0xe4a00000  swc1        $f0, 0x0($a1)
+        { float f = bb_f0; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32_PC_EX(ADD32(GPR_U32(ctx, 5), 0), bits, ctx->f[0] = bb_f0; ctx->pc = 0x2D65E8u); }
+        ctx->f[0] = bb_f0;
+    }
 label_2d65ec:
     // 0x2d65ec: 0x3e00008  jr          $ra
-    ctx->pc = 0x2D65ECu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

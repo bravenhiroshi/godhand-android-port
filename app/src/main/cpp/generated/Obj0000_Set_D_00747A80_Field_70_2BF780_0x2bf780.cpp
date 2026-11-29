@@ -20,19 +20,18 @@ void Obj0000_Set_D_00747A80_Field_70_2BF780_0x2bf780(uint8_t* __restrict rdram, 
 
 
     // 0x2bf780: 0x8c830070  lw          $v1, 0x70($a0)
-    ctx->pc = 0x2bf780u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 112)));
+    SET_GPR_S32(ctx, 3, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 4), 112), 0x2bf780u));
     // 0x2bf784: 0x3c020074  lui         $v0, 0x74
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)116 << 16));
     // 0x2bf788: 0x3e00008  jr          $ra
-    ctx->pc = 0x2BF788u;
+    ctx->pc = 0x2bf788u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2BF78Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2BF788u;
         // 0x2bf78c: 0xac437a80  sw          $v1, 0x7A80($v0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 2), 31360), GPR_U32(ctx, 3));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 2), 31360), GPR_U32(ctx, 3), 0x2bf78cu);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

@@ -18,22 +18,29 @@ void func_002A4B88_0x2a4b88(uint8_t* __restrict rdram, R5900Context* __restrict 
     PS_LOG_ENTRY("func_002A4B88_0x2a4b88");
 #endif
 
+    ctx->pc = 0x2a4b88u;
 
-    // 0x2a4b88: 0x30a5f000  andi        $a1, $a1, 0xF000
-    SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) & (uint64_t)(uint16_t)61440);
-    // 0x2a4b8c: 0x52a02  srl         $a1, $a1, 8
-    SET_GPR_S32(ctx, 5, (int32_t)SRL32(GPR_U32(ctx, 5), 8));
-    // 0x2a4b90: 0x852021  addu        $a0, $a0, $a1
-    SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 5)));
+    {
+        uint64_t bb_r4 = Ps2GetGprU64(ctx, 4);
+        uint64_t bb_r5 = Ps2GetGprU64(ctx, 5);
+        // 0x2a4b88: 0x30a5f000  andi        $a1, $a1, 0xF000
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(bb_r5 & (uint64_t)(uint16_t)61440));
+        // 0x2a4b8c: 0x52a02  srl         $a1, $a1, 8
+        static_cast<void>(bb_r5 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)SRL32(static_cast<uint32_t>(bb_r5), 8)))));
+        // 0x2a4b90: 0x852021  addu        $a0, $a0, $a1
+        static_cast<void>(bb_r4 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)ADD32(static_cast<uint32_t>(bb_r4), static_cast<uint32_t>(bb_r5))))));
+        Ps2SetGprScalar64(ctx, 4, static_cast<int64_t>(bb_r4));
+        Ps2SetGprScalar64(ctx, 5, static_cast<int64_t>(bb_r5));
+    }
     // 0x2a4b94: 0x3e00008  jr          $ra
-    ctx->pc = 0x2A4B94u;
+    ctx->pc = 0x2a4b94u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x2A4B98u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2A4B94u;
         // 0x2a4b98: 0x8482000e  lh          $v0, 0xE($a0) (Delay Slot)
-        SET_GPR_S32(ctx, 2, (int16_t)READ16(ADD32(GPR_U32(ctx, 4), 14)));
+        SET_GPR_S32(ctx, 2, (int16_t)READ16_PC(ADD32(GPR_U32(ctx, 4), 14), 0x2a4b98u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

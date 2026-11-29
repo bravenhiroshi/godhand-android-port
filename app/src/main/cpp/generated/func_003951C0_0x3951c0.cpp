@@ -20,9 +20,9 @@ void func_003951C0_0x3951c0(uint8_t* __restrict rdram, R5900Context* __restrict 
 
 
     // 0x3951c0: 0x0  nop
+    ctx->pc = 0x3951c0u;
     // NOP
     // 0x3951c4: 0x3e00008  jr          $ra
-    ctx->pc = 0x3951C4u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

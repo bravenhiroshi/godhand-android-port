@@ -18,9 +18,9 @@ void cCamera_setMode_0x138238(uint8_t* __restrict rdram, R5900Context* __restric
     PS_LOG_ENTRY("cCamera_setMode_0x138238");
 #endif
 
+    ctx->pc = 0x138238u;
 
     // 0x138238: 0x3e00008  jr          $ra
-    ctx->pc = 0x138238u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

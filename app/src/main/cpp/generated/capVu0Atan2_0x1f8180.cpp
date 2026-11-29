@@ -1,4 +1,3 @@
-#include <cmath>
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
@@ -7,6 +6,7 @@
 
 #include "ps2_syscalls.h"
 #include "ps2_stubs.h"
+#include <cmath>
 
 #ifdef PS2_FUNCTION_LOG_TRACKER
 #include "ps2_log.h"
@@ -18,8 +18,6 @@ void capVu0Atan2_0x1f8180(uint8_t* __restrict rdram, R5900Context* __restrict ct
 #ifdef PS2_FUNCTION_LOG_TRACKER
     PS_LOG_ENTRY("capVu0Atan2_0x1f8180");
 #endif
-
-    ctx->pc = 0x1f8180u;
 
 #if defined(__aarch64__) || defined(_M_ARM64)
     const float y = ctx->f[12];
@@ -36,6 +34,7 @@ void capVu0Atan2_0x1f8180(uint8_t* __restrict rdram, R5900Context* __restrict ct
     #endif
 #else
 
+
     // 0x1f8180: 0x46006885  abs.s       $f2, $f13
     ctx->f[2] = FPU_ABS_S(ctx->f[13]);
     // 0x1f8184: 0x3c013727  lui         $at, 0x3727
@@ -49,17 +48,13 @@ void capVu0Atan2_0x1f8180(uint8_t* __restrict rdram, R5900Context* __restrict ct
     // 0x1f8194: 0x46011034  c.lt.s      $f2, $f1
     ctx->fcr31 = (FPU_C_OLT_S(ctx->f[2], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
     // 0x1f8198: 0x0  nop
+    ctx->pc = 0x1f8198u;
     // NOP
     // 0x1f819c: 0x45000015  bc1f        . + 4 + (0x15 << 2)
-    ctx->pc = 0x1F819Cu;
     {
         const bool branch_taken_0x1f819c = (!(ctx->fcr31 & 0x800000));
-        ctx->pc = 0x1F81A0u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1F819Cu;
         // 0x1f81a0: 0x46006005  abs.s       $f0, $f12 (Delay Slot)
         ctx->f[0] = FPU_ABS_S(ctx->f[12]);
-        ctx->in_delay_slot = false;
         if (branch_taken_0x1f819c) {
             ctx->pc = 0x1F81F4u;
             goto label_1f81f4;
@@ -68,9 +63,9 @@ void capVu0Atan2_0x1f8180(uint8_t* __restrict rdram, R5900Context* __restrict ct
     // 0x1f81a4: 0x46010034  c.lt.s      $f0, $f1
     ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
     // 0x1f81a8: 0x0  nop
+    ctx->pc = 0x1f81a8u;
     // NOP
     // 0x1f81ac: 0x45000004  bc1f        . + 4 + (0x4 << 2)
-    ctx->pc = 0x1F81ACu;
     {
         const bool branch_taken_0x1f81ac = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f81ac) {
@@ -79,9 +74,9 @@ void capVu0Atan2_0x1f8180(uint8_t* __restrict rdram, R5900Context* __restrict ct
         }
     }
     // 0x1f81b4: 0x44800000  mtc1        $zero, $f0
+    ctx->pc = 0x1f81b4u;
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x1f81b8: 0x3e00008  jr          $ra
-    ctx->pc = 0x1F81B8u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;
@@ -105,9 +100,9 @@ label_1f81c0:
     // 0x1f81d0: 0x46016034  c.lt.s      $f12, $f1
     ctx->fcr31 = (FPU_C_OLT_S(ctx->f[12], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
     // 0x1f81d4: 0x0  nop
+    ctx->pc = 0x1f81d4u;
     // NOP
     // 0x1f81d8: 0x45010054  bc1t        . + 4 + (0x54 << 2)
-    ctx->pc = 0x1F81D8u;
     {
         const bool branch_taken_0x1f81d8 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f81d8) {
@@ -120,9 +115,9 @@ label_1f81c0:
     // 0x1f81e4: 0x34210fdb  ori         $at, $at, 0xFDB
     SET_GPR_U64(ctx, 1, GPR_U64(ctx, 1) | (uint64_t)(uint16_t)4059);
     // 0x1f81e8: 0x44810000  mtc1        $at, $f0
+    ctx->pc = 0x1f81e8u;
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x1f81ec: 0x3e00008  jr          $ra
-    ctx->pc = 0x1F81ECu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;
@@ -138,17 +133,13 @@ label_1f81f4:
     // 0x1f81f4: 0x46010034  c.lt.s      $f0, $f1
     ctx->fcr31 = (FPU_C_OLT_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
     // 0x1f81f8: 0x0  nop
+    ctx->pc = 0x1f81f8u;
     // NOP
     // 0x1f81fc: 0x45000012  bc1f        . + 4 + (0x12 << 2)
-    ctx->pc = 0x1F81FCu;
     {
         const bool branch_taken_0x1f81fc = (!(ctx->fcr31 & 0x800000));
-        ctx->pc = 0x1F8200u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1F81FCu;
         // 0x1f8200: 0x3c020043  lui         $v0, 0x43 (Delay Slot)
         SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)67 << 16));
-        ctx->in_delay_slot = false;
         if (branch_taken_0x1f81fc) {
             ctx->pc = 0x1F8248u;
             goto label_1f8248;
@@ -161,9 +152,9 @@ label_1f81f4:
     // 0x1f820c: 0x46006834  c.lt.s      $f13, $f0
     ctx->fcr31 = (FPU_C_OLT_S(ctx->f[13], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
     // 0x1f8210: 0x0  nop
+    ctx->pc = 0x1f8210u;
     // NOP
     // 0x1f8214: 0x45000045  bc1f        . + 4 + (0x45 << 2)
-    ctx->pc = 0x1F8214u;
     {
         const bool branch_taken_0x1f8214 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f8214) {
@@ -178,9 +169,9 @@ label_1f81f4:
     // 0x1f8224: 0x34210fdb  ori         $at, $at, 0xFDB
     SET_GPR_U64(ctx, 1, GPR_U64(ctx, 1) | (uint64_t)(uint16_t)4059);
     // 0x1f8228: 0x44810000  mtc1        $at, $f0
+    ctx->pc = 0x1f8228u;
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x1f822c: 0x4501003f  bc1t        . + 4 + (0x3F << 2)
-    ctx->pc = 0x1F822Cu;
     {
         const bool branch_taken_0x1f822c = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f822c) {
@@ -193,9 +184,9 @@ label_1f81f4:
     // 0x1f8238: 0x34210fdb  ori         $at, $at, 0xFDB
     SET_GPR_U64(ctx, 1, GPR_U64(ctx, 1) | (uint64_t)(uint16_t)4059);
     // 0x1f823c: 0x44810000  mtc1        $at, $f0
+    ctx->pc = 0x1f823cu;
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x1f8240: 0x3e00008  jr          $ra
-    ctx->pc = 0x1F8240u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;
@@ -215,62 +206,59 @@ label_1f8248:
     // 0x1f8250: 0x44090000  mfc1        $t1, $f0
     { uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 9, bits); }
     // 0x1f8254: 0xd8440000  lqc2        $vf4, 0x0($v0)
-    ctx->pc = 0x1f8254u;
-    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 2), 0)));
+    ctx->vu0_vf[4] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 2), 0), 0x1f8254u));
     // 0x1f8258: 0xd8450010  lqc2        $vf5, 0x10($v0)
-    ctx->pc = 0x1f8258u;
-    ctx->vu0_vf[5] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 2), 16)));
+    ctx->vu0_vf[5] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 2), 16), 0x1f8258u));
     // 0x1f825c: 0xd8460020  lqc2        $vf6, 0x20($v0)
-    ctx->pc = 0x1f825cu;
-    ctx->vu0_vf[6] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 2), 32)));
+    ctx->vu0_vf[6] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 2), 32), 0x1f825cu));
     // 0x1f8260: 0x48a83800  qmtc2.ni    $t0, $vf7
     ctx->vu0_vf[7] = _mm_castsi128_ps(GPR_VEC(ctx, 8));
     // 0x1f8264: 0x48a94000  qmtc2.ni    $t1, $vf8
     ctx->vu0_vf[8] = _mm_castsi128_ps(GPR_VEC(ctx, 9));
     // 0x1f8268: 0x4b083a68  vadd.x      $vf9, $vf7, $vf8
-    { __m128 res = PS2_VADD(ctx->vu0_vf[7], ctx->vu0_vf[8]); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[9] = PS2_VBLEND(ctx->vu0_vf[9], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VADD(ctx->vu0_vf[7], ctx->vu0_vf[8]); ctx->vu0_vf[9] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[9], res); }
     // 0x1f826c: 0x4b07422c  vsub.x      $vf8, $vf8, $vf7
-    { __m128 res = PS2_VSUB(ctx->vu0_vf[8], ctx->vu0_vf[7]); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[8] = PS2_VBLEND(ctx->vu0_vf[8], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VSUB(ctx->vu0_vf[8], ctx->vu0_vf[7]); ctx->vu0_vf[8] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[8], res); }
     // 0x1f8270: 0x4a0943bc  vdiv        $Q, $vf8x, $vf9x
-    { float fs = _mm_cvtss_f32(_mm_shuffle_ps(ctx->vu0_vf[8], ctx->vu0_vf[8], _MM_SHUFFLE(0,0,0,0))); float ft = _mm_cvtss_f32(_mm_shuffle_ps(ctx->vu0_vf[9], ctx->vu0_vf[9], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_q = ps2VuDivide(ctx->vu0_status, fs, ft); }
+    { float fs = ps2VuLaneF32<0>(ctx->vu0_vf[8]); float ft = ps2VuLaneF32<0>(ctx->vu0_vf[9]); ctx->vu0_q = ps2VuDivide(ctx->vu0_status, fs, ft); }
     // 0x1f8274: 0x4a0003bf  vwaitq
     // VWAITQ (Q already resolved in this runtime)
     // 0x1f8278: 0x4b0001e0  vaddq.x     $vf7, $vf0, $Q
-    { __m128 res = PS2_VADD(ctx->vu0_vf[0], _mm_set1_ps(ctx->vu0_q)); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[7] = _mm_blendv_ps(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VADD(ctx->vu0_vf[0], ps2VuBroadcastF32(ctx->vu0_q)); ctx->vu0_vf[7] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[7], res); }
     // 0x1f827c: 0x4b073a2a  vmul.x      $vf8, $vf7, $vf7
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[7]); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[8] = PS2_VBLEND(ctx->vu0_vf[8], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[7]); ctx->vu0_vf[8] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[8], res); }
     // 0x1f8280: 0x4b0439bc  vmulax.x    $ACC, $vf7, $vf4x
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(0,0,0,0))); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, 0, 0, -1))); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<0>(ctx->vu0_vf[4])); ctx->vu0_acc = ps2VuBlendMask<0x8u>(ctx->vu0_acc, res); }
     // 0x1f8284: 0x4b0839ea  vmul.x      $vf7, $vf7, $vf8
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[7] = PS2_VBLEND(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); ctx->vu0_vf[7] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[7], res); }
     // 0x1f8288: 0x4b0438bd  vmadday.x   $ACC, $vf7, $vf4y
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(1,1,1,1))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, 0, 0, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<1>(ctx->vu0_vf[4])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = ps2VuBlendMask<0x8u>(ctx->vu0_acc, res); }
     // 0x1f828c: 0x4b0839ea  vmul.x      $vf7, $vf7, $vf8
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[7] = PS2_VBLEND(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); ctx->vu0_vf[7] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[7], res); }
     // 0x1f8290: 0x4b0438be  vmaddaz.x   $ACC, $vf7, $vf4z
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(2,2,2,2))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, 0, 0, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<2>(ctx->vu0_vf[4])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = ps2VuBlendMask<0x8u>(ctx->vu0_acc, res); }
     // 0x1f8294: 0x4b0839ea  vmul.x      $vf7, $vf7, $vf8
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[7] = PS2_VBLEND(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); ctx->vu0_vf[7] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[7], res); }
     // 0x1f8298: 0x4b0438bf  vmaddaw.x   $ACC, $vf7, $vf4w
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[4], ctx->vu0_vf[4], _MM_SHUFFLE(3,3,3,3))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, 0, 0, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<3>(ctx->vu0_vf[4])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = ps2VuBlendMask<0x8u>(ctx->vu0_acc, res); }
     // 0x1f829c: 0x4b0839ea  vmul.x      $vf7, $vf7, $vf8
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[7] = PS2_VBLEND(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); ctx->vu0_vf[7] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[7], res); }
     // 0x1f82a0: 0x4b0538bc  vmaddax.x   $ACC, $vf7, $vf5x
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(0,0,0,0))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, 0, 0, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<0>(ctx->vu0_vf[5])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = ps2VuBlendMask<0x8u>(ctx->vu0_acc, res); }
     // 0x1f82a4: 0x4b0839ea  vmul.x      $vf7, $vf7, $vf8
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[7] = PS2_VBLEND(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); ctx->vu0_vf[7] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[7], res); }
     // 0x1f82a8: 0x4b0538bd  vmadday.x   $ACC, $vf7, $vf5y
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(1,1,1,1))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, 0, 0, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<1>(ctx->vu0_vf[5])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = ps2VuBlendMask<0x8u>(ctx->vu0_acc, res); }
     // 0x1f82ac: 0x4b0839ea  vmul.x      $vf7, $vf7, $vf8
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[7] = PS2_VBLEND(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); ctx->vu0_vf[7] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[7], res); }
     // 0x1f82b0: 0x4b0538be  vmaddaz.x   $ACC, $vf7, $vf5z
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(2,2,2,2))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, 0, 0, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<2>(ctx->vu0_vf[5])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = ps2VuBlendMask<0x8u>(ctx->vu0_acc, res); }
     // 0x1f82b4: 0x4b0839ea  vmul.x      $vf7, $vf7, $vf8
-    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[7] = PS2_VBLEND(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }
+    { __m128 res = PS2_VMUL(ctx->vu0_vf[7], ctx->vu0_vf[8]); ctx->vu0_vf[7] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[7], res); }
     // 0x1f82b8: 0x4b0538bf  vmaddaw.x   $ACC, $vf7, $vf5w
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], _mm_shuffle_ps(ctx->vu0_vf[5], ctx->vu0_vf[5], _MM_SHUFFLE(3,3,3,3))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = _mm_blendv_ps(ctx->vu0_acc, res, _mm_castsi128_ps(_mm_set_epi32(0, 0, 0, -1))); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[7], ps2VuBcast<3>(ctx->vu0_vf[5])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_acc = ps2VuBlendMask<0x8u>(ctx->vu0_acc, res); }
     // 0x1f82bc: 0x4b0031cb  vmaddw.x    $vf7, $vf6, $vf0w
-    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[6], _mm_shuffle_ps(ctx->vu0_vf[0], ctx->vu0_vf[0], _MM_SHUFFLE(3,3,3,3))); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); __m128i mask = _mm_set_epi32(0, 0, 0, -1); ctx->vu0_vf[7] = _mm_blendv_ps(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }
+    { __m128 mul_res = PS2_VMUL(ctx->vu0_vf[6], ps2VuBcast<3>(ctx->vu0_vf[0])); __m128 res = PS2_VADD(ctx->vu0_acc, mul_res); ctx->vu0_vf[7] = ps2VuBlendMask<0x8u>(ctx->vu0_vf[7], res); }
     // 0x1f82c0: 0x48283800  qmfc2.ni    $t0, $vf7
     SET_GPR_VEC(ctx, 8, _mm_castps_si128(ctx->vu0_vf[7]));
     // 0x1f82c4: 0x44880800  mtc1        $t0, $f1
@@ -282,9 +270,9 @@ label_1f8248:
     // 0x1f82d0: 0x46006834  c.lt.s      $f13, $f0
     ctx->fcr31 = (FPU_C_OLT_S(ctx->f[13], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
     // 0x1f82d4: 0x0  nop
+    ctx->pc = 0x1f82d4u;
     // NOP
     // 0x1f82d8: 0x4500000f  bc1f        . + 4 + (0xF << 2)
-    ctx->pc = 0x1F82D8u;
     {
         const bool branch_taken_0x1f82d8 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f82d8) {
@@ -295,9 +283,9 @@ label_1f8248:
     // 0x1f82e0: 0x46006034  c.lt.s      $f12, $f0
     ctx->fcr31 = (FPU_C_OLT_S(ctx->f[12], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
     // 0x1f82e4: 0x0  nop
+    ctx->pc = 0x1f82e4u;
     // NOP
     // 0x1f82e8: 0x45000006  bc1f        . + 4 + (0x6 << 2)
-    ctx->pc = 0x1F82E8u;
     {
         const bool branch_taken_0x1f82e8 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f82e8) {
@@ -310,17 +298,13 @@ label_1f8248:
     // 0x1f82f4: 0x34210fdb  ori         $at, $at, 0xFDB
     SET_GPR_U64(ctx, 1, GPR_U64(ctx, 1) | (uint64_t)(uint16_t)4059);
     // 0x1f82f8: 0x44810000  mtc1        $at, $f0
+    ctx->pc = 0x1f82f8u;
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x1f82fc: 0x1000000a  b           . + 4 + (0xA << 2)
-    ctx->pc = 0x1F82FCu;
     {
         const bool branch_taken_0x1f82fc = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-        ctx->pc = 0x1F8300u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1F82FCu;
         // 0x1f8300: 0x46000841  sub.s       $f1, $f1, $f0 (Delay Slot)
         ctx->f[1] = FPU_SUB_S(ctx->f[1], ctx->f[0]);
-        ctx->in_delay_slot = false;
         if (branch_taken_0x1f82fc) {
             ctx->pc = 0x1F8328u;
             goto label_1f8328;
@@ -332,17 +316,13 @@ label_1f8304:
     // 0x1f8308: 0x34210fdb  ori         $at, $at, 0xFDB
     SET_GPR_U64(ctx, 1, GPR_U64(ctx, 1) | (uint64_t)(uint16_t)4059);
     // 0x1f830c: 0x44810000  mtc1        $at, $f0
+    ctx->pc = 0x1f830cu;
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x1f8310: 0x10000005  b           . + 4 + (0x5 << 2)
-    ctx->pc = 0x1F8310u;
     {
         const bool branch_taken_0x1f8310 = (GPR_U64(ctx, 0) == GPR_U64(ctx, 0));
-        ctx->pc = 0x1F8314u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x1F8310u;
         // 0x1f8314: 0x46010041  sub.s       $f1, $f0, $f1 (Delay Slot)
         ctx->f[1] = FPU_SUB_S(ctx->f[0], ctx->f[1]);
-        ctx->in_delay_slot = false;
         if (branch_taken_0x1f8310) {
             ctx->pc = 0x1F8328u;
             goto label_1f8328;
@@ -352,27 +332,24 @@ label_1f8318:
     // 0x1f8318: 0x46006034  c.lt.s      $f12, $f0
     ctx->fcr31 = (FPU_C_OLT_S(ctx->f[12], ctx->f[0])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
     // 0x1f831c: 0x0  nop
+    ctx->pc = 0x1f831cu;
     // NOP
     // 0x1f8320: 0x45030001  bc1tl       . + 4 + (0x1 << 2)
-    ctx->pc = 0x1F8320u;
     {
         const bool branch_taken_0x1f8320 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f8320) {
-            ctx->in_delay_slot = true;
-            ctx->branch_pc = 0x1F8320u;
             // 0x1f8324: 0x46000847  neg.s       $f1, $f1 (Delay Slot)
             ctx->f[1] = FPU_NEG_S(ctx->f[1]);
-            ctx->in_delay_slot = false;
             ctx->pc = 0x1F8328u;
             goto label_1f8328;
         }
     }
 label_1f8328:
     // 0x1f8328: 0x46000806  mov.s       $f0, $f1
+    ctx->pc = 0x1f8328u;
     ctx->f[0] = FPU_MOV_S(ctx->f[1]);
 label_1f832c:
     // 0x1f832c: 0x3e00008  jr          $ra
-    ctx->pc = 0x1F832Cu;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = jumpTarget;

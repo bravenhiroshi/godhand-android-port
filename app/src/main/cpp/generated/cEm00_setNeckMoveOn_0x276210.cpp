@@ -18,16 +18,22 @@ void cEm00_setNeckMoveOn_0x276210(uint8_t* __restrict rdram, R5900Context* __res
     PS_LOG_ENTRY("cEm00_setNeckMoveOn_0x276210");
 #endif
 
-
-    // 0x276210: 0x8c8316d4  lw          $v1, 0x16D4($a0)
     ctx->pc = 0x276210u;
-    SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 5844)));
-    // 0x276214: 0x3c027fff  lui         $v0, 0x7FFF
-    SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)32767 << 16));
-    // 0x276218: 0x3442ffff  ori         $v0, $v0, 0xFFFF
-    SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)65535);
-    // 0x27621c: 0x621824  and         $v1, $v1, $v0
-    SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 2));
+
+    {
+        uint64_t bb_r2 = 0;
+        uint64_t bb_r3 = 0;
+        // 0x276210: 0x8c8316d4  lw          $v1, 0x16D4($a0)
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)READ32_PC_EX(ADD32(GPR_U32(ctx, 4), 5844), ctx->pc = 0x276210u)))));
+        // 0x276214: 0x3c027fff  lui         $v0, 0x7FFF
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>((int32_t)((uint32_t)32767 << 16)))));
+        // 0x276218: 0x3442ffff  ori         $v0, $v0, 0xFFFF
+        static_cast<void>(bb_r2 = static_cast<uint64_t>(bb_r2 | (uint64_t)(uint16_t)65535));
+        // 0x27621c: 0x621824  and         $v1, $v1, $v0
+        static_cast<void>(bb_r3 = static_cast<uint64_t>(bb_r3 & bb_r2));
+        Ps2SetGprScalar64(ctx, 2, static_cast<int64_t>(bb_r2));
+        Ps2SetGprScalar64(ctx, 3, static_cast<int64_t>(bb_r3));
+    }
     // 0x276220: 0x3e00008  jr          $ra
     ctx->pc = 0x276220u;
     {
@@ -36,7 +42,7 @@ void cEm00_setNeckMoveOn_0x276210(uint8_t* __restrict rdram, R5900Context* __res
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x276220u;
         // 0x276224: 0xac8316d4  sw          $v1, 0x16D4($a0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 4), 5844), GPR_U32(ctx, 3));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 4), 5844), GPR_U32(ctx, 3), 0x276224u);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

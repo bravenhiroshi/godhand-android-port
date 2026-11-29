@@ -20,14 +20,14 @@ void cOm5a_isOpen_0x1ada78(uint8_t* __restrict rdram, R5900Context* __restrict c
 
 
     // 0x1ada78: 0x3e00008  jr          $ra
-    ctx->pc = 0x1ADA78u;
+    ctx->pc = 0x1ada78u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
         ctx->pc = 0x1ADA7Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1ADA78u;
         // 0x1ada7c: 0x9082060d  lbu         $v0, 0x60D($a0) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 1549)));
+        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 1549), 0x1ada7cu));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS

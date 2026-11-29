@@ -33,13 +33,11 @@ void MoveEffect_0x30f228(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     // 0x30f22c: 0x3c021000  lui         $v0, 0x1000
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)4096 << 16));
     // 0x30f230: 0x7fb00010  sq          $s0, 0x10($sp)
-    ctx->pc = 0x30f230u;
-    WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 16));
+    WRITE128_PC(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 16), 0x30f230u);
     // 0x30f234: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x30f238: 0xffbf0000  sd          $ra, 0x0($sp)
-    ctx->pc = 0x30f238u;
-    WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
+    WRITE64_PC(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31), 0x30f238u);
     // 0x30f23c: 0x34420800  ori         $v0, $v0, 0x800
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)2048);
     // 0x30f240: 0x8c647a78  lw          $a0, 0x7A78($v1)
@@ -72,7 +70,7 @@ void MoveEffect_0x30f228(uint8_t* __restrict rdram, R5900Context* __restrict ctx
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x30F25Cu;
         // 0x30f260: 0xae052d00  sw          $a1, 0x2D00($s0) (Delay Slot)
-        WRITE32(ADD32(GPR_U32(ctx, 16), 11520), GPR_U32(ctx, 5));
+        WRITE32_PC(ADD32(GPR_U32(ctx, 16), 11520), GPR_U32(ctx, 5), 0x30f260u);
         ctx->in_delay_slot = false;
         if (branch_taken_0x30f25c) {
             ctx->pc = 0x30F284u;
@@ -103,38 +101,29 @@ label_30f274:
     // 0x30f27c: 0x3c020074  lui         $v0, 0x74
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)116 << 16));
     // 0x30f280: 0xe4401dc0  swc1        $f0, 0x1DC0($v0)
-    ctx->pc = 0x30f280u;
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); do { uint32_t _value = static_cast<uint32_t>(bits); ps2TraceGuestWrite(rdram, 0x741DC0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x741DC0u, _value); } while (0); }
 label_30f284:
     // 0x30f284: 0x8e022d00  lw          $v0, 0x2D00($s0)
-    ctx->pc = 0x30f284u;
-    SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 11520)));
+    SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 16), 11520), 0x30f284u));
     // 0x30f288: 0x3c031000  lui         $v1, 0x1000
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)4096 << 16));
     // 0x30f28c: 0x8c630800  lw          $v1, 0x800($v1)
     ctx->pc = 0x30f28cu;
     SET_GPR_S32(ctx, 3, (int32_t)runtime->Load32(rdram, ctx, 0x10000800u));
     // 0x30f290: 0xdfbf0000  ld          $ra, 0x0($sp)
-    ctx->pc = 0x30f290u;
-    SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
+    SET_GPR_U64(ctx, 31, READ64_PC(ADD32(GPR_U32(ctx, 29), 0), 0x30f290u));
     // 0x30f294: 0x431023  subu        $v0, $v0, $v1
     SET_GPR_S32(ctx, 2, (int32_t)SUB32(GPR_U32(ctx, 2), GPR_U32(ctx, 3)));
     // 0x30f298: 0xae022d00  sw          $v0, 0x2D00($s0)
-    ctx->pc = 0x30f298u;
-    WRITE32(ADD32(GPR_U32(ctx, 16), 11520), GPR_U32(ctx, 2));
+    WRITE32_PC(ADD32(GPR_U32(ctx, 16), 11520), GPR_U32(ctx, 2), 0x30f298u);
     // 0x30f29c: 0x7bb00010  lq          $s0, 0x10($sp)
     ctx->pc = 0x30f29cu;
-    SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 16)));
+    SET_GPR_VEC(ctx, 16, READ128_PC(ADD32(GPR_U32(ctx, 29), 16), 0x30f29cu));
     // 0x30f2a0: 0x3e00008  jr          $ra
-    ctx->pc = 0x30F2A0u;
     {
         const uint32_t jumpTarget = GPR_U32(ctx, 31);
-        ctx->pc = 0x30F2A4u;
-        ctx->in_delay_slot = true;
-        ctx->branch_pc = 0x30F2A0u;
         // 0x30f2a4: 0x27bd0020  addiu       $sp, $sp, 0x20 (Delay Slot)
         SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
-        ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
         (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x30F2A0u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");

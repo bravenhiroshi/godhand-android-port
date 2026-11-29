@@ -44,7 +44,7 @@ namespace ps2recomp
             case VU0_CR_CLIP:
                 return fmt::format("SET_GPR_U32(ctx, {}, ctx->vu0_clip_flags & 0x00FFFFFFu);", rt);
             case VU0_CR_R:
-                return fmt::format("SET_GPR_U32(ctx, {}, static_cast<uint32_t>(_mm_cvtsi128_si32(_mm_castps_si128(ctx->vu0_r))));", rt);
+                return fmt::format("SET_GPR_U32(ctx, {}, ps2VuLaneU32<0>(ctx->vu0_r));", rt);
             case VU0_CR_I:
                 return fmt::format("{{ uint32_t bits; std::memcpy(&bits, &ctx->vu0_i, sizeof(bits)); SET_GPR_U32(ctx, {}, bits); }}", rt);
             case VU0_CR_Q:
@@ -87,7 +87,7 @@ namespace ps2recomp
             case VU0_CR_CLIP:
                 return fmt::format("ctx->vu0_clip_flags = GPR_U32(ctx, {}) & 0x00FFFFFFu;", rt);
             case VU0_CR_R:
-                return fmt::format("ctx->vu0_r = _mm_castsi128_ps(_mm_set1_epi32(static_cast<int32_t>(0x3F800000u | (GPR_U32(ctx, {}) & 0x007FFFFFu))));", rt);
+                return fmt::format("{{ uint32_t rbits = 0x3F800000u | (GPR_U32(ctx, {}) & 0x007FFFFFu); float rf; std::memcpy(&rf, &rbits, sizeof(rf)); ctx->vu0_r = ps2VuBroadcastF32(rf); }}", rt);
             case VU0_CR_I:
                 return fmt::format("{{ uint32_t tmp = GPR_U32(ctx, {}); std::memcpy(&ctx->vu0_i, &tmp, sizeof(tmp)); }}", rt);
             case VU0_CR_Q:
@@ -226,59 +226,56 @@ namespace ps2recomp
                     return m_codeGenerator.translateVU_VISWR(inst);
                 case VU0_S2_VABS:
                 {
-                    uint8_t dest_mask = inst.vectorInfo.vectorField;
+                    uint8_t dest_mask = inst.vectorInfo.vectorField & 0xFu;
+                    if (dest_mask == 0)
+                        return "// VABS dest_mask=0";
+                    if (dest_mask == 0xF)
+                        return fmt::format("{{ const __m128i bits = _mm_castps_si128(ctx->vu0_vf[{}]); "
+                                           "const __m128i denormal = _mm_cmpeq_epi32(_mm_and_si128(bits, _mm_set1_epi32(0x7F800000)), _mm_setzero_si128()); "
+                                           "ctx->vu0_vf[{}] = _mm_castsi128_ps(_mm_andnot_si128(denormal, _mm_and_si128(bits, _mm_set1_epi32(0x7FFFFFFF)))); }}",
+                                           inst.rd, inst.rt);
                     return fmt::format("{{ const __m128i bits = _mm_castps_si128(ctx->vu0_vf[{}]); "
                                        "const __m128i denormal = _mm_cmpeq_epi32(_mm_and_si128(bits, _mm_set1_epi32(0x7F800000)), _mm_setzero_si128()); "
                                        "__m128 res = _mm_castsi128_ps(_mm_andnot_si128(denormal, _mm_and_si128(bits, _mm_set1_epi32(0x7FFFFFFF)))); "
-                                       "__m128i mask = _mm_set_epi32({}, {}, {}, {}); "
-                                       "ctx->vu0_vf[{}] = _mm_blendv_ps(ctx->vu0_vf[{}], res, _mm_castsi128_ps(mask)); }}",
-                                       inst.rd,
-                                       (dest_mask & 0x1) ? -1 : 0, (dest_mask & 0x2) ? -1 : 0,
-                                       (dest_mask & 0x4) ? -1 : 0, (dest_mask & 0x8) ? -1 : 0,
-                                       inst.rt, inst.rt);
+                                       "ctx->vu0_vf[{}] = ps2VuBlendMask<0x{:X}u>(ctx->vu0_vf[{}], res); }}",
+                                       inst.rd, inst.rt, dest_mask, inst.rt);
                 }
                 case VU0_S2_VMOVE:
                 {
-                    uint8_t dest_mask = inst.vectorInfo.vectorField;
-                    return fmt::format(
-                        "{{ __m128i mask = _mm_set_epi32({}, {}, {}, {}); "
-                        "ctx->vu0_vf[{}] = _mm_blendv_ps(ctx->vu0_vf[{}], ctx->vu0_vf[{}], _mm_castsi128_ps(mask)); }}",
-                        (dest_mask & 0x1) ? -1 : 0,
-                        (dest_mask & 0x2) ? -1 : 0,
-                        (dest_mask & 0x4) ? -1 : 0,
-                        (dest_mask & 0x8) ? -1 : 0,
-                        inst.rt, inst.rt, inst.rd);
+                    uint8_t dest_mask = inst.vectorInfo.vectorField & 0xFu;
+                    if (dest_mask == 0)
+                        return "// VMOVE dest_mask=0";
+                    if (dest_mask == 0xF)
+                        return fmt::format("ctx->vu0_vf[{}] = ctx->vu0_vf[{}];", inst.rt, inst.rd);
+                    return fmt::format("ctx->vu0_vf[{}] = ps2VuBlendMask<0x{:X}u>(ctx->vu0_vf[{}], ctx->vu0_vf[{}]);",
+                                       inst.rt, dest_mask, inst.rt, inst.rd);
                 }
                 case VU0_S2_VMR32:
                 {
-                    uint8_t dest_mask = inst.vectorInfo.vectorField;
+                    uint8_t dest_mask = inst.vectorInfo.vectorField & 0xFu;
+                    if (dest_mask == 0)
+                        return "// VMR32 dest_mask=0";
+                    if (dest_mask == 0xF)
+                        return fmt::format("ctx->vu0_vf[{}] = ps2VuRotateRight32(ctx->vu0_vf[{}]);", inst.rt, inst.rd);
                     return fmt::format(
-                        "{{ __m128 res = _mm_shuffle_ps(ctx->vu0_vf[{}], ctx->vu0_vf[{}], _MM_SHUFFLE(0,3,2,1)); "
-                        "__m128i mask = _mm_set_epi32({}, {}, {}, {}); "
-                        "ctx->vu0_vf[{}] = _mm_blendv_ps(ctx->vu0_vf[{}], res, _mm_castsi128_ps(mask)); }}",
-                        inst.rd, inst.rd,
-                        (dest_mask & 0x1) ? -1 : 0,
-                        (dest_mask & 0x2) ? -1 : 0,
-                        (dest_mask & 0x4) ? -1 : 0,
-                        (dest_mask & 0x8) ? -1 : 0,
-                        inst.rt, inst.rt);
+                        "{{ __m128 res = ps2VuRotateRight32(ctx->vu0_vf[{}]); "
+                        "ctx->vu0_vf[{}] = ps2VuBlendMask<0x{:X}u>(ctx->vu0_vf[{}], res); }}",
+                        inst.rd, inst.rt, dest_mask, inst.rt);
                 }
                 case VU0_S2_VCLIPw:
                 {
                     uint8_t field = inst.function & 0x3;
-                    std::string shuffle_pattern = fmt::format("_MM_SHUFFLE({},{},{},{})", field, field, field, field);
 
                     return fmt::format(
                         "{{ uint32_t fs_bits[4]; std::memcpy(fs_bits, &ctx->vu0_vf[{}], sizeof(fs_bits)); "
-                        "float ft_w = _mm_cvtss_f32(_mm_shuffle_ps(ctx->vu0_vf[{}], ctx->vu0_vf[{}], {})); "
-                        "uint32_t w_bits; std::memcpy(&w_bits, &ft_w, sizeof(w_bits)); "
+                        "uint32_t w_bits = ps2VuLaneU32<{}>(ctx->vu0_vf[{}]); "
                         "const int32_t limit = (w_bits & 0x7F800000u) != 0u ? (int32_t)(w_bits & 0x7FFFFFFFu) : 0x007FFFFF; "
                         "uint32_t flags = 0u; "
                         "for (uint32_t c = 0; c < 3u; ++c) {{ "
                         "if ((int32_t)fs_bits[c] > limit) flags |= 1u << (c * 2u); "
                         "if ((int32_t)(fs_bits[c] ^ 0x80000000u) > limit) flags |= 2u << (c * 2u); }} "
                         "ctx->vu0_clip_flags = ((ctx->vu0_clip_flags << 6) | flags) & 0xFFFFFF; }}",
-                        inst.rd, inst.rt, inst.rt, shuffle_pattern);
+                        inst.rd, field, inst.rt);
                 }
                 case VU0_S2_VNOP:
                     return fmt::format("// NOP operation, no action needed for VU0");

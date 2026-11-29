@@ -27,7 +27,7 @@ void cOl40_isDead_0x186670(uint8_t* __restrict rdram, R5900Context* __restrict c
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x186670u;
         // 0x186674: 0x9082065b  lbu         $v0, 0x65B($a0) (Delay Slot)
-        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 1627)));
+        SET_GPR_ZE32(ctx, 2, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 4), 1627), 0x186674u));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
         #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
