@@ -41,7 +41,6 @@ void func_0079BD70_0x79bd70(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79bd7c: 0x2404ffff  addiu       $a0, $zero, -0x1
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     // 0x79bd80: 0x8c43c804  lw          $v1, -0x37FC($v0)
-    ctx->pc = 0x79bd80u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x79C804u));
     // 0x79bd84: 0x40802d  daddu       $s0, $v0, $zero
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
@@ -273,7 +272,6 @@ label_79be3c:
     // 0x79be70: 0xb4a70010  sdr         $a3, 0x10($a1) (Delay Slot)
     { uint32_t addr = ADD32(GPR_U32(ctx, 5), 16); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint32_t shift = offset << 3; uint64_t mask = 0xFFFFFFFFFFFFFFFFull << shift; uint64_t old_data = READ64(aligned_addr); uint64_t val = GPR_U64(ctx, 7); uint64_t new_data = (old_data & ~mask) | ((val << shift) & mask); WRITE64(aligned_addr, new_data); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FA010u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_getGameLevel_0x1fa010, 0x1FA010u, 0x79BE74u)) {
         return;
     }

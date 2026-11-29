@@ -73,7 +73,6 @@ label_124e80:
     // 0x124e80: 0x10a0000a  beqz        $a1, . + 4 + (0xA << 2)
 label_124e84:
     if (ctx->pc == 0x124E84u) {
-        ctx->pc = 0x124E84u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x124E80u;
         // 0x124e84: 0x46006506  mov.s       $f20, $f12 (Delay Slot)
@@ -112,7 +111,6 @@ label_124e94:
     // 0x124e94: 0x40f809  jalr        $v0
 label_124e98:
     if (ctx->pc == 0x124E98u) {
-        ctx->pc = 0x124E98u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x124E94u;
         // 0x124e98: 0xa42021  addu        $a0, $a1, $a0 (Delay Slot)
@@ -147,7 +145,6 @@ label_124ea4:
     // 0x124ea4: 0xc0a9d26  jal         func_2A7498
 label_124ea8:
     if (ctx->pc == 0x124EA8u) {
-        ctx->pc = 0x124EA8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x124EA4u;
         // 0x124ea8: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
@@ -162,8 +159,7 @@ label_124ea8:
     // 0x124ea8: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A7498u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A7498u, 0x124EA4u, 0x124EACu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cGameObj_SetTgtTurn_0x2a7498, 0x2A7498u, 0x124EACu)) {
         return;
     }
 label_124eac:
@@ -182,7 +178,6 @@ label_124eb8:
     // 0x124eb8: 0x3e00008  jr          $ra
 label_124ebc:
     if (ctx->pc == 0x124EBCu) {
-        ctx->pc = 0x124EBCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x124EB8u;
         // 0x124ebc: 0x27bd0030  addiu       $sp, $sp, 0x30 (Delay Slot)

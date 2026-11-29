@@ -51,7 +51,6 @@ void func_001CD800_0x1cd800(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 96), GPR_U64(ctx, 31));
     // 0x1cd81c: 0xc0a4bd4  jal         func_292F50
     SET_GPR_U32(ctx, 31, 0x1CD824u);
-    ctx->pc = 0x1CD820u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD81Cu;
     // 0x1cd820: 0x248464f0  addiu       $a0, $a0, 0x64F0 (Delay Slot)
@@ -255,7 +254,6 @@ label_1cd8d8:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1cd90c: 0xc04c784  jal         func_131E10
     SET_GPR_U32(ctx, 31, 0x1CD914u);
-    ctx->pc = 0x1CD910u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD90Cu;
     // 0x1cd910: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -329,7 +327,6 @@ label_1cd93c:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1cd954: 0xc0c1a0e  jal         func_306838
     SET_GPR_U32(ctx, 31, 0x1CD95Cu);
-    ctx->pc = 0x1CD958u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD954u;
     // 0x1cd958: 0x2408ffff  addiu       $t0, $zero, -0x1 (Delay Slot)
@@ -341,7 +338,6 @@ label_1cd93c:
 label_1cd95c:
     // 0x1cd95c: 0xc074206  jal         func_1D0818
     SET_GPR_U32(ctx, 31, 0x1CD964u);
-    ctx->pc = 0x1CD960u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD95Cu;
     // 0x1cd960: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -380,7 +376,6 @@ label_1cd968:
     }
     // 0x1cd980: 0xc074206  jal         func_1D0818
     SET_GPR_U32(ctx, 31, 0x1CD988u);
-    ctx->pc = 0x1CD984u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD980u;
     // 0x1cd984: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -405,7 +400,6 @@ label_1cd988:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1cd9a0: 0xc0c1a0e  jal         func_306838
     SET_GPR_U32(ctx, 31, 0x1CD9A8u);
-    ctx->pc = 0x1CD9A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD9A0u;
     // 0x1cd9a4: 0x2408ffff  addiu       $t0, $zero, -0x1 (Delay Slot)

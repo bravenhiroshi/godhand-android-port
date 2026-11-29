@@ -31,7 +31,6 @@ void IsTargetVisible_14B470_0x14b470(uint8_t* __restrict rdram, R5900Context* __
     // 0x14b474: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x14b478: 0x8c437a80  lw          $v1, 0x7A80($v0)
-    ctx->pc = 0x14b478u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A80u));
     // 0x14b47c: 0x3c050080  lui         $a1, 0x80
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)128 << 16));
@@ -96,7 +95,6 @@ label_14b4a4:
     {
         const bool branch_taken_0x14b4a8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x14b4a8) {
-            ctx->pc = 0x14B4ACu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x14B4A8u;
             // 0x14b4ac: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -110,7 +108,6 @@ label_14b4a4:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 4), 128));
     // 0x14b4b4: 0xc07e2b6  jal         func_1F8AD8
     SET_GPR_U32(ctx, 31, 0x14B4BCu);
-    ctx->pc = 0x14B4B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14B4B4u;
     // 0x14b4b8: 0x24840260  addiu       $a0, $a0, 0x260 (Delay Slot)

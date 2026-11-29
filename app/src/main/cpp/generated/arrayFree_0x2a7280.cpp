@@ -65,7 +65,6 @@ label_2a7294:
     // 0x2a7294: 0x50a00008  beql        $a1, $zero, . + 4 + (0x8 << 2)
 label_2a7298:
     if (ctx->pc == 0x2A7298u) {
-        ctx->pc = 0x2A7298u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2A7294u;
         // 0x2a7298: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -78,7 +77,6 @@ label_2a7298:
     {
         const bool branch_taken_0x2a7294 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 0));
         if (branch_taken_0x2a7294) {
-            ctx->pc = 0x2A7298u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2A7294u;
             // 0x2a7298: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -104,7 +102,6 @@ label_2a72a8:
     // 0x2a72a8: 0x60f809  jalr        $v1
 label_2a72ac:
     if (ctx->pc == 0x2A72ACu) {
-        ctx->pc = 0x2A72ACu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2A72A8u;
         // 0x2a72ac: 0x2042021  addu        $a0, $s0, $a0 (Delay Slot)
@@ -147,7 +144,6 @@ label_2a72c0:
     // 0x2a72c0: 0x3e00008  jr          $ra
 label_2a72c4:
     if (ctx->pc == 0x2A72C4u) {
-        ctx->pc = 0x2A72C4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2A72C0u;
         // 0x2a72c4: 0x27bd0020  addiu       $sp, $sp, 0x20 (Delay Slot)

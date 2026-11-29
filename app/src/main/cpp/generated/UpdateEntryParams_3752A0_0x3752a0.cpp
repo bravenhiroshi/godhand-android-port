@@ -67,7 +67,6 @@ void UpdateEntryParams_3752A0_0x3752a0(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3752d0: 0xc0de060  jal         func_378180
     SET_GPR_U32(ctx, 31, 0x3752D8u);
-    ctx->pc = 0x3752D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3752D0u;
     // 0x3752d4: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)

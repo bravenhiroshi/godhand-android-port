@@ -65,7 +65,6 @@ void func_0032B340_0x32b340(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)69 << 16));
     // 0x32b364: 0xc0cfc4c  jal         func_33F130
     SET_GPR_U32(ctx, 31, 0x32B36Cu);
-    ctx->pc = 0x32B368u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32B364u;
     // 0x32b368: 0x24842630  addiu       $a0, $a0, 0x2630 (Delay Slot)
@@ -112,7 +111,6 @@ label_32b378:
         }
     }
     // 0x32b384: 0xc0cf99e  jal         func_33E678
-    ctx->pc = 0x32B384u;
     SET_GPR_U32(ctx, 31, 0x32B38Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward33B658_33E678_0x33e678, 0x33e678u, 0x32b38cu)) {
         return;
@@ -156,7 +154,6 @@ label_32b38c:
     }
     // 0x32b3a8: 0xc0c98ce  jal         func_326338
     SET_GPR_U32(ctx, 31, 0x32B3B0u);
-    ctx->pc = 0x32B3ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32B3A8u;
     // 0x32b3ac: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -184,7 +181,6 @@ label_32b3b0:
 label_32b3b8:
     // 0x32b3b8: 0xc0c98ce  jal         func_326338
     SET_GPR_U32(ctx, 31, 0x32B3C0u);
-    ctx->pc = 0x32B3BCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32B3B8u;
     // 0x32b3bc: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -197,7 +193,6 @@ label_32b3c0:
     // 0x32b3c0: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x32b3c4: 0x8c437418  lw          $v1, 0x7418($v0)
-    ctx->pc = 0x32b3c4u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C7418u));
     // 0x32b3c8: 0xae4300a0  sw          $v1, 0xA0($s2)
     ctx->pc = 0x32b3c8u;
@@ -245,7 +240,6 @@ label_32b3ec:
     // 0x32b404: 0x468010a0  cvt.s.w     $f2, $f2
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[2], sizeof(tmp)); ctx->f[2] = FPU_CVT_S_W(tmp); }
     // 0x32b408: 0xc4411454  lwc1        $f1, 0x1454($v0)
-    ctx->pc = 0x32b408u;
     { uint32_t bits = FAST_READ32(0x3D1454u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x32b40c: 0x46800860  cvt.s.w     $f1, $f1
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
@@ -294,7 +288,6 @@ label_32b448:
     WRITE32(ADD32(GPR_U32(ctx, 18), 156), GPR_U32(ctx, 3));
 label_32b44c:
     // 0x32b44c: 0xc0cf9a4  jal         func_33E690
-    ctx->pc = 0x32B44Cu;
     SET_GPR_U32(ctx, 31, 0x32B454u);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward33B670_33E690_0x33e690, 0x33e690u, 0x32b454u)) {
         return;

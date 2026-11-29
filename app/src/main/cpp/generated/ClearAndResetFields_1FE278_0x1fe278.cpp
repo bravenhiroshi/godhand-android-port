@@ -51,7 +51,6 @@ void ClearAndResetFields_1FE278_0x1fe278(uint8_t* __restrict rdram, R5900Context
     }
     // 0x1fe28c: 0xc07f560  jal         func_1FD580
     SET_GPR_U32(ctx, 31, 0x1FE294u);
-    ctx->pc = 0x1FE290u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FE28Cu;
     // 0x1fe290: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -63,7 +62,6 @@ void ClearAndResetFields_1FE278_0x1fe278(uint8_t* __restrict rdram, R5900Context
 label_1fe294:
     // 0x1fe294: 0xc07f37a  jal         func_1FCDE8
     SET_GPR_U32(ctx, 31, 0x1FE29Cu);
-    ctx->pc = 0x1FE298u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FE294u;
     // 0x1fe298: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

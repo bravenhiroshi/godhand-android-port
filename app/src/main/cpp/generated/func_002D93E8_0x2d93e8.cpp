@@ -64,7 +64,6 @@ label_2d9400:
     {
         const bool branch_taken_0x2d940c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 6));
         if (branch_taken_0x2d940c) {
-            ctx->pc = 0x2D9410u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2D940Cu;
             // 0x2d9410: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -104,7 +103,6 @@ label_2d9418:
     {
         const bool branch_taken_0x2d942c = (GPR_U64(ctx, 3) != GPR_U64(ctx, 6));
         if (branch_taken_0x2d942c) {
-            ctx->pc = 0x2D9430u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2D942Cu;
             // 0x2d9430: 0x24840001  addiu       $a0, $a0, 0x1 (Delay Slot)

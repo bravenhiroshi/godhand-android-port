@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -54,8 +55,7 @@ void CheckCommand__7cMcPortPi_0x7c3248(uint8_t* __restrict rdram, R5900Context* 
     // 0x7c326c: 0x26060010  addiu       $a2, $s0, 0x10 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 16), 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7CDDF8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CDDF8u, 0x7C3268u, 0x7C3270u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &sceMcSync_0x7cddf8, 0x7CDDF8u, 0x7C3270u)) {
         return;
     }
 label_7c3270:

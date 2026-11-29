@@ -64,7 +64,6 @@ void cSnd_BgmEventStart_0x2d1610(uint8_t* __restrict rdram, R5900Context* __rest
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2d1640: 0xc0b48ac  jal         func_2D22B0
     SET_GPR_U32(ctx, 31, 0x2D1648u);
-    ctx->pc = 0x2D1644u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D1640u;
     // 0x2d1644: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)
@@ -101,7 +100,6 @@ label_2d1648:
     }
     // 0x2d1664: 0xc0b32b2  jal         func_2CCAC8
     SET_GPR_U32(ctx, 31, 0x2D166Cu);
-    ctx->pc = 0x2D1668u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D1664u;
     // 0x2d1668: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -129,7 +127,6 @@ label_2d166c:
 label_2d1674:
     // 0x2d1674: 0xc0b488a  jal         func_2D2228
     SET_GPR_U32(ctx, 31, 0x2D167Cu);
-    ctx->pc = 0x2D1678u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D1674u;
     // 0x2d1678: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -160,7 +157,6 @@ label_2d167c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2d168c: 0xc0b4600  jal         func_2D1800
     SET_GPR_U32(ctx, 31, 0x2D1694u);
-    ctx->pc = 0x2D1690u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D168Cu;
     // 0x2d1690: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -200,7 +196,6 @@ label_2d169c:
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
     // 0x2d16b4: 0xc0b3240  jal         func_2CC900
     SET_GPR_U32(ctx, 31, 0x2D16BCu);
-    ctx->pc = 0x2D16B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D16B4u;
     // 0x2d16b8: 0x3508ffff  ori         $t0, $t0, 0xFFFF (Delay Slot)
@@ -346,7 +341,6 @@ label_2d1700:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x2d1730: 0xc0b352a  jal         func_2CD4A8
     SET_GPR_U32(ctx, 31, 0x2D1738u);
-    ctx->pc = 0x2D1734u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D1730u;
     // 0x2d1734: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

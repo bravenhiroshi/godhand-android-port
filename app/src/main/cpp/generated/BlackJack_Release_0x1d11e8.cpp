@@ -32,7 +32,6 @@ void BlackJack_Release_0x1d11e8(uint8_t* __restrict rdram, R5900Context* __restr
     ctx->pc = 0x1d11ecu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1d11f0: 0xc0753d2  jal         func_1D4F48
-    ctx->pc = 0x1D11F0u;
     SET_GPR_U32(ctx, 31, 0x1D11F8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_001D4F48_0x1d4f48, 0x1d4f48u, 0x1d11f8u)) {
         return;

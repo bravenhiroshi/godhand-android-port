@@ -43,7 +43,6 @@ void quitPlay__8cEventSe_0x7b1d38(uint8_t* __restrict rdram, R5900Context* __res
     // 0x7b1d48: 0x2484ee00  addiu       $a0, $a0, -0x1200 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294962688));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D1958u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSnd_BgmEvDataEnd_0x2d1958, 0x2D1958u, 0x7B1D4Cu)) {
         return;
     }

@@ -37,7 +37,6 @@ void func_0079A6F8_0x79a6f8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79a6fc: 0x3c027fff  lui         $v0, 0x7FFF
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)32767 << 16));
     // 0x79a700: 0x8cc37a8c  lw          $v1, 0x7A8C($a2)
-    ctx->pc = 0x79a700u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A8Cu));
     // 0x79a704: 0x3442ffff  ori         $v0, $v0, 0xFFFF
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)65535);
@@ -76,8 +75,7 @@ void func_0079A6F8_0x79a6f8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79a738: 0xaca20004  sw          $v0, 0x4($a1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 5), 4), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79A490u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79A490u, 0x79A734u, 0x79A73Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_0079A490_0x79a490, 0x79A490u, 0x79A73Cu)) {
         return;
     }
 label_79a73c:
@@ -92,7 +90,6 @@ label_79a73c:
     // 0x79a748: 0x2484ea60  addiu       $a0, $a0, -0x15A0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294961760));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C29F8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_SetDisableById_0x2c29f8, 0x2C29F8u, 0x79A74Cu)) {
         return;
     }
@@ -111,7 +108,6 @@ label_79a74c:
     // 0x79a75c: 0x24a598d0  addiu       $a1, $a1, -0x6730 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294940880));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C3890u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_taskExec_2C3890_0x2c3890, 0x2C3890u, 0x79A760u)) {
         return;
     }
@@ -127,7 +123,6 @@ label_79a760:
     // 0x79a768: 0x8c640020  lw          $a0, 0x20($v1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5A48u;
     if (!runtime->callDirectStatic(rdram, ctx, &cTaskWork_exit_0x2d5a48, 0x2D5A48u, 0x79A76Cu)) {
         return;
     }

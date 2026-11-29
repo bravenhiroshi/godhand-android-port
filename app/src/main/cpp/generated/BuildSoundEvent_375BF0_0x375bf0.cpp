@@ -61,7 +61,6 @@ void BuildSoundEvent_375BF0_0x375bf0(uint8_t* __restrict rdram, R5900Context* __
         }
     }
     // 0x375c14: 0xc0dda5e  jal         func_376978
-    ctx->pc = 0x375C14u;
     SET_GPR_U32(ctx, 31, 0x375C1Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00376978_0x376978, 0x376978u, 0x375c1cu)) {
         return;

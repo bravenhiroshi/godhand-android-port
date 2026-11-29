@@ -83,8 +83,7 @@ void cOmBase_shakeHeight_0x1810a0(uint8_t* __restrict rdram, R5900Context* __res
     }
     // 0x1810cc: 0xc0c7408  jal         func_31D020
     SET_GPR_U32(ctx, 31, 0x1810D4u);
-    ctx->pc = 0x31D020u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D020u, 0x1810CCu, 0x1810D4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand1_1_0x31d020, 0x31D020u, 0x1810D4u)) {
         return;
     }
 label_1810d4:

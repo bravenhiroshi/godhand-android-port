@@ -151,7 +151,6 @@ label_3b39d8:
     }
     // 0x3b39ec: 0xc0ec2b8  jal         func_3B0AE0
     SET_GPR_U32(ctx, 31, 0x3B39F4u);
-    ctx->pc = 0x3B39F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B39ECu;
     // 0x3b39f0: 0x2222018  mult        $a0, $s1, $v0 (Delay Slot)
@@ -168,7 +167,6 @@ label_3b39f4:
     {
         const bool branch_taken_0x3b39f8 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
         if (branch_taken_0x3b39f8) {
-            ctx->pc = 0x3B39FCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3B39F8u;
             // 0x3b39fc: 0x118840  sll         $s1, $s1, 1 (Delay Slot)

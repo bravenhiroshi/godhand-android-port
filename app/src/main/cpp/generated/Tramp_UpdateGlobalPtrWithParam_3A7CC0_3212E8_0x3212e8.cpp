@@ -32,7 +32,6 @@ void Tramp_UpdateGlobalPtrWithParam_3A7CC0_3212E8_0x3212e8(uint8_t* __restrict r
     ctx->pc = 0x3212ecu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3212f0: 0xc0e9f30  jal         func_3A7CC0
-    ctx->pc = 0x3212F0u;
     SET_GPR_U32(ctx, 31, 0x3212F8u);
     if (!runtime->callDirectStatic(rdram, ctx, &UpdateGlobalPtrWithParam_3A7CC0_0x3a7cc0, 0x3a7cc0u, 0x3212f8u)) {
         return;

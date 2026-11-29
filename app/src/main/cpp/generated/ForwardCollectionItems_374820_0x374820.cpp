@@ -92,7 +92,6 @@ void ForwardCollectionItems_374820_0x374820(uint8_t* __restrict rdram, R5900Cont
 label_374860:
     // 0x374860: 0xc0dd24a  jal         func_374928
     SET_GPR_U32(ctx, 31, 0x374868u);
-    ctx->pc = 0x374864u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x374860u;
     // 0x374864: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -110,7 +109,6 @@ label_374868:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x374874: 0xc0ca9b4  jal         func_32A6D0
     SET_GPR_U32(ctx, 31, 0x37487Cu);
-    ctx->pc = 0x374878u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x374874u;
     // 0x374878: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)

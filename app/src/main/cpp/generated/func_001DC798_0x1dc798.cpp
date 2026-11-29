@@ -72,7 +72,6 @@ void func_001DC798_0x1dc798(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 29), 52));
     // 0x1dc7dc: 0xc076fee  jal         func_1DBFB8
     SET_GPR_U32(ctx, 31, 0x1DC7E4u);
-    ctx->pc = 0x1DC7E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DC7DCu;
     // 0x1dc7e0: 0x27ab0026  addiu       $t3, $sp, 0x26 (Delay Slot)
@@ -92,7 +91,6 @@ label_1dc7e4:
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 29), 68));
     // 0x1dc7f4: 0xc076fc6  jal         func_1DBF18
     SET_GPR_U32(ctx, 31, 0x1DC7FCu);
-    ctx->pc = 0x1DC7F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DC7F4u;
     // 0x1dc7f8: 0x27a80046  addiu       $t0, $sp, 0x46 (Delay Slot)
@@ -355,7 +353,6 @@ label_1dc8e0:
     {
         const bool branch_taken_0x1dc8e8 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x1dc8e8) {
-            ctx->pc = 0x1DC8ECu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1DC8E8u;
             // 0x1dc8ec: 0x24c60014  addiu       $a2, $a2, 0x14 (Delay Slot)
@@ -376,7 +373,6 @@ label_1dc8e0:
     {
         const bool branch_taken_0x1dc8f8 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x1dc8f8) {
-            ctx->pc = 0x1DC8FCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1DC8F8u;
             // 0x1dc8fc: 0x24c60014  addiu       $a2, $a2, 0x14 (Delay Slot)
@@ -397,7 +393,6 @@ label_1dc8e0:
     {
         const bool branch_taken_0x1dc908 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x1dc908) {
-            ctx->pc = 0x1DC90Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1DC908u;
             // 0x1dc90c: 0x24c60014  addiu       $a2, $a2, 0x14 (Delay Slot)
@@ -418,7 +413,6 @@ label_1dc8e0:
     {
         const bool branch_taken_0x1dc918 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x1dc918) {
-            ctx->pc = 0x1DC91Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1DC918u;
             // 0x1dc91c: 0x24c60014  addiu       $a2, $a2, 0x14 (Delay Slot)
@@ -439,7 +433,6 @@ label_1dc8e0:
     {
         const bool branch_taken_0x1dc928 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x1dc928) {
-            ctx->pc = 0x1DC92Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1DC928u;
             // 0x1dc92c: 0x24c60014  addiu       $a2, $a2, 0x14 (Delay Slot)

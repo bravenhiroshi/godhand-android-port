@@ -48,7 +48,6 @@ void sftrn_BuildAudio_0x35c080(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x35c09c: 0xc0d7080  jal         func_35C200
     SET_GPR_U32(ctx, 31, 0x35C0A4u);
-    ctx->pc = 0x35C0A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35C09Cu;
     // 0x35c0a0: 0x24050002  addiu       $a1, $zero, 0x2 (Delay Slot)
@@ -64,7 +63,6 @@ label_35c0a4:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
     // 0x35c0ac: 0xc0d7050  jal         func_35C140
     SET_GPR_U32(ctx, 31, 0x35C0B4u);
-    ctx->pc = 0x35C0B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35C0ACu;
     // 0x35c0b0: 0x24060004  addiu       $a2, $zero, 0x4 (Delay Slot)
@@ -97,7 +95,6 @@ label_35c0b4:
         }
     }
     // 0x35c0c8: 0xc0d7080  jal         func_35C200
-    ctx->pc = 0x35C0C8u;
     SET_GPR_U32(ctx, 31, 0x35C0D0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0035C200_0x35c200, 0x35c200u, 0x35c0d0u)) {
         return;
@@ -109,7 +106,6 @@ label_35c0d0:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
     // 0x35c0d8: 0xc0d7050  jal         func_35C140
     SET_GPR_U32(ctx, 31, 0x35C0E0u);
-    ctx->pc = 0x35C0DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35C0D8u;
     // 0x35c0dc: 0x24060006  addiu       $a2, $zero, 0x6 (Delay Slot)

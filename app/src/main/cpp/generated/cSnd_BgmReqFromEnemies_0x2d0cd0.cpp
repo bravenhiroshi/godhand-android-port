@@ -47,7 +47,6 @@ void cSnd_BgmReqFromEnemies_0x2d0cd0(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2d0ce8: 0xc0b4304  jal         func_2D0C10
     SET_GPR_U32(ctx, 31, 0x2D0CF0u);
-    ctx->pc = 0x2D0CECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D0CE8u;
     // 0x2d0cec: 0x2411fffe  addiu       $s1, $zero, -0x2 (Delay Slot)
@@ -90,7 +89,6 @@ label_2d0cf0:
 label_2d0d00:
     // 0x2d0d00: 0xc0b4304  jal         func_2D0C10
     SET_GPR_U32(ctx, 31, 0x2D0D08u);
-    ctx->pc = 0x2D0D04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D0D00u;
     // 0x2d0d04: 0x24050223  addiu       $a1, $zero, 0x223 (Delay Slot)
@@ -133,7 +131,6 @@ label_2d0d08:
 label_2d0d18:
     // 0x2d0d18: 0xc0b4304  jal         func_2D0C10
     SET_GPR_U32(ctx, 31, 0x2D0D20u);
-    ctx->pc = 0x2D0D1Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D0D18u;
     // 0x2d0d1c: 0x24050220  addiu       $a1, $zero, 0x220 (Delay Slot)
@@ -148,7 +145,6 @@ label_2d0d20:
     {
         const bool branch_taken_0x2d0d20 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x2d0d20) {
-            ctx->pc = 0x2D0D24u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2D0D20u;
             // 0x2d0d24: 0x24110001  addiu       $s1, $zero, 0x1 (Delay Slot)
@@ -162,7 +158,6 @@ label_2d0d20:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2d0d2c: 0xc0b4304  jal         func_2D0C10
     SET_GPR_U32(ctx, 31, 0x2D0D34u);
-    ctx->pc = 0x2D0D30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D0D2Cu;
     // 0x2d0d30: 0x24050221  addiu       $a1, $zero, 0x221 (Delay Slot)
@@ -177,7 +172,6 @@ label_2d0d34:
     {
         const bool branch_taken_0x2d0d34 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x2d0d34) {
-            ctx->pc = 0x2D0D38u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2D0D34u;
             // 0x2d0d38: 0x24110001  addiu       $s1, $zero, 0x1 (Delay Slot)
@@ -191,7 +185,6 @@ label_2d0d34:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2d0d40: 0xc0b4304  jal         func_2D0C10
     SET_GPR_U32(ctx, 31, 0x2D0D48u);
-    ctx->pc = 0x2D0D44u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D0D40u;
     // 0x2d0d44: 0x24050222  addiu       $a1, $zero, 0x222 (Delay Slot)

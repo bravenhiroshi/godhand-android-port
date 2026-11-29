@@ -40,8 +40,7 @@ void setUnplayable__9cEventEnv_0x7ae3a0(uint8_t* __restrict rdram, R5900Context*
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7ae3ac: 0xc1ebb0e  jal         func_7AEC38
     SET_GPR_U32(ctx, 31, 0x7AE3B4u);
-    ctx->pc = 0x7AEC38u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AEC38u, 0x7AE3ACu, 0x7AE3B4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugIsToolMode__C9cEventEnv_0x7aec38, 0x7AEC38u, 0x7AE3B4u)) {
         return;
     }
 label_7ae3b4:
@@ -65,7 +64,6 @@ label_7ae3b4:
     // 0x7ae3c0: 0x3c044000  lui         $a0, 0x4000
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16384 << 16));
     // 0x7ae3c4: 0x8c627a84  lw          $v0, 0x7A84($v1)
-    ctx->pc = 0x7ae3c4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A84u));
     // 0x7ae3c8: 0x24707a84  addiu       $s0, $v1, 0x7A84
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 3), 31364));
@@ -79,7 +77,6 @@ label_7ae3b4:
     // 0x7ae3d4: 0xac627a84  sw          $v0, 0x7A84($v1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 3), 31364), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31AFA0u;
     if (!runtime->callDirectStatic(rdram, ctx, &KeyStop_0x31afa0, 0x31AFA0u, 0x7AE3D8u)) {
         return;
     }

@@ -51,7 +51,6 @@ void quitPlay__14cEventScrLight_0x7b17a8(uint8_t* __restrict rdram, R5900Context
     // 0x7b17c4: 0x3c050058  lui         $a1, 0x58
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)88 << 16));
     // 0x7b17c8: 0x8c449b70  lw          $a0, -0x6490($v0)
-    ctx->pc = 0x7b17c8u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x569B70u));
     // 0x7b17cc: 0x8c820014  lw          $v0, 0x14($a0)
     ctx->pc = 0x7b17ccu;
@@ -99,7 +98,6 @@ void quitPlay__14cEventScrLight_0x7b17a8(uint8_t* __restrict rdram, R5900Context
     // 0x7b1800: 0x26040080  addiu       $a0, $s0, 0x80 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 128));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A52F0u;
     if (!runtime->callDirectStatic(rdram, ctx, &memset_0x3a52f0, 0x3A52F0u, 0x7B1804u)) {
         return;
     }
@@ -147,7 +145,6 @@ label_7b1810:
     // 0x7b1830: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D8408u;
     if (!runtime->callDirectStatic(rdram, ctx, &cWorldLight_Light_curent_set_0x2d8408, 0x2D8408u, 0x7B1834u)) {
         return;
     }

@@ -60,7 +60,6 @@ void cDvd_CheckWait_0x201160(uint8_t* __restrict rdram, R5900Context* __restrict
     // NOP
 label_201180:
     // 0x201180: 0xc0802c8  jal         func_200B20
-    ctx->pc = 0x201180u;
     SET_GPR_U32(ctx, 31, 0x201188u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00200B20_0x200b20, 0x200b20u, 0x201188u)) {
         return;
@@ -70,7 +69,6 @@ label_201188:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x20118c: 0xc080426  jal         func_201098
     SET_GPR_U32(ctx, 31, 0x201194u);
-    ctx->pc = 0x201190u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x20118Cu;
     // 0x201190: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

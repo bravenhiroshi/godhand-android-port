@@ -36,7 +36,6 @@ void movePlay__12cEventCamera_0x7acc88(uint8_t* __restrict rdram, R5900Context* 
     // 0x7acc8c: 0x27bdffe0  addiu       $sp, $sp, -0x20
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
     // 0x7acc90: 0x8c625260  lw          $v0, 0x5260($v1)
-    ctx->pc = 0x7acc90u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7B5260u));
     // 0x7acc94: 0x7fb00010  sq          $s0, 0x10($sp)
     ctx->pc = 0x7acc94u;
@@ -75,7 +74,6 @@ void movePlay__12cEventCamera_0x7acc88(uint8_t* __restrict rdram, R5900Context* 
     // 0x7accb8: 0x8c44aff0  lw          $a0, -0x5010($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4294946800)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x138238u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCamera_setMode_0x138238, 0x138238u, 0x7ACCBCu)) {
         return;
     }
@@ -108,7 +106,6 @@ label_7accc4:
     // 0x7accd4: 0x24425280  addiu       $v0, $v0, 0x5280
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 21120));
     // 0x7accd8: 0x8c450010  lw          $a1, 0x10($v0)
-    ctx->pc = 0x7accd8u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x7B5290u));
     // 0x7accdc: 0xa31818  mult        $v1, $a1, $v1
     { int64_t result = (int64_t)GPR_S32(ctx, 5) * (int64_t)GPR_S32(ctx, 3); ctx->lo = (uint64_t)(int64_t)(int32_t)result; ctx->hi = (uint64_t)(int64_t)(int32_t)(result >> 32); SET_GPR_S32(ctx, 3, (int32_t)result); }
@@ -272,8 +269,7 @@ label_7acd7c:
     // 0x7acd84: 0x3c054000  lui         $a1, 0x4000 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)16384 << 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B4A00u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B4A00u, 0x7ACD80u, 0x7ACD88u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00, 0x7B4A00u, 0x7ACD88u)) {
         return;
     }
 label_7acd88:
@@ -315,7 +311,6 @@ label_7acd88:
     // 0x7acdb0: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1390B8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cMotCamera_setMotion_0x1390b8, 0x1390B8u, 0x7ACDB4u)) {
         return;
     }

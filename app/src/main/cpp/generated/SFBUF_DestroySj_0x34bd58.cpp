@@ -39,7 +39,6 @@ void SFBUF_DestroySj_0x34bd58(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x34bd68: 0xc0d2f66  jal         func_34BD98
     SET_GPR_U32(ctx, 31, 0x34BD70u);
-    ctx->pc = 0x34BD6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34BD68u;
     // 0x34bd6c: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -53,7 +52,6 @@ label_34bd70:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34bd74: 0xc0d2f66  jal         func_34BD98
     SET_GPR_U32(ctx, 31, 0x34BD7Cu);
-    ctx->pc = 0x34BD78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34BD74u;
     // 0x34bd78: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

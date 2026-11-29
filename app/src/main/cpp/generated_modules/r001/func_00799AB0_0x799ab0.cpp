@@ -37,8 +37,7 @@ void func_00799AB0_0x799ab0(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x799ab8: 0xc1e6712  jal         func_799C48
     SET_GPR_U32(ctx, 31, 0x799AC0u);
-    ctx->pc = 0x799C48u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799C48u, 0x799AB8u, 0x799AC0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_00799C48_0x799c48, 0x799C48u, 0x799AC0u)) {
         return;
     }
 label_799ac0:
@@ -133,10 +132,8 @@ label_799ac0:
     // 0x799b50: 0x44806000  mtc1        $zero, $f12
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x799b54: 0x8c82af00  lw          $v0, -0x5100($a0)
-    ctx->pc = 0x799b54u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x79AF00u));
     // 0x799b58: 0x8c642f84  lw          $a0, 0x2F84($v1)
-    ctx->pc = 0x799b58u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x799b5c: 0x90460000  lbu         $a2, 0x0($v0)
     ctx->pc = 0x799b5cu;
@@ -150,7 +147,6 @@ label_799ac0:
     // 0x799b68: 0x3a63021  addu        $a2, $sp, $a2 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), GPR_U32(ctx, 6)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C4548u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_beginRoomJump_2C4548_0x2c4548, 0x2C4548u, 0x799B6Cu)) {
         return;
     }

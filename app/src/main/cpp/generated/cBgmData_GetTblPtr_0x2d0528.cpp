@@ -41,7 +41,6 @@ void cBgmData_GetTblPtr_0x2d0528(uint8_t* __restrict rdram, R5900Context* __rest
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2d053c: 0xc0b3fda  jal         func_2CFF68
     SET_GPR_U32(ctx, 31, 0x2D0544u);
-    ctx->pc = 0x2D0540u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D053Cu;
     // 0x2d0540: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)

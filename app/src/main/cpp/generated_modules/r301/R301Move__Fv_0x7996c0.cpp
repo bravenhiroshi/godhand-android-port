@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r301_functions.h"
 
 #include "ps2_syscalls.h"
@@ -35,8 +36,7 @@ void R301Move__Fv_0x7996c0(uint8_t* __restrict rdram, R5900Context* __restrict c
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7996c8: 0xc1e6b7c  jal         func_79ADF0
     SET_GPR_U32(ctx, 31, 0x7996D0u);
-    ctx->pc = 0x79ADF0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79ADF0u, 0x7996C8u, 0x7996D0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_0079ADF0_0x79adf0, 0x79ADF0u, 0x7996D0u)) {
         return;
     }
 label_7996d0:

@@ -25,7 +25,6 @@ void cEmManage_GetSpeedRate_0x292f50(uint8_t* __restrict rdram, R5900Context* __
     ctx->pc = 0x292f54u;
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 1352)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x292f58: 0xc4407a14  lwc1        $f0, 0x7A14($v0)
-    ctx->pc = 0x292f58u;
     { uint32_t bits = FAST_READ32(0x747A14u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x292f5c: 0x3e00008  jr          $ra
     ctx->pc = 0x292F5Cu;

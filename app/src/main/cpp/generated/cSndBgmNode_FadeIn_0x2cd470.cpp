@@ -57,7 +57,6 @@ void cSndBgmNode_FadeIn_0x2cd470(uint8_t* __restrict rdram, R5900Context* __rest
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x2cd490: 0xc0dcd78  jal         func_3735E0
     SET_GPR_U32(ctx, 31, 0x2CD498u);
-    ctx->pc = 0x2CD494u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD490u;
     // 0x2cd494: 0x2405ffff  addiu       $a1, $zero, -0x1 (Delay Slot)

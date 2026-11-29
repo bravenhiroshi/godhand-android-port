@@ -110,7 +110,6 @@ label_37ccb4:
 label_37ccbc:
     // 0x37ccbc: 0xc0de01c  jal         func_378070
     SET_GPR_U32(ctx, 31, 0x37CCC4u);
-    ctx->pc = 0x37CCC0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x37CCBCu;
     // 0x37ccc0: 0x26040030  addiu       $a0, $s0, 0x30 (Delay Slot)

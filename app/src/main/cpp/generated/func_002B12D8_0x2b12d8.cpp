@@ -26,7 +26,6 @@ void func_002B12D8_0x2b12d8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2b12e0: 0x44810000  mtc1        $at, $f0
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x2b12e4: 0x8c627a0c  lw          $v0, 0x7A0C($v1)
-    ctx->pc = 0x2b12e4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A0Cu));
     // 0x2b12e8: 0x10400003  beqz        $v0, . + 4 + (0x3 << 2)
     ctx->pc = 0x2B12E8u;

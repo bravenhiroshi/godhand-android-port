@@ -48,7 +48,6 @@ void copy_reg_0x3209d0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, 
     WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
     // 0x3209ec: 0xc0c8252  jal         func_320948
     SET_GPR_U32(ctx, 31, 0x3209F4u);
-    ctx->pc = 0x3209F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3209ECu;
     // 0x3209f0: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -66,7 +65,6 @@ label_3209f4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x320a00: 0xc0c8252  jal         func_320948
     SET_GPR_U32(ctx, 31, 0x320A08u);
-    ctx->pc = 0x320A04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x320A00u;
     // 0x320a04: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -85,7 +83,6 @@ label_320a08:
     {
         const bool branch_taken_0x320a10 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x320a10) {
-            ctx->pc = 0x320A14u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x320A10u;
             // 0x320a14: 0x24060010  addiu       $a2, $zero, 0x10 (Delay Slot)
@@ -109,7 +106,6 @@ label_320a08:
 label_320a2c:
     // 0x320a2c: 0xc0e9452  jal         func_3A5148
     SET_GPR_U32(ctx, 31, 0x320A34u);
-    ctx->pc = 0x320A30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x320A2Cu;
     // 0x320a30: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)

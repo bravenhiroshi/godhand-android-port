@@ -55,7 +55,6 @@ void getDevice_0x330480(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
     // 0x3304a4: 0xc0e9637  jal         func_3A58DC
     SET_GPR_U32(ctx, 31, 0x3304ACu);
-    ctx->pc = 0x3304A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3304A4u;
     // 0x3304a8: 0x80a02d  daddu       $s4, $a0, $zero (Delay Slot)
@@ -84,7 +83,6 @@ label_3304c0:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 16), GPR_U32(ctx, 18)));
     // 0x3304cc: 0xc0e96f6  jal         func_3A5BD8
     SET_GPR_U32(ctx, 31, 0x3304D4u);
-    ctx->pc = 0x3304D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3304CCu;
     // 0x3304d0: 0x260302d  daddu       $a2, $s3, $zero (Delay Slot)

@@ -155,7 +155,6 @@ void IdDrawObj_transIfShown_0x13cf20(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)87 << 16));
     // 0x13cf88: 0xc07f1c2  jal         func_1FC708
     SET_GPR_U32(ctx, 31, 0x13CF90u);
-    ctx->pc = 0x13CF8Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13CF88u;
     // 0x13cf8c: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
@@ -182,7 +181,6 @@ label_13cf90:
     }
     // 0x13cf98: 0xc0aab0a  jal         func_2AAC28
     SET_GPR_U32(ctx, 31, 0x13CFA0u);
-    ctx->pc = 0x13CF9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13CF98u;
     // 0x13cf9c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

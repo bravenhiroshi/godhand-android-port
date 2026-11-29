@@ -37,7 +37,6 @@ void SFTIM_IsStagnant_0x35a8a8(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x35a8b4: 0xc0d6a3a  jal         func_35A8E8
     SET_GPR_U32(ctx, 31, 0x35A8BCu);
-    ctx->pc = 0x35A8B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35A8B4u;
     // 0x35a8b8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -66,7 +65,6 @@ label_35a8bc:
     }
     // 0x35a8c8: 0xc0d375c  jal         func_34DD70
     SET_GPR_U32(ctx, 31, 0x35A8D0u);
-    ctx->pc = 0x35A8CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35A8C8u;
     // 0x35a8cc: 0x34a50222  ori         $a1, $a1, 0x222 (Delay Slot)

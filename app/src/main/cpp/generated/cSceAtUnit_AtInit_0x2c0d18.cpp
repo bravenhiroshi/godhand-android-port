@@ -60,7 +60,6 @@ void cSceAtUnit_AtInit_0x2c0d18(uint8_t* __restrict rdram, R5900Context* __restr
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c0d4c: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2C0D54u);
-    ctx->pc = 0x2C0D50u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C0D4Cu;
     // 0x2c0d50: 0x2406009c  addiu       $a2, $zero, 0x9C (Delay Slot)

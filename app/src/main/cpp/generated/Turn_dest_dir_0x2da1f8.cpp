@@ -100,7 +100,6 @@ label_2da264:
     {
         const bool branch_taken_0x2da278 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2da278) {
-            ctx->pc = 0x2DA27Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DA278u;
             // 0x2da27c: 0x46006807  neg.s       $f0, $f13 (Delay Slot)
@@ -119,7 +118,6 @@ label_2da264:
     {
         const bool branch_taken_0x2da288 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2da288) {
-            ctx->pc = 0x2DA28Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DA288u;
             // 0x2da28c: 0x46006807  neg.s       $f0, $f13 (Delay Slot)

@@ -101,7 +101,6 @@ void StateWait__9EnemyShipRQ29EnemyShip4Ship_0x79f8c0(uint8_t* __restrict rdram,
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
     // 0x79f90c: 0xc0c7414  jal         func_31D050
     SET_GPR_U32(ctx, 31, 0x79F914u);
-    ctx->pc = 0x31D050u;
     if (!runtime->callDirectStatic(rdram, ctx, &frand_0x31d050, 0x31D050u, 0x79F914u)) {
         return;
     }
@@ -157,7 +156,6 @@ label_79f93c:
     // 0x79f950: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FA010u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_getGameLevel_0x1fa010, 0x1FA010u, 0x79F954u)) {
         return;
     }
@@ -200,7 +198,6 @@ label_79f97c:
     // 0x79f980: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FA010u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_getGameLevel_0x1fa010, 0x1FA010u, 0x79F984u)) {
         return;
     }
@@ -245,7 +242,6 @@ label_79f9b0:
     // 0x79f9b4: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FA010u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_getGameLevel_0x1fa010, 0x1FA010u, 0x79F9B8u)) {
         return;
     }
@@ -282,7 +278,6 @@ label_79f9b8:
 label_79f9dc:
     // 0x79f9dc: 0xc0c7414  jal         func_31D050
     SET_GPR_U32(ctx, 31, 0x79F9E4u);
-    ctx->pc = 0x31D050u;
     if (!runtime->callDirectStatic(rdram, ctx, &frand_0x31d050, 0x31D050u, 0x79F9E4u)) {
         return;
     }

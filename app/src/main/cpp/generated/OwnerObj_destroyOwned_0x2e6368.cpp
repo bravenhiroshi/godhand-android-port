@@ -66,7 +66,6 @@ void OwnerObj_destroyOwned_0x2e6368(uint8_t* __restrict rdram, R5900Context* __r
         }
     }
     // 0x2e6394: 0xc0c49c2  jal         func_312708
-    ctx->pc = 0x2E6394u;
     SET_GPR_U32(ctx, 31, 0x2E639Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &ReleaseObj_0x312708, 0x312708u, 0x2e639cu)) {
         return;
@@ -76,7 +75,6 @@ label_2e639c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2e63a0: 0xc0bef8a  jal         func_2FBE28
     SET_GPR_U32(ctx, 31, 0x2E63A8u);
-    ctx->pc = 0x2E63A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E63A0u;
     // 0x2e63a4: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

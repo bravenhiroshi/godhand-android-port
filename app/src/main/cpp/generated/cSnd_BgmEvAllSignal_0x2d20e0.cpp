@@ -133,7 +133,6 @@ label_2d2120:
     }
     // 0x2d2144: 0xc0b351c  jal         func_2CD470
     SET_GPR_U32(ctx, 31, 0x2D214Cu);
-    ctx->pc = 0x2D2148u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D2144u;
     // 0x2d2148: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

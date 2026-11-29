@@ -78,7 +78,6 @@ label_35c574:
     SET_GPR_U64(ctx, 5, READ64(ADD32(GPR_U32(ctx, 17), 8)));
     // 0x35c578: 0xc0edff8  jal         func_3B7FE0
     SET_GPR_U32(ctx, 31, 0x35C580u);
-    ctx->pc = 0x35C57Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35C578u;
     // 0x35c57c: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)

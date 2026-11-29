@@ -69,7 +69,6 @@ void ChkPlCannonBallHit__15cR301CannonGame_0x79cbf0(uint8_t* __restrict rdram, R
     // 0x79cc1c: 0xe7b400a0  swc1        $f20, 0xA0($sp) (Delay Slot)
     { float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 160), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x79CC20u)) {
         return;
     }
@@ -309,7 +308,6 @@ label_79cccc:
     }
     // 0x79cd10: 0xc0e8910  jal         func_3A2440
     SET_GPR_U32(ctx, 31, 0x79CD18u);
-    ctx->pc = 0x3A2440u;
     if (!runtime->callDirectStatic(rdram, ctx, &sqrtf_0x3a2440, 0x3A2440u, 0x79CD18u)) {
         return;
     }
@@ -340,7 +338,6 @@ label_79cd18:
     // 0x79cd2c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x10BD28u;
     if (!runtime->callDirectStatic(rdram, ctx, &pl00_SetCannonDamage_0x10bd28, 0x10BD28u, 0x79CD30u)) {
         return;
     }
@@ -353,8 +350,7 @@ label_79cd30:
     // 0x79cd34: 0x8e040000  lw          $a0, 0x0($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B2A0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B2A0u, 0x79CD30u, 0x79CD38u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Delete__15cR301CannonBall_0x79b2a0, 0x79B2A0u, 0x79CD38u)) {
         return;
     }
 label_79cd38:

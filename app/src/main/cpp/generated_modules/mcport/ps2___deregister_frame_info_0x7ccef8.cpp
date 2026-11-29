@@ -35,7 +35,6 @@ void ps2___deregister_frame_info_0x7ccef8(uint8_t* __restrict rdram, R5900Contex
     // 0x7ccefc: 0x27bdffe0  addiu       $sp, $sp, -0x20
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
     // 0x7ccf00: 0x8c431958  lw          $v1, 0x1958($v0)
-    ctx->pc = 0x7ccf00u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x7D1958u));
     // 0x7ccf04: 0x24451958  addiu       $a1, $v0, 0x1958
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 2), 6488));
@@ -107,7 +106,6 @@ label_7ccf18:
     // 0x7ccf38: 0x8e04000c  lw          $a0, 0xC($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 12)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A7CC0u;
     if (!runtime->callDirectStatic(rdram, ctx, &UpdateGlobalPtrWithParam_3A7CC0_0x3a7cc0, 0x3A7CC0u, 0x7CCF3Cu)) {
         return;
     }

@@ -55,7 +55,6 @@ void cScenario_clearTaskData_0x2c3968(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c3988: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2C3990u);
-    ctx->pc = 0x2C398Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3988u;
     // 0x2c398c: 0x442021  addu        $a0, $v0, $a0 (Delay Slot)

@@ -50,7 +50,6 @@ void func_00346228_0x346228(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 29), 4));
     // 0x34624c: 0xc0c916c  jal         func_3245B0
     SET_GPR_U32(ctx, 31, 0x346254u);
-    ctx->pc = 0x346250u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34624Cu;
     // 0x346250: 0x27a90008  addiu       $t1, $sp, 0x8 (Delay Slot)
@@ -116,7 +115,6 @@ label_346254:
     // NOP
 label_346288:
     // 0x346288: 0xc0d22f8  jal         func_348BE0
-    ctx->pc = 0x346288u;
     SET_GPR_U32(ctx, 31, 0x346290u);
     if (!runtime->callDirectStatic(rdram, ctx, &MWSFSVM_Error_0x348be0, 0x348be0u, 0x346290u)) {
         return;

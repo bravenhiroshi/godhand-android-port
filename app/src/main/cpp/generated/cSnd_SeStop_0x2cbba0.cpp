@@ -59,7 +59,6 @@ void cSnd_SeStop_0x2cbba0(uint8_t* __restrict rdram, R5900Context* __restrict ct
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
     // 0x2cbbc0: 0xc0dd414  jal         func_375050
     SET_GPR_U32(ctx, 31, 0x2CBBC8u);
-    ctx->pc = 0x2CBBC4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CBBC0u;
     // 0x2cbbc4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -137,7 +136,6 @@ label_2cbbe4:
     {
         const bool branch_taken_0x2cbbfc = (GPR_U64(ctx, 4) != GPR_U64(ctx, 0));
         if (branch_taken_0x2cbbfc) {
-            ctx->pc = 0x2CBC00u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2CBBFCu;
             // 0x2cbc00: 0x24a50001  addiu       $a1, $a1, 0x1 (Delay Slot)

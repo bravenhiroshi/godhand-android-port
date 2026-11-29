@@ -37,7 +37,6 @@ void func_003A9228_0x3a9228(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x3a9238: 0xc0382d  daddu       $a3, $a2, $zero
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3a923c: 0x8c44a62c  lw          $a0, -0x59D4($v0)
-    ctx->pc = 0x3a923cu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3FA62Cu));
     // 0x3a9240: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x3a9240u;
@@ -46,7 +45,6 @@ void func_003A9228_0x3a9228(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3a9248: 0xc0ea406  jal         func_3A9018
     SET_GPR_U32(ctx, 31, 0x3A9250u);
-    ctx->pc = 0x3A924Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A9248u;
     // 0x3a924c: 0x60302d  daddu       $a2, $v1, $zero (Delay Slot)

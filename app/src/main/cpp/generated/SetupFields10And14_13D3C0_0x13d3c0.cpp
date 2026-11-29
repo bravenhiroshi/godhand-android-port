@@ -41,7 +41,6 @@ void SetupFields10And14_13D3C0_0x13d3c0(uint8_t* __restrict rdram, R5900Context*
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x13d3d4: 0xc0aa7a8  jal         func_2A9EA0
     SET_GPR_U32(ctx, 31, 0x13D3DCu);
-    ctx->pc = 0x13D3D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13D3D4u;
     // 0x13d3d8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -57,7 +56,6 @@ label_13d3dc:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x13d3e4: 0xc0aa7a8  jal         func_2A9EA0
     SET_GPR_U32(ctx, 31, 0x13D3ECu);
-    ctx->pc = 0x13D3E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13D3E4u;
     // 0x13d3e8: 0x24060020  addiu       $a2, $zero, 0x20 (Delay Slot)

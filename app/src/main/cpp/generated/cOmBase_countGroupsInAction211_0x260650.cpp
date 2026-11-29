@@ -55,7 +55,6 @@ void cOmBase_countGroupsInAction211_0x260650(uint8_t* __restrict rdram, R5900Con
     {
         const bool branch_taken_0x260670 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x260670) {
-            ctx->pc = 0x260674u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x260670u;
             // 0x260674: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -76,7 +75,6 @@ void cOmBase_countGroupsInAction211_0x260650(uint8_t* __restrict rdram, R5900Con
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 512));
     // 0x260688: 0xc0a4670  jal         func_2919C0
     SET_GPR_U32(ctx, 31, 0x260690u);
-    ctx->pc = 0x26068Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x260688u;
     // 0x26068c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -95,7 +93,6 @@ label_260690:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x26069c: 0xc0a4670  jal         func_2919C0
     SET_GPR_U32(ctx, 31, 0x2606A4u);
-    ctx->pc = 0x2606A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x26069Cu;
     // 0x2606a0: 0x24060203  addiu       $a2, $zero, 0x203 (Delay Slot)
@@ -114,7 +111,6 @@ label_2606a4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2606b0: 0xc0a4670  jal         func_2919C0
     SET_GPR_U32(ctx, 31, 0x2606B8u);
-    ctx->pc = 0x2606B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2606B0u;
     // 0x2606b4: 0x24060227  addiu       $a2, $zero, 0x227 (Delay Slot)
@@ -133,7 +129,6 @@ label_2606b8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2606c4: 0xc0a4670  jal         func_2919C0
     SET_GPR_U32(ctx, 31, 0x2606CCu);
-    ctx->pc = 0x2606C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2606C4u;
     // 0x2606c8: 0x2406022a  addiu       $a2, $zero, 0x22A (Delay Slot)

@@ -40,7 +40,6 @@ void cOmbb_initCountdown_0x1b8670(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)87 << 16));
     // 0x1b8684: 0xc07e804  jal         func_1FA010
     SET_GPR_U32(ctx, 31, 0x1B868Cu);
-    ctx->pc = 0x1B8688u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B8684u;
     // 0x1b8688: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)

@@ -245,7 +245,6 @@ label_13c6a4:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x13c728: 0xc0b851a  jal         func_2E1468
     SET_GPR_U32(ctx, 31, 0x13C730u);
-    ctx->pc = 0x13C72Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13C728u;
     // 0x13c72c: 0x46006b86  mov.s       $f14, $f13 (Delay Slot)

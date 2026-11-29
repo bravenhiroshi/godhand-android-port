@@ -385,7 +385,6 @@ label_1bd0c4:
     ctx->f[12] = FPU_ADD_S(ctx->f[0], ctx->f[12]);
 label_1bd0cc:
     // 0x1bd0cc: 0xc07df52  jal         func_1F7D48
-    ctx->pc = 0x1BD0CCu;
     SET_GPR_U32(ctx, 31, 0x1BD0D4u);
     if (!runtime->callDirectStatic(rdram, ctx, &Adjust_theta_0x1f7d48, 0x1f7d48u, 0x1bd0d4u)) {
         return;

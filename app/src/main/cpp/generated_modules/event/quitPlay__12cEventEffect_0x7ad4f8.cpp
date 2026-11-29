@@ -37,14 +37,12 @@ void quitPlay__12cEventEffect_0x7ad4f8(uint8_t* __restrict rdram, R5900Context* 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7ad500: 0xc0be8c4  jal         func_2FA310
     SET_GPR_U32(ctx, 31, 0x7AD508u);
-    ctx->pc = 0x2FA310u;
     if (!runtime->callDirectStatic(rdram, ctx, &EffectEventEndProc_0x2fa310, 0x2FA310u, 0x7AD508u)) {
         return;
     }
 label_7ad508:
     // 0x7ad508: 0xc0be83a  jal         func_2FA0E8
     SET_GPR_U32(ctx, 31, 0x7AD510u);
-    ctx->pc = 0x2FA0E8u;
     if (!runtime->callDirectStatic(rdram, ctx, &EffEventDataRelease_0x2fa0e8, 0x2FA0E8u, 0x7AD510u)) {
         return;
     }
@@ -54,7 +52,6 @@ label_7ad510:
     // 0x7ad514: 0x3c03fffe  lui         $v1, 0xFFFE
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)65534 << 16));
     // 0x7ad518: 0x8c447a84  lw          $a0, 0x7A84($v0)
-    ctx->pc = 0x7ad518u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x747A84u));
     // 0x7ad51c: 0x3463ffff  ori         $v1, $v1, 0xFFFF
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)65535);

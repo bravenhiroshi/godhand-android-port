@@ -34,7 +34,6 @@ void setCameraCut__12cEventCameraP15cEventCameraCutUi_0x7acc08(uint8_t* __restri
     // 0x7acc0c: 0x3c02007b  lui         $v0, 0x7B
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)123 << 16));
     // 0x7acc10: 0x8c425288  lw          $v0, 0x5288($v0)
-    ctx->pc = 0x7acc10u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7B5288u));
     // 0x7acc14: 0x1840000d  blez        $v0, . + 4 + (0xD << 2)
     ctx->pc = 0x7ACC14u;

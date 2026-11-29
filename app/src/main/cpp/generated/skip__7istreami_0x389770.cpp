@@ -36,7 +36,6 @@ void skip__7istreami_0x389770(uint8_t* __restrict rdram, R5900Context* __restric
     {
         const bool branch_taken_0x389784 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 0));
         if (branch_taken_0x389784) {
-            ctx->pc = 0x389788u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x389784u;
             // 0x389788: 0x2402fffe  addiu       $v0, $zero, -0x2 (Delay Slot)

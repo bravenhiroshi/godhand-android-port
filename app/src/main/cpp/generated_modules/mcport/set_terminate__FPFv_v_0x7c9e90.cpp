@@ -23,7 +23,6 @@ void set_terminate__FPFv_v_0x7c9e90(uint8_t* __restrict rdram, R5900Context* __r
     // 0x7c9e90: 0x3c03007d  lui         $v1, 0x7D
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)125 << 16));
     // 0x7c9e94: 0x8c6201a0  lw          $v0, 0x1A0($v1)
-    ctx->pc = 0x7c9e94u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7D01A0u));
     // 0x7c9e98: 0x3e00008  jr          $ra
     ctx->pc = 0x7C9E98u;

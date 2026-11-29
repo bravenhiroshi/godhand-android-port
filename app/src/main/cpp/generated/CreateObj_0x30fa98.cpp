@@ -37,7 +37,6 @@ void CreateObj_0x30fa98(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x30faa4: 0xc0c3eb2  jal         func_30FAC8
     SET_GPR_U32(ctx, 31, 0x30FAACu);
-    ctx->pc = 0x30FAA8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30FAA4u;
     // 0x30faa8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -51,7 +50,6 @@ label_30faac:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x30fab0: 0xc0c3ec8  jal         func_30FB20
     SET_GPR_U32(ctx, 31, 0x30FAB8u);
-    ctx->pc = 0x30FAB4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30FAB0u;
     // 0x30fab4: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)

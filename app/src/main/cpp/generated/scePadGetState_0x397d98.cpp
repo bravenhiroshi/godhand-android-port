@@ -85,7 +85,6 @@ void scePadGetState_0x397d98(uint8_t* __restrict rdram, R5900Context* __restrict
 label_397dd8:
     // 0x397dd8: 0xc0e5ef2  jal         func_397BC8
     SET_GPR_U32(ctx, 31, 0x397DE0u);
-    ctx->pc = 0x397DDCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397DD8u;
     // 0x397ddc: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)

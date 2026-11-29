@@ -53,7 +53,6 @@ void cFont_setMessageTextures_0x2a4c38(uint8_t* __restrict rdram, R5900Context* 
     // 0x2a4c5c: 0x80902d  daddu       $s2, $a0, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2a4c60: 0x8e0405ac  lw          $a0, 0x5AC($s0)
-    ctx->pc = 0x2a4c60u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x747A4Cu));
     // 0x2a4c64: 0xc0c733c  jal         func_31CCF0
     SET_GPR_U32(ctx, 31, 0x2A4C6Cu);
@@ -79,7 +78,6 @@ label_2a4c6c:
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2a4c7c: 0xc0c733c  jal         func_31CCF0
     SET_GPR_U32(ctx, 31, 0x2A4C84u);
-    ctx->pc = 0x2A4C80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A4C7Cu;
     // 0x2a4c80: 0x24a5ace8  addiu       $a1, $a1, -0x5318 (Delay Slot)
@@ -97,7 +95,6 @@ label_2a4c84:
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2a4c90: 0xc0a932c  jal         func_2A4CB0
     SET_GPR_U32(ctx, 31, 0x2A4C98u);
-    ctx->pc = 0x2A4C94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A4C90u;
     // 0x2a4c94: 0x24050002  addiu       $a1, $zero, 0x2 (Delay Slot)

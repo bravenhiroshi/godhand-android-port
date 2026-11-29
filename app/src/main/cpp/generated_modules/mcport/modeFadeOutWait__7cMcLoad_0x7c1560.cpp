@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -37,7 +38,6 @@ void modeFadeOutWait__7cMcLoad_0x7c1560(uint8_t* __restrict rdram, R5900Context*
     ctx->pc = 0x7c1568u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 16));
     // 0x7c156c: 0x9042748c  lbu         $v0, 0x748C($v0)
-    ctx->pc = 0x7c156cu;
     SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x74748Cu));
     // 0x7c1570: 0x80802d  daddu       $s0, $a0, $zero
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
@@ -83,8 +83,7 @@ label_7c158c:
     // 0x7c1590: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C8B10u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8B10u, 0x7C158Cu, 0x7C1594u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &DispReset__6cMcSys_0x7c8b10, 0x7C8B10u, 0x7C1594u)) {
         return;
     }
 label_7c1594:
@@ -95,8 +94,7 @@ label_7c1594:
     // 0x7c1598: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C1178u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C1178u, 0x7C1594u, 0x7C159Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &End__7cMcLoad_0x7c1178, 0x7C1178u, 0x7C159Cu)) {
         return;
     }
 label_7c159c:

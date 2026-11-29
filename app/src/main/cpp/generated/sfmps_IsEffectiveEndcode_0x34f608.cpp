@@ -55,7 +55,6 @@ void sfmps_IsEffectiveEndcode_0x34f608(uint8_t* __restrict rdram, R5900Context* 
         }
     }
     // 0x34f624: 0xc0d3352  jal         func_34CD48
-    ctx->pc = 0x34F624u;
     SET_GPR_U32(ctx, 31, 0x34F62Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &SFCON_IsEndcodeSkip_0x34cd48, 0x34cd48u, 0x34f62cu)) {
         return;
@@ -77,7 +76,6 @@ label_34f62c:
         }
     }
     // 0x34f634: 0xc0d335a  jal         func_34CD68
-    ctx->pc = 0x34F634u;
     SET_GPR_U32(ctx, 31, 0x34F63Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &SFCON_IsSystemEndcodeSkip_0x34cd68, 0x34cd68u, 0x34f63cu)) {
         return;
@@ -88,7 +86,6 @@ label_34f63c:
     {
         const bool branch_taken_0x34f63c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x34f63c) {
-            ctx->pc = 0x34F640u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x34F63Cu;
             // 0x34f640: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)

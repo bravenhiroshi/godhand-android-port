@@ -36,7 +36,6 @@ void isEnableAudFtr_0x35e968(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x35e974: 0xc0d7a7a  jal         func_35E9E8
     SET_GPR_U32(ctx, 31, 0x35E97Cu);
-    ctx->pc = 0x35E978u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35E974u;
     // 0x35e978: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)

@@ -41,7 +41,6 @@ void EntPool_allocClear_0x149488(uint8_t* __restrict rdram, R5900Context* __rest
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x149498: 0xc0aa5e8  jal         func_2A97A0
     SET_GPR_U32(ctx, 31, 0x1494A0u);
-    ctx->pc = 0x14949Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x149498u;
     // 0x14949c: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -116,7 +115,6 @@ label_1494cc:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1494d4: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x1494DCu);
-    ctx->pc = 0x1494D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1494D4u;
     // 0x1494d8: 0x24060480  addiu       $a2, $zero, 0x480 (Delay Slot)
@@ -128,7 +126,6 @@ label_1494cc:
 label_1494dc:
     // 0x1494dc: 0xc0520d6  jal         func_148358
     SET_GPR_U32(ctx, 31, 0x1494E4u);
-    ctx->pc = 0x1494E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1494DCu;
     // 0x1494e0: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

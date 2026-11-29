@@ -37,7 +37,6 @@ void cMovie_isIdle_0x2b4e48(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2b4e54: 0xc0ad294  jal         func_2B4A50
     SET_GPR_U32(ctx, 31, 0x2B4E5Cu);
-    ctx->pc = 0x2B4E58u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B4E54u;
     // 0x2b4e58: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -81,7 +80,6 @@ label_2b4e78:
     {
         const bool branch_taken_0x2b4e78 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 4));
         if (branch_taken_0x2b4e78) {
-            ctx->pc = 0x2B4E7Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2B4E78u;
             // 0x2b4e7c: 0x24630001  addiu       $v1, $v1, 0x1 (Delay Slot)

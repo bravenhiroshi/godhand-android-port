@@ -40,7 +40,6 @@ void InitFiveSubstructs2ABA78_13D0B8_0x13d0b8(uint8_t* __restrict rdram, R5900Co
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x13d0c4: 0xc0aae9e  jal         func_2ABA78
     SET_GPR_U32(ctx, 31, 0x13D0CCu);
-    ctx->pc = 0x13D0C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13D0C4u;
     // 0x13d0c8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -52,7 +51,6 @@ void InitFiveSubstructs2ABA78_13D0B8_0x13d0b8(uint8_t* __restrict rdram, R5900Co
 label_13d0cc:
     // 0x13d0cc: 0xc0aae9e  jal         func_2ABA78
     SET_GPR_U32(ctx, 31, 0x13D0D4u);
-    ctx->pc = 0x13D0D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13D0CCu;
     // 0x13d0d0: 0x26040140  addiu       $a0, $s0, 0x140 (Delay Slot)
@@ -64,7 +62,6 @@ label_13d0cc:
 label_13d0d4:
     // 0x13d0d4: 0xc0aae9e  jal         func_2ABA78
     SET_GPR_U32(ctx, 31, 0x13D0DCu);
-    ctx->pc = 0x13D0D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13D0D4u;
     // 0x13d0d8: 0x26040190  addiu       $a0, $s0, 0x190 (Delay Slot)
@@ -76,7 +73,6 @@ label_13d0d4:
 label_13d0dc:
     // 0x13d0dc: 0xc0aae9e  jal         func_2ABA78
     SET_GPR_U32(ctx, 31, 0x13D0E4u);
-    ctx->pc = 0x13D0E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13D0DCu;
     // 0x13d0e0: 0x260400a0  addiu       $a0, $s0, 0xA0 (Delay Slot)
@@ -88,7 +84,6 @@ label_13d0dc:
 label_13d0e4:
     // 0x13d0e4: 0xc0aae9e  jal         func_2ABA78
     SET_GPR_U32(ctx, 31, 0x13D0ECu);
-    ctx->pc = 0x13D0E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13D0E4u;
     // 0x13d0e8: 0x260400f0  addiu       $a0, $s0, 0xF0 (Delay Slot)

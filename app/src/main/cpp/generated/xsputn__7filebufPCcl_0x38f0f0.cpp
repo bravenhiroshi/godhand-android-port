@@ -36,7 +36,6 @@ void xsputn__7filebufPCcl_0x38f0f0(uint8_t* __restrict rdram, R5900Context* __re
     ctx->pc = 0x38f0fcu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38f100: 0xc0e4cda  jal         func_393368
-    ctx->pc = 0x38F100u;
     SET_GPR_U32(ctx, 31, 0x38F108u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2__IO_file_xsputn_0x393368, 0x393368u, 0x38f108u)) {
         return;

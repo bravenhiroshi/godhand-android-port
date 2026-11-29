@@ -43,7 +43,6 @@ void Scroll_showLayerBySelector_0x1e3240(uint8_t* __restrict rdram, R5900Context
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1e3254: 0xc078ca6  jal         func_1E3298
     SET_GPR_U32(ctx, 31, 0x1E325Cu);
-    ctx->pc = 0x1E3258u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E3254u;
     // 0x1e3258: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)
@@ -73,7 +72,6 @@ label_1e325c:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 1024)));
     // 0x1e3268: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E3270u);
-    ctx->pc = 0x1E326Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E3268u;
     // 0x1e326c: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -101,7 +99,6 @@ label_1e3270:
 label_1e3278:
     // 0x1e3278: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E3280u);
-    ctx->pc = 0x1E327Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E3278u;
     // 0x1e327c: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

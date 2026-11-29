@@ -39,7 +39,6 @@ void cSceAtManager_AtDataReset_2C2838_0x2c2838(uint8_t* __restrict rdram, R5900C
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2c2848: 0xc0b0c46  jal         func_2C3118
     SET_GPR_U32(ctx, 31, 0x2C2850u);
-    ctx->pc = 0x2C284Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2848u;
     // 0x2c284c: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -66,7 +65,6 @@ label_2c2850:
     }
     // 0x2c2858: 0xc0b0a02  jal         func_2C2808
     SET_GPR_U32(ctx, 31, 0x2C2860u);
-    ctx->pc = 0x2C285Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2858u;
     // 0x2c285c: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)

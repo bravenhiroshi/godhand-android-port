@@ -32,7 +32,6 @@ void Tramp__IO_flush_all_linebuffered_38B510_0x38b510(uint8_t* __restrict rdram,
     ctx->pc = 0x38b514u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38b518: 0xc0e33b6  jal         func_38CED8
-    ctx->pc = 0x38B518u;
     SET_GPR_U32(ctx, 31, 0x38B520u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2__IO_flush_all_linebuffered_0x38ced8, 0x38ced8u, 0x38b520u)) {
         return;

@@ -45,7 +45,6 @@ void sync__8stdiobuf_0x393770(uint8_t* __restrict rdram, R5900Context* __restric
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 20)));
     // 0x393788: 0xc0e4aa0  jal         func_392A80
     SET_GPR_U32(ctx, 31, 0x393790u);
-    ctx->pc = 0x39378Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x393788u;
     // 0x39378c: 0xc53023  subu        $a2, $a2, $a1 (Delay Slot)
@@ -80,7 +79,6 @@ label_393790:
     {
         const bool branch_taken_0x3937a0 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3937a0) {
-            ctx->pc = 0x3937A4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3937A0u;
             // 0x3937a4: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

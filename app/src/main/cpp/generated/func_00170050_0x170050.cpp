@@ -42,7 +42,6 @@ void func_00170050_0x170050(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x170060: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x170068u);
-    ctx->pc = 0x170064u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x170060u;
     // 0x170064: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -76,7 +75,6 @@ label_170068:
     { float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 12), bits); }
     // 0x17008c: 0xc07f886  jal         func_1FE218
     SET_GPR_U32(ctx, 31, 0x170094u);
-    ctx->pc = 0x170090u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17008Cu;
     // 0x170090: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)

@@ -40,7 +40,6 @@ void sceIpuStopDMA_0x3baa68(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x3baa78: 0xc0eea7c  jal         func_3BA9F0
     SET_GPR_U32(ctx, 31, 0x3BAA80u);
-    ctx->pc = 0x3BAA7Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3BAA78u;
     // 0x3baa7c: 0x24040001  addiu       $a0, $zero, 0x1 (Delay Slot)
@@ -120,7 +119,6 @@ label_3baac8:
     }
     // 0x3baae4: 0xc0eea5e  jal         func_3BA978
     SET_GPR_U32(ctx, 31, 0x3BAAECu);
-    ctx->pc = 0x3BAAE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3BAAE4u;
     // 0x3baae8: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)

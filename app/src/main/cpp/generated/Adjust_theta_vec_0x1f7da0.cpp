@@ -27,10 +27,8 @@ void Adjust_theta_vec_0x1f7da0(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x1f7da8: 0x2529f110  addiu       $t1, $t1, -0xEF0
     SET_GPR_S32(ctx, 9, (int32_t)ADD32(GPR_U32(ctx, 9), 4294963472));
     // 0x1f7dac: 0xd9260000  lqc2        $vf6, 0x0($t1)
-    ctx->pc = 0x1f7dacu;
     ctx->vu0_vf[6] = _mm_castsi128_ps(FAST_READ128(0x3BF110u));
     // 0x1f7db0: 0x792d0010  lq          $t5, 0x10($t1)
-    ctx->pc = 0x1f7db0u;
     SET_GPR_VEC(ctx, 13, FAST_READ128(0x3BF120u));
     // 0x1f7db4: 0x4bc621d8  vmulx.xyz   $vf7, $vf4, $vf6x
     { __m128 res = PS2_VMUL(ctx->vu0_vf[4], _mm_shuffle_ps(ctx->vu0_vf[6], ctx->vu0_vf[6], _MM_SHUFFLE(0,0,0,0))); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[7] = _mm_blendv_ps(ctx->vu0_vf[7], res, _mm_castsi128_ps(mask)); }

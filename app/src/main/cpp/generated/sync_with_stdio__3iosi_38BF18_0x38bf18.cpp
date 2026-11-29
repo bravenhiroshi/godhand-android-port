@@ -33,7 +33,6 @@ void sync_with_stdio__3iosi_38BF18_0x38bf18(uint8_t* __restrict rdram, R5900Cont
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38bf20: 0xc0e2bec  jal         func_38AFB0
     SET_GPR_U32(ctx, 31, 0x38BF28u);
-    ctx->pc = 0x38BF24u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38BF20u;
     // 0x38bf24: 0x24040001  addiu       $a0, $zero, 0x1 (Delay Slot)

@@ -38,7 +38,6 @@ void cDvd_pollJob_0x201718(uint8_t* __restrict rdram, R5900Context* __restrict c
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x201724: 0xc080634  jal         func_2018D0
     SET_GPR_U32(ctx, 31, 0x20172Cu);
-    ctx->pc = 0x201728u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201724u;
     // 0x201728: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -127,7 +126,6 @@ label_201754:
 label_201760:
     // 0x201760: 0xc08063c  jal         func_2018F0
     SET_GPR_U32(ctx, 31, 0x201768u);
-    ctx->pc = 0x201764u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201760u;
     // 0x201764: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

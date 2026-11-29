@@ -202,7 +202,6 @@ label_369528:
     {
         const bool branch_taken_0x369570 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x369570) {
-            ctx->pc = 0x369574u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x369570u;
             // 0x369574: 0x25290005  addiu       $t1, $t1, 0x5 (Delay Slot)
@@ -535,7 +534,6 @@ label_3696ac:
     {
         const bool branch_taken_0x3696dc = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x3696dc) {
-            ctx->pc = 0x3696E0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3696DCu;
             // 0x3696e0: 0x2529ffe0  addiu       $t1, $t1, -0x20 (Delay Slot)
@@ -572,7 +570,6 @@ label_3696f0:
     {
         const bool branch_taken_0x3696f8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3696f8) {
-            ctx->pc = 0x3696FCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3696F8u;
             // 0x3696fc: 0xa5180  sll         $t2, $t2, 6 (Delay Slot)
@@ -675,7 +672,6 @@ label_369764:
     {
         const bool branch_taken_0x369774 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x369774) {
-            ctx->pc = 0x369778u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x369774u;
             // 0x369778: 0xa52c0  sll         $t2, $t2, 11 (Delay Slot)
@@ -805,7 +801,6 @@ label_3697d0:
     {
         const bool branch_taken_0x36980c = (GPR_U64(ctx, 9) == GPR_U64(ctx, 0));
         if (branch_taken_0x36980c) {
-            ctx->pc = 0x369810u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x36980Cu;
             // 0x369810: 0xe0502d  daddu       $t2, $a3, $zero (Delay Slot)
@@ -1004,7 +999,6 @@ label_3698d8:
     {
         const bool branch_taken_0x3698d8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3698d8) {
-            ctx->pc = 0x3698DCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3698D8u;
             // 0x3698dc: 0x25220007  addiu       $v0, $t1, 0x7 (Delay Slot)

@@ -42,7 +42,6 @@ void cSnd_BgmEvFadeDefault_0x2d1e18(uint8_t* __restrict rdram, R5900Context* __r
     ctx->pc = 0x2d1e30u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2d1e34: 0xc0b47e8  jal         func_2D1FA0
-    ctx->pc = 0x2D1E34u;
     SET_GPR_U32(ctx, 31, 0x2D1E3Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &cSnd_BgmEvFadeSet_0x2d1fa0, 0x2d1fa0u, 0x2d1e3cu)) {
         return;

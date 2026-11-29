@@ -103,8 +103,7 @@ void R305Init__Fv_0x799220(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x799274: 0xe7b40140  swc1        $f20, 0x140($sp) (Delay Slot)
     { float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 320), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799180u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799180u, 0x799270u, 0x799278u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_new_0x799180, 0x799180u, 0x799278u)) {
         return;
     }
 label_799278:
@@ -122,8 +121,7 @@ label_799280:
     // 0x799288: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799670u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799670u, 0x799284u, 0x79928Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___15cR305_Chihuahua_0x799670, 0x799670u, 0x79928Cu)) {
         return;
     }
 label_79928c:
@@ -376,7 +374,6 @@ label_7993a0:
     // 0x7993a8: 0x3c0202d  daddu       $a0, $fp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 30) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C3118u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_getUnit_0x2c3118, 0x2C3118u, 0x7993ACu)) {
         return;
     }
@@ -413,7 +410,6 @@ label_7993ac:
     // 0x7993c8: 0x260302d  daddu       $a2, $s3, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C2A48u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_getCenterPos_0x2c2a48, 0x2C2A48u, 0x7993CCu)) {
         return;
     }
@@ -447,7 +443,6 @@ label_7993cc:
     // 0x7993f4: 0x4618ad42  mul.s       $f21, $f21, $f24 (Delay Slot)
     ctx->f[21] = FPU_MUL_S(ctx->f[21], ctx->f[24]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31CEF8u;
     if (!runtime->callDirectStatic(rdram, ctx, &Rnd_0x31cef8, 0x31CEF8u, 0x7993F8u)) {
         return;
     }
@@ -488,7 +483,6 @@ label_799404:
     // 0x79941c: 0x4614b501  sub.s       $f20, $f22, $f20 (Delay Slot)
     ctx->f[20] = FPU_SUB_S(ctx->f[22], ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31CEF8u;
     if (!runtime->callDirectStatic(rdram, ctx, &Rnd_0x31cef8, 0x31CEF8u, 0x799420u)) {
         return;
     }
@@ -528,8 +522,7 @@ label_79942c:
     // 0x799440: 0x4600a346  mov.s       $f13, $f20 (Delay Slot)
     ctx->f[13] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7996C8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7996C8u, 0x79943Cu, 0x799444u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Create__15cR305_ChihuahuaG4cVecffUs_0x7996c8, 0x7996C8u, 0x799444u)) {
         return;
     }
 label_799444:
@@ -674,7 +667,6 @@ label_7994a8:
     // 0x7994d8: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C2790u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_AtDataSet_exec_0x2c2790, 0x2C2790u, 0x7994DCu)) {
         return;
     }
@@ -684,7 +676,6 @@ label_7994dc:
     // 0x7994e0: 0x3c05007a  lui         $a1, 0x7A
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)122 << 16));
     // 0x7994e4: 0x8c442f84  lw          $a0, 0x2F84($v0)
-    ctx->pc = 0x7994e4u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x7994e8: 0x24a59608  addiu       $a1, $a1, -0x69F8
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294940168));
@@ -695,7 +686,6 @@ label_7994dc:
     // 0x7994f0: 0x2406ffff  addiu       $a2, $zero, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C3890u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_taskExec_2C3890_0x2c3890, 0x2C3890u, 0x7994F4u)) {
         return;
     }

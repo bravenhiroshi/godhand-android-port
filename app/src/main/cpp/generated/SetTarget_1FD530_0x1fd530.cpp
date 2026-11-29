@@ -62,7 +62,6 @@ void SetTarget_1FD530_0x1fd530(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE8(ADD32(GPR_U32(ctx, 16), 74), (uint8_t)GPR_U32(ctx, 2));
     // 0x1fd554: 0xc07f662  jal         func_1FD988
     SET_GPR_U32(ctx, 31, 0x1FD55Cu);
-    ctx->pc = 0x1FD558u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FD554u;
     // 0x1fd558: 0xc0282d  daddu       $a1, $a2, $zero (Delay Slot)

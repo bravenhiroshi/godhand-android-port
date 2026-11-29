@@ -42,7 +42,6 @@ void ColiseumBattle__ctor_0x1ee9c8(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1ee9dc: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x1EE9E4u);
-    ctx->pc = 0x1EE9E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EE9DCu;
     // 0x1ee9e0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -57,7 +56,6 @@ label_1ee9e4:
     WRITE32(ADD32(GPR_U32(ctx, 16), 84), GPR_U32(ctx, 0));
     // 0x1ee9e8: 0xc07c9c2  jal         func_1F2708
     SET_GPR_U32(ctx, 31, 0x1EE9F0u);
-    ctx->pc = 0x1EE9ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EE9E8u;
     // 0x1ee9ec: 0x26040060  addiu       $a0, $s0, 0x60 (Delay Slot)

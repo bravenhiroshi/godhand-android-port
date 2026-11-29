@@ -60,7 +60,6 @@ void GetFileSizeCmd__7cMcPortPCcb_0x7c35a8(uint8_t* __restrict rdram, R5900Conte
     // 0x7c35d4: 0x24a50b58  addiu       $a1, $a1, 0xB58 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 2904));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A6C58u;
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A6C58_0x3a6c58, 0x3A6C58u, 0x7C35D8u)) {
         return;
     }
@@ -80,8 +79,7 @@ label_7c35d8:
     // 0x7c35ec: 0x24870040  addiu       $a3, $a0, 0x40 (Delay Slot)
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 4), 64));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C34A0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C34A0u, 0x7C35E8u, 0x7C35F0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &GetDir__7cMcPortPCciP14sceMcTblGetDirb_0x7c34a0, 0x7C34A0u, 0x7C35F0u)) {
         return;
     }
 label_7c35f0:

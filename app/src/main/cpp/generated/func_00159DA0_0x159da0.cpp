@@ -216,7 +216,6 @@ label_159e08:
     { uint32_t addr = ADD32(GPR_U32(ctx, 29), 8); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint32_t shift = offset << 3; uint64_t mask = 0xFFFFFFFFFFFFFFFFull << shift; uint64_t old_data = READ64(aligned_addr); uint64_t val = GPR_U64(ctx, 3); uint64_t new_data = (old_data & ~mask) | ((val << shift) & mask); WRITE64(aligned_addr, new_data); }
     // 0x159e54: 0xc055954  jal         func_156550
     SET_GPR_U32(ctx, 31, 0x159E5Cu);
-    ctx->pc = 0x159E58u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x159E54u;
     // 0x159e58: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)

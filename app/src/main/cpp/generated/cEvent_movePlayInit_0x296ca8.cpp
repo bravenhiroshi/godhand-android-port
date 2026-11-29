@@ -97,13 +97,10 @@ void cEvent_movePlayInit_0x296ca8(uint8_t* __restrict rdram, R5900Context* __res
     // 0x296cdc: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x296ce0: 0x3c100000  lui         $s0, 0x0
-    ctx->pc = 0x296ce0u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296CE0u) & 0xFFFFu)) << 16));
     // 0x296ce4: 0x8c627a84  lw          $v0, 0x7A84($v1)
-    ctx->pc = 0x296ce4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A84u));
     // 0x296ce8: 0x26100000  addiu       $s0, $s0, 0x0
-    ctx->pc = 0x296ce8u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), ((uint32_t)(int32_t)(int16_t)(FAST_READ32(0x296CE8u) & 0xFFFFu))));
     // 0x296cec: 0x200202d  daddu       $a0, $s0, $zero
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
@@ -144,7 +141,6 @@ label_296cfc:
     }
 label_296d04:
     // 0x296d04: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d04u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D04u) & 0xFFFFu)) << 16));
     // 0x296d08: 0xc000000  jal         func_000000
     ctx->pc = 0x296D08u;
@@ -164,7 +160,6 @@ label_296d04:
     }
 label_296d10:
     // 0x296d10: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d10u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D10u) & 0xFFFFu)) << 16));
     // 0x296d14: 0xc000000  jal         func_000000
     ctx->pc = 0x296D14u;
@@ -184,7 +179,6 @@ label_296d10:
     }
 label_296d1c:
     // 0x296d1c: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d1cu;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D1Cu) & 0xFFFFu)) << 16));
     // 0x296d20: 0xc000000  jal         func_000000
     ctx->pc = 0x296D20u;
@@ -204,7 +198,6 @@ label_296d1c:
     }
 label_296d28:
     // 0x296d28: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d28u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D28u) & 0xFFFFu)) << 16));
     // 0x296d2c: 0xc000000  jal         func_000000
     ctx->pc = 0x296D2Cu;
@@ -224,7 +217,6 @@ label_296d28:
     }
 label_296d34:
     // 0x296d34: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d34u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D34u) & 0xFFFFu)) << 16));
     // 0x296d38: 0xc000000  jal         func_000000
     ctx->pc = 0x296D38u;
@@ -244,7 +236,6 @@ label_296d34:
     }
 label_296d40:
     // 0x296d40: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d40u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D40u) & 0xFFFFu)) << 16));
     // 0x296d44: 0xc000000  jal         func_000000
     ctx->pc = 0x296D44u;
@@ -264,7 +255,6 @@ label_296d40:
     }
 label_296d4c:
     // 0x296d4c: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d4cu;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D4Cu) & 0xFFFFu)) << 16));
     // 0x296d50: 0xc000000  jal         func_000000
     ctx->pc = 0x296D50u;
@@ -284,7 +274,6 @@ label_296d4c:
     }
 label_296d58:
     // 0x296d58: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d58u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D58u) & 0xFFFFu)) << 16));
     // 0x296d5c: 0xc000000  jal         func_000000
     ctx->pc = 0x296D5Cu;
@@ -304,7 +293,6 @@ label_296d58:
     }
 label_296d64:
     // 0x296d64: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d64u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D64u) & 0xFFFFu)) << 16));
     // 0x296d68: 0xc000000  jal         func_000000
     ctx->pc = 0x296D68u;
@@ -324,7 +312,6 @@ label_296d64:
     }
 label_296d70:
     // 0x296d70: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d70u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D70u) & 0xFFFFu)) << 16));
     // 0x296d74: 0xc000000  jal         func_000000
     ctx->pc = 0x296D74u;
@@ -344,7 +331,6 @@ label_296d70:
     }
 label_296d7c:
     // 0x296d7c: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d7cu;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D7Cu) & 0xFFFFu)) << 16));
     // 0x296d80: 0xc000000  jal         func_000000
     ctx->pc = 0x296D80u;
@@ -364,7 +350,6 @@ label_296d7c:
     }
 label_296d88:
     // 0x296d88: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d88u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D88u) & 0xFFFFu)) << 16));
     // 0x296d8c: 0xc000000  jal         func_000000
     ctx->pc = 0x296D8Cu;
@@ -384,7 +369,6 @@ label_296d88:
     }
 label_296d94:
     // 0x296d94: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296d94u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296D94u) & 0xFFFFu)) << 16));
     // 0x296d98: 0xc000000  jal         func_000000
     ctx->pc = 0x296D98u;
@@ -404,7 +388,6 @@ label_296d94:
     }
 label_296da0:
     // 0x296da0: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296da0u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296DA0u) & 0xFFFFu)) << 16));
     // 0x296da4: 0xc000000  jal         func_000000
     ctx->pc = 0x296DA4u;
@@ -424,7 +407,6 @@ label_296da0:
     }
 label_296dac:
     // 0x296dac: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x296dacu;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x296DACu) & 0xFFFFu)) << 16));
     // 0x296db0: 0xc000000  jal         func_000000
     ctx->pc = 0x296DB0u;

@@ -34,7 +34,6 @@ void GetOrInitSingletonC_13C758_0x13c758(uint8_t* __restrict rdram, R5900Context
     ctx->pc = 0x13c760u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 16));
     // 0x13c764: 0x8c620d28  lw          $v0, 0xD28($v1)
-    ctx->pc = 0x13c764u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x460D28u));
     // 0x13c768: 0x24700d28  addiu       $s0, $v1, 0xD28
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 3), 3368));
@@ -59,7 +58,6 @@ void GetOrInitSingletonC_13C758_0x13c758(uint8_t* __restrict rdram, R5900Context
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x13c77c: 0xc0c7bb2  jal         func_31EEC8
     SET_GPR_U32(ctx, 31, 0x13C784u);
-    ctx->pc = 0x13C780u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13C77Cu;
     // 0x13c780: 0x24a5dd00  addiu       $a1, $a1, -0x2300 (Delay Slot)

@@ -39,7 +39,6 @@ void cPadVib_init_0x2bdb78(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x2bdb88: 0x80802d  daddu       $s0, $a0, $zero
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2bdb8c: 0x8c4379f4  lw          $v1, 0x79F4($v0)
-    ctx->pc = 0x2bdb8cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x7479F4u));
     // 0x2bdb90: 0x8c620004  lw          $v0, 0x4($v1)
     ctx->pc = 0x2bdb90u;

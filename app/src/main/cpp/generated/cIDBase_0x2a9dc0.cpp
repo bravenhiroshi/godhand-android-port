@@ -44,7 +44,6 @@ void cIDBase_0x2a9dc0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     WRITE128(ADD32(GPR_U32(ctx, 16), 48), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x2a9dd8: 0xc0aa77e  jal         func_2A9DF8
     SET_GPR_U32(ctx, 31, 0x2A9DE0u);
-    ctx->pc = 0x2A9DDCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A9DD8u;
     // 0x2a9ddc: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

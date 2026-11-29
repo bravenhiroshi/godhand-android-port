@@ -82,7 +82,6 @@ void func_00200B20_0x200b20(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
 label_200b50:
     // 0x200b50: 0xc0804a4  jal         func_201290
-    ctx->pc = 0x200B50u;
     SET_GPR_U32(ctx, 31, 0x200B58u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00201290_0x201290, 0x201290u, 0x200b58u)) {
         return;
@@ -105,7 +104,6 @@ label_200b58:
     }
 label_200b60:
     // 0x200b60: 0xc0805c6  jal         func_201718
-    ctx->pc = 0x200B60u;
     SET_GPR_U32(ctx, 31, 0x200B68u);
     if (!runtime->callDirectStatic(rdram, ctx, &cDvd_pollJob_0x201718, 0x201718u, 0x200b68u)) {
         return;
@@ -128,7 +126,6 @@ label_200b68:
     }
 label_200b70:
     // 0x200b70: 0xc080494  jal         func_201250
-    ctx->pc = 0x200B70u;
     SET_GPR_U32(ctx, 31, 0x200B78u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00201250_0x201250, 0x201250u, 0x200b78u)) {
         return;

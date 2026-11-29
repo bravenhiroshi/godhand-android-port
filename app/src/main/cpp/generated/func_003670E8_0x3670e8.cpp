@@ -222,7 +222,6 @@ label_3671f4:
     {
         const bool branch_taken_0x3671fc = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3671fc) {
-            ctx->pc = 0x367200u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3671FCu;
             // 0x367200: 0xa5080  sll         $t2, $t2, 2 (Delay Slot)
@@ -392,7 +391,6 @@ label_3672c0:
     {
         const bool branch_taken_0x3672c8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3672c8) {
-            ctx->pc = 0x3672CCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3672C8u;
             // 0x3672cc: 0xa5040  sll         $t2, $t2, 1 (Delay Slot)
@@ -560,7 +558,6 @@ label_367388:
     {
         const bool branch_taken_0x367390 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x367390) {
-            ctx->pc = 0x367394u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x367390u;
             // 0x367394: 0xa5040  sll         $t2, $t2, 1 (Delay Slot)
@@ -728,7 +725,6 @@ label_367450:
     {
         const bool branch_taken_0x367458 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x367458) {
-            ctx->pc = 0x36745Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x367458u;
             // 0x36745c: 0xa5040  sll         $t2, $t2, 1 (Delay Slot)
@@ -784,7 +780,6 @@ label_3674a0:
     {
         const bool branch_taken_0x3674a8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3674a8) {
-            ctx->pc = 0x3674ACu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3674A8u;
             // 0x3674ac: 0xa5040  sll         $t2, $t2, 1 (Delay Slot)
@@ -851,7 +846,6 @@ label_3674e8:
     {
         const bool branch_taken_0x3674f8 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 0));
         if (branch_taken_0x3674f8) {
-            ctx->pc = 0x3674FCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3674F8u;
             // 0x3674fc: 0x31830007  andi        $v1, $t4, 0x7 (Delay Slot)

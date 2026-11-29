@@ -37,7 +37,6 @@ void GetSequenceHandle_373B68_0x373b68(uint8_t* __restrict rdram, R5900Context* 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x373b74: 0xc0dce94  jal         func_373A50
     SET_GPR_U32(ctx, 31, 0x373B7Cu);
-    ctx->pc = 0x373B78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x373B74u;
     // 0x373b78: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -64,7 +63,6 @@ label_373b7c:
     }
     // 0x373b84: 0xc0dcec8  jal         func_373B20
     SET_GPR_U32(ctx, 31, 0x373B8Cu);
-    ctx->pc = 0x373B88u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x373B84u;
     // 0x373b88: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

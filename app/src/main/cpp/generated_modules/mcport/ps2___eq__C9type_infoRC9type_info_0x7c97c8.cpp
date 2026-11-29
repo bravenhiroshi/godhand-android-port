@@ -63,7 +63,6 @@ void ps2___eq__C9type_infoRC9type_info_0x7c97c8(uint8_t* __restrict rdram, R5900
     // 0x7c97e4: 0x8ca50000  lw          $a1, 0x0($a1) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 0)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A5678u;
     if (!runtime->callDirectStatic(rdram, ctx, &strcmp_0x3a5678, 0x3A5678u, 0x7C97E8u)) {
         return;
     }

@@ -181,7 +181,6 @@ label_399aec:
     // 0x399aec: 0x3c030040  lui         $v1, 0x40
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)64 << 16));
     // 0x399af0: 0x8c628650  lw          $v0, -0x79B0($v1)
-    ctx->pc = 0x399af0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3F8650u));
     // 0x399af4: 0x28420002  slti        $v0, $v0, 0x2
     SET_GPR_U64(ctx, 2, ((int64_t)GPR_S64(ctx, 2) < (int64_t)(int32_t)2) ? 1 : 0);

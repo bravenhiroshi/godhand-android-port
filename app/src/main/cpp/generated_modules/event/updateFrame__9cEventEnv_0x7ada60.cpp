@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -48,8 +49,7 @@ void updateFrame__9cEventEnv_0x7ada60(uint8_t* __restrict rdram, R5900Context* _
     // 0x7ada70: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7ADA50u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7ADA50u, 0x7ADA6Cu, 0x7ADA74u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &canUpdateFrame__9cEventEnv_0x7ada50, 0x7ADA50u, 0x7ADA74u)) {
         return;
     }
 label_7ada74:
@@ -122,8 +122,7 @@ label_7ada90:
     // 0x7adab8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AEBE8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AEBE8u, 0x7ADAB4u, 0x7ADABCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugIsEditMode__C9cEventEnv_0x7aebe8, 0x7AEBE8u, 0x7ADABCu)) {
         return;
     }
 label_7adabc:
@@ -149,8 +148,7 @@ label_7adabc:
     // 0x7adac8: 0x3c054000  lui         $a1, 0x4000 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)16384 << 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B4A00u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B4A00u, 0x7ADAC4u, 0x7ADACCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00, 0x7B4A00u, 0x7ADACCu)) {
         return;
     }
 label_7adacc:
@@ -176,7 +174,6 @@ label_7adacc:
     // 0x7adadc: 0x3c041000  lui         $a0, 0x1000
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)4096 << 16));
     // 0x7adae0: 0x8ca27a78  lw          $v0, 0x7A78($a1)
-    ctx->pc = 0x7adae0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A78u));
     // 0x7adae4: 0x3c030800  lui         $v1, 0x800
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)2048 << 16));
@@ -217,8 +214,7 @@ label_7adb04:
     // 0x7adb08: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AEBE8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AEBE8u, 0x7ADB04u, 0x7ADB0Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugIsEditMode__C9cEventEnv_0x7aebe8, 0x7AEBE8u, 0x7ADB0Cu)) {
         return;
     }
 label_7adb0c:
@@ -244,8 +240,7 @@ label_7adb0c:
     // 0x7adb18: 0x3c054000  lui         $a1, 0x4000 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)16384 << 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B4A00u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B4A00u, 0x7ADB14u, 0x7ADB1Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00, 0x7B4A00u, 0x7ADB1Cu)) {
         return;
     }
 label_7adb1c:
@@ -271,7 +266,6 @@ label_7adb1c:
     // 0x7adb2c: 0x3c03efff  lui         $v1, 0xEFFF
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)61439 << 16));
     // 0x7adb30: 0x8ca47a78  lw          $a0, 0x7A78($a1)
-    ctx->pc = 0x7adb30u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x747A78u));
     // 0x7adb34: 0x3463ffff  ori         $v1, $v1, 0xFFFF
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)65535);
@@ -316,8 +310,7 @@ label_7adb54:
     // 0x7adb6c: 0xe6000014  swc1        $f0, 0x14($s0) (Delay Slot)
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 20), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AEBE8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AEBE8u, 0x7ADB68u, 0x7ADB70u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugIsEditMode__C9cEventEnv_0x7aebe8, 0x7AEBE8u, 0x7ADB70u)) {
         return;
     }
 label_7adb70:

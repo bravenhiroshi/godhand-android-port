@@ -80,7 +80,6 @@ label_34c6a0:
     // 0x34c6a0: 0x40f809  jalr        $v0
 label_34c6a4:
     if (ctx->pc == 0x34C6A4u) {
-        ctx->pc = 0x34C6A4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x34C6A0u;
         // 0x34c6a4: 0x3a0382d  daddu       $a3, $sp, $zero (Delay Slot)
@@ -122,7 +121,6 @@ label_34c6b8:
     // 0x34c6b8: 0x40f809  jalr        $v0
 label_34c6bc:
     if (ctx->pc == 0x34C6BCu) {
-        ctx->pc = 0x34C6BCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x34C6B8u;
         // 0x34c6bc: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)
@@ -166,7 +164,6 @@ label_34c6d0:
     // 0x34c6d0: 0x3e00008  jr          $ra
 label_34c6d4:
     if (ctx->pc == 0x34C6D4u) {
-        ctx->pc = 0x34C6D4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x34C6D0u;
         // 0x34c6d4: 0x27bd0030  addiu       $sp, $sp, 0x30 (Delay Slot)

@@ -41,14 +41,12 @@ void SearchCameraData_0x31ce38(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x31ce4c: 0x24a50ed8  addiu       $a1, $a1, 0xED8
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 3800));
     // 0x31ce50: 0x8c447a4c  lw          $a0, 0x7A4C($v0)
-    ctx->pc = 0x31ce50u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x747A4Cu));
     // 0x31ce54: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x31ce54u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x31ce58: 0xc0c733c  jal         func_31CCF0
     SET_GPR_U32(ctx, 31, 0x31CE60u);
-    ctx->pc = 0x31CE5Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31CE58u;
     // 0x31ce5c: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -77,7 +75,6 @@ label_31ce60:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x31ce6c: 0xc0c733c  jal         func_31CCF0
     SET_GPR_U32(ctx, 31, 0x31CE74u);
-    ctx->pc = 0x31CE70u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31CE6Cu;
     // 0x31ce70: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)

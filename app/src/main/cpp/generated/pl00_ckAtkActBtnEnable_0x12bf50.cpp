@@ -75,7 +75,6 @@ void pl00_ckAtkActBtnEnable_0x12bf50(uint8_t* __restrict rdram, R5900Context* __
     }
     // 0x12bf78: 0xc042da6  jal         func_10B698
     SET_GPR_U32(ctx, 31, 0x12BF80u);
-    ctx->pc = 0x12BF7Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12BF78u;
     // 0x12bf7c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -104,7 +103,6 @@ label_12bf80:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)88 << 16));
     // 0x12bf8c: 0xc0a4c40  jal         func_293100
     SET_GPR_U32(ctx, 31, 0x12BF94u);
-    ctx->pc = 0x12BF90u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12BF8Cu;
     // 0x12bf90: 0x248464f0  addiu       $a0, $a0, 0x64F0 (Delay Slot)
@@ -119,7 +117,6 @@ label_12bf94:
     {
         const bool branch_taken_0x12bf94 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x12bf94) {
-            ctx->pc = 0x12BF98u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x12BF94u;
             // 0x12bf98: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

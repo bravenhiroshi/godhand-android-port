@@ -82,7 +82,6 @@ void cSnd_flushPendingSe_0x2ca5d8(uint8_t* __restrict rdram, R5900Context* __res
 label_2ca618:
     // 0x2ca618: 0xc0b36a0  jal         func_2CDA80
     SET_GPR_U32(ctx, 31, 0x2CA620u);
-    ctx->pc = 0x2CA61Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CA618u;
     // 0x2ca61c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -177,7 +176,6 @@ label_2ca658:
     }
     // 0x2ca668: 0xc0b390c  jal         func_2CE430
     SET_GPR_U32(ctx, 31, 0x2CA670u);
-    ctx->pc = 0x2CA66Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CA668u;
     // 0x2ca66c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

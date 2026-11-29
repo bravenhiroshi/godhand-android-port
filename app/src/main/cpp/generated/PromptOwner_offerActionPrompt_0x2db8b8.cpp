@@ -40,7 +40,6 @@ void PromptOwner_offerActionPrompt_0x2db8b8(uint8_t* __restrict rdram, R5900Cont
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2db8c4: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x2DB8CCu);
-    ctx->pc = 0x2DB8C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DB8C4u;
     // 0x2db8c8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -71,7 +70,6 @@ label_2db8cc:
         }
     }
     // 0x2db8dc: 0xc042da6  jal         func_10B698
-    ctx->pc = 0x2DB8DCu;
     SET_GPR_U32(ctx, 31, 0x2DB8E4u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj0000_IsSet_Field_15F4_Bit_400000_10B698_0x10b698, 0x10b698u, 0x2db8e4u)) {
         return;
@@ -95,7 +93,6 @@ label_2db8e4:
     // 0x2db8ec: 0x3c020058  lui         $v0, 0x58
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)88 << 16));
     // 0x2db8f0: 0x8c436a04  lw          $v1, 0x6A04($v0)
-    ctx->pc = 0x2db8f0u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x586A04u));
     // 0x2db8f4: 0x5c60001c  bgtzl       $v1, . + 4 + (0x1C << 2)
     ctx->pc = 0x2DB8F4u;

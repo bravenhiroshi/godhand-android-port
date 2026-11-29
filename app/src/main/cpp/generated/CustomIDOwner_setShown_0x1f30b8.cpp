@@ -45,7 +45,6 @@ void CustomIDOwner_setShown_0x1f30b8(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     // 0x1f30d4: 0xc07ca70  jal         func_1F29C0
     SET_GPR_U32(ctx, 31, 0x1F30DCu);
-    ctx->pc = 0x1F30D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F30D4u;
     // 0x1f30d8: 0x200302d  daddu       $a2, $s0, $zero (Delay Slot)

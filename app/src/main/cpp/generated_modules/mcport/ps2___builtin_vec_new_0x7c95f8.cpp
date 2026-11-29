@@ -34,7 +34,6 @@ void ps2___builtin_vec_new_0x7c95f8(uint8_t* __restrict rdram, R5900Context* __r
     // 0x7c95fc: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x7c9600: 0x8c463cf0  lw          $a2, 0x3CF0($v0)
-    ctx->pc = 0x7c9600u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x3C3CF0u));
     // 0x7c9604: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x7c9604u;
@@ -46,7 +45,6 @@ void ps2___builtin_vec_new_0x7c95f8(uint8_t* __restrict rdram, R5900Context* __r
     // 0x7c960c: 0x24050010  addiu       $a1, $zero, 0x10 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30EE08u;
     if (!runtime->callDirectStatic(rdram, ctx, &EnsureInitThenForward_2A9538_30EE08_0x30ee08, 0x30EE08u, 0x7C9610u)) {
         return;
     }

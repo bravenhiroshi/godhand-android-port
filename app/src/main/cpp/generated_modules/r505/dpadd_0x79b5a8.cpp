@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r505_functions.h"
 
 #include "ps2_syscalls.h"
@@ -54,8 +55,7 @@ void dpadd_0x79b5a8(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2
     // 0x79b5c4: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B2C8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B2C8u, 0x79B5C0u, 0x79B5C8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___unpack_d_0x79b2c8, 0x79B2C8u, 0x79B5C8u)) {
         return;
     }
 label_79b5c8:
@@ -70,8 +70,7 @@ label_79b5c8:
     // 0x79b5d4: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B2C8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B2C8u, 0x79B5D0u, 0x79B5D8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___unpack_d_0x79b2c8, 0x79B2C8u, 0x79B5D8u)) {
         return;
     }
 label_79b5d8:
@@ -86,8 +85,7 @@ label_79b5d8:
     // 0x79b5e4: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B368u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B368u, 0x79B5E0u, 0x79B5E8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_0079B368_0x79b368, 0x79B368u, 0x79B5E8u)) {
         return;
     }
 label_79b5e8:
@@ -98,8 +96,7 @@ label_79b5e8:
     // 0x79b5ec: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B198u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B198u, 0x79B5E8u, 0x79B5F0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___pack_d_0x79b198, 0x79B198u, 0x79B5F0u)) {
         return;
     }
 label_79b5f0:

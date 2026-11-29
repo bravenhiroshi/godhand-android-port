@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -40,8 +41,7 @@ void quitPlay__10cEventWait_0x7b27f8(uint8_t* __restrict rdram, R5900Context* __
     // 0x7b2804: 0x24040002  addiu       $a0, $zero, 0x2 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30D168u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x30D168u, 0x7B2800u, 0x7B2808u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::SetEventFrame_0x30d168, 0x30D168u, 0x7B2808u)) {
         return;
     }
 label_7b2808:

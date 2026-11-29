@@ -55,7 +55,6 @@ void func_00304830_0x304830(uint8_t* __restrict rdram, R5900Context* __restrict 
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[20], &bits, sizeof(bits)); }
     // 0x304854: 0xc0ad8be  jal         func_2B62F8
     SET_GPR_U32(ctx, 31, 0x30485Cu);
-    ctx->pc = 0x304858u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x304854u;
     // 0x304858: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -108,7 +107,6 @@ label_30485c:
     ctx->f[12] = FPU_MUL_S(ctx->f[12], ctx->f[20]);
     // 0x304898: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x3048A0u);
-    ctx->pc = 0x30489Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x304898u;
     // 0x30489c: 0x460c1b00  add.s       $f12, $f3, $f12 (Delay Slot)
@@ -134,7 +132,6 @@ label_3048a0:
     ctx->f[12] = FPU_MUL_S(ctx->f[12], ctx->f[20]);
     // 0x3048b4: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x3048BCu);
-    ctx->pc = 0x3048B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3048B4u;
     // 0x3048b8: 0x460c0300  add.s       $f12, $f0, $f12 (Delay Slot)
@@ -160,7 +157,6 @@ label_3048bc:
     ctx->f[12] = FPU_MUL_S(ctx->f[12], ctx->f[20]);
     // 0x3048d0: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x3048D8u);
-    ctx->pc = 0x3048D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3048D0u;
     // 0x3048d4: 0x460c0300  add.s       $f12, $f0, $f12 (Delay Slot)
@@ -214,7 +210,6 @@ label_3048d8:
 label_304910:
     // 0x304910: 0xc07df68  jal         func_1F7DA0
     SET_GPR_U32(ctx, 31, 0x304918u);
-    ctx->pc = 0x304914u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x304910u;
     // 0x304914: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -228,7 +223,6 @@ label_304918:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x30491c: 0xc0ad88c  jal         func_2B6230
     SET_GPR_U32(ctx, 31, 0x304924u);
-    ctx->pc = 0x304920u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30491Cu;
     // 0x304920: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)

@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r604_functions.h"
 
 #include "ps2_syscalls.h"
@@ -41,7 +42,6 @@ void R604Move__Fv_0x799340(uint8_t* __restrict rdram, R5900Context* __restrict c
     ctx->pc = 0x79934cu;
     WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
     // 0x799350: 0x8e027a8c  lw          $v0, 0x7A8C($s0)
-    ctx->pc = 0x799350u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A8Cu));
     // 0x799354: 0x3c112000  lui         $s1, 0x2000
     SET_GPR_S32(ctx, 17, (int32_t)((uint32_t)8192 << 16));
@@ -64,8 +64,7 @@ void R604Move__Fv_0x799340(uint8_t* __restrict rdram, R5900Context* __restrict c
     }
     // 0x799364: 0xc1e6998  jal         func_79A660
     SET_GPR_U32(ctx, 31, 0x79936Cu);
-    ctx->pc = 0x79A660u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79A660u, 0x799364u, 0x79936Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_0079A660_0x79a660, 0x79A660u, 0x79936Cu)) {
         return;
     }
 label_79936c:
@@ -88,8 +87,7 @@ label_79936c:
     }
     // 0x799378: 0xc1e69dc  jal         func_79A770
     SET_GPR_U32(ctx, 31, 0x799380u);
-    ctx->pc = 0x79A770u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79A770u, 0x799378u, 0x799380u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_0079A770_0x79a770, 0x79A770u, 0x799380u)) {
         return;
     }
 label_799380:
@@ -151,8 +149,7 @@ label_799380:
     // 0x7993b4: 0xae027a8c  sw          $v0, 0x7A8C($s0) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 16), 31372), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79A4A0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79A4A0u, 0x7993B0u, 0x7993B8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_0079A4A0_0x79a4a0, 0x79A4A0u, 0x7993B8u)) {
         return;
     }
 label_7993b8:

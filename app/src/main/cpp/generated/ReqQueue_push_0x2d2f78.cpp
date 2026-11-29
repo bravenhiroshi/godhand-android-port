@@ -64,7 +64,6 @@ void ReqQueue_push_0x2d2f78(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2d2fac: 0xc0b4c44  jal         func_2D3110
     SET_GPR_U32(ctx, 31, 0x2D2FB4u);
-    ctx->pc = 0x2D2FB0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D2FACu;
     // 0x2d2fb0: 0x100b02d  daddu       $s6, $t0, $zero (Delay Slot)
@@ -93,7 +92,6 @@ label_2d2fb4:
     }
     // 0x2d2fc0: 0xc0b4c64  jal         func_2D3190
     SET_GPR_U32(ctx, 31, 0x2D2FC8u);
-    ctx->pc = 0x2D2FC4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D2FC0u;
     // 0x2d2fc4: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -117,7 +115,6 @@ label_2d2fc8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2d2fe0: 0xc0b4c90  jal         func_2D3240
     SET_GPR_U32(ctx, 31, 0x2D2FE8u);
-    ctx->pc = 0x2D2FE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D2FE0u;
     // 0x2d2fe4: 0x240482d  daddu       $t1, $s2, $zero (Delay Slot)

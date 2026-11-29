@@ -36,7 +36,6 @@ void MWSFSVR_SetMwsfdSvrFlg_0x3496f0(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x3496fc: 0xc0d14ac  jal         func_3452B0
     SET_GPR_U32(ctx, 31, 0x349704u);
-    ctx->pc = 0x349700u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3496FCu;
     // 0x349700: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

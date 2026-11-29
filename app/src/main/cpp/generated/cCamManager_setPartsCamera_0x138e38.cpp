@@ -102,7 +102,6 @@ void cCamManager_setPartsCamera_0x138e38(uint8_t* __restrict rdram, R5900Context
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 4294946800)));
     // 0x138e7c: 0xc04e32a  jal         func_138CA8
     SET_GPR_U32(ctx, 31, 0x138E84u);
-    ctx->pc = 0x138E80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x138E7Cu;
     // 0x138e80: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)

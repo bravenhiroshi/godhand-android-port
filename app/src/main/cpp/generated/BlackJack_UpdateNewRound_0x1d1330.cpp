@@ -63,7 +63,6 @@ void BlackJack_UpdateNewRound_0x1d1330(uint8_t* __restrict rdram, R5900Context* 
 label_1d1354:
     // 0x1d1354: 0xc0754a8  jal         func_1D52A0
     SET_GPR_U32(ctx, 31, 0x1D135Cu);
-    ctx->pc = 0x1D1358u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D1354u;
     // 0x1d1358: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -77,7 +76,6 @@ label_1d135c:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1d1360: 0xc0755d8  jal         func_1D5760
     SET_GPR_U32(ctx, 31, 0x1D1368u);
-    ctx->pc = 0x1D1364u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D1360u;
     // 0x1d1364: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -91,7 +89,6 @@ label_1d1368:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)87 << 16));
     // 0x1d136c: 0xc07e9c4  jal         func_1FA710
     SET_GPR_U32(ctx, 31, 0x1D1374u);
-    ctx->pc = 0x1D1370u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D136Cu;
     // 0x1d1370: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
@@ -105,7 +102,6 @@ label_1d1374:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1d1378: 0xc0755e0  jal         func_1D5780
     SET_GPR_U32(ctx, 31, 0x1D1380u);
-    ctx->pc = 0x1D137Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D1378u;
     // 0x1d137c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

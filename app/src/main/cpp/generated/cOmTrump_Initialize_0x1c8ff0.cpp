@@ -43,7 +43,6 @@ void cOmTrump_Initialize_0x1c8ff0(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1c9004: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x1C900Cu);
-    ctx->pc = 0x1C9008u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C9004u;
     // 0x1c9008: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -111,7 +110,6 @@ label_1c9038:
     WRITE32(ADD32(GPR_U32(ctx, 16), 1536), GPR_U32(ctx, 2));
     // 0x1c9044: 0xc06df7a  jal         func_1B7DE8
     SET_GPR_U32(ctx, 31, 0x1C904Cu);
-    ctx->pc = 0x1C9048u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C9044u;
     // 0x1c9048: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -199,7 +197,6 @@ label_1c9074:
 label_1c907c:
     // 0x1c907c: 0xc06df7a  jal         func_1B7DE8
     SET_GPR_U32(ctx, 31, 0x1C9084u);
-    ctx->pc = 0x1C9080u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C907Cu;
     // 0x1c9080: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

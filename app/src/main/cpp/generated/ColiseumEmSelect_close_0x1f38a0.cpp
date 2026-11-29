@@ -39,7 +39,6 @@ void ColiseumEmSelect_close_0x1f38a0(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1f38b0: 0xc07d1b8  jal         func_1F46E0
     SET_GPR_U32(ctx, 31, 0x1F38B8u);
-    ctx->pc = 0x1F38B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F38B0u;
     // 0x1f38b4: 0x26040060  addiu       $a0, $s0, 0x60 (Delay Slot)
@@ -52,7 +51,6 @@ label_1f38b8:
     // 0x1f38b8: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x1f38bc: 0x8c432384  lw          $v1, 0x2384($v0)
-    ctx->pc = 0x1f38bcu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C2384u));
     // 0x1f38c0: 0x8c640000  lw          $a0, 0x0($v1)
     ctx->pc = 0x1f38c0u;
@@ -89,8 +87,7 @@ label_1f38b8:
     // 0x1f38dc: 0x8ca4ffe0  lw          $a0, -0x20($a1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4294967264)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x1F38D8u, 0x1F38E0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cHeap_free_0x2a9680, 0x2A9680u, 0x1F38E0u)) {
         return;
     }
 label_1f38e0:

@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -78,8 +79,7 @@ void ps2___is_pointer__FPv_0x7caab0(uint8_t* __restrict rdram, R5900Context* __r
     // 0x7caaec: 0x24060001  addiu       $a2, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7CABC8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CABC8u, 0x7CAAE8u, 0x7CAAF0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___dynamic_cast_0x7cabc8, 0x7CABC8u, 0x7CAAF0u)) {
         return;
     }
 label_7caaf0:

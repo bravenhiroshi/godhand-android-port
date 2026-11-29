@@ -62,7 +62,6 @@ void cEvent_freeData_0x2962f0(uint8_t* __restrict rdram, R5900Context* __restric
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     // 0x296314: 0xc0afa2c  jal         func_2BE8B0
     SET_GPR_U32(ctx, 31, 0x29631Cu);
-    ctx->pc = 0x296318u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x296314u;
     // 0x296318: 0x24848640  addiu       $a0, $a0, -0x79C0 (Delay Slot)
@@ -98,8 +97,7 @@ label_29631c:
     // 0x29632c: 0x8ca4ffe0  lw          $a0, -0x20($a1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4294967264)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x296328u, 0x296330u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cHeap_free_0x2a9680, 0x2A9680u, 0x296330u)) {
         return;
     }
 label_296330:
@@ -109,7 +107,6 @@ label_296330:
 label_296334:
     // 0x296334: 0xc0a5d98  jal         func_297660
     SET_GPR_U32(ctx, 31, 0x29633Cu);
-    ctx->pc = 0x296338u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x296334u;
     // 0x296338: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

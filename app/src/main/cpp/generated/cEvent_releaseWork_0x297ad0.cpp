@@ -57,7 +57,6 @@ void cEvent_releaseWork_0x297ad0(uint8_t* __restrict rdram, R5900Context* __rest
         }
     }
     // 0x297aec: 0x26100000  addiu       $s0, $s0, 0x0
-    ctx->pc = 0x297aecu;
     /* runtime-relocated */ SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), ((uint32_t)(int32_t)(int16_t)(FAST_READ32(0x297AECu) & 0xFFFFu))));
     // 0x297af0: 0xc000000  jal         func_000000
     ctx->pc = 0x297AF0u;
@@ -94,7 +93,6 @@ label_297af8:
     }
 label_297b00:
     // 0x297b00: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x297b00u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x297B00u) & 0xFFFFu)) << 16));
     // 0x297b04: 0xc000000  jal         func_000000
     ctx->pc = 0x297B04u;

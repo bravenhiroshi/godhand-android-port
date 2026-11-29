@@ -34,7 +34,6 @@ void IsSpecialConditionMet_12C758_0x12c758(uint8_t* __restrict rdram, R5900Conte
     // 0x12c760: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x12c764: 0x94447a50  lhu         $a0, 0x7A50($v0)
-    ctx->pc = 0x12c764u;
     SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x747A50u));
     // 0x12c768: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x12c768u;
@@ -114,7 +113,6 @@ label_12c78c:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294961760));
     // 0x12c7a0: 0xc0b095a  jal         func_2C2568
     SET_GPR_U32(ctx, 31, 0x12C7A8u);
-    ctx->pc = 0x12C7A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12C7A0u;
     // 0x12c7a4: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -142,7 +140,6 @@ label_12c7a8:
         }
     }
     // 0x12c7b4: 0xc0b6fa6  jal         func_2DBE98
-    ctx->pc = 0x12C7B4u;
     SET_GPR_U32(ctx, 31, 0x12C7BCu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002DBE98_0x2dbe98, 0x2dbe98u, 0x12c7bcu)) {
         return;

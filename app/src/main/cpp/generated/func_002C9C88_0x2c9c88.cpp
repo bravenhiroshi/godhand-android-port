@@ -91,7 +91,6 @@ label_2c9ce8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c9cec: 0xc0b3128  jal         func_2CC4A0
     SET_GPR_U32(ctx, 31, 0x2C9CF4u);
-    ctx->pc = 0x2C9CF0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C9CECu;
     // 0x2c9cf0: 0x2652ffff  addiu       $s2, $s2, -0x1 (Delay Slot)

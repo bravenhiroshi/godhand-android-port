@@ -43,7 +43,6 @@ void cEmWrap_SetKeepLength_0x2960d0(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2960e4: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x2960ECu);
-    ctx->pc = 0x2960E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2960E4u;
     // 0x2960e8: 0x46006506  mov.s       $f20, $f12 (Delay Slot)
@@ -105,7 +104,6 @@ label_296104:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
     // 0x296110: 0xc09b9e8  jal         func_26E7A0
     SET_GPR_U32(ctx, 31, 0x296118u);
-    ctx->pc = 0x296114u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x296110u;
     // 0x296114: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

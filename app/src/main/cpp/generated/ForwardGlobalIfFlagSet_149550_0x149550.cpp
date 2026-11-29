@@ -64,7 +64,6 @@ void ForwardGlobalIfFlagSet_149550_0x149550(uint8_t* __restrict rdram, R5900Cont
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)70 << 16));
     // 0x14956c: 0xc0aa5e4  jal         func_2A9790
     SET_GPR_U32(ctx, 31, 0x149574u);
-    ctx->pc = 0x149570u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14956Cu;
     // 0x149570: 0x24846448  addiu       $a0, $a0, 0x6448 (Delay Slot)

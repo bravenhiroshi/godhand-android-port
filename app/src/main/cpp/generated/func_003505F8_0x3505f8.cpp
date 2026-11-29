@@ -38,14 +38,12 @@ void func_003505F8_0x3505f8(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x3505fcu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x350600: 0xc0d58da  jal         func_356368
-    ctx->pc = 0x350600u;
     SET_GPR_U32(ctx, 31, 0x350608u);
     if (!runtime->callDirectStatic(rdram, ctx, &SFMPVP_Init_0x356368, 0x356368u, 0x350608u)) {
         return;
     }
 label_350608:
     // 0x350608: 0xc0d41b6  jal         func_3506D8
-    ctx->pc = 0x350608u;
     SET_GPR_U32(ctx, 31, 0x350610u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003506D8_0x3506d8, 0x3506d8u, 0x350610u)) {
         return;
@@ -96,7 +94,6 @@ label_350638:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
     // 0x35063c: 0xc0daf80  jal         func_36BE00
     SET_GPR_U32(ctx, 31, 0x350644u);
-    ctx->pc = 0x350640u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35063Cu;
     // 0x350640: 0x24a52868  addiu       $a1, $a1, 0x2868 (Delay Slot)
@@ -163,7 +160,6 @@ label_350680:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 27560));
     // 0x35068c: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x350694u);
-    ctx->pc = 0x350690u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35068Cu;
     // 0x350690: 0x24060024  addiu       $a2, $zero, 0x24 (Delay Slot)
@@ -181,7 +177,6 @@ label_350694:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3506a0: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x3506A8u);
-    ctx->pc = 0x3506A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3506A0u;
     // 0x3506a4: 0x24060008  addiu       $a2, $zero, 0x8 (Delay Slot)
@@ -199,7 +194,6 @@ label_3506a8:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3506b4: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x3506BCu);
-    ctx->pc = 0x3506B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3506B4u;
     // 0x3506b8: 0x24060040  addiu       $a2, $zero, 0x40 (Delay Slot)

@@ -37,7 +37,6 @@ void Poker_ClearPokerCamera_0x1dbdf0(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1dbe00: 0xc04e350  jal         func_138D40
     SET_GPR_U32(ctx, 31, 0x1DBE08u);
-    ctx->pc = 0x1DBE04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DBE00u;
     // 0x1dbe04: 0x24843050  addiu       $a0, $a0, 0x3050 (Delay Slot)

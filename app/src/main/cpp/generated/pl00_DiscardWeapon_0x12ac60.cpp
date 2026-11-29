@@ -55,7 +55,6 @@ void pl00_DiscardWeapon_0x12ac60(uint8_t* __restrict rdram, R5900Context* __rest
         }
     }
     // 0x12ac7c: 0xc073e2c  jal         func_1CF8B0
-    ctx->pc = 0x12AC7Cu;
     SET_GPR_U32(ctx, 31, 0x12AC84u);
     if (!runtime->callDirectStatic(rdram, ctx, &cOmWeapon_dropToGround_0x1cf8b0, 0x1cf8b0u, 0x12ac84u)) {
         return;

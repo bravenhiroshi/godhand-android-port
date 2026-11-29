@@ -36,7 +36,6 @@ void InitActorBD580Vtable_170F00_0x170f00(uint8_t* __restrict rdram, R5900Contex
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x170f0c: 0xc06f560  jal         func_1BD580
     SET_GPR_U32(ctx, 31, 0x170F14u);
-    ctx->pc = 0x170F10u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x170F0Cu;
     // 0x170f10: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

@@ -54,7 +54,6 @@ void AllRelease__17cSkillListManager_0x799210(uint8_t* __restrict rdram, R5900Co
     // 0x799230: 0x26040004  addiu       $a0, $s0, 0x4 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 4));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A52F0u;
     if (!runtime->callDirectStatic(rdram, ctx, &memset_0x3a52f0, 0x3A52F0u, 0x799234u)) {
         return;
     }
@@ -70,7 +69,6 @@ label_799234:
     // 0x799240: 0x24060080  addiu       $a2, $zero, 0x80 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 128));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A52F0u;
     if (!runtime->callDirectStatic(rdram, ctx, &memset_0x3a52f0, 0x3A52F0u, 0x799244u)) {
         return;
     }

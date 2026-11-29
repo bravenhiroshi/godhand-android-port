@@ -77,7 +77,6 @@ void func_003565E0_0x3565e0(uint8_t* __restrict rdram, R5900Context* __restrict 
     { uint32_t addr = ADD32(GPR_U32(ctx, 2), 4600); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint32_t shift = offset << 3; uint64_t mask = 0xFFFFFFFFFFFFFFFFull << shift; uint64_t old_data = READ64(aligned_addr); uint64_t val = GPR_U64(ctx, 9); uint64_t new_data = (old_data & ~mask) | ((val << shift) & mask); WRITE64(aligned_addr, new_data); }
     // 0x35662c: 0xc0d375c  jal         func_34DD70
     SET_GPR_U32(ctx, 31, 0x356634u);
-    ctx->pc = 0x356630u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35662Cu;
     // 0x356630: 0x34a50f40  ori         $a1, $a1, 0xF40 (Delay Slot)

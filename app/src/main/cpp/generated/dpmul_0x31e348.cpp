@@ -88,7 +88,6 @@ label_31e384:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 104));
     // 0x31e38c: 0xc0c77ea  jal         func_31DFA8
     SET_GPR_U32(ctx, 31, 0x31E394u);
-    ctx->pc = 0x31E390u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31E38Cu;
     // 0x31e390: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -345,7 +344,6 @@ label_31e438:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x31e458: 0xc0c7784  jal         func_31DE10
     SET_GPR_U32(ctx, 31, 0x31E460u);
-    ctx->pc = 0x31E45Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31E458u;
     // 0x31e45c: 0x2a0202d  daddu       $a0, $s5, $zero (Delay Slot)
@@ -361,7 +359,6 @@ label_31e460:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x31e468: 0xc0c7784  jal         func_31DE10
     SET_GPR_U32(ctx, 31, 0x31E470u);
-    ctx->pc = 0x31E46Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31E468u;
     // 0x31e46c: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -377,7 +374,6 @@ label_31e470:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 21) + (uint64_t)GPR_U64(ctx, 0));
     // 0x31e478: 0xc0c7784  jal         func_31DE10
     SET_GPR_U32(ctx, 31, 0x31E480u);
-    ctx->pc = 0x31E47Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31E478u;
     // 0x31e47c: 0x260282d  daddu       $a1, $s3, $zero (Delay Slot)
@@ -393,7 +389,6 @@ label_31e480:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x31e488: 0xc0c7784  jal         func_31DE10
     SET_GPR_U32(ctx, 31, 0x31E490u);
-    ctx->pc = 0x31E48Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31E488u;
     // 0x31e48c: 0x260282d  daddu       $a1, $s3, $zero (Delay Slot)
@@ -669,7 +664,6 @@ label_31e5b0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 23) + (uint64_t)GPR_U64(ctx, 0));
 label_31e5bc:
     // 0x31e5bc: 0xc0c779e  jal         func_31DE78
-    ctx->pc = 0x31E5BCu;
     SET_GPR_U32(ctx, 31, 0x31E5C4u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___pack_d_0x31de78, 0x31de78u, 0x31e5c4u)) {
         return;

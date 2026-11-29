@@ -154,7 +154,6 @@ label_333ef0:
 label_333efc:
     // 0x333efc: 0xc0e94ea  jal         func_3A53A8
     SET_GPR_U32(ctx, 31, 0x333F04u);
-    ctx->pc = 0x333F00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x333EFCu;
     // 0x333f00: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -166,7 +165,6 @@ label_333efc:
 label_333f04:
     // 0x333f04: 0xc0e9637  jal         func_3A58DC
     SET_GPR_U32(ctx, 31, 0x333F0Cu);
-    ctx->pc = 0x333F08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x333F04u;
     // 0x333f08: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -217,7 +215,6 @@ label_333f0c:
     }
 label_333f2c:
     // 0x333f2c: 0xc0e9637  jal         func_3A58DC
-    ctx->pc = 0x333F2Cu;
     SET_GPR_U32(ctx, 31, 0x333F34u);
     if (!runtime->callDirectStatic(rdram, ctx, &strlen_0x3a58dc, 0x3a58dcu, 0x333f34u)) {
         return;

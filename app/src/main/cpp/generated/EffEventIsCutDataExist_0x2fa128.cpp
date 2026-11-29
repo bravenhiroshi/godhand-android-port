@@ -39,7 +39,6 @@ void EffEventIsCutDataExist_0x2fa128(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 6560));
     // 0x2fa13c: 0xc0c180c  jal         func_306030
     SET_GPR_U32(ctx, 31, 0x2FA144u);
-    ctx->pc = 0x2FA140u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FA13Cu;
     // 0x2fa140: 0x24050006  addiu       $a1, $zero, 0x6 (Delay Slot)

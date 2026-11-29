@@ -75,7 +75,6 @@ void func_001ECF30_0x1ecf30(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x1ecf68u;
     { uint32_t addr = ADD32(GPR_U32(ctx, 6), 8); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint64_t mem = READ64(aligned_addr); uint32_t shift = offset << 3; uint64_t keepMask = (offset == 0) ? 0ull : (0xFFFFFFFFFFFFFFFFull << ((8u - offset) << 3)); SET_GPR_U64(ctx, 4, (GPR_U64(ctx, 4) & keepMask) | (mem >> shift)); }
     // 0x1ecf6c: 0x8cc50010  lw          $a1, 0x10($a2)
-    ctx->pc = 0x1ecf6cu;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x42BD50u));
     // 0x1ecf70: 0xb3a30007  sdl         $v1, 0x7($sp)
     ctx->pc = 0x1ecf70u;
@@ -127,7 +126,6 @@ label_1ecf94:
     ctx->pc = 0x1ecfacu;
     { uint32_t addr = ADD32(GPR_U32(ctx, 6), 8); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint64_t mem = READ64(aligned_addr); uint32_t shift = offset << 3; uint64_t keepMask = (offset == 0) ? 0ull : (0xFFFFFFFFFFFFFFFFull << ((8u - offset) << 3)); SET_GPR_U64(ctx, 4, (GPR_U64(ctx, 4) & keepMask) | (mem >> shift)); }
     // 0x1ecfb0: 0x8cc50010  lw          $a1, 0x10($a2)
-    ctx->pc = 0x1ecfb0u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x42BD68u));
     // 0x1ecfb4: 0xb3a70027  sdl         $a3, 0x27($sp)
     ctx->pc = 0x1ecfb4u;

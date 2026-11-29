@@ -113,7 +113,6 @@ label_384878:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
     // 0x38488c: 0xc0b837a  jal         func_2E0DE8
     SET_GPR_U32(ctx, 31, 0x384894u);
-    ctx->pc = 0x384890u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38488Cu;
     // 0x384890: 0x24060008  addiu       $a2, $zero, 0x8 (Delay Slot)
@@ -136,7 +135,6 @@ label_384894:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 17));
     // 0x3848a8: 0xc0b837a  jal         func_2E0DE8
     SET_GPR_U32(ctx, 31, 0x3848B0u);
-    ctx->pc = 0x3848ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3848A8u;
     // 0x3848ac: 0x24060008  addiu       $a2, $zero, 0x8 (Delay Slot)
@@ -205,7 +203,6 @@ label_3848e0:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
     // 0x3848f4: 0xc0b837a  jal         func_2E0DE8
     SET_GPR_U32(ctx, 31, 0x3848FCu);
-    ctx->pc = 0x3848F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3848F4u;
     // 0x3848f8: 0x24060008  addiu       $a2, $zero, 0x8 (Delay Slot)
@@ -230,7 +227,6 @@ label_384900:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x384914: 0xc0e01c8  jal         func_380720
     SET_GPR_U32(ctx, 31, 0x38491Cu);
-    ctx->pc = 0x384918u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x384914u;
     // 0x384918: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
@@ -262,7 +258,6 @@ label_38491c:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
     // 0x38493c: 0xc0b837a  jal         func_2E0DE8
     SET_GPR_U32(ctx, 31, 0x384944u);
-    ctx->pc = 0x384940u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38493Cu;
     // 0x384940: 0x24060008  addiu       $a2, $zero, 0x8 (Delay Slot)
@@ -284,7 +279,6 @@ label_384944:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 14));
     // 0x384958: 0xc0b837a  jal         func_2E0DE8
     SET_GPR_U32(ctx, 31, 0x384960u);
-    ctx->pc = 0x38495Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x384958u;
     // 0x38495c: 0x24060008  addiu       $a2, $zero, 0x8 (Delay Slot)

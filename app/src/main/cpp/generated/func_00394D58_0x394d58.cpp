@@ -55,7 +55,6 @@ void func_00394D58_0x394d58(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x394d74: 0x3c020041  lui         $v0, 0x41
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)65 << 16));
     // 0x394d78: 0x8c43a420  lw          $v1, -0x5BE0($v0)
-    ctx->pc = 0x394d78u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x40A420u));
     // 0x394d7c: 0xac830000  sw          $v1, 0x0($a0)
     ctx->pc = 0x394d7cu;
@@ -64,7 +63,6 @@ label_394d80:
     // 0x394d80: 0x3c020040  lui         $v0, 0x40
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)64 << 16));
     // 0x394d84: 0x8c43852c  lw          $v1, -0x7AD4($v0)
-    ctx->pc = 0x394d84u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3F852Cu));
     // 0x394d88: 0x8c650010  lw          $a1, 0x10($v1)
     ctx->pc = 0x394d88u;

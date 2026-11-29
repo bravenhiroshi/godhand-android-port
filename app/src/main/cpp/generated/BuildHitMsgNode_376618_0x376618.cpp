@@ -46,7 +46,6 @@ void BuildHitMsgNode_376618_0x376618(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x376630: 0xc0dda2c  jal         func_3768B0
     SET_GPR_U32(ctx, 31, 0x376638u);
-    ctx->pc = 0x376634u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x376630u;
     // 0x376634: 0x80902d  daddu       $s2, $a0, $zero (Delay Slot)
@@ -57,7 +56,6 @@ void BuildHitMsgNode_376618_0x376618(uint8_t* __restrict rdram, R5900Context* __
     }
 label_376638:
     // 0x376638: 0xc0df45c  jal         func_37D170
-    ctx->pc = 0x376638u;
     SET_GPR_U32(ctx, 31, 0x376640u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0037D170_0x37d170, 0x37d170u, 0x376640u)) {
         return;

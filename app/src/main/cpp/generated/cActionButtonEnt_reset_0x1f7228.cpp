@@ -42,7 +42,6 @@ void cActionButtonEnt_reset_0x1f7228(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1f7240: 0xc07de08  jal         func_1F7820
     SET_GPR_U32(ctx, 31, 0x1F7248u);
-    ctx->pc = 0x1F7244u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F7240u;
     // 0x1f7244: 0x24848288  addiu       $a0, $a0, -0x7D78 (Delay Slot)

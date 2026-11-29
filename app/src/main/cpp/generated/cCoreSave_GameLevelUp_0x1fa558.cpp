@@ -82,7 +82,6 @@ void cCoreSave_GameLevelUp_0x1fa558(uint8_t* __restrict rdram, R5900Context* __r
     }
     // 0x1fa588: 0xc07e804  jal         func_1FA010
     SET_GPR_U32(ctx, 31, 0x1FA590u);
-    ctx->pc = 0x1FA58Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA588u;
     // 0x1fa58c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -142,7 +141,6 @@ label_1fa5b8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fa5bc: 0xc07e852  jal         func_1FA148
     SET_GPR_U32(ctx, 31, 0x1FA5C4u);
-    ctx->pc = 0x1FA5C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA5BCu;
     // 0x1fa5c0: 0x24050002  addiu       $a1, $zero, 0x2 (Delay Slot)
@@ -172,7 +170,6 @@ label_1fa5cc:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fa5d0: 0xc07e852  jal         func_1FA148
     SET_GPR_U32(ctx, 31, 0x1FA5D8u);
-    ctx->pc = 0x1FA5D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA5D0u;
     // 0x1fa5d4: 0x24050003  addiu       $a1, $zero, 0x3 (Delay Slot)
@@ -202,7 +199,6 @@ label_1fa5e0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fa5e4: 0xc07e852  jal         func_1FA148
     SET_GPR_U32(ctx, 31, 0x1FA5ECu);
-    ctx->pc = 0x1FA5E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA5E4u;
     // 0x1fa5e8: 0x24050005  addiu       $a1, $zero, 0x5 (Delay Slot)
@@ -232,7 +228,6 @@ label_1fa5f4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fa5f8: 0xc07e852  jal         func_1FA148
     SET_GPR_U32(ctx, 31, 0x1FA600u);
-    ctx->pc = 0x1FA5FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA5F8u;
     // 0x1fa5fc: 0x24050005  addiu       $a1, $zero, 0x5 (Delay Slot)

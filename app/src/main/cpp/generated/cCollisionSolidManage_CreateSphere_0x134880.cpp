@@ -47,7 +47,6 @@ void cCollisionSolidManage_CreateSphere_0x134880(uint8_t* __restrict rdram, R590
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x13489c: 0xc04d1b2  jal         func_1346C8
     SET_GPR_U32(ctx, 31, 0x1348A4u);
-    ctx->pc = 0x1348A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13489Cu;
     // 0x1348a0: 0x46006506  mov.s       $f20, $f12 (Delay Slot)
@@ -78,7 +77,6 @@ label_1348a4:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1348b4: 0xc04d148  jal         func_134520
     SET_GPR_U32(ctx, 31, 0x1348BCu);
-    ctx->pc = 0x1348B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1348B4u;
     // 0x1348b8: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

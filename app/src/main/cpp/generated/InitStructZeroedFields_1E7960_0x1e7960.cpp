@@ -40,7 +40,6 @@ void InitStructZeroedFields_1E7960_0x1e7960(uint8_t* __restrict rdram, R5900Cont
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1e7974: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x1E797Cu);
-    ctx->pc = 0x1E7978u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E7974u;
     // 0x1e7978: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

@@ -84,7 +84,6 @@ label_1fa6d4:
     {
         const bool branch_taken_0x1fa6e8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x1fa6e8) {
-            ctx->pc = 0x1FA6ECu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1FA6E8u;
             // 0x1fa6ec: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)

@@ -20,7 +20,6 @@ void cEvent_getCutNo_0x297b98(uint8_t* __restrict rdram, R5900Context* __restric
 
 
     // 0x297b98: 0x3c030000  lui         $v1, 0x0
-    ctx->pc = 0x297b98u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x297B98u) & 0xFFFFu)) << 16));
     // 0x297b9c: 0x3e00008  jr          $ra
     ctx->pc = 0x297B9Cu;

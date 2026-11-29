@@ -103,7 +103,6 @@ void func_001ABBE8_0x1abbe8(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x1abc44 = (GPR_U64(ctx, 16) == GPR_U64(ctx, 3));
         if (branch_taken_0x1abc44) {
-            ctx->pc = 0x1ABC48u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1ABC44u;
             // 0x1abc48: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -114,7 +113,6 @@ void func_001ABBE8_0x1abbe8(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x1abc4c: 0xc0c73be  jal         func_31CEF8
-    ctx->pc = 0x1ABC4Cu;
     SET_GPR_U32(ctx, 31, 0x1ABC54u);
     if (!runtime->callDirectStatic(rdram, ctx, &Rnd_0x31cef8, 0x31cef8u, 0x1abc54u)) {
         return;

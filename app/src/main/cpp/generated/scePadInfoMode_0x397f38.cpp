@@ -79,7 +79,6 @@ void scePadInfoMode_0x397f38(uint8_t* __restrict rdram, R5900Context* __restrict
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
     // 0x397f80: 0xc0e5ef2  jal         func_397BC8
     SET_GPR_U32(ctx, 31, 0x397F88u);
-    ctx->pc = 0x397F84u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397F80u;
     // 0x397f84: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)

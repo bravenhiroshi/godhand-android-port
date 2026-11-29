@@ -78,10 +78,8 @@ label_30e5e4:
     // 0x30e5f0: 0x24060010  addiu       $a2, $zero, 0x10
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
     // 0x30e5f4: 0xdc8203e0  ld          $v0, 0x3E0($a0)
-    ctx->pc = 0x30e5f4u;
     SET_GPR_U64(ctx, 2, FAST_READ64(0x747880u));
     // 0x30e5f8: 0xdc830270  ld          $v1, 0x270($a0)
-    ctx->pc = 0x30e5f8u;
     SET_GPR_U64(ctx, 3, FAST_READ64(0x747710u));
     // 0x30e5fc: 0x451024  and         $v0, $v0, $a1
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 5));

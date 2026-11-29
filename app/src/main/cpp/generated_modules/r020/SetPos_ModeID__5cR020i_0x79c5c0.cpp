@@ -217,7 +217,6 @@ label_79c6b8:
     // 0x79c6c8: 0x26940004  addiu       $s4, $s4, 0x4 (Delay Slot)
     SET_GPR_S32(ctx, 20, (int32_t)ADD32(GPR_U32(ctx, 20), 4));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA410u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_getIDWork_0x2aa410, 0x2AA410u, 0x79C6CCu)) {
         return;
     }
@@ -241,7 +240,6 @@ label_79c6cc:
     // 0x79c6e4: 0xe4400038  swc1        $f0, 0x38($v0) (Delay Slot)
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 56), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA410u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_getIDWork_0x2aa410, 0x2AA410u, 0x79C6E8u)) {
         return;
     }
@@ -267,7 +265,6 @@ label_79c6e8:
     // 0x79c704: 0xe4400038  swc1        $f0, 0x38($v0) (Delay Slot)
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 56), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA410u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_getIDWork_0x2aa410, 0x2AA410u, 0x79C708u)) {
         return;
     }
@@ -289,7 +286,6 @@ label_79c708:
     // 0x79c71c: 0xe4400040  swc1        $f0, 0x40($v0) (Delay Slot)
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 64), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA410u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_getIDWork_0x2aa410, 0x2AA410u, 0x79C720u)) {
         return;
     }

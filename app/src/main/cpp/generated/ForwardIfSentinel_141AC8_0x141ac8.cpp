@@ -64,7 +64,6 @@ void ForwardIfSentinel_141AC8_0x141ac8(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)70 << 16));
     // 0x141ae4: 0xc05059e  jal         func_141678
     SET_GPR_U32(ctx, 31, 0x141AECu);
-    ctx->pc = 0x141AE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x141AE4u;
     // 0x141ae8: 0x24844080  addiu       $a0, $a0, 0x4080 (Delay Slot)

@@ -57,7 +57,6 @@ void OpenStreamHandle_0x323f18(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x323f3c: 0xc0c8a30  jal         func_3228C0
     SET_GPR_U32(ctx, 31, 0x323F44u);
-    ctx->pc = 0x323F40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x323F3Cu;
     // 0x323f40: 0x2408ffff  addiu       $t0, $zero, -0x1 (Delay Slot)
@@ -85,7 +84,6 @@ label_323f44:
         }
     }
     // 0x323f50: 0xc0cfc4c  jal         func_33F130
-    ctx->pc = 0x323F50u;
     SET_GPR_U32(ctx, 31, 0x323F58u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0033F130_0x33f130, 0x33f130u, 0x323f58u)) {
         return;
@@ -171,7 +169,6 @@ label_323f80:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)69 << 16));
     // 0x323f8c: 0xc0cfc4c  jal         func_33F130
     SET_GPR_U32(ctx, 31, 0x323F94u);
-    ctx->pc = 0x323F90u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x323F8Cu;
     // 0x323f90: 0x24841828  addiu       $a0, $a0, 0x1828 (Delay Slot)
@@ -200,14 +197,12 @@ label_323f94:
     // NOP
 label_323fa0:
     // 0x323fa0: 0xc0ca0da  jal         func_328368
-    ctx->pc = 0x323FA0u;
     SET_GPR_U32(ctx, 31, 0x323FA8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00328368_0x328368, 0x328368u, 0x323fa8u)) {
         return;
     }
 label_323fa8:
     // 0x323fa8: 0xc0cf99e  jal         func_33E678
-    ctx->pc = 0x323FA8u;
     SET_GPR_U32(ctx, 31, 0x323FB0u);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward33B658_33E678_0x33e678, 0x33e678u, 0x323fb0u)) {
         return;
@@ -266,7 +261,6 @@ label_323fd4:
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     // 0x323fe4: 0xc0c8a30  jal         func_3228C0
     SET_GPR_U32(ctx, 31, 0x323FECu);
-    ctx->pc = 0x323FE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x323FE4u;
     // 0x323fe8: 0x2408ffff  addiu       $t0, $zero, -0x1 (Delay Slot)

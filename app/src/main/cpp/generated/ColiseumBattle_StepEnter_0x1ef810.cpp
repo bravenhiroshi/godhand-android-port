@@ -91,7 +91,6 @@ void ColiseumBattle_StepEnter_0x1ef810(uint8_t* __restrict rdram, R5900Context* 
     // 0x1ef840: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x1ef844: 0x9062748c  lbu         $v0, 0x748C($v1)
-    ctx->pc = 0x1ef844u;
     SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x74748Cu));
     // 0x1ef848: 0x21082  srl         $v0, $v0, 2
     SET_GPR_S32(ctx, 2, (int32_t)SRL32(GPR_U32(ctx, 2), 2));
@@ -113,7 +112,6 @@ void ColiseumBattle_StepEnter_0x1ef810(uint8_t* __restrict rdram, R5900Context* 
         }
     }
     // 0x1ef858: 0xc07bb1a  jal         func_1EEC68
-    ctx->pc = 0x1EF858u;
     SET_GPR_U32(ctx, 31, 0x1EF860u);
     if (!runtime->callDirectStatic(rdram, ctx, &ColiseumBattle_ResetUi_0x1eec68, 0x1eec68u, 0x1ef860u)) {
         return;
@@ -123,7 +121,6 @@ label_1ef860:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1ef864: 0xc07bf12  jal         func_1EFC48
     SET_GPR_U32(ctx, 31, 0x1EF86Cu);
-    ctx->pc = 0x1EF868u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EF864u;
     // 0x1ef868: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -152,7 +149,6 @@ label_1ef874:
     // 0x1ef874: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x1ef878: 0x9062748c  lbu         $v0, 0x748C($v1)
-    ctx->pc = 0x1ef878u;
     SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x74748Cu));
     // 0x1ef87c: 0x21082  srl         $v0, $v0, 2
     SET_GPR_S32(ctx, 2, (int32_t)SRL32(GPR_U32(ctx, 2), 2));

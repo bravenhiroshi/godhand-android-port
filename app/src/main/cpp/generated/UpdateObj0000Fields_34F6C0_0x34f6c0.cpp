@@ -45,7 +45,6 @@ void UpdateObj0000Fields_34F6C0_0x34f6c0(uint8_t* __restrict rdram, R5900Context
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x34f6d4: 0xc0d3e8a  jal         func_34FA28
     SET_GPR_U32(ctx, 31, 0x34F6DCu);
-    ctx->pc = 0x34F6D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34F6D4u;
     // 0x34f6d8: 0x27a60004  addiu       $a2, $sp, 0x4 (Delay Slot)
@@ -57,7 +56,6 @@ void UpdateObj0000Fields_34F6C0_0x34f6c0(uint8_t* __restrict rdram, R5900Context
 label_34f6dc:
     // 0x34f6dc: 0xc0d3dc6  jal         func_34F718
     SET_GPR_U32(ctx, 31, 0x34F6E4u);
-    ctx->pc = 0x34F6E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34F6DCu;
     // 0x34f6e0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -69,7 +67,6 @@ label_34f6dc:
 label_34f6e4:
     // 0x34f6e4: 0xc0d3eb6  jal         func_34FAD8
     SET_GPR_U32(ctx, 31, 0x34F6ECu);
-    ctx->pc = 0x34F6E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34F6E4u;
     // 0x34f6e8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -81,7 +78,6 @@ label_34f6e4:
 label_34f6ec:
     // 0x34f6ec: 0xc0d3e4c  jal         func_34F930
     SET_GPR_U32(ctx, 31, 0x34F6F4u);
-    ctx->pc = 0x34F6F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34F6ECu;
     // 0x34f6f0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -93,7 +89,6 @@ label_34f6ec:
 label_34f6f4:
     // 0x34f6f4: 0xc0d3edc  jal         func_34FB70
     SET_GPR_U32(ctx, 31, 0x34F6FCu);
-    ctx->pc = 0x34F6F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34F6F4u;
     // 0x34f6f8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -105,7 +100,6 @@ label_34f6f4:
 label_34f6fc:
     // 0x34f6fc: 0xc0d3f08  jal         func_34FC20
     SET_GPR_U32(ctx, 31, 0x34F704u);
-    ctx->pc = 0x34F700u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34F6FCu;
     // 0x34f700: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -45,7 +45,6 @@ void func_00360950_0x360950(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x360968: 0xc0cff5c  jal         func_33FD70
     SET_GPR_U32(ctx, 31, 0x360970u);
-    ctx->pc = 0x36096Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x360968u;
     // 0x36096c: 0x2444a280  addiu       $a0, $v0, -0x5D80 (Delay Slot)
@@ -63,7 +62,6 @@ label_360970:
     // 0x360978: 0x2484ea78  addiu       $a0, $a0, -0x1588
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294961784));
     // 0x36097c: 0x8c830000  lw          $v1, 0x0($a0)
-    ctx->pc = 0x36097cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3EEA78u));
     // 0x360980: 0xa2800a  movz        $s0, $a1, $v0
     ctx->pc = 0x360980u;
@@ -141,7 +139,6 @@ label_3609b4:
     }
     // 0x3609bc: 0xc0d8320  jal         func_360C80
     SET_GPR_U32(ctx, 31, 0x3609C4u);
-    ctx->pc = 0x3609C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3609BCu;
     // 0x3609c0: 0x24040001  addiu       $a0, $zero, 0x1 (Delay Slot)
@@ -175,7 +172,6 @@ label_3609d0:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3609d8: 0xc0cff5c  jal         func_33FD70
     SET_GPR_U32(ctx, 31, 0x3609E0u);
-    ctx->pc = 0x3609DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3609D8u;
     // 0x3609dc: 0x2484a288  addiu       $a0, $a0, -0x5D78 (Delay Slot)
@@ -306,13 +302,11 @@ label_360a48:
     ctx->pc = 0x360a78u;
     do { uint64_t _value = static_cast<uint64_t>(GPR_U64(ctx, 0)); ps2TraceGuestWrite(rdram, 0x766CA8u, 8u, _value, 0u, "WRITE64", ctx); FAST_WRITE64(0x766CA8u, _value); } while (0);
     // 0x360a7c: 0xdc820000  ld          $v0, 0x0($a0)
-    ctx->pc = 0x360a7cu;
     SET_GPR_U64(ctx, 2, FAST_READ64(0x766CA8u));
     // 0x360a80: 0xfca20000  sd          $v0, 0x0($a1)
     ctx->pc = 0x360a80u;
     do { uint64_t _value = static_cast<uint64_t>(GPR_U64(ctx, 2)); ps2TraceGuestWrite(rdram, 0x766CB8u, 8u, _value, 0u, "WRITE64", ctx); FAST_WRITE64(0x766CB8u, _value); } while (0);
     // 0x360a84: 0xdc830008  ld          $v1, 0x8($a0)
-    ctx->pc = 0x360a84u;
     SET_GPR_U64(ctx, 3, FAST_READ64(0x766CB0u));
     // 0x360a88: 0xfca30008  sd          $v1, 0x8($a1)
     ctx->pc = 0x360a88u;

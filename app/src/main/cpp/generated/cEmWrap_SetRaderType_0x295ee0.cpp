@@ -43,7 +43,6 @@ void cEmWrap_SetRaderType_0x295ee0(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x295ef8: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x295F00u);
-    ctx->pc = 0x295EFCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295EF8u;
     // 0x295efc: 0x58e03  sra         $s1, $a1, 24 (Delay Slot)

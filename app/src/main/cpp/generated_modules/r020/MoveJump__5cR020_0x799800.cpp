@@ -41,7 +41,6 @@ void MoveJump__5cR020_0x799800(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x799804: 0x27bdffb0  addiu       $sp, $sp, -0x50
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967216));
     // 0x799808: 0x8c627a24  lw          $v0, 0x7A24($v1)
-    ctx->pc = 0x799808u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A24u));
     // 0x79980c: 0x7fb10030  sq          $s1, 0x30($sp)
     ctx->pc = 0x79980cu;
@@ -78,7 +77,6 @@ void MoveJump__5cR020_0x799800(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x799830: 0x24502c00  addiu       $s0, $v0, 0x2C00
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 2), 11264));
     // 0x799834: 0x8e040004  lw          $a0, 0x4($s0)
-    ctx->pc = 0x799834u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x752C04u));
 label_799838:
     // 0x799838: 0xc0b56a8  jal         func_2D5AA0
@@ -88,8 +86,7 @@ label_799838:
     // 0x79983c: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x799838u, 0x799840u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x799840u)) {
         return;
     }
 label_799840:
@@ -232,7 +229,6 @@ label_799898:
     // 0x7998a0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FA658u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_setGameDifficulty_0x1fa658, 0x1FA658u, 0x7998A4u)) {
         return;
     }
@@ -244,7 +240,6 @@ label_7998a4:
     // 0x7998a8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F98D0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_gameInit_0x1f98d0, 0x1F98D0u, 0x7998ACu)) {
         return;
     }
@@ -270,7 +265,6 @@ label_7998b4:
     // 0x7998c0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FA658u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_setGameDifficulty_0x1fa658, 0x1FA658u, 0x7998C4u)) {
         return;
     }
@@ -282,7 +276,6 @@ label_7998c4:
     // 0x7998c8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F98D0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_gameInit_0x1f98d0, 0x1F98D0u, 0x7998CCu)) {
         return;
     }
@@ -305,7 +298,6 @@ label_7998cc:
     // 0x7998e0: 0x262400dc  addiu       $a0, $s1, 0xDC (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 17), 220));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2BE998u;
     if (!runtime->callDirectStatic(rdram, ctx, &cRoomJump_setNextPos_0x2be998, 0x2BE998u, 0x7998E4u)) {
         return;
     }
@@ -330,7 +322,6 @@ label_7998e4:
     // 0x799900: 0x24070001  addiu       $a3, $zero, 0x1
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x799904: 0x8c442f84  lw          $a0, 0x2F84($v0)
-    ctx->pc = 0x799904u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x799908: 0x402d  daddu       $t0, $zero, $zero
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
@@ -344,7 +335,6 @@ label_7998e4:
     // 0x799914: 0x24090001  addiu       $t1, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 9, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C4548u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_beginRoomJump_2C4548_0x2c4548, 0x2C4548u, 0x799918u)) {
         return;
     }

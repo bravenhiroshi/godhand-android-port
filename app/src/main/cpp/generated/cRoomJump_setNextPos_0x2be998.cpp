@@ -45,7 +45,6 @@ void cRoomJump_setNextPos_0x2be998(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 7) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2be9b4: 0xc0afac0  jal         func_2BEB00
     SET_GPR_U32(ctx, 31, 0x2BE9BCu);
-    ctx->pc = 0x2BE9B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BE9B4u;
     // 0x2be9b8: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

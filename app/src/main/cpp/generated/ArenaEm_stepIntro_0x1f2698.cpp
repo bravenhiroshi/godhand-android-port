@@ -83,7 +83,6 @@ void ArenaEm_stepIntro_0x1f2698(uint8_t* __restrict rdram, R5900Context* __restr
 label_1f26c8:
     // 0x1f26c8: 0xc07be5e  jal         func_1EF978
     SET_GPR_U32(ctx, 31, 0x1F26D0u);
-    ctx->pc = 0x1F26CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F26C8u;
     // 0x1f26cc: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

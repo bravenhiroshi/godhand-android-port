@@ -88,7 +88,6 @@ void _getpic_0x39a140(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x39a180: 0xc0e70fa  jal         func_39C3E8
     SET_GPR_U32(ctx, 31, 0x39A188u);
-    ctx->pc = 0x39A184u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39A180u;
     // 0x39a184: 0x24a5e490  addiu       $a1, $a1, -0x1B70 (Delay Slot)
@@ -214,7 +213,6 @@ label_39a1c8:
 label_39a1d0:
     // 0x39a1d0: 0xc0e838a  jal         func_3A0E28
     SET_GPR_U32(ctx, 31, 0x39A1D8u);
-    ctx->pc = 0x39A1D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39A1D0u;
     // 0x39a1d4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -342,7 +340,6 @@ label_39a208:
 label_39a228:
     // 0x39a228: 0xc0e6e04  jal         func_39B810
     SET_GPR_U32(ctx, 31, 0x39A230u);
-    ctx->pc = 0x39A22Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39A228u;
     // 0x39a22c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

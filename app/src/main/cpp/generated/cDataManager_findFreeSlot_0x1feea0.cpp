@@ -69,7 +69,6 @@ label_1feec8:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 8)));
     // 0x1feecc: 0xc07fc36  jal         func_1FF0D8
     SET_GPR_U32(ctx, 31, 0x1FEED4u);
-    ctx->pc = 0x1FEED0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FEECCu;
     // 0x1feed0: 0x922021  addu        $a0, $a0, $s2 (Delay Slot)

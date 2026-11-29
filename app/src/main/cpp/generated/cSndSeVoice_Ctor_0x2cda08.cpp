@@ -36,7 +36,6 @@ void cSndSeVoice_Ctor_0x2cda08(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2cda14: 0xc0b3692  jal         func_2CDA48
     SET_GPR_U32(ctx, 31, 0x2CDA1Cu);
-    ctx->pc = 0x2CDA18u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CDA14u;
     // 0x2cda18: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

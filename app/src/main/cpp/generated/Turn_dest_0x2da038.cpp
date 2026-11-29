@@ -126,7 +126,6 @@ label_2da090:
     // 0x2da0b0: 0x46141303  div.s       $f12, $f2, $f20
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[2], ctx->f[20]);
     // 0x2da0b4: 0xc0e8592  jal         func_3A1648
-    ctx->pc = 0x2DA0B4u;
     SET_GPR_U32(ctx, 31, 0x2DA0BCu);
     if (!runtime->callDirectStatic(rdram, ctx, &atanf_0x3a1648, 0x3a1648u, 0x2da0bcu)) {
         return;
@@ -186,7 +185,6 @@ label_2da0e0:
     {
         const bool branch_taken_0x2da0f0 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2da0f0) {
-            ctx->pc = 0x2DA0F4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DA0F0u;
             // 0x2da0f4: 0x46170b01  sub.s       $f12, $f1, $f23 (Delay Slot)
@@ -287,7 +285,6 @@ label_2da174:
     {
         const bool branch_taken_0x2da188 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2da188) {
-            ctx->pc = 0x2DA18Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DA188u;
             // 0x2da18c: 0x46006007  neg.s       $f0, $f12 (Delay Slot)
@@ -306,7 +303,6 @@ label_2da174:
     {
         const bool branch_taken_0x2da198 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2da198) {
-            ctx->pc = 0x2DA19Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DA198u;
             // 0x2da19c: 0x46006007  neg.s       $f0, $f12 (Delay Slot)

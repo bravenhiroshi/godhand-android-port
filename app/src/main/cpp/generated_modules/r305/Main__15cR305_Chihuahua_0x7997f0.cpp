@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r305_functions.h"
 
 #include "ps2_syscalls.h"
@@ -107,8 +108,7 @@ label_799810:
         goto label_799814;
     }
     SET_GPR_U32(ctx, 31, 0x799814u);
-    ctx->pc = 0x79A048u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79A048u, 0x79980Cu, 0x799814u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &SetParam__15cR305_Chihuahua_0x79a048, 0x79A048u, 0x799814u)) {
         return;
     }
     ctx->pc = 0x799814u;
@@ -131,8 +131,7 @@ label_799818:
     // 0x799818: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79A378u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79A378u, 0x799814u, 0x79981Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &SetMove__15cR305_Chihuahua_0x79a378, 0x79A378u, 0x79981Cu)) {
         return;
     }
 label_79981c:

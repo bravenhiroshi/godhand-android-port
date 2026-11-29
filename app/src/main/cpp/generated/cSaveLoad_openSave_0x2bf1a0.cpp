@@ -48,7 +48,6 @@ void cSaveLoad_openSave_0x2bf1a0(uint8_t* __restrict rdram, R5900Context* __rest
     ctx->pc = 0x2bf1bcu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2bf1c0: 0x8e22000c  lw          $v0, 0xC($s1)
-    ctx->pc = 0x2bf1c0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A38u));
     // 0x2bf1c4: 0x4400005  bltz        $v0, . + 4 + (0x5 << 2)
     ctx->pc = 0x2BF1C4u;
@@ -109,7 +108,6 @@ label_2bf1dc:
 label_2bf1f8:
     // 0x2bf1f8: 0xc0afdc0  jal         func_2BF700
     SET_GPR_U32(ctx, 31, 0x2BF200u);
-    ctx->pc = 0x2BF1FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BF1F8u;
     // 0x2bf1fc: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -136,7 +134,6 @@ label_2bf200:
     }
     // 0x2bf208: 0xc0afc5c  jal         func_2BF170
     SET_GPR_U32(ctx, 31, 0x2BF210u);
-    ctx->pc = 0x2BF20Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BF208u;
     // 0x2bf20c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -34,7 +34,6 @@ void InitTLB_0x3b7c18(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     ctx->pc = 0x3b7c1cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3b7c20: 0xc0ec040  jal         func_3B0100
-    ctx->pc = 0x3B7C20u;
     SET_GPR_U32(ctx, 31, 0x3B7C28u);
     if (!runtime->callDirectStatic(rdram, ctx, &GetMemorySize_0x3b0100, 0x3b0100u, 0x3b7c28u)) {
         return;
@@ -52,7 +51,6 @@ label_3b7c28:
         }
     }
     // 0x3b7c34: 0xc0edf16  jal         func_3B7C58
-    ctx->pc = 0x3B7C34u;
     SET_GPR_U32(ctx, 31, 0x3B7C3Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &InitTLB32MB_0x3b7c58, 0x3b7c58u, 0x3b7c3cu)) {
         return;
@@ -75,7 +73,6 @@ label_3b7c3c:
     }
 label_3b7c44:
     // 0x3b7c44: 0xc0ec044  jal         func_3B0110
-    ctx->pc = 0x3B7C44u;
     SET_GPR_U32(ctx, 31, 0x3B7C4Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &InitTLB_0x3b0110, 0x3b0110u, 0x3b7c4cu)) {
         return;

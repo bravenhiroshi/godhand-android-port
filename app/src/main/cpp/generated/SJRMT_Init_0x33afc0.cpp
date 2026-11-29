@@ -41,12 +41,10 @@ void SJRMT_Init_0x33afc0(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     // 0x33afd4: 0x3c03003f  lui         $v1, 0x3F
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)63 << 16));
     // 0x33afd8: 0x8e040000  lw          $a0, 0x0($s0)
-    ctx->pc = 0x33afd8u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3E8DCCu));
     // 0x33afdc: 0x24638dc8  addiu       $v1, $v1, -0x7238
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294938056));
     // 0x33afe0: 0x8c620000  lw          $v0, 0x0($v1)
-    ctx->pc = 0x33afe0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3E8DC8u));
     // 0x33afe4: 0x14800005  bnez        $a0, . + 4 + (0x5 << 2)
     ctx->pc = 0x33AFE4u;
@@ -64,7 +62,6 @@ void SJRMT_Init_0x33afc0(uint8_t* __restrict rdram, R5900Context* __restrict ctx
         }
     }
     // 0x33afec: 0xc0cc942  jal         func_332508
-    ctx->pc = 0x33AFECu;
     SET_GPR_U32(ctx, 31, 0x33AFF4u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00332508_0x332508, 0x332508u, 0x33aff4u)) {
         return;

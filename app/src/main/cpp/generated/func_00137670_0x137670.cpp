@@ -190,7 +190,6 @@ label_137738:
     {
         const bool branch_taken_0x137744 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x137744) {
-            ctx->pc = 0x137748u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x137744u;
             // 0x137748: 0x46000806  mov.s       $f0, $f1 (Delay Slot)
@@ -212,7 +211,6 @@ label_13774c:
     {
         const bool branch_taken_0x137758 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x137758) {
-            ctx->pc = 0x13775Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x137758u;
             // 0x13775c: 0x46000806  mov.s       $f0, $f1 (Delay Slot)

@@ -62,7 +62,6 @@ void Pos_followGround_0x2e2c50(uint8_t* __restrict rdram, R5900Context* __restri
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 48));
     // 0x2e2c74: 0xc0ad858  jal         func_2B6160
     SET_GPR_U32(ctx, 31, 0x2E2C7Cu);
-    ctx->pc = 0x2E2C78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E2C74u;
     // 0x2e2c78: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -149,7 +148,6 @@ label_2e2c7c:
     WRITE32(ADD32(GPR_U32(ctx, 29), 24), GPR_U32(ctx, 0));
     // 0x2e2cf4: 0xc04c784  jal         func_131E10
     SET_GPR_U32(ctx, 31, 0x2E2CFCu);
-    ctx->pc = 0x2E2CF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E2CF4u;
     // 0x2e2cf8: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)

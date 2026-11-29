@@ -40,7 +40,6 @@ void ps2___kernel_cosf_0x3a3c80(uint8_t* __restrict rdram, R5900Context* __restr
     {
         const bool branch_taken_0x3a3ca0 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3a3ca0) {
-            ctx->pc = 0x3A3CA4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A3CA0u;
             // 0x3a3ca4: 0x460c6182  mul.s       $f6, $f12, $f12 (Delay Slot)
@@ -61,7 +60,6 @@ void ps2___kernel_cosf_0x3a3c80(uint8_t* __restrict rdram, R5900Context* __restr
     {
         const bool branch_taken_0x3a3cb4 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3a3cb4) {
-            ctx->pc = 0x3A3CB8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A3CB4u;
             // 0x3a3cb8: 0x460c6182  mul.s       $f6, $f12, $f12 (Delay Slot)

@@ -67,7 +67,6 @@ void ClearDamageCollAndState_19FD50_0x19fd50(uint8_t* __restrict rdram, R5900Con
     }
     // 0x19fd7c: 0xc07f59a  jal         func_1FD668
     SET_GPR_U32(ctx, 31, 0x19FD84u);
-    ctx->pc = 0x19FD80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19FD7Cu;
     // 0x19fd80: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -86,7 +85,6 @@ label_19fd84:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294946384));
     // 0x19fd90: 0xc04cc6e  jal         func_1331B8
     SET_GPR_U32(ctx, 31, 0x19FD98u);
-    ctx->pc = 0x19FD94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19FD90u;
     // 0x19fd94: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -98,7 +96,6 @@ label_19fd84:
 label_19fd98:
     // 0x19fd98: 0xc071f82  jal         func_1C7E08
     SET_GPR_U32(ctx, 31, 0x19FDA0u);
-    ctx->pc = 0x19FD9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19FD98u;
     // 0x19fd9c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

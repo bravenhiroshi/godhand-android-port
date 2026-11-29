@@ -40,7 +40,6 @@ void espSys_sstClearSetFlag_0x305be0(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x305bf4: 0xc0c18cc  jal         func_306330
     SET_GPR_U32(ctx, 31, 0x305BFCu);
-    ctx->pc = 0x305BF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x305BF4u;
     // 0x305bf8: 0x24040040  addiu       $a0, $zero, 0x40 (Delay Slot)

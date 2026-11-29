@@ -107,7 +107,6 @@ label_7a9440:
     // 0x7a9460: 0x26640d20  addiu       $a0, $s3, 0xD20 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 19), 3360));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FEFD0u;
     if (!runtime->callDirectStatic(rdram, ctx, &isUnload__12cDataManager6eObjId_0x1fefd0, 0x1FEFD0u, 0x7A9464u)) {
         return;
     }

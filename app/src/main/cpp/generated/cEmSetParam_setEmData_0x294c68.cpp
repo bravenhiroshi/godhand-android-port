@@ -37,7 +37,6 @@ void cEmSetParam_setEmData_0x294c68(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x294c74: 0xc0a52e6  jal         func_294B98
     SET_GPR_U32(ctx, 31, 0x294C7Cu);
-    ctx->pc = 0x294C78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x294C74u;
     // 0x294c78: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -64,7 +63,6 @@ label_294c7c:
     }
     // 0x294c84: 0xc0a5328  jal         func_294CA0
     SET_GPR_U32(ctx, 31, 0x294C8Cu);
-    ctx->pc = 0x294C88u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x294C84u;
     // 0x294c88: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

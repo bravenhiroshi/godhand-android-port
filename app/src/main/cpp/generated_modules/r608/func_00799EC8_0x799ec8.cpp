@@ -184,7 +184,6 @@ label_799f00:
     // 0x799f00: 0x2664ea60  addiu       $a0, $s3, -0x15A0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 19), 4294961760));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C3118u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_getUnit_0x2c3118, 0x2C3118u, 0x799F04u)) {
         return;
     }
@@ -433,7 +432,6 @@ label_799fb4:
         goto label_799fb8;
     }
     SET_GPR_U32(ctx, 31, 0x799FB8u);
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x799FB8u)) {
         return;
     }
@@ -457,7 +455,6 @@ label_799fbc:
     // 0x799fbc: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x12BF50u;
     if (!runtime->callDirectStatic(rdram, ctx, &pl00_ckAtkActBtnEnable_0x12bf50, 0x12BF50u, 0x799FC0u)) {
         return;
     }
@@ -510,7 +507,6 @@ label_799fdc:
         goto label_799fe0;
     }
     SET_GPR_U32(ctx, 31, 0x799FE0u);
-    ctx->pc = 0x2C2950u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_SetEnable_2C2950_0x2c2950, 0x2C2950u, 0x799FE0u)) {
         return;
     }
@@ -565,7 +561,6 @@ label_799ff0:
     // 0x799ff0: 0x2664ea60  addiu       $a0, $s3, -0x15A0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 19), 4294961760));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C29F8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_SetDisableById_0x2c29f8, 0x2C29F8u, 0x799FF4u)) {
         return;
     }
@@ -627,8 +622,7 @@ label_79a008:
     // 0x79a008: 0x8c440020  lw          $a0, 0x20($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x79A004u, 0x79A00Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x79A00Cu)) {
         return;
     }
     ctx->pc = 0x79A00Cu;

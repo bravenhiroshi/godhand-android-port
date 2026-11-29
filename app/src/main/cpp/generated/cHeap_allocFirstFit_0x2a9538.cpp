@@ -33,7 +33,6 @@ void cHeap_allocFirstFit_0x2a9538(uint8_t* __restrict rdram, R5900Context* __res
     // 0x2a953c: 0x27bdff90  addiu       $sp, $sp, -0x70
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967184));
     // 0x2a9540: 0x8c437a34  lw          $v1, 0x7A34($v0)
-    ctx->pc = 0x2a9540u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A34u));
     // 0x2a9544: 0x3c070008  lui         $a3, 0x8
     SET_GPR_S32(ctx, 7, (int32_t)((uint32_t)8 << 16));
@@ -110,8 +109,7 @@ label_2a957c:
     // 0x2a9580: 0x200302d  daddu       $a2, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9620u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9620u, 0x2A957Cu, 0x2A9584u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_002A9620_0x2a9620, 0x2A9620u, 0x2A9584u)) {
         return;
     }
 label_2a9584:

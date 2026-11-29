@@ -137,8 +137,7 @@ label_1d45ec:
     }
     // 0x1d460c: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x1D4614u);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x1D460Cu, 0x1D4614u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x1D4614u)) {
         return;
     }
     ctx->pc = 0x1D4614u;

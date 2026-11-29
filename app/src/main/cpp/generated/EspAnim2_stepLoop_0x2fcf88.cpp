@@ -132,7 +132,6 @@ label_2fcfcc:
 label_2fcfe0:
     // 0x2fcfe0: 0xc0be8d4  jal         func_2FA350
     SET_GPR_U32(ctx, 31, 0x2FCFE8u);
-    ctx->pc = 0x2FCFE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FCFE0u;
     // 0x2fcfe4: 0x26040240  addiu       $a0, $s0, 0x240 (Delay Slot)

@@ -81,7 +81,6 @@ void cCoreSave_getCombo_0x1fb6c8(uint8_t* __restrict rdram, R5900Context* __rest
     }
     // 0x1fb6fc: 0xc07ee0c  jal         func_1FB830
     SET_GPR_U32(ctx, 31, 0x1FB704u);
-    ctx->pc = 0x1FB700u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FB6FCu;
     // 0x1fb700: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)

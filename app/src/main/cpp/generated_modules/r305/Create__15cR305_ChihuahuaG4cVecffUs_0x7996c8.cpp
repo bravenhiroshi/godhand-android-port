@@ -195,7 +195,6 @@ label_799708:
     // 0x799708: 0x24040371  addiu       $a0, $zero, 0x371 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 881));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30FA98u;
     if (!runtime->callDirectStatic(rdram, ctx, &CreateObj_0x30fa98, 0x30FA98u, 0x79970Cu)) {
         return;
     }
@@ -463,7 +462,6 @@ label_7997a4:
     // 0x7997a4: 0x8e040000  lw          $a0, 0x0($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1B2118u;
     if (!runtime->callDirectStatic(rdram, ctx, &cOm71__SetTexColor_0x1b2118, 0x1B2118u, 0x7997A8u)) {
         return;
     }

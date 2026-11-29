@@ -43,7 +43,6 @@ void ScreenMarker_moveToWorldPos_0x1edd90(uint8_t* __restrict rdram, R5900Contex
     // 0x1edda4: 0x80882d  daddu       $s1, $a0, $zero
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1edda8: 0x8c42aff0  lw          $v0, -0x5010($v0)
-    ctx->pc = 0x1edda8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x1eddac: 0xc0902d  daddu       $s2, $a2, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
@@ -76,7 +75,6 @@ void ScreenMarker_moveToWorldPos_0x1edd90(uint8_t* __restrict rdram, R5900Contex
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1eddcc: 0xc04e11c  jal         func_138470
     SET_GPR_U32(ctx, 31, 0x1EDDD4u);
-    ctx->pc = 0x1EDDD0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EDDCCu;
     // 0x1eddd0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -133,7 +131,6 @@ label_1eddf0:
     { uint32_t bits; std::memcpy(&bits, &ctx->f[1], sizeof(bits)); SET_GPR_U32(ctx, 6, bits); }
     // 0x1ede08: 0xc0b59a0  jal         func_2D6680
     SET_GPR_U32(ctx, 31, 0x1EDE10u);
-    ctx->pc = 0x1EDE0Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EDE08u;
     // 0x1ede0c: 0x262402cc  addiu       $a0, $s1, 0x2CC (Delay Slot)
@@ -149,7 +146,6 @@ label_1ede10:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1ede18: 0xc07b5c0  jal         func_1ED700
     SET_GPR_U32(ctx, 31, 0x1EDE20u);
-    ctx->pc = 0x1EDE1Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EDE18u;
     // 0x1ede1c: 0x24050005  addiu       $a1, $zero, 0x5 (Delay Slot)

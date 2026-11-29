@@ -40,7 +40,6 @@ void ps2___malloc_lock_0x3a8048(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3a8058: 0xc0ebee4  jal         func_3AFB90
     SET_GPR_U32(ctx, 31, 0x3A8060u);
-    ctx->pc = 0x3A805Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A8058u;
     // 0x3a805c: 0x3c110040  lui         $s1, 0x40 (Delay Slot)

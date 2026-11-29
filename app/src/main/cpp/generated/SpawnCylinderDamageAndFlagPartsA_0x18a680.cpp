@@ -47,7 +47,6 @@ void SpawnCylinderDamageAndFlagPartsA_0x18a680(uint8_t* __restrict rdram, R5900C
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x18a694: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x18A69Cu);
-    ctx->pc = 0x18A698u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18A694u;
     // 0x18a698: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -175,7 +174,6 @@ label_18a704:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 20)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x18a73c: 0xc07f700  jal         func_1FDC00
     SET_GPR_U32(ctx, 31, 0x18A744u);
-    ctx->pc = 0x18A740u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18A73Cu;
     // 0x18a740: 0x46006b42  mul.s       $f13, $f13, $f0 (Delay Slot)

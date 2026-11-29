@@ -61,7 +61,6 @@ void cEm00__offSunglass_0x2760c0(uint8_t* __restrict rdram, R5900Context* __rest
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)68 << 16));
     // 0x2760e4: 0xc052dcc  jal         func_14B730
     SET_GPR_U32(ctx, 31, 0x2760ECu);
-    ctx->pc = 0x2760E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2760E4u;
     // 0x2760e8: 0x24a579a0  addiu       $a1, $a1, 0x79A0 (Delay Slot)

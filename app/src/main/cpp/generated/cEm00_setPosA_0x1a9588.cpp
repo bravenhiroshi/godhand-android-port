@@ -106,7 +106,6 @@ label_1a95b0:
 label_1a95d8:
     // 0x1a95d8: 0xc06a484  jal         func_1A9210
     SET_GPR_U32(ctx, 31, 0x1A95E0u);
-    ctx->pc = 0x1A95DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A95D8u;
     // 0x1a95dc: 0x24860100  addiu       $a2, $a0, 0x100 (Delay Slot)

@@ -54,7 +54,6 @@ void ForwardIfField94FlagSet_13C168_0x13c168(uint8_t* __restrict rdram, R5900Con
         }
     }
     // 0x13c184: 0xc0aab0a  jal         func_2AAC28
-    ctx->pc = 0x13C184u;
     SET_GPR_U32(ctx, 31, 0x13C18Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_trans_0x2aac28, 0x2aac28u, 0x13c18cu)) {
         return;

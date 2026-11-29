@@ -527,7 +527,6 @@ label_272fac:
     {
         const bool branch_taken_0x272ff8 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x272ff8) {
-            ctx->pc = 0x272FFCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x272FF8u;
             // 0x272ffc: 0x46001087  neg.s       $f2, $f2 (Delay Slot)
@@ -710,7 +709,6 @@ label_2730a8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2730e8: 0xc07df68  jal         func_1F7DA0
     SET_GPR_U32(ctx, 31, 0x2730F0u);
-    ctx->pc = 0x2730ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2730E8u;
     // 0x2730ec: 0x26500080  addiu       $s0, $s2, 0x80 (Delay Slot)
@@ -725,7 +723,6 @@ label_2730f0:
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 240)));
     // 0x2730f4: 0xc051db4  jal         func_1476D0
     SET_GPR_U32(ctx, 31, 0x2730FCu);
-    ctx->pc = 0x2730F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2730F4u;
     // 0x2730f8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -743,7 +740,6 @@ label_2730fc:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x273108: 0xc051ed8  jal         func_147B60
     SET_GPR_U32(ctx, 31, 0x273110u);
-    ctx->pc = 0x27310Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x273108u;
     // 0x27310c: 0x382d  daddu       $a3, $zero, $zero (Delay Slot)
@@ -861,7 +857,6 @@ label_273168:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x273178: 0xc052dcc  jal         func_14B730
     SET_GPR_U32(ctx, 31, 0x273180u);
-    ctx->pc = 0x27317Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x273178u;
     // 0x27317c: 0x24a5ca58  addiu       $a1, $a1, -0x35A8 (Delay Slot)
@@ -1024,7 +1019,6 @@ label_2731e4:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294953640));
 label_2731f0:
     // 0x2731f0: 0xc052dcc  jal         func_14B730
-    ctx->pc = 0x2731F0u;
     SET_GPR_U32(ctx, 31, 0x2731F8u);
     if (!runtime->callDirectStatic(rdram, ctx, &cModel_getMeshPtr_14B730_0x14b730, 0x14b730u, 0x2731f8u)) {
         return;

@@ -35,7 +35,6 @@ void sputbackc__9streambufc_0x38b460(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38b46c: 0xc0e3346  jal         func_38CD18
     SET_GPR_U32(ctx, 31, 0x38B474u);
-    ctx->pc = 0x38B470u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38B46Cu;
     // 0x38b470: 0x52e03  sra         $a1, $a1, 24 (Delay Slot)

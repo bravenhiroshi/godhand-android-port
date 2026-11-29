@@ -67,7 +67,6 @@ void cSndSeVoice_BindMtx_0x2cde28(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2cde64: 0xc0b368e  jal         func_2CDA38
     SET_GPR_U32(ctx, 31, 0x2CDE6Cu);
-    ctx->pc = 0x2CDE68u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CDE64u;
     // 0x2cde68: 0x6ac03  sra         $s5, $a2, 16 (Delay Slot)
@@ -166,7 +165,6 @@ label_2cdea8:
     WRITE32(ADD32(GPR_U32(ctx, 16), 16), GPR_U32(ctx, 2));
     // 0x2cdeb4: 0xc0c294e  jal         func_30A538
     SET_GPR_U32(ctx, 31, 0x2CDEBCu);
-    ctx->pc = 0x2CDEB8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CDEB4u;
     // 0x2cdeb8: 0x26040040  addiu       $a0, $s0, 0x40 (Delay Slot)
@@ -203,7 +201,6 @@ label_2cded8:
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cdee8: 0xc0b37fc  jal         func_2CDFF0
     SET_GPR_U32(ctx, 31, 0x2CDEF0u);
-    ctx->pc = 0x2CDEECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CDEE8u;
     // 0x2cdeec: 0x260402d  daddu       $t0, $s3, $zero (Delay Slot)

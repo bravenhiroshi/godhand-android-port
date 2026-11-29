@@ -68,7 +68,6 @@ void cOmbb_setFire_0x1b8480(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1b84ac: 0xc0c1880  jal         func_306200
     SET_GPR_U32(ctx, 31, 0x1B84B4u);
-    ctx->pc = 0x1B84B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B84ACu;
     // 0x1b84b0: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)
@@ -92,7 +91,6 @@ label_1b84b4:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1b84cc: 0xc0c194a  jal         func_306528
     SET_GPR_U32(ctx, 31, 0x1B84D4u);
-    ctx->pc = 0x1B84D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B84CCu;
     // 0x1b84d0: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)
@@ -120,7 +118,6 @@ label_1b84d4:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1b84f4: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x1B84FCu);
-    ctx->pc = 0x1B84F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B84F4u;
     // 0x1b84f8: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)

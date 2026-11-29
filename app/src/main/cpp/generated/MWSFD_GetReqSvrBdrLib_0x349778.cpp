@@ -32,7 +32,6 @@ void MWSFD_GetReqSvrBdrLib_0x349778(uint8_t* __restrict rdram, R5900Context* __r
     ctx->pc = 0x34977cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x349780: 0xc0d14ac  jal         func_3452B0
-    ctx->pc = 0x349780u;
     SET_GPR_U32(ctx, 31, 0x349788u);
     if (!runtime->callDirectStatic(rdram, ctx, &GetD003EC7E0_3452B0_0x3452b0, 0x3452b0u, 0x349788u)) {
         return;

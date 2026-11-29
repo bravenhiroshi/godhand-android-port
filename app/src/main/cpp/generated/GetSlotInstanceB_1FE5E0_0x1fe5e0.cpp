@@ -40,7 +40,6 @@ void GetSlotInstanceB_1FE5E0_0x1fe5e0(uint8_t* __restrict rdram, R5900Context* _
     // 0x1fe5f0: 0x245161b8  addiu       $s1, $v0, 0x61B8
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 2), 25016));
     // 0x1fe5f4: 0x8c4361b8  lw          $v1, 0x61B8($v0)
-    ctx->pc = 0x1fe5f4u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x7861B8u));
     // 0x1fe5f8: 0x40902d  daddu       $s2, $v0, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
@@ -65,7 +64,6 @@ void GetSlotInstanceB_1FE5E0_0x1fe5e0(uint8_t* __restrict rdram, R5900Context* _
     // 0x1fe608: 0x3c030046  lui         $v1, 0x46
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)70 << 16));
     // 0x1fe60c: 0x8c620d48  lw          $v0, 0xD48($v1)
-    ctx->pc = 0x1fe60cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x460D48u));
     // 0x1fe610: 0x14400005  bnez        $v0, . + 4 + (0x5 << 2)
     ctx->pc = 0x1FE610u;
@@ -88,7 +86,6 @@ void GetSlotInstanceB_1FE5E0_0x1fe5e0(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fe620: 0xc0c7bb2  jal         func_31EEC8
     SET_GPR_U32(ctx, 31, 0x1FE628u);
-    ctx->pc = 0x1FE624u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FE620u;
     // 0x1fe624: 0x24a5c4f8  addiu       $a1, $a1, -0x3B08 (Delay Slot)
@@ -106,7 +103,6 @@ label_1fe628:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294952216));
     // 0x1fe634: 0xc0c7baa  jal         func_31EEA8
     SET_GPR_U32(ctx, 31, 0x1FE63Cu);
-    ctx->pc = 0x1FE638u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FE634u;
     // 0x1fe638: 0x200302d  daddu       $a2, $s0, $zero (Delay Slot)

@@ -31,7 +31,6 @@ void cObjBase_MoveByNullSpeed_0x14fa60(uint8_t* __restrict rdram, R5900Context* 
     // 0x14fa64: 0x27bdffc0  addiu       $sp, $sp, -0x40
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967232));
     // 0x14fa68: 0x8c437a84  lw          $v1, 0x7A84($v0)
-    ctx->pc = 0x14fa68u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A84u));
     // 0x14fa6c: 0x3c052000  lui         $a1, 0x2000
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)8192 << 16));

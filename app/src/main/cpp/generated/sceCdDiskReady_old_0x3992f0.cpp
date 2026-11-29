@@ -54,7 +54,6 @@ void sceCdDiskReady_old_0x3992f0(uint8_t* __restrict rdram, R5900Context* __rest
     ctx->pc = 0x3992fcu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 18));
     // 0x399300: 0x8ec28650  lw          $v0, -0x79B0($s6)
-    ctx->pc = 0x399300u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3F8650u));
     // 0x399304: 0x80902d  daddu       $s2, $a0, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
@@ -106,7 +105,6 @@ void sceCdDiskReady_old_0x3992f0(uint8_t* __restrict rdram, R5900Context* __rest
     }
 label_399334:
     // 0x399334: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x399334u;
     SET_GPR_U32(ctx, 31, 0x39933Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x39933cu)) {
         return;
@@ -132,7 +130,6 @@ label_39933c:
         }
     }
     // 0x39934c: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x39934Cu;
     SET_GPR_U32(ctx, 31, 0x399354u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x399354u)) {
         return;
@@ -140,7 +137,6 @@ label_39933c:
 label_399354:
     // 0x399354: 0xc0e618e  jal         func_398638
     SET_GPR_U32(ctx, 31, 0x39935Cu);
-    ctx->pc = 0x399358u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x399354u;
     // 0x399358: 0x3c130040  lui         $s3, 0x40 (Delay Slot)
@@ -154,7 +150,6 @@ label_39935c:
     ctx->pc = 0x39935cu;
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 19), 4294936172)));
     // 0x399360: 0xc0ebf3c  jal         func_3AFCF0
-    ctx->pc = 0x399360u;
     SET_GPR_U32(ctx, 31, 0x399368u);
     if (!runtime->callDirectStatic(rdram, ctx, &PollSema_0x3afcf0, 0x3afcf0u, 0x399368u)) {
         return;
@@ -509,7 +504,6 @@ label_399494:
     ctx->pc = 0x399494u;
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 19), 4294936172)));
     // 0x399498: 0xc0ebf30  jal         func_3AFCC0
-    ctx->pc = 0x399498u;
     SET_GPR_U32(ctx, 31, 0x3994A0u);
     if (!runtime->callDirectStatic(rdram, ctx, &SignalSema_0x3afcc0, 0x3afcc0u, 0x3994a0u)) {
         return;

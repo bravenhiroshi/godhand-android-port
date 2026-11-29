@@ -83,7 +83,6 @@ label_2a4f64:
     ctx->pc = 0x2a4f6cu;
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 6), 8332)));
     // 0x2a4f70: 0x8ca276b0  lw          $v0, 0x76B0($a1)
-    ctx->pc = 0x2a4f70u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7476B0u));
     // 0x2a4f74: 0x34635000  ori         $v1, $v1, 0x5000
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)20480);

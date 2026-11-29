@@ -85,7 +85,6 @@ label_38928c:
     // 0x38928c: 0x40f809  jalr        $v0
 label_389290:
     if (ctx->pc == 0x389290u) {
-        ctx->pc = 0x389290u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38928Cu;
         // 0x389290: 0xa42021  addu        $a0, $a1, $a0 (Delay Slot)
@@ -114,7 +113,6 @@ label_389294:
     // 0x389294: 0x10400006  beqz        $v0, . + 4 + (0x6 << 2)
 label_389298:
     if (ctx->pc == 0x389298u) {
-        ctx->pc = 0x389298u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x389294u;
         // 0x389298: 0x200102d  daddu       $v0, $s0, $zero (Delay Slot)
@@ -167,7 +165,6 @@ label_3892b8:
     // 0x3892b8: 0x3e00008  jr          $ra
 label_3892bc:
     if (ctx->pc == 0x3892BCu) {
-        ctx->pc = 0x3892BCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x3892B8u;
         // 0x3892bc: 0x27bd0020  addiu       $sp, $sp, 0x20 (Delay Slot)

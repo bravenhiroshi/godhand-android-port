@@ -86,7 +86,6 @@ label_32dd38:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 11200));
 label_32dd48:
     // 0x32dd48: 0xc0cff2c  jal         func_33FCB0
-    ctx->pc = 0x32DD48u;
     SET_GPR_U32(ctx, 31, 0x32DD50u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj33F8_Tramp_0033F130_FCB0_0x33fcb0, 0x33fcb0u, 0x32dd50u)) {
         return;

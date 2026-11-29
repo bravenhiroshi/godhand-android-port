@@ -33,7 +33,6 @@ void CustomIDWork_SetNumber_1DD218_0x1dd218(uint8_t* __restrict rdram, R5900Cont
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1dd220: 0xc0b5952  jal         func_2D6548
     SET_GPR_U32(ctx, 31, 0x1DD228u);
-    ctx->pc = 0x1DD224u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DD220u;
     // 0x1dd224: 0x24840918  addiu       $a0, $a0, 0x918 (Delay Slot)

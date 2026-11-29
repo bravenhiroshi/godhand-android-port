@@ -229,7 +229,6 @@ label_33fc28:
         }
     }
     // 0x33fc48: 0xc0cfeda  jal         func_33FB68
-    ctx->pc = 0x33FC48u;
     SET_GPR_U32(ctx, 31, 0x33FC50u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj33F8_SetFlag_D003EB850_FB68_0x33fb68, 0x33fb68u, 0x33fc50u)) {
         return;

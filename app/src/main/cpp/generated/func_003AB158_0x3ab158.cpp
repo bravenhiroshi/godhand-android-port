@@ -44,7 +44,6 @@ void func_003AB158_0x3ab158(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 84)));
     // 0x3ab174: 0xc0eac62  jal         func_3AB188
     SET_GPR_U32(ctx, 31, 0x3AB17Cu);
-    ctx->pc = 0x3AB178u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3AB174u;
     // 0x3ab178: 0x60302d  daddu       $a2, $v1, $zero (Delay Slot)

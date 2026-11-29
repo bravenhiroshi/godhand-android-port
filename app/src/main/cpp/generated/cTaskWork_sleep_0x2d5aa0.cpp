@@ -64,7 +64,6 @@ void cTaskWork_sleep_0x2d5aa0(uint8_t* __restrict rdram, R5900Context* __restric
     }
 label_2d5ac0:
     // 0x2d5ac0: 0xc0ebef0  jal         func_3AFBC0
-    ctx->pc = 0x2D5AC0u;
     SET_GPR_U32(ctx, 31, 0x2D5AC8u);
     if (!runtime->callDirectStatic(rdram, ctx, &SleepThread_0x3afbc0, 0x3afbc0u, 0x2d5ac8u)) {
         return;

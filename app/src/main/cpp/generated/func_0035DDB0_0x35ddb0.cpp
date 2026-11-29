@@ -169,7 +169,6 @@ label_35ddf0:
     {
         const bool branch_taken_0x35de24 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x35de24) {
-            ctx->pc = 0x35DE28u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x35DE24u;
             // 0x35de28: 0x61080  sll         $v0, $a2, 2 (Delay Slot)

@@ -74,7 +74,6 @@ void cHeatSys_SubHeatGage_0x2a9ad0(uint8_t* __restrict rdram, R5900Context* __re
 label_2a9b08:
     // 0x2a9b08: 0xc0aa6d4  jal         func_2A9B50
     SET_GPR_U32(ctx, 31, 0x2A9B10u);
-    ctx->pc = 0x2A9B0Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A9B08u;
     // 0x2a9b0c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

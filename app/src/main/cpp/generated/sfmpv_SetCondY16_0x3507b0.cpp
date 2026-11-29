@@ -39,7 +39,6 @@ void sfmpv_SetCondY16_0x3507b0(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x3507c0: 0xc0d6872  jal         func_35A1C8
     SET_GPR_U32(ctx, 31, 0x3507C8u);
-    ctx->pc = 0x3507C4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3507C0u;
     // 0x3507c4: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -65,7 +64,6 @@ label_3507c8:
         }
     }
     // 0x3507d0: 0xc0d36c8  jal         func_34DB20
-    ctx->pc = 0x3507D0u;
     SET_GPR_U32(ctx, 31, 0x3507D8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0034DB20_0x34db20, 0x34db20u, 0x3507d8u)) {
         return;

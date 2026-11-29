@@ -31,7 +31,6 @@ void cSceAtManager_clearCursor_0x2c14f8(uint8_t* __restrict rdram, R5900Context*
     // 0x2c14fc: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x2c1500: 0x8c437a78  lw          $v1, 0x7A78($v0)
-    ctx->pc = 0x2c1500u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A78u));
     // 0x2c1504: 0x3c050010  lui         $a1, 0x10
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)16 << 16));

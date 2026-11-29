@@ -73,7 +73,6 @@ label_32029c:
     // 0x32029c: 0x3e00008  jr          $ra
 label_3202a0:
     if (ctx->pc == 0x3202A0u) {
-        ctx->pc = 0x3202A0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x32029Cu;
         // 0x3202a0: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)

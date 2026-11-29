@@ -37,7 +37,6 @@ void cIDBase_initIDWork_0x2aa3d8(uint8_t* __restrict rdram, R5900Context* __rest
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2aa3e4: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x2AA3ECu);
-    ctx->pc = 0x2AA3E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AA3E4u;
     // 0x2aa3e8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -67,7 +66,6 @@ label_2aa3ec:
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 28)));
     // 0x2aa3f8: 0xc0aa8b4  jal         func_2AA2D0
     SET_GPR_U32(ctx, 31, 0x2AA400u);
-    ctx->pc = 0x2AA3FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AA3F8u;
     // 0x2aa3fc: 0x40302d  daddu       $a2, $v0, $zero (Delay Slot)

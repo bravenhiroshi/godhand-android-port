@@ -106,7 +106,6 @@ void CustomIDWork_placeByIndex_0x1f52a0(uint8_t* __restrict rdram, R5900Context*
     ctx->pc = 0x1f5300u;
     { uint32_t addr = ADD32(GPR_U32(ctx, 29), 16); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint32_t shift = offset << 3; uint64_t mask = 0xFFFFFFFFFFFFFFFFull << shift; uint64_t old_data = READ64(aligned_addr); uint64_t val = GPR_U64(ctx, 5); uint64_t new_data = (old_data & ~mask) | ((val << shift) & mask); WRITE64(aligned_addr, new_data); }
     // 0x1f5304: 0x8cc30018  lw          $v1, 0x18($a2)
-    ctx->pc = 0x1f5304u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x42BFC8u));
     // 0x1f5308: 0xafa30018  sw          $v1, 0x18($sp)
     ctx->pc = 0x1f5308u;
@@ -170,7 +169,6 @@ label_1f531c:
     ctx->pc = 0x1f5354u;
     { uint32_t addr = ADD32(GPR_U32(ctx, 29), 48); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint32_t shift = offset << 3; uint64_t mask = 0xFFFFFFFFFFFFFFFFull << shift; uint64_t old_data = READ64(aligned_addr); uint64_t val = GPR_U64(ctx, 5); uint64_t new_data = (old_data & ~mask) | ((val << shift) & mask); WRITE64(aligned_addr, new_data); }
     // 0x1f5358: 0x8cc70018  lw          $a3, 0x18($a2)
-    ctx->pc = 0x1f5358u;
     SET_GPR_S32(ctx, 7, (int32_t)FAST_READ32(0x42BFE8u));
     // 0x1f535c: 0xafa70038  sw          $a3, 0x38($sp)
     ctx->pc = 0x1f535cu;
@@ -195,7 +193,6 @@ label_1f536c:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
     // 0x1f5374: 0xc07d1de  jal         func_1F4778
     SET_GPR_U32(ctx, 31, 0x1F537Cu);
-    ctx->pc = 0x1F5378u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F5374u;
     // 0x1f5378: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)
@@ -211,7 +208,6 @@ label_1f537c:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1f5384: 0xc07d1de  jal         func_1F4778
     SET_GPR_U32(ctx, 31, 0x1F538Cu);
-    ctx->pc = 0x1F5388u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F5384u;
     // 0x1f5388: 0x24050009  addiu       $a1, $zero, 0x9 (Delay Slot)

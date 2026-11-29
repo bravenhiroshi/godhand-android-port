@@ -60,13 +60,11 @@ void sceVpu0Reset_0x30abd8(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x30ac1c: 0x34a54000  ori         $a1, $a1, 0x4000
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) | (uint64_t)(uint16_t)16384);
     // 0x30ac20: 0x78820000  lq          $v0, 0x0($a0)
-    ctx->pc = 0x30ac20u;
     SET_GPR_VEC(ctx, 2, FAST_READ128(0x3C3CA0u));
     // 0x30ac24: 0x7ca20000  sq          $v0, 0x0($a1)
     ctx->pc = 0x30ac24u;
     runtime->Store128(rdram, ctx, 0x10004000u, GPR_VEC(ctx, 2));
     // 0x30ac28: 0x78830010  lq          $v1, 0x10($a0)
-    ctx->pc = 0x30ac28u;
     SET_GPR_VEC(ctx, 3, FAST_READ128(0x3C3CB0u));
     // 0x30ac2c: 0x7ca30000  sq          $v1, 0x0($a1)
     ctx->pc = 0x30ac2cu;

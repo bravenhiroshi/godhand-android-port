@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r000_functions.h"
 
 #include "ps2_syscalls.h"
@@ -46,8 +47,7 @@ void DataSort_TtoS__17cSkillListManager_0x79a008(uint8_t* __restrict rdram, R590
     // 0x79a018: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799CA8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799CA8u, 0x79A014u, 0x79A01Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &DataSort_DataNo__17cSkillListManager_0x799ca8, 0x799CA8u, 0x79A01Cu)) {
         return;
     }
 label_79a01c:

@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -59,8 +60,7 @@ void GetInfoPlayTime__6cMcSysiRiN22_0x7c8fa0(uint8_t* __restrict rdram, R5900Con
     // 0x7c8fc8: 0x100982d  daddu       $s3, $t0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 19, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C8F48u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8F48u, 0x7C8FC4u, 0x7C8FCCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &GetInfoDataAddr__6cMcSysi_0x7c8f48, 0x7C8F48u, 0x7C8FCCu)) {
         return;
     }
 label_7c8fcc:
@@ -79,8 +79,7 @@ label_7c8fcc:
     // 0x7c8fe0: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C9000u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C9000u, 0x7C8FDCu, 0x7C8FE4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &GetInfoPlayTime__6cMcSysP12GH_SAVE_WORKRiN22_0x7c9000, 0x7C9000u, 0x7C8FE4u)) {
         return;
     }
 label_7c8fe4:

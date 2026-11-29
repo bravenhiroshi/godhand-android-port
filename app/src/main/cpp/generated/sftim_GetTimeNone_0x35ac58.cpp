@@ -41,7 +41,6 @@ void sftim_GetTimeNone_0x35ac58(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x35ac6c: 0xc0d6b86  jal         func_35AE18
     SET_GPR_U32(ctx, 31, 0x35AC74u);
-    ctx->pc = 0x35AC70u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35AC6Cu;
     // 0x35ac70: 0xc0882d  daddu       $s1, $a2, $zero (Delay Slot)

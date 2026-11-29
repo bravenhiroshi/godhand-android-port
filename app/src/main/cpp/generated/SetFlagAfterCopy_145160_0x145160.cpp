@@ -43,7 +43,6 @@ void SetFlagAfterCopy_145160_0x145160(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_S32(ctx, 6, (int16_t)READ16(ADD32(GPR_U32(ctx, 16), 946)));
     // 0x145178: 0xc0e9452  jal         func_3A5148
     SET_GPR_U32(ctx, 31, 0x145180u);
-    ctx->pc = 0x14517Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x145178u;
     // 0x14517c: 0x63040  sll         $a2, $a2, 1 (Delay Slot)

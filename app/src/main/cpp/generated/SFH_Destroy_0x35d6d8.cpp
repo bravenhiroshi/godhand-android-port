@@ -32,7 +32,6 @@ void SFH_Destroy_0x35d6d8(uint8_t* __restrict rdram, R5900Context* __restrict ct
     ctx->pc = 0x35d6dcu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x35d6e0: 0xc0d75ca  jal         func_35D728
-    ctx->pc = 0x35D6E0u;
     SET_GPR_U32(ctx, 31, 0x35D6E8u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj35D0_ClearFields_0_4_8_C_D728_0x35d728, 0x35d728u, 0x35d6e8u)) {
         return;
@@ -46,7 +45,6 @@ label_35d6e8:
     // 0x35d6f0: 0x24636c90  addiu       $v1, $v1, 0x6C90
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 27792));
     // 0x35d6f4: 0x8c620004  lw          $v0, 0x4($v1)
-    ctx->pc = 0x35d6f4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x766C94u));
     // 0x35d6f8: 0x2442ffff  addiu       $v0, $v0, -0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294967295));

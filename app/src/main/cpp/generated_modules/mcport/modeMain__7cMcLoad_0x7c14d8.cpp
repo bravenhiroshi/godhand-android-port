@@ -46,7 +46,6 @@ void modeMain__7cMcLoad_0x7c14d8(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x7c14ec: 0x24517470  addiu       $s1, $v0, 0x7470
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 2), 29808));
     // 0x7c14f0: 0x9222001c  lbu         $v0, 0x1C($s1)
-    ctx->pc = 0x7c14f0u;
     SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x74748Cu));
     // 0x7c14f4: 0x10400005  beqz        $v0, . + 4 + (0x5 << 2)
     ctx->pc = 0x7C14F4u;
@@ -90,8 +89,7 @@ label_7c150c:
     // 0x7c1510: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C1610u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C1610u, 0x7C150Cu, 0x7C1514u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Control__7cMcLoad_0x7c1610, 0x7C1610u, 0x7C1514u)) {
         return;
     }
 label_7c1514:
@@ -134,7 +132,6 @@ label_7c1514:
     // 0x7c1540: 0x240a000a  addiu       $t2, $zero, 0xA (Delay Slot)
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x307208u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_start_0x307208, 0x307208u, 0x7C1544u)) {
         return;
     }

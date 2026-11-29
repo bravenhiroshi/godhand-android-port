@@ -231,7 +231,6 @@ label_37d610:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x37d614: 0xc0de03e  jal         func_3780F8
     SET_GPR_U32(ctx, 31, 0x37D61Cu);
-    ctx->pc = 0x37D618u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x37D614u;
     // 0x37d618: 0x37a60004  ori         $a2, $sp, 0x4 (Delay Slot)

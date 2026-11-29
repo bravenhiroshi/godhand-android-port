@@ -65,7 +65,6 @@ void cCollisionShape_setOffsetPos_0x2bb258(uint8_t* __restrict rdram, R5900Conte
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 8), bits); }
 label_2bb280:
     // 0x2bb280: 0xc0aecb6  jal         func_2BB2D8
-    ctx->pc = 0x2BB280u;
     SET_GPR_U32(ctx, 31, 0x2BB288u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002BB2D8_0x2bb2d8, 0x2bb2d8u, 0x2bb288u)) {
         return;

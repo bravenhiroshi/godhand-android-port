@@ -31,7 +31,6 @@ void cSubScr_SubScrOn_0x160020(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x160024: 0x27bdffd0  addiu       $sp, $sp, -0x30
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967248));
     // 0x160028: 0x8c487a84  lw          $t0, 0x7A84($v0)
-    ctx->pc = 0x160028u;
     SET_GPR_S32(ctx, 8, (int32_t)FAST_READ32(0x747A84u));
     // 0x16002c: 0x3c032000  lui         $v1, 0x2000
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)8192 << 16));
@@ -402,19 +401,16 @@ label_16013c:
     // 0x16015c: 0x3c0b1000  lui         $t3, 0x1000
     SET_GPR_S32(ctx, 11, (int32_t)((uint32_t)4096 << 16));
     // 0x160160: 0x8ce37a78  lw          $v1, 0x7A78($a3)
-    ctx->pc = 0x160160u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A78u));
     // 0x160164: 0x3c080800  lui         $t0, 0x800
     SET_GPR_S32(ctx, 8, (int32_t)((uint32_t)2048 << 16));
     // 0x160168: 0x8cc50008  lw          $a1, 0x8($a2)
-    ctx->pc = 0x160168u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x747A80u));
     // 0x16016c: 0x3c0c0004  lui         $t4, 0x4
     SET_GPR_S32(ctx, 12, (int32_t)((uint32_t)4 << 16));
     // 0x160170: 0x641825  or          $v1, $v1, $a0
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 4));
     // 0x160174: 0x8cc2000c  lw          $v0, 0xC($a2)
-    ctx->pc = 0x160174u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A84u));
     // 0x160178: 0x691825  or          $v1, $v1, $t1
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 9));

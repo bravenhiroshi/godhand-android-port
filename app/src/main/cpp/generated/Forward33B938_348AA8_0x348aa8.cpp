@@ -29,7 +29,6 @@ void Forward33B938_348AA8_0x348aa8(uint8_t* __restrict rdram, R5900Context* __re
     // 0x348ab4: 0x24040006  addiu       $a0, $zero, 0x6
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
     // 0x348ab8: 0x8c450d88  lw          $a1, 0xD88($v0)
-    ctx->pc = 0x348ab8u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x760D88u));
     // 0x348abc: 0xdfbf0000  ld          $ra, 0x0($sp)
     ctx->pc = 0x348abcu;

@@ -51,7 +51,6 @@ void UpdateSlotCurValues_295860_0x295860(uint8_t* __restrict rdram, R5900Context
     ctx->pc = 0x295880u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x295884: 0x8c432f84  lw          $v1, 0x2F84($v0)
-    ctx->pc = 0x295884u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x295888: 0x90620014  lbu         $v0, 0x14($v1)
     ctx->pc = 0x295888u;
@@ -114,7 +113,6 @@ label_2958a8:
     }
     // 0x2958b4: 0xc0a546c  jal         func_2951B0
     SET_GPR_U32(ctx, 31, 0x2958BCu);
-    ctx->pc = 0x2958B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2958B4u;
     // 0x2958b8: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

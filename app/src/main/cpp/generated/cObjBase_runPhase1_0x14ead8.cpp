@@ -64,7 +64,6 @@ void cObjBase_runPhase1_0x14ead8(uint8_t* __restrict rdram, R5900Context* __rest
     {
         const bool branch_taken_0x14eaf8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x14eaf8) {
-            ctx->pc = 0x14EAFCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x14EAF8u;
             // 0x14eafc: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)

@@ -36,7 +36,6 @@ void ps2___eh_free_0x7c9f70(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7c9f78: 0xc0e9f30  jal         func_3A7CC0
     SET_GPR_U32(ctx, 31, 0x7C9F80u);
-    ctx->pc = 0x3A7CC0u;
     if (!runtime->callDirectStatic(rdram, ctx, &UpdateGlobalPtrWithParam_3A7CC0_0x3a7cc0, 0x3A7CC0u, 0x7C9F80u)) {
         return;
     }

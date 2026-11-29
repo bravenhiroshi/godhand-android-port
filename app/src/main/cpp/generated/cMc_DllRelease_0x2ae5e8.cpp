@@ -59,7 +59,6 @@ void cMc_DllRelease_0x2ae5e8(uint8_t* __restrict rdram, R5900Context* __restrict
         }
     }
     // 0x2ae608: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x2ae608u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x2AE608u) & 0xFFFFu)) << 16));
     // 0x2ae60c: 0xc000000  jal         func_000000
     ctx->pc = 0x2AE60Cu;
@@ -121,8 +120,7 @@ label_2ae624:
     // 0x2ae634: 0x24844230  addiu       $a0, $a0, 0x4230 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 16944));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x2AE630u, 0x2AE638u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cHeap_free_0x2a9680, 0x2A9680u, 0x2AE638u)) {
         return;
     }
 label_2ae638:

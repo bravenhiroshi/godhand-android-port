@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -43,8 +44,7 @@ void SetInfoClearNum__6cMcSysiUs_0x7c9518(uint8_t* __restrict rdram, R5900Contex
     // 0x7c9528: 0x30d0ffff  andi        $s0, $a2, 0xFFFF (Delay Slot)
     SET_GPR_U64(ctx, 16, GPR_U64(ctx, 6) & (uint64_t)(uint16_t)65535);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C8F48u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8F48u, 0x7C9524u, 0x7C952Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &GetInfoDataAddr__6cMcSysi_0x7c8f48, 0x7C8F48u, 0x7C952Cu)) {
         return;
     }
 label_7c952c:

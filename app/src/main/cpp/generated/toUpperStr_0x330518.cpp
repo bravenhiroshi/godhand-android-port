@@ -37,7 +37,6 @@ void toUpperStr_0x330518(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x330524: 0xc0e9637  jal         func_3A58DC
     SET_GPR_U32(ctx, 31, 0x33052Cu);
-    ctx->pc = 0x330528u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x330524u;
     // 0x330528: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

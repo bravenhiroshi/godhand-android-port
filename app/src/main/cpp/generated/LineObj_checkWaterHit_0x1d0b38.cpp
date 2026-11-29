@@ -101,7 +101,6 @@ void LineObj_checkWaterHit_0x1d0b38(uint8_t* __restrict rdram, R5900Context* __r
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 29), 64));
     // 0x1d0b98: 0xc04c784  jal         func_131E10
     SET_GPR_U32(ctx, 31, 0x1D0BA0u);
-    ctx->pc = 0x1D0B9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D0B98u;
     // 0x1d0b9c: 0x240b0001  addiu       $t3, $zero, 0x1 (Delay Slot)
@@ -158,7 +157,6 @@ label_1d0ba0:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1d0bcc: 0xc0c1a0e  jal         func_306838
     SET_GPR_U32(ctx, 31, 0x1D0BD4u);
-    ctx->pc = 0x1D0BD0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D0BCCu;
     // 0x1d0bd0: 0x2408ffff  addiu       $t0, $zero, -0x1 (Delay Slot)
@@ -183,7 +181,6 @@ label_1d0bd4:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1d0bec: 0xc0b2e5a  jal         func_2CB968
     SET_GPR_U32(ctx, 31, 0x1D0BF4u);
-    ctx->pc = 0x1D0BF0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D0BECu;
     // 0x1d0bf0: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)

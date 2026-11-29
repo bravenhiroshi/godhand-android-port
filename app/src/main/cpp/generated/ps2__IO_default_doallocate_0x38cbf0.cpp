@@ -39,7 +39,6 @@ void ps2__IO_default_doallocate_0x38cbf0(uint8_t* __restrict rdram, R5900Context
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x38cc00: 0xc0e9f1c  jal         func_3A7C70
     SET_GPR_U32(ctx, 31, 0x38CC08u);
-    ctx->pc = 0x38CC04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38CC00u;
     // 0x38cc04: 0x24040400  addiu       $a0, $zero, 0x400 (Delay Slot)
@@ -86,7 +85,6 @@ label_38cc18:
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 5), 1024));
     // 0x38cc20: 0xc0e31da  jal         func_38C768
     SET_GPR_U32(ctx, 31, 0x38CC28u);
-    ctx->pc = 0x38CC24u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38CC20u;
     // 0x38cc24: 0x24070001  addiu       $a3, $zero, 0x1 (Delay Slot)

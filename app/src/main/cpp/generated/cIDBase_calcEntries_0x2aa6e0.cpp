@@ -264,7 +264,6 @@ label_2aa7a0:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 96)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x2aa7d0: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x2AA7D8u);
-    ctx->pc = 0x2AA7D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AA7D0u;
     // 0x2aa7d4: 0x46006300  add.s       $f12, $f12, $f0 (Delay Slot)
@@ -329,7 +328,6 @@ label_2aa7ec:
         }
     }
     // 0x2aa804: 0xc07dfbc  jal         func_1F7EF0
-    ctx->pc = 0x2AA804u;
     SET_GPR_U32(ctx, 31, 0x2AA80Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Sin_0x1f7ef0, 0x1f7ef0u, 0x2aa80cu)) {
         return;
@@ -340,7 +338,6 @@ label_2aa80c:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 96)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x2aa810: 0xc07dfee  jal         func_1F7FB8
     SET_GPR_U32(ctx, 31, 0x2AA818u);
-    ctx->pc = 0x2AA814u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AA810u;
     // 0x2aa814: 0x46000506  mov.s       $f20, $f0 (Delay Slot)
@@ -444,7 +441,6 @@ label_2aa880:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 72)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x2aa884: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x2AA88Cu);
-    ctx->pc = 0x2AA888u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AA884u;
     // 0x2aa888: 0x460c0300  add.s       $f12, $f0, $f12 (Delay Slot)

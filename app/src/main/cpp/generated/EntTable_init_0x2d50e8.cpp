@@ -73,7 +73,6 @@ void EntTable_init_0x2d50e8(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE16(ADD32(GPR_U32(ctx, 17), 12), (uint16_t)GPR_U32(ctx, 2));
     // 0x2d512c: 0xc0c3b82  jal         func_30EE08
     SET_GPR_U32(ctx, 31, 0x2D5134u);
-    ctx->pc = 0x2D5130u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D512Cu;
     // 0x2d5130: 0x902d  daddu       $s2, $zero, $zero (Delay Slot)
@@ -92,7 +91,6 @@ label_2d5134:
     WRITE32(ADD32(GPR_U32(ctx, 17), 0), GPR_U32(ctx, 2));
     // 0x2d5140: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2D5148u);
-    ctx->pc = 0x2D5144u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D5140u;
     // 0x2d5144: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -139,7 +137,6 @@ label_2d5158:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 16)));
     // 0x2d5170: 0xc0b55da  jal         func_2D5768
     SET_GPR_U32(ctx, 31, 0x2D5178u);
-    ctx->pc = 0x2D5174u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D5170u;
     // 0x2d5174: 0x30c6ffff  andi        $a2, $a2, 0xFFFF (Delay Slot)

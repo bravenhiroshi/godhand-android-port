@@ -22,7 +22,6 @@ void func_001F7680_0x1f7680(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x1f7680: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x1f7684: 0x8c43d6e8  lw          $v1, -0x2918($v0)
-    ctx->pc = 0x1f7684u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3BD6E8u));
     // 0x1f7688: 0x40302d  daddu       $a2, $v0, $zero
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));

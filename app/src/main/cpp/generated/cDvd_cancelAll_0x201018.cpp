@@ -82,7 +82,6 @@ void cDvd_cancelAll_0x201018(uint8_t* __restrict rdram, R5900Context* __restrict
         }
     }
     // 0x201048: 0xc0c9002  jal         func_324008
-    ctx->pc = 0x201048u;
     SET_GPR_U32(ctx, 31, 0x201050u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00324008_0x324008, 0x324008u, 0x201050u)) {
         return;
@@ -90,7 +89,6 @@ void cDvd_cancelAll_0x201018(uint8_t* __restrict rdram, R5900Context* __restrict
 label_201050:
     // 0x201050: 0xc08063c  jal         func_2018F0
     SET_GPR_U32(ctx, 31, 0x201058u);
-    ctx->pc = 0x201054u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201050u;
     // 0x201054: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -111,7 +109,6 @@ label_201060:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x201064: 0xc08048a  jal         func_201228
     SET_GPR_U32(ctx, 31, 0x20106Cu);
-    ctx->pc = 0x201068u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201064u;
     // 0x201068: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

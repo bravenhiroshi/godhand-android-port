@@ -59,7 +59,6 @@ void pow5mult_0x38fbf0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, 
 label_38fc10:
     // 0x38fc10: 0xc0e3d8c  jal         func_38F630
     SET_GPR_U32(ctx, 31, 0x38FC18u);
-    ctx->pc = 0x38FC14u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38FC10u;
     // 0x38fc14: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)

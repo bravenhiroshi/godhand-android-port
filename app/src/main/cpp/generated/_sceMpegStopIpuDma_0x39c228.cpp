@@ -33,7 +33,6 @@ void _sceMpegStopIpuDma_0x39c228(uint8_t* __restrict rdram, R5900Context* __rest
     ctx->pc = 0x39c22cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x39c230: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x39C230u;
     SET_GPR_U32(ctx, 31, 0x39C238u);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x39c238u)) {
         return;
@@ -99,7 +98,6 @@ label_39c238:
         }
     }
     // 0x39c28c: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x39C28Cu;
     SET_GPR_U32(ctx, 31, 0x39C294u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x39c294u)) {
         return;

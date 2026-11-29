@@ -41,7 +41,6 @@ void SFD_GetWritePtr_0x358e78(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x358e8c: 0xc0d37b2  jal         func_34DEC8
     SET_GPR_U32(ctx, 31, 0x358E94u);
-    ctx->pc = 0x358E90u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x358E8Cu;
     // 0x358e90: 0x80882d  daddu       $s1, $a0, $zero (Delay Slot)

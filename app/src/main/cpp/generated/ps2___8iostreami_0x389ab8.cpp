@@ -105,12 +105,10 @@ label_389b14:
     // 0x389b28: 0x3c0a0046  lui         $t2, 0x46
     SET_GPR_S32(ctx, 10, (int32_t)((uint32_t)70 << 16));
     // 0x389b2c: 0x94480008  lhu         $t0, 0x8($v0)
-    ctx->pc = 0x389b2cu;
     SET_GPR_ZE32(ctx, 8, (uint16_t)FAST_READ16(0x45D170u));
     // 0x389b30: 0x2547d178  addiu       $a3, $t2, -0x2E88
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 10), 4294955384));
     // 0x389b34: 0xdc450008  ld          $a1, 0x8($v0)
-    ctx->pc = 0x389b34u;
     SET_GPR_U64(ctx, 5, FAST_READ64(0x45D170u));
     // 0x389b38: 0x1693023  subu        $a2, $t3, $t1
     SET_GPR_S32(ctx, 6, (int32_t)SUB32(GPR_U32(ctx, 11), GPR_U32(ctx, 9)));

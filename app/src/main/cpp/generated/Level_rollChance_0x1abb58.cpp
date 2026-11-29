@@ -83,7 +83,6 @@ void Level_rollChance_0x1abb58(uint8_t* __restrict rdram, R5900Context* __restri
     {
         const bool branch_taken_0x1abba4 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
         if (branch_taken_0x1abba4) {
-            ctx->pc = 0x1ABBA8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1ABBA4u;
             // 0x1abba8: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
@@ -94,7 +93,6 @@ void Level_rollChance_0x1abb58(uint8_t* __restrict rdram, R5900Context* __restri
         }
     }
     // 0x1abbac: 0xc0c73be  jal         func_31CEF8
-    ctx->pc = 0x1ABBACu;
     SET_GPR_U32(ctx, 31, 0x1ABBB4u);
     if (!runtime->callDirectStatic(rdram, ctx, &Rnd_0x31cef8, 0x31cef8u, 0x1abbb4u)) {
         return;

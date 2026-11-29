@@ -49,7 +49,6 @@ void UpdateSequenceNodeWeighted_373560_0x373560(uint8_t* __restrict rdram, R5900
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x37357c: 0xc0dce94  jal         func_373A50
     SET_GPR_U32(ctx, 31, 0x373584u);
-    ctx->pc = 0x373580u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x37357Cu;
     // 0x373580: 0x46006506  mov.s       $f20, $f12 (Delay Slot)
@@ -76,7 +75,6 @@ label_373584:
     }
     // 0x37358c: 0xc0dcec8  jal         func_373B20
     SET_GPR_U32(ctx, 31, 0x373594u);
-    ctx->pc = 0x373590u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x37358Cu;
     // 0x373590: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

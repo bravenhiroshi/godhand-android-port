@@ -66,7 +66,6 @@ label_1faff0:
     // 0x1fb018: 0x244274a0  addiu       $v0, $v0, 0x74A0
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 29856));
     // 0x1fb01c: 0x904305b1  lbu         $v1, 0x5B1($v0)
-    ctx->pc = 0x1fb01cu;
     SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x747A51u));
     // 0x1fb020: 0x14600041  bnez        $v1, . + 4 + (0x41 << 2)
     ctx->pc = 0x1FB020u;
@@ -334,7 +333,6 @@ label_1fb168:
     {
         const bool branch_taken_0x1fb170 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x1fb170) {
-            ctx->pc = 0x1FB174u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1FB170u;
             // 0x1fb174: 0x24a50001  addiu       $a1, $a1, 0x1 (Delay Slot)

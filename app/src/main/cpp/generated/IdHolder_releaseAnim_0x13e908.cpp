@@ -49,7 +49,6 @@ void IdHolder_releaseAnim_0x13e908(uint8_t* __restrict rdram, R5900Context* __re
         }
     }
     // 0x13e924: 0xc0aa81e  jal         func_2AA078
-    ctx->pc = 0x13E924u;
     SET_GPR_U32(ctx, 31, 0x13E92Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_release_0x2aa078, 0x2aa078u, 0x13e92cu)) {
         return;

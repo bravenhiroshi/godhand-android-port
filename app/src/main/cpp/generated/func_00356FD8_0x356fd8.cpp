@@ -165,7 +165,6 @@ label_357038:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
 label_357048:
     // 0x357048: 0xc0d5c1a  jal         func_357068
-    ctx->pc = 0x357048u;
     SET_GPR_U32(ctx, 31, 0x357050u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00357068_0x357068, 0x357068u, 0x357050u)) {
         return;

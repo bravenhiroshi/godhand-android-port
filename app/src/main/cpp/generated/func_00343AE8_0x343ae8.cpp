@@ -153,7 +153,6 @@ label_343b38:
     }
 label_343b78:
     // 0x343b78: 0xc0d1566  jal         func_345598
-    ctx->pc = 0x343B78u;
     SET_GPR_U32(ctx, 31, 0x343B80u);
     if (!runtime->callDirectStatic(rdram, ctx, &MWSFD_GetUsePicUsr_0x345598, 0x345598u, 0x343b80u)) {
         return;

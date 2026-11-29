@@ -36,7 +36,6 @@ void cPlCamera_0x139bc8(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x139bd4: 0xc04e02a  jal         func_1380A8
     SET_GPR_U32(ctx, 31, 0x139BDCu);
-    ctx->pc = 0x139BD8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x139BD4u;
     // 0x139bd8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

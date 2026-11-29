@@ -40,7 +40,6 @@ void cEmSetParam_updateSetDataVital_0x2954d0(uint8_t* __restrict rdram, R5900Con
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2954e4: 0xc0afbd8  jal         func_2BEF60
     SET_GPR_U32(ctx, 31, 0x2954ECu);
-    ctx->pc = 0x2954E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2954E4u;
     // 0x2954e8: 0xc0802d  daddu       $s0, $a2, $zero (Delay Slot)

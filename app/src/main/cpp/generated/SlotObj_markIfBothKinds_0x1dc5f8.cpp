@@ -73,7 +73,6 @@ void SlotObj_markIfBothKinds_0x1dc5f8(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 29), 52));
     // 0x1dc640: 0xc076fee  jal         func_1DBFB8
     SET_GPR_U32(ctx, 31, 0x1DC648u);
-    ctx->pc = 0x1DC644u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DC640u;
     // 0x1dc644: 0x27ab0026  addiu       $t3, $sp, 0x26 (Delay Slot)
@@ -206,7 +205,6 @@ label_1dc698:
     {
         const bool branch_taken_0x1dc6b0 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 4));
         if (branch_taken_0x1dc6b0) {
-            ctx->pc = 0x1DC6B4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1DC6B0u;
             // 0x1dc6b4: 0x24a50001  addiu       $a1, $a1, 0x1 (Delay Slot)

@@ -44,7 +44,6 @@ void func_001169D8_0x1169d8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x1169f0: 0x24040700  addiu       $a0, $zero, 0x700
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1792));
     // 0x1169f4: 0x94437a50  lhu         $v1, 0x7A50($v0)
-    ctx->pc = 0x1169f4u;
     SET_GPR_ZE32(ctx, 3, (uint16_t)FAST_READ16(0x747A50u));
     // 0x1169f8: 0x1464001e  bne         $v1, $a0, . + 4 + (0x1E << 2)
     ctx->pc = 0x1169F8u;
@@ -72,7 +71,6 @@ void func_001169D8_0x1169d8(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x116a10: 0xc0b098e  jal         func_2C2638
     SET_GPR_U32(ctx, 31, 0x116A18u);
-    ctx->pc = 0x116A14u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x116A10u;
     // 0x116a14: 0x27a70010  addiu       $a3, $sp, 0x10 (Delay Slot)

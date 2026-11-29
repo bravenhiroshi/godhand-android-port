@@ -35,7 +35,6 @@ void R040PreInit__Fv_0x79a2b8(uint8_t* __restrict rdram, R5900Context* __restric
     // 0x79a2bc: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x79a2c0: 0x8c432f84  lw          $v1, 0x2F84($v0)
-    ctx->pc = 0x79a2c0u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x79a2c4: 0x3c09007a  lui         $t1, 0x7A
     SET_GPR_S32(ctx, 9, (int32_t)((uint32_t)122 << 16));
@@ -60,7 +59,6 @@ void R040PreInit__Fv_0x79a2b8(uint8_t* __restrict rdram, R5900Context* __restric
     ctx->pc = 0x79a2e4u;
     do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 4)); ps2TraceGuestWrite(rdram, 0x79C804u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x79C804u, _value); } while (0);
     // 0x79a2e8: 0x8ca39b70  lw          $v1, -0x6490($a1)
-    ctx->pc = 0x79a2e8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x569B70u));
     // 0x79a2ec: 0x8c620014  lw          $v0, 0x14($v1)
     ctx->pc = 0x79a2ecu;
@@ -615,7 +613,6 @@ label_79a48c:
     // 0x79a4b4: 0x140302d  daddu       $a2, $t2, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 10) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31CCF0u;
     if (!runtime->callDirectStatic(rdram, ctx, &SearchData_0x31ccf0, 0x31CCF0u, 0x79A4B8u)) {
         return;
     }
@@ -629,7 +626,6 @@ label_79a4b8:
     // 0x79a4c0: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x294B60u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmSetParam_rewriteDataSet_0x294b60, 0x294B60u, 0x79A4C4u)) {
         return;
     }

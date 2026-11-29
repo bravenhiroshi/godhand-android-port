@@ -123,7 +123,6 @@ label_79a570:
     // 0x79a598: 0x502d  daddu       $t2, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2CB8A0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSnd_SeCall_2CB8A0_0x2cb8a0, 0x2CB8A0u, 0x79A59Cu)) {
         return;
     }
@@ -224,7 +223,6 @@ label_79a5e8:
     // 0x79a608: 0x8e300088  lw          $s0, 0x88($s1) (Delay Slot)
     SET_GPR_S32(ctx, 16, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 136)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FC5D0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_getAllKillNpcNum_0x1fc5d0, 0x1FC5D0u, 0x79A60Cu)) {
         return;
     }
@@ -256,7 +254,6 @@ label_79a60c:
     // 0x79a620: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FC5D0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_getAllKillNpcNum_0x1fc5d0, 0x1FC5D0u, 0x79A624u)) {
         return;
     }
@@ -378,7 +375,6 @@ label_79a650:
     // 0x79a694: 0x502d  daddu       $t2, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2CB8A0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSnd_SeCall_2CB8A0_0x2cb8a0, 0x2CB8A0u, 0x79A698u)) {
         return;
     }
@@ -404,7 +400,6 @@ label_79a698:
     // 0x79a6b0: 0xe4600038  swc1        $f0, 0x38($v1) (Delay Slot)
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 56), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FC5D0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_getAllKillNpcNum_0x1fc5d0, 0x1FC5D0u, 0x79A6B4u)) {
         return;
     }

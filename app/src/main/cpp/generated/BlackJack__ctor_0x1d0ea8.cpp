@@ -55,7 +55,6 @@ void BlackJack__ctor_0x1d0ea8(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1d0ec8: 0xc075360  jal         func_1D4D80
     SET_GPR_U32(ctx, 31, 0x1D0ED0u);
-    ctx->pc = 0x1D0ECCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D0EC8u;
     // 0x1d0ecc: 0x26301634  addiu       $s0, $s1, 0x1634 (Delay Slot)
@@ -74,7 +73,6 @@ label_1d0ed8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1d0edc: 0xc07431e  jal         func_1D0C78
     SET_GPR_U32(ctx, 31, 0x1D0EE4u);
-    ctx->pc = 0x1D0EE0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D0EDCu;
     // 0x1d0ee0: 0x2652ffff  addiu       $s2, $s2, -0x1 (Delay Slot)

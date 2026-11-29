@@ -55,7 +55,6 @@ void cCoreSave_updateVitalMax_0x1facb0(uint8_t* __restrict rdram, R5900Context* 
         }
     }
     // 0x1faccc: 0xc07eb98  jal         func_1FAE60
-    ctx->pc = 0x1FACCCu;
     SET_GPR_U32(ctx, 31, 0x1FACD4u);
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_getState154_0x1fae60, 0x1fae60u, 0x1facd4u)) {
         return;

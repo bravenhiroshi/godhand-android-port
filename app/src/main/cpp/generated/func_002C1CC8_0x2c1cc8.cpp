@@ -33,7 +33,6 @@ void func_002C1CC8_0x2c1cc8(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x2c1cccu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x2c1cd0: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x2C1CD0u;
     SET_GPR_U32(ctx, 31, 0x2C1CD8u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x2c1cd8u)) {
         return;
@@ -80,7 +79,6 @@ label_2c1ce8:
     // 0x2c1d04: 0x3c040200  lui         $a0, 0x200
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)512 << 16));
     // 0x2c1d08: 0x8c437a78  lw          $v1, 0x7A78($v0)
-    ctx->pc = 0x2c1d08u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A78u));
     // 0x2c1d0c: 0x641824  and         $v1, $v1, $a0
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 4));

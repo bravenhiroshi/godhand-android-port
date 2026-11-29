@@ -31,7 +31,6 @@ void searchObj__11cEventActor6eObjId_0x7a9838(uint8_t* __restrict rdram, R5900Co
     // 0x7a9838: 0x3c030075  lui         $v1, 0x75
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)117 << 16));
     // 0x7a983c: 0x8c624c30  lw          $v0, 0x4C30($v1)
-    ctx->pc = 0x7a983cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x754C30u));
     // 0x7a9840: 0x8c440008  lw          $a0, 0x8($v0)
     ctx->pc = 0x7a9840u;

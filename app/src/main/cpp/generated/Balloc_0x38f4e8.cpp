@@ -54,7 +54,6 @@ void Balloc_0x38f4e8(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS
     SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 17), 2));
     // 0x38f514: 0xc0e9f1c  jal         func_3A7C70
     SET_GPR_U32(ctx, 31, 0x38F51Cu);
-    ctx->pc = 0x38F518u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38F514u;
     // 0x38f518: 0x24840014  addiu       $a0, $a0, 0x14 (Delay Slot)

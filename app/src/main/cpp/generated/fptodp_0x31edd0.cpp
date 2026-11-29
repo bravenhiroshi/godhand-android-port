@@ -39,7 +39,6 @@ void fptodp_0x31edd0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS
     { float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 16), bits); }
     // 0x31ede0: 0xc0c7b12  jal         func_31EC48
     SET_GPR_U32(ctx, 31, 0x31EDE8u);
-    ctx->pc = 0x31EDE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31EDE0u;
     // 0x31ede4: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
@@ -65,7 +64,6 @@ label_31ede8:
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 29), 8)));
     // 0x31edfc: 0xc0c7aac  jal         func_31EAB0
     SET_GPR_U32(ctx, 31, 0x31EE04u);
-    ctx->pc = 0x31EE00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31EDFCu;
     // 0x31ee00: 0x738ba  dsrl        $a3, $a3, 2 (Delay Slot)

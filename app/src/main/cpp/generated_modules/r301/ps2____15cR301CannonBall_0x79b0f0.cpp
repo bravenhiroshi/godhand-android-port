@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r301_functions.h"
 
 #include "ps2_syscalls.h"
@@ -49,8 +50,7 @@ void ps2____15cR301CannonBall_0x79b0f0(uint8_t* __restrict rdram, R5900Context* 
     }
     // 0x79b100: 0xc1e6474  jal         func_7991D0
     SET_GPR_U32(ctx, 31, 0x79B108u);
-    ctx->pc = 0x7991D0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7991D0u, 0x79B100u, 0x79B108u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x7991d0, 0x7991D0u, 0x79B108u)) {
         return;
     }
 label_79b108:

@@ -87,7 +87,6 @@ label_375e20:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
     // 0x375e2c: 0xc0dd79e  jal         func_375E78
     SET_GPR_U32(ctx, 31, 0x375E34u);
-    ctx->pc = 0x375E30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x375E2Cu;
     // 0x375e30: 0x220302d  daddu       $a2, $s1, $zero (Delay Slot)

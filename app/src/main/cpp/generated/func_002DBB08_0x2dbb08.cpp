@@ -35,7 +35,6 @@ void func_002DBB08_0x2dbb08(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x2dbb0cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2dbb10: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x2DBB10u;
     SET_GPR_U32(ctx, 31, 0x2DBB18u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x2dbb18u)) {
         return;
@@ -62,7 +61,6 @@ label_2dbb18:
         }
     }
     // 0x2dbb28: 0xc042da6  jal         func_10B698
-    ctx->pc = 0x2DBB28u;
     SET_GPR_U32(ctx, 31, 0x2DBB30u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj0000_IsSet_Field_15F4_Bit_400000_10B698_0x10b698, 0x10b698u, 0x2dbb30u)) {
         return;
@@ -88,7 +86,6 @@ label_2dbb30:
     // 0x2dbb3c: 0x244464f0  addiu       $a0, $v0, 0x64F0
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), 25840));
     // 0x2dbb40: 0x8c830514  lw          $v1, 0x514($a0)
-    ctx->pc = 0x2dbb40u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x586A04u));
     // 0x2dbb44: 0x1c600010  bgtz        $v1, . + 4 + (0x10 << 2)
     ctx->pc = 0x2DBB44u;
@@ -100,7 +97,6 @@ label_2dbb30:
         }
     }
     // 0x2dbb4c: 0xc0a4c40  jal         func_293100
-    ctx->pc = 0x2DBB4Cu;
     SET_GPR_U32(ctx, 31, 0x2DBB54u);
     if (!runtime->callDirectStatic(rdram, ctx, &cEmManage_CkPlCatched_0x293100, 0x293100u, 0x2dbb54u)) {
         return;

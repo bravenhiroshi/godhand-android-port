@@ -28,7 +28,6 @@ void func_002A4ED8_0x2a4ed8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2a4ee4: 0x34e75000  ori         $a3, $a3, 0x5000
     SET_GPR_U64(ctx, 7, GPR_U64(ctx, 7) | (uint64_t)(uint16_t)20480);
     // 0x2a4ee8: 0x8cc30210  lw          $v1, 0x210($a2)
-    ctx->pc = 0x2a4ee8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x7476B0u));
     // 0x2a4eec: 0x3c050002  lui         $a1, 0x2
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)2 << 16));

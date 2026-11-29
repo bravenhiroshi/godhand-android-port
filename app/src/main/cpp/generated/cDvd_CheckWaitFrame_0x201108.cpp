@@ -62,7 +62,6 @@ void cDvd_CheckWaitFrame_0x201108(uint8_t* __restrict rdram, R5900Context* __res
 label_201128:
     // 0x201128: 0xc0b5494  jal         func_2D5250
     SET_GPR_U32(ctx, 31, 0x201130u);
-    ctx->pc = 0x20112Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201128u;
     // 0x20112c: 0x24040001  addiu       $a0, $zero, 0x1 (Delay Slot)
@@ -76,7 +75,6 @@ label_201130:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x201134: 0xc080426  jal         func_201098
     SET_GPR_U32(ctx, 31, 0x20113Cu);
-    ctx->pc = 0x201138u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201134u;
     // 0x201138: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -100,7 +98,6 @@ label_20113c:
     }
     // 0x201144: 0xc0b5494  jal         func_2D5250
     SET_GPR_U32(ctx, 31, 0x20114Cu);
-    ctx->pc = 0x201148u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201144u;
     // 0x201148: 0x24040001  addiu       $a0, $zero, 0x1 (Delay Slot)

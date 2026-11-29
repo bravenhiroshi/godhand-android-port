@@ -31,7 +31,6 @@ void GetActiveState_149310_0x149310(uint8_t* __restrict rdram, R5900Context* __r
     // 0x149314: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x149318: 0x8c437a34  lw          $v1, 0x7A34($v0)
-    ctx->pc = 0x149318u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A34u));
     // 0x14931c: 0x3c040004  lui         $a0, 0x4
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)4 << 16));
@@ -56,7 +55,6 @@ void GetActiveState_149310_0x149310(uint8_t* __restrict rdram, R5900Context* __r
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)70 << 16));
     // 0x149330: 0xc052522  jal         func_149488
     SET_GPR_U32(ctx, 31, 0x149338u);
-    ctx->pc = 0x149334u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x149330u;
     // 0x149334: 0x24846448  addiu       $a0, $a0, 0x6448 (Delay Slot)

@@ -221,7 +221,6 @@ label_31ebc4:
     {
         const bool branch_taken_0x31ebcc = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x31ebcc) {
-            ctx->pc = 0x31EBD0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x31EBCCu;
             // 0x31ebd0: 0x24a5003f  addiu       $a1, $a1, 0x3F (Delay Slot)
@@ -244,7 +243,6 @@ label_31ebe0:
     {
         const bool branch_taken_0x31ebe0 = (GPR_S64(ctx, 5) >= 0);
         if (branch_taken_0x31ebe0) {
-            ctx->pc = 0x31EBE4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x31EBE0u;
             // 0x31ebe4: 0x529c2  srl         $a1, $a1, 7 (Delay Slot)

@@ -141,7 +141,6 @@ label_15a460:
     {
         const bool branch_taken_0x15a474 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x15a474) {
-            ctx->pc = 0x15A478u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x15A474u;
             // 0x15a478: 0x46000306  mov.s       $f12, $f0 (Delay Slot)
@@ -153,7 +152,6 @@ label_15a460:
     }
 label_15a47c:
     // 0x15a47c: 0xc0e86de  jal         func_3A1B78
-    ctx->pc = 0x15A47Cu;
     SET_GPR_U32(ctx, 31, 0x15A484u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A1B78_0x3a1b78, 0x3a1b78u, 0x15a484u)) {
         return;
@@ -219,7 +217,6 @@ label_15a484:
     {
         const bool branch_taken_0x15a4d4 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x15a4d4) {
-            ctx->pc = 0x15A4D8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x15A4D4u;
             // 0x15a4d8: 0x46160b40  add.s       $f13, $f1, $f22 (Delay Slot)
@@ -248,7 +245,6 @@ label_15a484:
     ctx->f[12] = FPU_ADD_S(ctx->f[12], ctx->f[0]);
     // 0x15a4fc: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x15A504u);
-    ctx->pc = 0x15A500u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15A4FCu;
     // 0x15a500: 0x460dab41  sub.s       $f13, $f21, $f13 (Delay Slot)
@@ -267,7 +263,6 @@ label_15a504:
     ctx->f[12] = FPU_ADD_S(ctx->f[23], ctx->f[24]);
     // 0x15a510: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x15A518u);
-    ctx->pc = 0x15A514u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15A510u;
     // 0x15a514: 0x4614ab41  sub.s       $f13, $f21, $f20 (Delay Slot)
@@ -301,7 +296,6 @@ label_15a520:
     ctx->f[12] = FPU_SUB_S(ctx->f[23], ctx->f[24]);
     // 0x15a52c: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x15A534u);
-    ctx->pc = 0x15A530u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15A52Cu;
     // 0x15a530: 0x460d0341  sub.s       $f13, $f0, $f13 (Delay Slot)
@@ -342,7 +336,6 @@ label_15a544:
     ctx->f[12] = FPU_SUB_S(ctx->f[23], ctx->f[24]);
     // 0x15a554: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x15A55Cu);
-    ctx->pc = 0x15A558u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15A554u;
     // 0x15a558: 0x46006b41  sub.s       $f13, $f13, $f0 (Delay Slot)

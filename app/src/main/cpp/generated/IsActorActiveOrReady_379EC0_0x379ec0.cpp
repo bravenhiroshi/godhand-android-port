@@ -37,7 +37,6 @@ void IsActorActiveOrReady_379EC0_0x379ec0(uint8_t* __restrict rdram, R5900Contex
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x379ecc: 0xc0de7c0  jal         func_379F00
     SET_GPR_U32(ctx, 31, 0x379ED4u);
-    ctx->pc = 0x379ED0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x379ECCu;
     // 0x379ed0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -64,7 +63,6 @@ label_379ed4:
     }
     // 0x379edc: 0xc0de808  jal         func_37A020
     SET_GPR_U32(ctx, 31, 0x379EE4u);
-    ctx->pc = 0x379EE0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x379EDCu;
     // 0x379ee0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

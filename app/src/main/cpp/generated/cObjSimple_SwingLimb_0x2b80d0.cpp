@@ -187,7 +187,6 @@ label_2b8160:
     {
         const bool branch_taken_0x2b8170 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x2b8170) {
-            ctx->pc = 0x2B8174u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2B8170u;
             // 0x2b8174: 0x46000d06  mov.s       $f20, $f1 (Delay Slot)

@@ -24,7 +24,6 @@ void iAllocTimerCounter_0x3b7200(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x3b7204: 0x2447be90  addiu       $a3, $v0, -0x4170
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 2), 4294950544));
     // 0x3b7208: 0x8ce60014  lw          $a2, 0x14($a3)
-    ctx->pc = 0x3b7208u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x3FBEA4u));
     // 0x3b720c: 0x14c00004  bnez        $a2, . + 4 + (0x4 << 2)
     ctx->pc = 0x3B720Cu;

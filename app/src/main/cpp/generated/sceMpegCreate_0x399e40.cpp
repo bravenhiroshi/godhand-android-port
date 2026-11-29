@@ -61,7 +61,6 @@ void sceMpegCreate_0x399e40(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x399e68: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x399E70u);
-    ctx->pc = 0x399E6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x399E68u;
     // 0x399e6c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -481,7 +480,6 @@ label_39a038:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294960192));
 label_39a048:
     // 0x39a048: 0xc0e70fa  jal         func_39C3E8
-    ctx->pc = 0x39A048u;
     SET_GPR_U32(ctx, 31, 0x39A050u);
     if (!runtime->callDirectStatic(rdram, ctx, &_sceMpegError1_0x39c3e8, 0x39c3e8u, 0x39a050u)) {
         return;

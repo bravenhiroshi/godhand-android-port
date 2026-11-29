@@ -53,7 +53,6 @@ void sceCdSyncS_0x398e40(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     // 0x398e50: 0x3c020040  lui         $v0, 0x40
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)64 << 16));
     // 0x398e54: 0x8c438650  lw          $v1, -0x79B0($v0)
-    ctx->pc = 0x398e54u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3F8650u));
     // 0x398e58: 0x18600003  blez        $v1, . + 4 + (0x3 << 2)
     ctx->pc = 0x398E58u;
@@ -100,7 +99,6 @@ label_398e68:
 label_398e70:
     // 0x398e70: 0xc0ec2b8  jal         func_3B0AE0
     SET_GPR_U32(ctx, 31, 0x398E78u);
-    ctx->pc = 0x398E74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x398E70u;
     // 0x398e74: 0x24040fa0  addiu       $a0, $zero, 0xFA0 (Delay Slot)

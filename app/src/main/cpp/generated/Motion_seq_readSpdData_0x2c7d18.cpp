@@ -48,7 +48,6 @@ void Motion_seq_readSpdData_0x2c7d18(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c7d38: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2C7D40u);
-    ctx->pc = 0x2C7D3Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C7D38u;
     // 0x2c7d3c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -79,7 +78,6 @@ label_2c7d40:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c7d50: 0xc0e9452  jal         func_3A5148
     SET_GPR_U32(ctx, 31, 0x2C7D58u);
-    ctx->pc = 0x2C7D54u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C7D50u;
     // 0x2c7d54: 0x24060008  addiu       $a2, $zero, 0x8 (Delay Slot)

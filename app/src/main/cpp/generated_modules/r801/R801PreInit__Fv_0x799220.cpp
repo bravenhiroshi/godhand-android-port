@@ -70,7 +70,6 @@ label_799248:
     // 0x799254: 0x8e060000  lw          $a2, 0x0($s0) (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C5220u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_isOmBreak_2C5220_0x2c5220, 0x2C5220u, 0x799258u)) {
         return;
     }
@@ -98,7 +97,6 @@ label_799258:
     // 0x799264: 0x8e050000  lw          $a1, 0x0($s0) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C52B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_setOmBreak_0x2c52b0, 0x2C52B0u, 0x799268u)) {
         return;
     }
@@ -142,7 +140,6 @@ label_799268:
     // 0x799290: 0x24060806  addiu       $a2, $zero, 0x806 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 2054));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FB4D8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_translateSaveItem_0x1fb4d8, 0x1FB4D8u, 0x799294u)) {
         return;
     }

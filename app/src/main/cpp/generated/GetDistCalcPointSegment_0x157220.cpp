@@ -97,7 +97,6 @@ void GetDistCalcPointSegment_0x157220(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x157284: 0xc0c28d2  jal         func_30A348
     SET_GPR_U32(ctx, 31, 0x15728Cu);
-    ctx->pc = 0x157288u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x157284u;
     // 0x157288: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -113,7 +112,6 @@ label_15728c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x157294: 0xc0c28d2  jal         func_30A348
     SET_GPR_U32(ctx, 31, 0x15729Cu);
-    ctx->pc = 0x157298u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x157294u;
     // 0x157298: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -177,7 +175,6 @@ label_1572c8:
     {
         const bool branch_taken_0x1572dc = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1572dc) {
-            ctx->pc = 0x1572E0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1572DCu;
             // 0x1572e0: 0x46000506  mov.s       $f20, $f0 (Delay Slot)
@@ -331,7 +328,6 @@ label_1572e4:
 label_157394:
     // 0x157394: 0xc07df7e  jal         func_1F7DF8
     SET_GPR_U32(ctx, 31, 0x15739Cu);
-    ctx->pc = 0x157398u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x157394u;
     // 0x157398: 0x27a40020  addiu       $a0, $sp, 0x20 (Delay Slot)

@@ -45,7 +45,6 @@ void ps2___rs__7istreamRUx_0x388218(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
     // 0x388234: 0xc0e1f36  jal         func_387CD8
     SET_GPR_U32(ctx, 31, 0x38823Cu);
-    ctx->pc = 0x388238u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x388234u;
     // 0x388238: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)

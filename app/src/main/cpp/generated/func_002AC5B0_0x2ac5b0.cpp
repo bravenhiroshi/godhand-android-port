@@ -103,7 +103,6 @@ void func_002AC5B0_0x2ac5b0(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->f[15] = FPU_MUL_S(ctx->f[15], ctx->f[1]);
     // 0x2ac63c: 0xc0b854a  jal         func_2E1528
     SET_GPR_U32(ctx, 31, 0x2AC644u);
-    ctx->pc = 0x2AC640u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AC63Cu;
     // 0x2ac640: 0x46018402  mul.s       $f16, $f16, $f1 (Delay Slot)

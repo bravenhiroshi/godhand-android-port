@@ -67,8 +67,7 @@ void quitPlay__12cEventCamera_0x7acdd0(uint8_t* __restrict rdram, R5900Context* 
     // 0x7acdfc: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B4A00u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B4A00u, 0x7ACDF8u, 0x7ACE00u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00, 0x7B4A00u, 0x7ACE00u)) {
         return;
     }
 label_7ace00:
@@ -105,8 +104,7 @@ label_7ace00:
     // 0x7ace20: 0x220982d  daddu       $s3, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 19, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7ACEC0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7ACEC0u, 0x7ACE1Cu, 0x7ACE24u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getCutMotionAddr__C12cEventCamerai_0x7acec0, 0x7ACEC0u, 0x7ACE24u)) {
         return;
     }
 label_7ace24:
@@ -133,7 +131,6 @@ label_7ace24:
     // 0x7ace44: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1390B8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cMotCamera_setMotion_0x1390b8, 0x1390B8u, 0x7ACE48u)) {
         return;
     }
@@ -160,7 +157,6 @@ label_7ace48:
     // 0x7ace64: 0x8e24aff0  lw          $a0, -0x5010($s1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 4294946800)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x138600u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCamera_move_0x138600, 0x138600u, 0x7ACE68u)) {
         return;
     }
@@ -168,7 +164,6 @@ label_7ace68:
     // 0x7ace68: 0x3c030058  lui         $v1, 0x58
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)88 << 16));
     // 0x7ace6c: 0x90626b34  lbu         $v0, 0x6B34($v1)
-    ctx->pc = 0x7ace6cu;
     SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x586B34u));
     // 0x7ace70: 0x211fa  dsrl        $v0, $v0, 7
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) >> 7);
@@ -197,7 +192,6 @@ label_7ace68:
     // 0x7ace84: 0x2405000a  addiu       $a1, $zero, 0xA (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x138238u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCamera_setMode_0x138238, 0x138238u, 0x7ACE88u)) {
         return;
     }
@@ -221,7 +215,6 @@ label_7ace90:
     // 0x7ace98: 0x24843050  addiu       $a0, $a0, 0x3050 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 12368));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x138D40u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCamManager_setPlCamera_0x138d40, 0x138D40u, 0x7ACE9Cu)) {
         return;
     }
@@ -234,7 +227,6 @@ label_7ace9c:
     // 0x7acea0: 0x8e64aff0  lw          $a0, -0x5010($s3) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 19), 4294946800)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x138528u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCamera_resetVib_0x138528, 0x138528u, 0x7ACEA4u)) {
         return;
     }

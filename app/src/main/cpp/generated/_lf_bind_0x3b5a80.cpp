@@ -40,7 +40,6 @@ void _lf_bind_0x3b5a80(uint8_t* __restrict rdram, R5900Context* __restrict ctx, 
     ctx->pc = 0x3b5a8cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x3b5a90: 0x8e42aef8  lw          $v0, -0x5108($s2)
-    ctx->pc = 0x3b5a90u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3FAEF8u));
     // 0x3b5a94: 0xffb10020  sd          $s1, 0x20($sp)
     ctx->pc = 0x3b5a94u;

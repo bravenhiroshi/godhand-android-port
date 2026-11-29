@@ -50,7 +50,6 @@ void cOmTwoVol_init_0x1b0de8(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x1b0e00: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x1B0E08u);
-    ctx->pc = 0x1B0E04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B0E00u;
     // 0x1b0e04: 0x3c100057  lui         $s0, 0x57 (Delay Slot)
@@ -194,7 +193,6 @@ label_1b0e94:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x1b0e9c: 0xc07f83a  jal         func_1FE0E8
     SET_GPR_U32(ctx, 31, 0x1B0EA4u);
-    ctx->pc = 0x1B0EA0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B0E9Cu;
     // 0x1b0ea0: 0x220302d  daddu       $a2, $s1, $zero (Delay Slot)

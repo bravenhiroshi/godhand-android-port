@@ -52,7 +52,6 @@ void ps2__IO_free_backup_area_0x38c3a0(uint8_t* __restrict rdram, R5900Context* 
         }
     }
     // 0x38c3c0: 0xc0e30a0  jal         func_38C280
-    ctx->pc = 0x38C3C0u;
     SET_GPR_U32(ctx, 31, 0x38C3C8u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2__IO_switch_to_main_get_area_0x38c280, 0x38c280u, 0x38c3c8u)) {
         return;

@@ -47,7 +47,6 @@ void BlackJack_PickResult_0x1d3430(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1d3444: 0xc0751c8  jal         func_1D4720
     SET_GPR_U32(ctx, 31, 0x1D344Cu);
-    ctx->pc = 0x1D3448u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D3444u;
     // 0x1d3448: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -61,7 +60,6 @@ label_1d344c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1d3450: 0xc0751fa  jal         func_1D47E8
     SET_GPR_U32(ctx, 31, 0x1D3458u);
-    ctx->pc = 0x1D3454u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D3450u;
     // 0x1d3454: 0x40882d  daddu       $s1, $v0, $zero (Delay Slot)
@@ -75,7 +73,6 @@ label_1d3458:
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1d345c: 0xc07522c  jal         func_1D48B0
     SET_GPR_U32(ctx, 31, 0x1D3464u);
-    ctx->pc = 0x1D3460u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D345Cu;
     // 0x1d3460: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -96,7 +93,6 @@ label_1d3464:
     }
     // 0x1d346c: 0xc075246  jal         func_1D4918
     SET_GPR_U32(ctx, 31, 0x1D3474u);
-    ctx->pc = 0x1D3470u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D346Cu;
     // 0x1d3470: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -139,7 +135,6 @@ label_1d3474:
 label_1d3484:
     // 0x1d3484: 0xc07526c  jal         func_1D49B0
     SET_GPR_U32(ctx, 31, 0x1D348Cu);
-    ctx->pc = 0x1D3488u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D3484u;
     // 0x1d3488: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -183,7 +178,6 @@ label_1d348c:
     }
     // 0x1d34a0: 0xc075246  jal         func_1D4918
     SET_GPR_U32(ctx, 31, 0x1D34A8u);
-    ctx->pc = 0x1D34A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D34A0u;
     // 0x1d34a4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

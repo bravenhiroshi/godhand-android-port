@@ -129,7 +129,6 @@ label_36c9e8:
     SET_GPR_S32(ctx, 17, (int32_t)SUB32(GPR_U32(ctx, 0), GPR_U32(ctx, 17)));
 label_36c9f8:
     // 0x36c9f8: 0xc0c7784  jal         func_31DE10
-    ctx->pc = 0x36C9F8u;
     SET_GPR_U32(ctx, 31, 0x36CA00u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___muldi3_0x31de10, 0x31de10u, 0x36ca00u)) {
         return;
@@ -145,7 +144,6 @@ label_36ca00:
     SET_GPR_S64(ctx, 4, GPR_S64(ctx, 4) >> 1);
     // 0x36ca10: 0xc0edff8  jal         func_3B7FE0
     SET_GPR_U32(ctx, 31, 0x36CA18u);
-    ctx->pc = 0x36CA14u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x36CA10u;
     // 0x36ca14: 0x44202d  daddu       $a0, $v0, $a0 (Delay Slot)

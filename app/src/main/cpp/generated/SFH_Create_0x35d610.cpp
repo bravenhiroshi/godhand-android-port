@@ -67,10 +67,8 @@ void SFH_Create_0x35d610(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     ctx->pc = 0x35d648u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 56), GPR_U64(ctx, 31));
     // 0x35d64c: 0x8c910000  lw          $s1, 0x0($a0)
-    ctx->pc = 0x35d64cu;
     SET_GPR_S32(ctx, 17, (int32_t)FAST_READ32(0x766C90u));
     // 0x35d650: 0x8c830004  lw          $v1, 0x4($a0)
-    ctx->pc = 0x35d650u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x766C94u));
     // 0x35d654: 0x71182a  slt         $v1, $v1, $s1
     SET_GPR_U64(ctx, 3, ((int64_t)GPR_S64(ctx, 3) < (int64_t)GPR_S64(ctx, 17)) ? 1 : 0);
@@ -99,7 +97,6 @@ label_35d668:
     {
         const bool branch_taken_0x35d668 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x35d668) {
-            ctx->pc = 0x35D66Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x35D668u;
             // 0x35d66c: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -117,7 +114,6 @@ label_35d668:
     SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 19), GPR_U32(ctx, 2)));
     // 0x35d67c: 0xc0d75ea  jal         func_35D7A8
     SET_GPR_U32(ctx, 31, 0x35D684u);
-    ctx->pc = 0x35D680u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35D67Cu;
     // 0x35d680: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -152,7 +148,6 @@ label_35d690:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 21) + (uint64_t)GPR_U64(ctx, 0));
     // 0x35d694: 0xc0d75d0  jal         func_35D740
     SET_GPR_U32(ctx, 31, 0x35D69Cu);
-    ctx->pc = 0x35D698u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35D694u;
     // 0x35d698: 0x280302d  daddu       $a2, $s4, $zero (Delay Slot)

@@ -161,8 +161,7 @@ label_7c6c4c:
     // 0x7c6c6c: 0x26310001  addiu       $s1, $s1, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C9000u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C9000u, 0x7C6C68u, 0x7C6C70u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &GetInfoPlayTime__6cMcSysP12GH_SAVE_WORKRiN22_0x7c9000, 0x7C9000u, 0x7C6C70u)) {
         return;
     }
 label_7c6c70:
@@ -305,7 +304,6 @@ label_7c6c84:
     // 0x7c6d40: 0xafa30008  sw          $v1, 0x8($sp) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 29), 8), GPR_U32(ctx, 3));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A6C58u;
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A6C58_0x3a6c58, 0x3A6C58u, 0x7C6D44u)) {
         return;
     }

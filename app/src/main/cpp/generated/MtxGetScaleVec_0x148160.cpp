@@ -107,7 +107,6 @@ void MtxGetScaleVec_0x148160(uint8_t* __restrict rdram, R5900Context* __restrict
     // 0x1481e8: 0x460e0384  c1          0xE0384
     ctx->f[14] = ps2FpuSqrt(ctx->fcr31, ctx->f[14]);
     // 0x1481ec: 0xc0541c4  jal         func_150710
-    ctx->pc = 0x1481ECu;
     SET_GPR_U32(ctx, 31, 0x1481F4u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00150710_0x150710, 0x150710u, 0x1481f4u)) {
         return;

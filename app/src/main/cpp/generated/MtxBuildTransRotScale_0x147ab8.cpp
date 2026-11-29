@@ -48,7 +48,6 @@ void MtxBuildTransRotScale_0x147ab8(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x147ad4: 0xc051db4  jal         func_1476D0
     SET_GPR_U32(ctx, 31, 0x147ADCu);
-    ctx->pc = 0x147AD8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147AD4u;
     // 0x147ad8: 0xe0902d  daddu       $s2, $a3, $zero (Delay Slot)
@@ -64,7 +63,6 @@ label_147adc:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x147ae4: 0xc051eec  jal         func_147BB0
     SET_GPR_U32(ctx, 31, 0x147AECu);
-    ctx->pc = 0x147AE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147AE4u;
     // 0x147ae8: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -80,7 +78,6 @@ label_147aec:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x147af4: 0xc051efe  jal         func_147BF8
     SET_GPR_U32(ctx, 31, 0x147AFCu);
-    ctx->pc = 0x147AF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147AF4u;
     // 0x147af8: 0x80282d  daddu       $a1, $a0, $zero (Delay Slot)

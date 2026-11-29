@@ -32,7 +32,6 @@ void Tramp__IO_marker_delta_38B608_0x38b608(uint8_t* __restrict rdram, R5900Cont
     ctx->pc = 0x38b60cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38b610: 0xc0e3420  jal         func_38D080
-    ctx->pc = 0x38B610u;
     SET_GPR_U32(ctx, 31, 0x38B618u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2__IO_marker_delta_0x38d080, 0x38d080u, 0x38b618u)) {
         return;

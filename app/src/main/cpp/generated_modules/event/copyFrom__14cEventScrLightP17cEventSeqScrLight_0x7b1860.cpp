@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -50,8 +51,7 @@ void copyFrom__14cEventScrLightP17cEventSeqScrLight_0x7b1860(uint8_t* __restrict
     }
     // 0x7b1878: 0xc1ec678  jal         func_7B19E0
     SET_GPR_U32(ctx, 31, 0x7B1880u);
-    ctx->pc = 0x7B19E0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B19E0u, 0x7B1878u, 0x7B1880u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &copyFromOrigin__14cEventScrLightP17cEventSeqScrLight_0x7b19e0, 0x7B19E0u, 0x7B1880u)) {
         return;
     }
 label_7b1880:
@@ -79,8 +79,7 @@ label_7b1888:
     // 0x7b188c: 0x90a60009  lbu         $a2, 0x9($a1) (Delay Slot)
     SET_GPR_ZE32(ctx, 6, (uint8_t)READ8(ADD32(GPR_U32(ctx, 5), 9)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B18A0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B18A0u, 0x7B1888u, 0x7B1890u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &copyFromRoomData__14cEventScrLightP17cEventSeqScrLighti_0x7b18a0, 0x7B18A0u, 0x7B1890u)) {
         return;
     }
 label_7b1890:

@@ -78,7 +78,6 @@ void ForwardTransBySubState_146E20_0x146e20(uint8_t* __restrict rdram, R5900Cont
         }
     }
     // 0x146e48: 0xc0aab0a  jal         func_2AAC28
-    ctx->pc = 0x146E48u;
     SET_GPR_U32(ctx, 31, 0x146E50u);
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_trans_0x2aac28, 0x2aac28u, 0x146e50u)) {
         return;
@@ -102,7 +101,6 @@ label_146e50:
 label_146e58:
     // 0x146e58: 0xc0aab0a  jal         func_2AAC28
     SET_GPR_U32(ctx, 31, 0x146E60u);
-    ctx->pc = 0x146E5Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x146E58u;
     // 0x146e5c: 0x248400a0  addiu       $a0, $a0, 0xA0 (Delay Slot)

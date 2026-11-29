@@ -51,7 +51,6 @@ void cSeData_IsReadDone_0x2cf830(uint8_t* __restrict rdram, R5900Context* __rest
     }
     // 0x2cf844: 0xc080426  jal         func_201098
     SET_GPR_U32(ctx, 31, 0x2CF84Cu);
-    ctx->pc = 0x2CF848u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CF844u;
     // 0x2cf848: 0x24843f20  addiu       $a0, $a0, 0x3F20 (Delay Slot)

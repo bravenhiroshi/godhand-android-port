@@ -56,14 +56,12 @@ void cEm00_startJumpSetup_0x12bfb8(uint8_t* __restrict rdram, R5900Context* __re
         }
     }
     // 0x12bfd4: 0xc0b7248  jal         func_2DC920
-    ctx->pc = 0x12BFD4u;
     SET_GPR_U32(ctx, 31, 0x12BFDCu);
     if (!runtime->callDirectStatic(rdram, ctx, &SetActionJumpUp_0x2dc920, 0x2dc920u, 0x12bfdcu)) {
         return;
     }
 label_12bfdc:
     // 0x12bfdc: 0xc0b72b6  jal         func_2DCAD8
-    ctx->pc = 0x12BFDCu;
     SET_GPR_U32(ctx, 31, 0x12BFE4u);
     if (!runtime->callDirectStatic(rdram, ctx, &SetActionJumpDown_0x2dcad8, 0x2dcad8u, 0x12bfe4u)) {
         return;

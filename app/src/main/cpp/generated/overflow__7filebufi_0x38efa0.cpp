@@ -32,7 +32,6 @@ void overflow__7filebufi_0x38efa0(uint8_t* __restrict rdram, R5900Context* __res
     ctx->pc = 0x38efa4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38efa8: 0xc0e4b34  jal         func_392CD0
-    ctx->pc = 0x38EFA8u;
     SET_GPR_U32(ctx, 31, 0x38EFB0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00392CD0_0x392cd0, 0x392cd0u, 0x38efb0u)) {
         return;

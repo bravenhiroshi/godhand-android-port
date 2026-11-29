@@ -97,8 +97,7 @@ label_1acbb0:
     // 0x1acbb4: 0xae000794  sw          $zero, 0x794($s0) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 16), 1940), GPR_U32(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x1ACBB0u, 0x1ACBB8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x1ACBB8u)) {
         return;
     }
 label_1acbb8:
@@ -1031,7 +1030,6 @@ label_1aceb8:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1aced8: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x1ACEE0u);
-    ctx->pc = 0x1ACEDCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1ACED8u;
     // 0x1acedc: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -1530,8 +1528,7 @@ label_1ad060:
 label_1ad064:
     // 0x1ad064: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x1AD06Cu);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x1AD064u, 0x1AD06Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x1AD06Cu)) {
         return;
     }
 label_1ad06c:

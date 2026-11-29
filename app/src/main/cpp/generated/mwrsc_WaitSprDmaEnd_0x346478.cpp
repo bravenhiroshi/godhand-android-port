@@ -33,7 +33,6 @@ void mwrsc_WaitSprDmaEnd_0x346478(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x346480: 0xc0d1998  jal         func_346660
     SET_GPR_U32(ctx, 31, 0x346488u);
-    ctx->pc = 0x346484u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x346480u;
     // 0x346484: 0x24040008  addiu       $a0, $zero, 0x8 (Delay Slot)

@@ -90,7 +90,6 @@ void UpdateSoundNodeState_377598_0x377598(uint8_t* __restrict rdram, R5900Contex
 label_3775c8:
     // 0x3775c8: 0xc0ddd7c  jal         func_3775F0
     SET_GPR_U32(ctx, 31, 0x3775D0u);
-    ctx->pc = 0x3775CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3775C8u;
     // 0x3775cc: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -102,7 +101,6 @@ label_3775c8:
 label_3775d0:
     // 0x3775d0: 0xc0dddc0  jal         func_377700
     SET_GPR_U32(ctx, 31, 0x3775D8u);
-    ctx->pc = 0x3775D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3775D0u;
     // 0x3775d4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

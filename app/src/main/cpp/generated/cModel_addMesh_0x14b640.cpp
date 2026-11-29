@@ -48,7 +48,6 @@ void cModel_addMesh_0x14b640(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x14b65c: 0xc052d8e  jal         func_14B638
     SET_GPR_U32(ctx, 31, 0x14B664u);
-    ctx->pc = 0x14B660u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14B65Cu;
     // 0x14b660: 0xc0902d  daddu       $s2, $a2, $zero (Delay Slot)
@@ -91,7 +90,6 @@ label_14b664:
 label_14b674:
     // 0x14b674: 0xc052dbe  jal         func_14B6F8
     SET_GPR_U32(ctx, 31, 0x14B67Cu);
-    ctx->pc = 0x14B678u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14B674u;
     // 0x14b678: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -185,7 +183,6 @@ label_14b6d0:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 608));
     // 0x14b6d4: 0xc07e474  jal         func_1F91D0
     SET_GPR_U32(ctx, 31, 0x14B6DCu);
-    ctx->pc = 0x14B6D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14B6D4u;
     // 0x14b6d8: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)

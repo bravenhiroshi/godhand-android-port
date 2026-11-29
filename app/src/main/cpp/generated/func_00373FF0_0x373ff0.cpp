@@ -93,7 +93,6 @@ void func_00373FF0_0x373ff0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x374048: 0x46150d03  div.s       $f20, $f1, $f21
     ctx->f[20] = ps2FpuDivide(ctx->fcr31, ctx->f[1], ctx->f[21]);
     // 0x37404c: 0xc0dd5bc  jal         func_3756F0
-    ctx->pc = 0x37404Cu;
     SET_GPR_U32(ctx, 31, 0x374054u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj0000_Get_D_0076A7A4_3756F0_0x3756f0, 0x3756f0u, 0x374054u)) {
         return;
@@ -136,7 +135,6 @@ label_37406c:
     {
         const bool branch_taken_0x374078 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x374078) {
-            ctx->pc = 0x37407Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x374078u;
             // 0x37407c: 0x4600ad06  mov.s       $f20, $f21 (Delay Slot)

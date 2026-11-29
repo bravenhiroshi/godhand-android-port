@@ -52,7 +52,6 @@ label_200ae0:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x200ae4: 0xc08048a  jal         func_201228
     SET_GPR_U32(ctx, 31, 0x200AECu);
-    ctx->pc = 0x200AE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x200AE4u;
     // 0x200ae8: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

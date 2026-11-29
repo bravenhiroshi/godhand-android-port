@@ -51,8 +51,7 @@ void movePlay__14cEventScrLayer_0x7b0ac0(uint8_t* __restrict rdram, R5900Context
     // 0x7b0ad8: 0x80882d  daddu       $s1, $a0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B38B8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B38B8u, 0x7B0AD4u, 0x7B0ADCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getPrevSeqPtr__Ct15cEventSeqPlayer1Z17cEventSeqScrLayeri_0x7b38b8, 0x7B38B8u, 0x7B0ADCu)) {
         return;
     }
 label_7b0adc:
@@ -86,7 +85,6 @@ label_7b0adc:
     // 0x7b0b08: 0xae020000  sw          $v0, 0x0($s0) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 16), 0), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A50B4u;
     if (!runtime->callDirectStatic(rdram, ctx, &memcmp_0x3a50b4, 0x3A50B4u, 0x7B0B0Cu)) {
         return;
     }
@@ -113,7 +111,6 @@ label_7b0b0c:
     // 0x7b0b18: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2DB518u;
     if (!runtime->callDirectStatic(rdram, ctx, &SetSuspendScrollLayerAll_0x2db518, 0x2DB518u, 0x7B0B1Cu)) {
         return;
     }

@@ -25,7 +25,6 @@ void cCoreSave_saveWorldTime_0x1f9c30(uint8_t* __restrict rdram, R5900Context* _
     ctx->pc = 0x1f9c34u;
     SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
     // 0x1f9c38: 0x8c46a990  lw          $a2, -0x5670($v0)
-    ctx->pc = 0x1f9c38u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x61A990u));
     // 0x1f9c3c: 0x2442a990  addiu       $v0, $v0, -0x5670
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294945168));
@@ -33,7 +32,6 @@ void cCoreSave_saveWorldTime_0x1f9c30(uint8_t* __restrict rdram, R5900Context* _
     ctx->pc = 0x1f9c40u;
     WRITE32(ADD32(GPR_U32(ctx, 3), 0), GPR_U32(ctx, 6));
     // 0x1f9c44: 0x8c450004  lw          $a1, 0x4($v0)
-    ctx->pc = 0x1f9c44u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x61A994u));
     // 0x1f9c48: 0x8c830000  lw          $v1, 0x0($a0)
     ctx->pc = 0x1f9c48u;

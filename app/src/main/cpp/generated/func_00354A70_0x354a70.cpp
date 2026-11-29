@@ -85,7 +85,6 @@ label_354aa8:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x354ab8: 0xc0d6934  jal         func_35A4D0
     SET_GPR_U32(ctx, 31, 0x354AC0u);
-    ctx->pc = 0x354ABCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x354AB8u;
     // 0x354abc: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)

@@ -38,7 +38,6 @@ void cSndSeVoice_Stop_0x2ce430(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2ce43c: 0xc0b368e  jal         func_2CDA38
     SET_GPR_U32(ctx, 31, 0x2CE444u);
-    ctx->pc = 0x2CE440u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CE43Cu;
     // 0x2ce440: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -82,7 +81,6 @@ label_2ce444:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 20)));
     // 0x2ce460: 0xc0dd414  jal         func_375050
     SET_GPR_U32(ctx, 31, 0x2CE468u);
-    ctx->pc = 0x2CE464u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CE460u;
     // 0x2ce464: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -110,7 +108,6 @@ label_2ce468:
 label_2ce470:
     // 0x2ce470: 0xc0b38fa  jal         func_2CE3E8
     SET_GPR_U32(ctx, 31, 0x2CE478u);
-    ctx->pc = 0x2CE474u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CE470u;
     // 0x2ce474: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

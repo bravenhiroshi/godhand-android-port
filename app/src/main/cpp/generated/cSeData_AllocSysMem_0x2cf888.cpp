@@ -83,7 +83,6 @@ void cSeData_AllocSysMem_0x2cf888(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 14912));
     // 0x2cf8bc: 0xc0b4c14  jal         func_2D3050
     SET_GPR_U32(ctx, 31, 0x2CF8C4u);
-    ctx->pc = 0x2CF8C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CF8BCu;
     // 0x2cf8c0: 0x26060018  addiu       $a2, $s0, 0x18 (Delay Slot)
@@ -101,7 +100,6 @@ label_2cf8c8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cf8cc: 0xc0b3f2c  jal         func_2CFCB0
     SET_GPR_U32(ctx, 31, 0x2CF8D4u);
-    ctx->pc = 0x2CF8D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CF8CCu;
     // 0x2cf8d0: 0x24050010  addiu       $a1, $zero, 0x10 (Delay Slot)

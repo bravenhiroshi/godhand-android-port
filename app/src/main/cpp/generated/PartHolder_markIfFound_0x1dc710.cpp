@@ -45,7 +45,6 @@ void PartHolder_markIfFound_0x1dc710(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_U64(ctx, 7, GPR_U64(ctx, 29) | (uint64_t)(uint16_t)4);
     // 0x1dc72c: 0xc076fc6  jal         func_1DBF18
     SET_GPR_U32(ctx, 31, 0x1DC734u);
-    ctx->pc = 0x1DC730u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DC72Cu;
     // 0x1dc730: 0x37a80006  ori         $t0, $sp, 0x6 (Delay Slot)

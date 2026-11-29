@@ -47,7 +47,6 @@ void ObjList_findActor3D1_0x274018(uint8_t* __restrict rdram, R5900Context* __re
     ctx->pc = 0x274030u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x274034: 0x8c434c58  lw          $v1, 0x4C58($v0)
-    ctx->pc = 0x274034u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x754C58u));
     // 0x274038: 0x8c720008  lw          $s2, 0x8($v1)
     ctx->pc = 0x274038u;
@@ -162,7 +161,6 @@ label_274088:
     }
     // 0x27409c: 0xc0708ca  jal         func_1C2328
     SET_GPR_U32(ctx, 31, 0x2740A4u);
-    ctx->pc = 0x2740A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x27409Cu;
     // 0x2740a0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

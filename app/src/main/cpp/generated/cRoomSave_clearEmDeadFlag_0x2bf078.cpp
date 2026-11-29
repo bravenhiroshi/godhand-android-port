@@ -66,7 +66,6 @@ void cRoomSave_clearEmDeadFlag_0x2bf078(uint8_t* __restrict rdram, R5900Context*
 label_2bf0a0:
     // 0x2bf0a0: 0xc0afbc2  jal         func_2BEF08
     SET_GPR_U32(ctx, 31, 0x2BF0A8u);
-    ctx->pc = 0x2BF0A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BF0A0u;
     // 0x2bf0a4: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -126,7 +125,6 @@ label_2bf0a8:
 label_2bf0cc:
     // 0x2bf0cc: 0xc0afb76  jal         func_2BEDD8
     SET_GPR_U32(ctx, 31, 0x2BF0D4u);
-    ctx->pc = 0x2BF0D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BF0CCu;
     // 0x2bf0d0: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -143,7 +141,6 @@ label_2bf0d4:
     {
         const bool branch_taken_0x2bf0d8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x2bf0d8) {
-            ctx->pc = 0x2BF0DCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2BF0D8u;
             // 0x2bf0dc: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

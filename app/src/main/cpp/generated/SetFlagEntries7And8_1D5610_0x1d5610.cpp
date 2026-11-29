@@ -41,7 +41,6 @@ void SetFlagEntries7And8_1D5610_0x1d5610(uint8_t* __restrict rdram, R5900Context
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1d5624: 0xc07546e  jal         func_1D51B8
     SET_GPR_U32(ctx, 31, 0x1D562Cu);
-    ctx->pc = 0x1D5628u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D5624u;
     // 0x1d5628: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -57,7 +56,6 @@ label_1d562c:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
     // 0x1d5634: 0xc07546e  jal         func_1D51B8
     SET_GPR_U32(ctx, 31, 0x1D563Cu);
-    ctx->pc = 0x1D5638u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D5634u;
     // 0x1d5638: 0x24060001  addiu       $a2, $zero, 0x1 (Delay Slot)

@@ -32,7 +32,6 @@ void Tramp_write__7ostreamPCci_38A608_0x38a608(uint8_t* __restrict rdram, R5900C
     ctx->pc = 0x38a60cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38a610: 0xc0e2524  jal         func_389490
-    ctx->pc = 0x38A610u;
     SET_GPR_U32(ctx, 31, 0x38A618u);
     if (!runtime->callDirectStatic(rdram, ctx, &write__7ostreamPCci_0x389490, 0x389490u, 0x38a618u)) {
         return;

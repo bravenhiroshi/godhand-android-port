@@ -31,7 +31,6 @@ void func_001020F0_0x1020f0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x1020f4: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x1020f8: 0x8c627a80  lw          $v0, 0x7A80($v1)
-    ctx->pc = 0x1020f8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A80u));
     // 0x1020fc: 0x4400005  bltz        $v0, . + 4 + (0x5 << 2)
     ctx->pc = 0x1020FCu;
@@ -49,7 +48,6 @@ void func_001020F0_0x1020f0(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x102104: 0xc052d1c  jal         func_14B470
-    ctx->pc = 0x102104u;
     SET_GPR_U32(ctx, 31, 0x10210Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &IsTargetVisible_14B470_0x14b470, 0x14b470u, 0x10210cu)) {
         return;

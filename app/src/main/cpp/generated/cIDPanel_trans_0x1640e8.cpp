@@ -48,7 +48,6 @@ void cIDPanel_trans_0x1640e8(uint8_t* __restrict rdram, R5900Context* __restrict
     {
         const bool branch_taken_0x164100 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x164100) {
-            ctx->pc = 0x164104u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x164100u;
             // 0x164104: 0x3c040056  lui         $a0, 0x56 (Delay Slot)
@@ -66,7 +65,6 @@ void cIDPanel_trans_0x1640e8(uint8_t* __restrict rdram, R5900Context* __restrict
     {
         const bool branch_taken_0x16410c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 3));
         if (branch_taken_0x16410c) {
-            ctx->pc = 0x164110u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x16410Cu;
             // 0x164110: 0x3c040056  lui         $a0, 0x56 (Delay Slot)
@@ -77,7 +75,6 @@ void cIDPanel_trans_0x1640e8(uint8_t* __restrict rdram, R5900Context* __restrict
         }
     }
     // 0x164114: 0xc058f16  jal         func_163C58
-    ctx->pc = 0x164114u;
     SET_GPR_U32(ctx, 31, 0x16411Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00163C58_0x163c58, 0x163c58u, 0x16411cu)) {
         return;
@@ -88,7 +85,6 @@ label_16411c:
 label_164120:
     // 0x164120: 0xc05925e  jal         func_164978
     SET_GPR_U32(ctx, 31, 0x164128u);
-    ctx->pc = 0x164124u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x164120u;
     // 0x164124: 0x24847d70  addiu       $a0, $a0, 0x7D70 (Delay Slot)
@@ -100,7 +96,6 @@ label_164120:
 label_164128:
     // 0x164128: 0xc0aab0a  jal         func_2AAC28
     SET_GPR_U32(ctx, 31, 0x164130u);
-    ctx->pc = 0x16412Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x164128u;
     // 0x16412c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

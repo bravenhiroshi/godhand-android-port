@@ -93,8 +93,7 @@ void SetMove__15cR305_Chihuahua_0x79a378(uint8_t* __restrict rdram, R5900Context
     }
     // 0x79a3bc: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x79A3C4u);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x79A3BCu, 0x79A3C4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::irand_0x31cfe0, 0x31CFE0u, 0x79A3C4u)) {
         return;
     }
 label_79a3c4:
@@ -152,8 +151,7 @@ label_79a3d8:
     }
     // 0x79a3f4: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x79A3FCu);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x79A3F4u, 0x79A3FCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::irand_0x31cfe0, 0x31CFE0u, 0x79A3FCu)) {
         return;
     }
 label_79a3fc:
@@ -217,7 +215,6 @@ label_79a41c:
 label_79a424:
     // 0x79a424: 0xc0c73be  jal         func_31CEF8
     SET_GPR_U32(ctx, 31, 0x79A42Cu);
-    ctx->pc = 0x31CEF8u;
     if (!runtime->callDirectStatic(rdram, ctx, &Rnd_0x31cef8, 0x31CEF8u, 0x79A42Cu)) {
         return;
     }

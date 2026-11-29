@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -104,8 +105,7 @@ void movePlayInter__C12cEventFilterPC15cEventSeqFilterT1_0x7af320(uint8_t* __res
     // 0x7af374: 0x92650003  lbu         $a1, 0x3($s3) (Delay Slot)
     SET_GPR_ZE32(ctx, 5, (uint8_t)READ8(ADD32(GPR_U32(ctx, 19), 3)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7ACF88u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7ACF88u, 0x7AF370u, 0x7AF378u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getCutMainPassing__C12cEventCameraif_0x7acf88, 0x7ACF88u, 0x7AF378u)) {
         return;
     }
 label_7af378:
@@ -130,8 +130,7 @@ label_7af378:
     // 0x7af394: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7ACF88u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7ACF88u, 0x7AF390u, 0x7AF398u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getCutMainPassing__C12cEventCameraif_0x7acf88, 0x7ACF88u, 0x7AF398u)) {
         return;
     }
 label_7af398:
@@ -150,8 +149,7 @@ label_7af398:
     // 0x7af3a8: 0xc48c000c  lwc1        $f12, 0xC($a0) (Delay Slot)
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7ACF88u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7ACF88u, 0x7AF3A4u, 0x7AF3ACu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getCutMainPassing__C12cEventCameraif_0x7acf88, 0x7ACF88u, 0x7AF3ACu)) {
         return;
     }
 label_7af3ac:
@@ -243,8 +241,7 @@ label_7af3d0:
     // 0x7af41c: 0xc62d0008  lwc1        $f13, 0x8($s1) (Delay Slot)
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 17), 8)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[13] = f; }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AECB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AECB8u, 0x7AF418u, 0x7AF420u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &EventInterpolateFloat__Ffff_0x7aecb8, 0x7AECB8u, 0x7AF420u)) {
         return;
     }
 label_7af420:
@@ -264,8 +261,7 @@ label_7af420:
     // 0x7af430: 0xc62d000c  lwc1        $f13, 0xC($s1) (Delay Slot)
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 17), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[13] = f; }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AECB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AECB8u, 0x7AF42Cu, 0x7AF434u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &EventInterpolateFloat__Ffff_0x7aecb8, 0x7AECB8u, 0x7AF434u)) {
         return;
     }
 label_7af434:
@@ -297,8 +293,7 @@ label_7af434:
     // 0x7af45c: 0x4600a386  mov.s       $f14, $f20 (Delay Slot)
     ctx->f[14] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AECB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AECB8u, 0x7AF458u, 0x7AF460u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &EventInterpolateFloat__Ffff_0x7aecb8, 0x7AECB8u, 0x7AF460u)) {
         return;
     }
 label_7af460:
@@ -334,8 +329,7 @@ label_7af460:
     // 0x7af490: 0x4600a386  mov.s       $f14, $f20 (Delay Slot)
     ctx->f[14] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AECB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AECB8u, 0x7AF48Cu, 0x7AF494u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &EventInterpolateFloat__Ffff_0x7aecb8, 0x7AECB8u, 0x7AF494u)) {
         return;
     }
 label_7af494:
@@ -371,8 +365,7 @@ label_7af494:
     // 0x7af4c4: 0x4600a386  mov.s       $f14, $f20 (Delay Slot)
     ctx->f[14] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AECB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AECB8u, 0x7AF4C0u, 0x7AF4C8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &EventInterpolateFloat__Ffff_0x7aecb8, 0x7AECB8u, 0x7AF4C8u)) {
         return;
     }
 label_7af4c8:
@@ -408,8 +401,7 @@ label_7af4c8:
     // 0x7af4f8: 0x4600a386  mov.s       $f14, $f20 (Delay Slot)
     ctx->f[14] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AECB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AECB8u, 0x7AF4F4u, 0x7AF4FCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &EventInterpolateFloat__Ffff_0x7aecb8, 0x7AECB8u, 0x7AF4FCu)) {
         return;
     }
 label_7af4fc:
@@ -445,8 +437,7 @@ label_7af4fc:
     // 0x7af52c: 0x4600a386  mov.s       $f14, $f20 (Delay Slot)
     ctx->f[14] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AECB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AECB8u, 0x7AF528u, 0x7AF530u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &EventInterpolateFloat__Ffff_0x7aecb8, 0x7AECB8u, 0x7AF530u)) {
         return;
     }
 label_7af530:
@@ -482,8 +473,7 @@ label_7af530:
     // 0x7af560: 0x4600a386  mov.s       $f14, $f20 (Delay Slot)
     ctx->f[14] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AECB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AECB8u, 0x7AF55Cu, 0x7AF564u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &EventInterpolateFloat__Ffff_0x7aecb8, 0x7AECB8u, 0x7AF564u)) {
         return;
     }
 label_7af564:
@@ -507,8 +497,7 @@ label_7af564:
     // 0x7af580: 0xa6420272  sh          $v0, 0x272($s2) (Delay Slot)
     WRITE16(ADD32(GPR_U32(ctx, 18), 626), (uint16_t)GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AFBC8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AFBC8u, 0x7AF57Cu, 0x7AF584u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ClutColorSetWorkInterpolate__FP19CLUT_COLOR_SET_WORKPC19CLUT_COLOR_SET_WORKT1f_0x7afbc8, 0x7AFBC8u, 0x7AF584u)) {
         return;
     }
 label_7af584:
@@ -525,8 +514,7 @@ label_7af584:
     // 0x7af594: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AFBC8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AFBC8u, 0x7AF590u, 0x7AF598u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ClutColorSetWorkInterpolate__FP19CLUT_COLOR_SET_WORKPC19CLUT_COLOR_SET_WORKT1f_0x7afbc8, 0x7AFBC8u, 0x7AF598u)) {
         return;
     }
 label_7af598:
@@ -543,8 +531,7 @@ label_7af598:
     // 0x7af5a8: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AFBC8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AFBC8u, 0x7AF5A4u, 0x7AF5ACu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ClutColorSetWorkInterpolate__FP19CLUT_COLOR_SET_WORKPC19CLUT_COLOR_SET_WORKT1f_0x7afbc8, 0x7AFBC8u, 0x7AF5ACu)) {
         return;
     }
 label_7af5ac:
@@ -561,8 +548,7 @@ label_7af5ac:
     // 0x7af5bc: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AFBC8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AFBC8u, 0x7AF5B8u, 0x7AF5C0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ClutColorSetWorkInterpolate__FP19CLUT_COLOR_SET_WORKPC19CLUT_COLOR_SET_WORKT1f_0x7afbc8, 0x7AFBC8u, 0x7AF5C0u)) {
         return;
     }
 label_7af5c0:
@@ -579,8 +565,7 @@ label_7af5c0:
     // 0x7af5d0: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AFBC8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AFBC8u, 0x7AF5CCu, 0x7AF5D4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ClutColorSetWorkInterpolate__FP19CLUT_COLOR_SET_WORKPC19CLUT_COLOR_SET_WORKT1f_0x7afbc8, 0x7AFBC8u, 0x7AF5D4u)) {
         return;
     }
 label_7af5d4:
@@ -597,8 +582,7 @@ label_7af5d4:
     // 0x7af5e4: 0x26a40584  addiu       $a0, $s5, 0x584 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 21), 1412));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AFBC8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AFBC8u, 0x7AF5E0u, 0x7AF5E8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ClutColorSetWorkInterpolate__FP19CLUT_COLOR_SET_WORKPC19CLUT_COLOR_SET_WORKT1f_0x7afbc8, 0x7AFBC8u, 0x7AF5E8u)) {
         return;
     }
 label_7af5e8:
@@ -611,8 +595,7 @@ label_7af5e8:
     // 0x7af5f0: 0x24850300  addiu       $a1, $a0, 0x300 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 4), 768));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AF220u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AF220u, 0x7AF5ECu, 0x7AF5F4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &movePlayDirect__C12cEventFilterPC15cEventSeqFilter_0x7af220, 0x7AF220u, 0x7AF5F4u)) {
         return;
     }
 label_7af5f4:

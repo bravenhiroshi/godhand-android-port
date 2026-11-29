@@ -111,7 +111,6 @@ void ADX_DecodeInfoAiff_0x340ef8(uint8_t* __restrict rdram, R5900Context* __rest
     // NOP
 label_340f60:
     // 0x340f60: 0xc0d02c0  jal         func_340B00
-    ctx->pc = 0x340F60u;
     SET_GPR_U32(ctx, 31, 0x340F68u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00340B00_0x340b00, 0x340b00u, 0x340f68u)) {
         return;

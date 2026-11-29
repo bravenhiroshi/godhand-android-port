@@ -54,7 +54,6 @@ void skip_ws__FP9streambuf_0x3875a8(uint8_t* __restrict rdram, R5900Context* __r
 label_3875d0:
     // 0x3875d0: 0xc0e3ab8  jal         func_38EAE0
     SET_GPR_U32(ctx, 31, 0x3875D8u);
-    ctx->pc = 0x3875D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3875D0u;
     // 0x3875d4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

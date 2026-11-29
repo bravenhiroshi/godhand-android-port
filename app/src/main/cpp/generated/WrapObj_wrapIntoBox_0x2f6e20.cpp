@@ -47,7 +47,6 @@ void WrapObj_wrapIntoBox_0x2f6e20(uint8_t* __restrict rdram, R5900Context* __res
     // 0x2f6e38: 0x3c02005d  lui         $v0, 0x5D
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)93 << 16));
     // 0x2f6e3c: 0x8c43aff0  lw          $v1, -0x5010($v0)
-    ctx->pc = 0x2f6e3cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x2f6e40: 0x24620210  addiu       $v0, $v1, 0x210
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 3), 528));
@@ -89,7 +88,6 @@ label_2f6e64:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2f6e68: 0xc0ad858  jal         func_2B6160
     SET_GPR_U32(ctx, 31, 0x2F6E70u);
-    ctx->pc = 0x2F6E6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2F6E68u;
     // 0x2f6e6c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -307,7 +305,6 @@ label_2f6f18:
     WRITE128(ADD32(GPR_U32(ctx, 29), 32), _mm_castps_si128(ctx->vu0_vf[4]));
     // 0x2f6f24: 0xc0ad7f2  jal         func_2B5FC8
     SET_GPR_U32(ctx, 31, 0x2F6F2Cu);
-    ctx->pc = 0x2F6F28u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2F6F24u;
     // 0x2f6f28: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -319,7 +316,6 @@ label_2f6f18:
 label_2f6f2c:
     // 0x2f6f2c: 0xc0befb4  jal         func_2FBED0
     SET_GPR_U32(ctx, 31, 0x2F6F34u);
-    ctx->pc = 0x2F6F30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2F6F2Cu;
     // 0x2f6f30: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

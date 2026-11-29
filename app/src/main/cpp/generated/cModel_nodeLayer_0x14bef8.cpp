@@ -160,7 +160,6 @@ label_14bf14:
     {
         const bool branch_taken_0x14bfac = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x14bfac) {
-            ctx->pc = 0x14BFB0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x14BFACu;
             // 0x14bfb0: 0x2407001e  addiu       $a3, $zero, 0x1E (Delay Slot)

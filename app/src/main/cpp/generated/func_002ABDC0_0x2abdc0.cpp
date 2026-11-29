@@ -221,7 +221,6 @@ label_2abe64:
     {
         const bool branch_taken_0x2abe7c = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
         if (branch_taken_0x2abe7c) {
-            ctx->pc = 0x2ABE80u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2ABE7Cu;
             // 0x2abe80: 0x140202d  daddu       $a0, $t2, $zero (Delay Slot)

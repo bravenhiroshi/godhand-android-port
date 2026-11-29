@@ -65,7 +65,6 @@ void iStartTimerCounter_0x3b72d0(uint8_t* __restrict rdram, R5900Context* __rest
     {
         const bool branch_taken_0x3b72f4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
         if (branch_taken_0x3b72f4) {
-            ctx->pc = 0x3B72F8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3B72F4u;
             // 0x3b72f8: 0x3c020040  lui         $v0, 0x40 (Delay Slot)
@@ -150,7 +149,6 @@ label_3b7324:
         }
     }
     // 0x3b7330: 0xc0edc4c  jal         func_3B7130
-    ctx->pc = 0x3B7330u;
     SET_GPR_U32(ctx, 31, 0x3B7338u);
     if (!runtime->callDirectStatic(rdram, ctx, &iGetTimerSystemTime_0x3b7130, 0x3b7130u, 0x3b7338u)) {
         return;
@@ -185,7 +183,6 @@ label_3b7338:
     }
     // 0x3b7354: 0xc0edb6e  jal         func_3B6DB8
     SET_GPR_U32(ctx, 31, 0x3B735Cu);
-    ctx->pc = 0x3B7358u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B7354u;
     // 0x3b7358: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -197,7 +194,6 @@ label_3b7338:
 label_3b735c:
     // 0x3b735c: 0xc0edb0a  jal         func_3B6C28
     SET_GPR_U32(ctx, 31, 0x3B7364u);
-    ctx->pc = 0x3B7360u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B735Cu;
     // 0x3b7360: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

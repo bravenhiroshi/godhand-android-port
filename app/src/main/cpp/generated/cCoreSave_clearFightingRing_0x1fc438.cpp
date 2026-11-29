@@ -53,7 +53,6 @@ void cCoreSave_clearFightingRing_0x1fc438(uint8_t* __restrict rdram, R5900Contex
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fc450: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x1FC458u);
-    ctx->pc = 0x1FC454u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FC450u;
     // 0x1fc454: 0x24060010  addiu       $a2, $zero, 0x10 (Delay Slot)

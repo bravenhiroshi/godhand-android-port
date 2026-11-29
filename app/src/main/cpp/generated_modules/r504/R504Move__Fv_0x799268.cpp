@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r504_functions.h"
 
 #include "ps2_syscalls.h"
@@ -33,7 +34,6 @@ void R504Move__Fv_0x799268(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x79926c: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x799270: 0x8c449900  lw          $a0, -0x6700($v0)
-    ctx->pc = 0x799270u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x799900u));
     // 0x799274: 0x10800003  beqz        $a0, . + 4 + (0x3 << 2)
     ctx->pc = 0x799274u;
@@ -52,8 +52,7 @@ void R504Move__Fv_0x799268(uint8_t* __restrict rdram, R5900Context* __restrict c
     }
     // 0x79927c: 0xc1e64b4  jal         func_7992D0
     SET_GPR_U32(ctx, 31, 0x799284u);
-    ctx->pc = 0x7992D0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7992D0u, 0x79927Cu, 0x799284u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Move__5cR504_0x7992d0, 0x7992D0u, 0x799284u)) {
         return;
     }
 label_799284:

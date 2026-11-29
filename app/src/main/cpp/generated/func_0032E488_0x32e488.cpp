@@ -160,7 +160,6 @@ label_32e4a8:
     // 0x32e4a8: 0x10430004  beq         $v0, $v1, . + 4 + (0x4 << 2)
 label_32e4ac:
     if (ctx->pc == 0x32E4ACu) {
-        ctx->pc = 0x32E4ACu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x32E4A8u;
         // 0x32e4ac: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)
@@ -559,7 +558,6 @@ label_32e558:
         ctx->pc = 0x32E55Cu;
         goto label_32e55c;
     }
-    ctx->pc = 0x32E554u;
     SET_GPR_U32(ctx, 31, 0x32E55Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj33F8_Tramp_0033B658_FC70_0x33fc70, 0x33fc70u, 0x32e55cu)) {
         return;
@@ -674,7 +672,6 @@ label_32e588:
     // 0x32e588: 0xc0cbd3e  jal         func_32F4F8
 label_32e58c:
     if (ctx->pc == 0x32E58Cu) {
-        ctx->pc = 0x32E58Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x32E588u;
         // 0x32e58c: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
@@ -684,7 +681,6 @@ label_32e58c:
         goto label_32e590;
     }
     SET_GPR_U32(ctx, 31, 0x32E590u);
-    ctx->pc = 0x32E58Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32E588u;
     // 0x32e58c: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
@@ -715,7 +711,6 @@ label_32e5a4:
     // 0x32e5a4: 0xc0ca036  jal         func_3280D8
 label_32e5a8:
     if (ctx->pc == 0x32E5A8u) {
-        ctx->pc = 0x32E5A8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x32E5A4u;
         // 0x32e5a8: 0x52ac3  sra         $a1, $a1, 11 (Delay Slot)
@@ -725,7 +720,6 @@ label_32e5a8:
         goto label_32e5ac;
     }
     SET_GPR_U32(ctx, 31, 0x32E5ACu);
-    ctx->pc = 0x32E5A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32E5A4u;
     // 0x32e5a8: 0x52ac3  sra         $a1, $a1, 11 (Delay Slot)
@@ -763,7 +757,6 @@ label_32e5c8:
     // 0x32e5c8: 0xc0ca112  jal         func_328448
 label_32e5cc:
     if (ctx->pc == 0x32E5CCu) {
-        ctx->pc = 0x32E5CCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x32E5C8u;
         // 0x32e5cc: 0x52ac3  sra         $a1, $a1, 11 (Delay Slot)
@@ -773,7 +766,6 @@ label_32e5cc:
         goto label_32e5d0;
     }
     SET_GPR_U32(ctx, 31, 0x32E5D0u);
-    ctx->pc = 0x32E5CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32E5C8u;
     // 0x32e5cc: 0x52ac3  sra         $a1, $a1, 11 (Delay Slot)
@@ -827,7 +819,6 @@ label_32e5e0:
     // 0x32e5e0: 0xc0ca036  jal         func_3280D8
 label_32e5e4:
     if (ctx->pc == 0x32E5E4u) {
-        ctx->pc = 0x32E5E4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x32E5E0u;
         // 0x32e5e4: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -837,7 +828,6 @@ label_32e5e4:
         goto label_32e5e8;
     }
     SET_GPR_U32(ctx, 31, 0x32E5E8u);
-    ctx->pc = 0x32E5E4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32E5E0u;
     // 0x32e5e4: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -854,7 +844,6 @@ label_32e5ec:
     // 0x32e5ec: 0xc0ca112  jal         func_328448
 label_32e5f0:
     if (ctx->pc == 0x32E5F0u) {
-        ctx->pc = 0x32E5F0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x32E5ECu;
         // 0x32e5f0: 0x2405ffff  addiu       $a1, $zero, -0x1 (Delay Slot)
@@ -864,7 +853,6 @@ label_32e5f0:
         goto label_32e5f4;
     }
     SET_GPR_U32(ctx, 31, 0x32E5F4u);
-    ctx->pc = 0x32E5F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32E5ECu;
     // 0x32e5f0: 0x2405ffff  addiu       $a1, $zero, -0x1 (Delay Slot)
@@ -905,7 +893,6 @@ label_32e600:
         ctx->pc = 0x32E604u;
         goto label_32e604;
     }
-    ctx->pc = 0x32E5FCu;
     SET_GPR_U32(ctx, 31, 0x32E604u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj33F8_Tramp_0033B670_FC88_0x33fc88, 0x33fc88u, 0x32e604u)) {
         return;
@@ -930,7 +917,6 @@ label_32e614:
     // 0x32e614: 0x3e00008  jr          $ra
 label_32e618:
     if (ctx->pc == 0x32E618u) {
-        ctx->pc = 0x32E618u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x32E614u;
         // 0x32e618: 0x27bd0030  addiu       $sp, $sp, 0x30 (Delay Slot)

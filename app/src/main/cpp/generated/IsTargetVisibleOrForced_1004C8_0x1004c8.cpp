@@ -31,7 +31,6 @@ void IsTargetVisibleOrForced_1004C8_0x1004c8(uint8_t* __restrict rdram, R5900Con
     // 0x1004cc: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x1004d0: 0x8c437a80  lw          $v1, 0x7A80($v0)
-    ctx->pc = 0x1004d0u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A80u));
     // 0x1004d4: 0x3c050020  lui         $a1, 0x20
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)32 << 16));
@@ -53,7 +52,6 @@ void IsTargetVisibleOrForced_1004C8_0x1004c8(uint8_t* __restrict rdram, R5900Con
         }
     }
     // 0x1004e4: 0xc052d1c  jal         func_14B470
-    ctx->pc = 0x1004E4u;
     SET_GPR_U32(ctx, 31, 0x1004ECu);
     if (!runtime->callDirectStatic(rdram, ctx, &IsTargetVisible_14B470_0x14b470, 0x14b470u, 0x1004ecu)) {
         return;

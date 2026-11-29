@@ -115,7 +115,6 @@ void movePlayColor__15cEventActorWork_0x7ab2d8(uint8_t* __restrict rdram, R5900C
     // 0x7ab324: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1594A0u;
     if (!runtime->callDirectStatic(rdram, ctx, &MotionIsHaveParam_0x1594a0, 0x1594A0u, 0x7AB328u)) {
         return;
     }
@@ -146,7 +145,6 @@ label_7ab328:
     // 0x7ab33c: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x159510u;
     if (!runtime->callDirectStatic(rdram, ctx, &MotionGetParam_0x159510, 0x159510u, 0x7AB340u)) {
         return;
     }
@@ -181,7 +179,6 @@ label_7ab34c:
     // 0x7ab358: 0x24060001  addiu       $a2, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1594A0u;
     if (!runtime->callDirectStatic(rdram, ctx, &MotionIsHaveParam_0x1594a0, 0x1594A0u, 0x7AB35Cu)) {
         return;
     }
@@ -212,7 +209,6 @@ label_7ab35c:
     // 0x7ab370: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x159510u;
     if (!runtime->callDirectStatic(rdram, ctx, &MotionGetParam_0x159510, 0x159510u, 0x7AB374u)) {
         return;
     }
@@ -247,7 +243,6 @@ label_7ab380:
     // 0x7ab38c: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1594A0u;
     if (!runtime->callDirectStatic(rdram, ctx, &MotionIsHaveParam_0x1594a0, 0x1594A0u, 0x7AB390u)) {
         return;
     }
@@ -278,7 +273,6 @@ label_7ab390:
     // 0x7ab3a4: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x159510u;
     if (!runtime->callDirectStatic(rdram, ctx, &MotionGetParam_0x159510, 0x159510u, 0x7AB3A8u)) {
         return;
     }
@@ -313,7 +307,6 @@ label_7ab3b4:
     // 0x7ab3c0: 0x24060003  addiu       $a2, $zero, 0x3 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1594A0u;
     if (!runtime->callDirectStatic(rdram, ctx, &MotionIsHaveParam_0x1594a0, 0x1594A0u, 0x7AB3C4u)) {
         return;
     }
@@ -344,7 +337,6 @@ label_7ab3c4:
     // 0x7ab3d8: 0x24060003  addiu       $a2, $zero, 0x3 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x159510u;
     if (!runtime->callDirectStatic(rdram, ctx, &MotionGetParam_0x159510, 0x159510u, 0x7AB3DCu)) {
         return;
     }
@@ -407,7 +399,6 @@ label_7ab3ec:
     // 0x7ab420: 0xe4600248  swc1        $f0, 0x248($v1) (Delay Slot)
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 584), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x157498u;
     if (!runtime->callDirectStatic(rdram, ctx, &RoundFloat_0x157498, 0x157498u, 0x7AB424u)) {
         return;
     }
@@ -549,7 +540,6 @@ label_7ab498:
     // 0x7ab4a0: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x14B6F8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cModel_getMeshPtr_0x14b6f8, 0x14B6F8u, 0x7AB4A4u)) {
         return;
     }
@@ -564,7 +554,6 @@ label_7ab4a4:
     // 0x7ab4ac: 0x40802d  daddu       $s0, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x14B638u;
     if (!runtime->callDirectStatic(rdram, ctx, &GetField_2B1_14B638_0x14b638, 0x14B638u, 0x7AB4B0u)) {
         return;
     }

@@ -1223,7 +1223,6 @@ label_27ed9c:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x27edb4: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x27EDBCu);
-    ctx->pc = 0x27EDB8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x27EDB4u;
     // 0x27edb8: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)

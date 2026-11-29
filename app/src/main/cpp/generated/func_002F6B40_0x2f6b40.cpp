@@ -40,7 +40,6 @@ void func_002F6B40_0x2f6b40(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2f6b54: 0xc0ad858  jal         func_2B6160
     SET_GPR_U32(ctx, 31, 0x2F6B5Cu);
-    ctx->pc = 0x2F6B58u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2F6B54u;
     // 0x2f6b58: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

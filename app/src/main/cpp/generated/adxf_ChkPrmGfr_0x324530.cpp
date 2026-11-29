@@ -104,7 +104,6 @@ label_324570:
     {
         const bool branch_taken_0x324570 = (GPR_S64(ctx, 5) < 0);
         if (branch_taken_0x324570) {
-            ctx->pc = 0x324574u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x324570u;
             // 0x324574: 0x3c040045  lui         $a0, 0x45 (Delay Slot)
@@ -141,7 +140,6 @@ label_32458c:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 6720));
 label_324590:
     // 0x324590: 0xc0cfc4c  jal         func_33F130
-    ctx->pc = 0x324590u;
     SET_GPR_U32(ctx, 31, 0x324598u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0033F130_0x33f130, 0x33f130u, 0x324598u)) {
         return;

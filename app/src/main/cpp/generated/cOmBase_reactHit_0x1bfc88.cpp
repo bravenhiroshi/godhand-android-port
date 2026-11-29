@@ -44,8 +44,7 @@ void cOmBase_reactHit_0x1bfc88(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x1bfc9c: 0x8e050600  lw          $a1, 0x600($s0) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1536)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1B7380u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x1B7380u, 0x1BFC98u, 0x1BFCA0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cOmBase_checkDamage_0x1b7380, 0x1B7380u, 0x1BFCA0u)) {
         return;
     }
 label_1bfca0:

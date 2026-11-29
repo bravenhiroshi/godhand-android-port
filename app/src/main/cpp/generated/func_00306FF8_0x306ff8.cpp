@@ -103,7 +103,6 @@ label_307034:
     {
         const bool branch_taken_0x307034 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x307034) {
-            ctx->pc = 0x307038u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x307034u;
             // 0x307038: 0x40302d  daddu       $a2, $v0, $zero (Delay Slot)
@@ -127,7 +126,6 @@ label_307034:
     WRITE32(ADD32(GPR_U32(ctx, 5), 4), GPR_U32(ctx, 0));
 label_307048:
     // 0x307048: 0xc0c1c18  jal         func_307060
-    ctx->pc = 0x307048u;
     SET_GPR_U32(ctx, 31, 0x307050u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00307060_0x307060, 0x307060u, 0x307050u)) {
         return;

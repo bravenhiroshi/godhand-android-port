@@ -43,7 +43,6 @@ void func_0079A288_0x79a288(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79a298: 0x248464f0  addiu       $a0, $a0, 0x64F0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 25840));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x292F50u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmManage_GetSpeedRate_0x292f50, 0x292F50u, 0x79A29Cu)) {
         return;
     }
@@ -54,7 +53,6 @@ label_79a29c:
     ctx->pc = 0x79a2a0u;
     SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
     // 0x79a2a4: 0xc4417a14  lwc1        $f1, 0x7A14($v0)
-    ctx->pc = 0x79a2a4u;
     { uint32_t bits = FAST_READ32(0x747A14u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x79a2a8: 0x46010002  mul.s       $f0, $f0, $f1
     ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[1]);

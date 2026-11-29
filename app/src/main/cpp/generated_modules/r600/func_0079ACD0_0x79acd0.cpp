@@ -52,7 +52,6 @@ void func_0079ACD0_0x79acd0(uint8_t* __restrict rdram, R5900Context* __restrict 
 label_79ace8:
     // 0x79ace8: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x79ACF0u);
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x79ACF0u)) {
         return;
     }
@@ -64,7 +63,6 @@ label_79acf0:
     // 0x79acf4: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x12BF50u;
     if (!runtime->callDirectStatic(rdram, ctx, &pl00_ckAtkActBtnEnable_0x12bf50, 0x12BF50u, 0x79ACF8u)) {
         return;
     }
@@ -88,7 +86,6 @@ label_79acf8:
     }
     // 0x79ad04: 0xc0b0a54  jal         func_2C2950
     SET_GPR_U32(ctx, 31, 0x79AD0Cu);
-    ctx->pc = 0x2C2950u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_SetEnable_2C2950_0x2c2950, 0x2C2950u, 0x79AD0Cu)) {
         return;
     }
@@ -111,7 +108,6 @@ label_79ad0c:
 label_79ad14:
     // 0x79ad14: 0xc0b0a7e  jal         func_2C29F8
     SET_GPR_U32(ctx, 31, 0x79AD1Cu);
-    ctx->pc = 0x2C29F8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_SetDisableById_0x2c29f8, 0x2C29F8u, 0x79AD1Cu)) {
         return;
     }
@@ -130,8 +126,7 @@ label_79ad20:
     // 0x79ad28: 0x8c440020  lw          $a0, 0x20($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x79AD24u, 0x79AD2Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x79AD2Cu)) {
         return;
     }
 label_79ad2c:

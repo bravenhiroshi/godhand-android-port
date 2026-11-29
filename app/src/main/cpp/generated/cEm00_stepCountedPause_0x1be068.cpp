@@ -67,7 +67,6 @@ void cEm00_stepCountedPause_0x1be068(uint8_t* __restrict rdram, R5900Context* __
     {
         const bool branch_taken_0x1be08c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x1be08c) {
-            ctx->pc = 0x1BE090u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1BE08Cu;
             // 0x1be090: 0x24040002  addiu       $a0, $zero, 0x2 (Delay Slot)
@@ -170,7 +169,6 @@ label_1be0bc:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1be0d8: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x1BE0E0u);
-    ctx->pc = 0x1BE0DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BE0D8u;
     // 0x1be0dc: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -200,7 +198,6 @@ label_1be0e0:
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1be100: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x1BE108u);
-    ctx->pc = 0x1BE104u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BE100u;
     // 0x1be104: 0xa32821  addu        $a1, $a1, $v1 (Delay Slot)

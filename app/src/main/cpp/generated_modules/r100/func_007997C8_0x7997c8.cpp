@@ -219,7 +219,6 @@ label_7997e0:
     // 0x7997e0: 0x24841a20  addiu       $a0, $a0, 0x1A20 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 6688));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x147028u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCockTutorial_roomInit_0x147028, 0x147028u, 0x7997E4u)) {
         return;
     }
@@ -258,7 +257,6 @@ label_7997fc:
     // 0x7997fc: 0x240503eb  addiu       $a1, $zero, 0x3EB (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1003));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FE8A0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cDataManager_loadWait_0x1fe8a0, 0x1FE8A0u, 0x799800u)) {
         return;
     }
@@ -285,7 +283,6 @@ label_799808:
     // 0x799808: 0x3405ffff  ori         $a1, $zero, 0xFFFF (Delay Slot)
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)65535);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30FA98u;
     if (!runtime->callDirectStatic(rdram, ctx, &CreateObj_0x30fa98, 0x30FA98u, 0x79980Cu)) {
         return;
     }
@@ -479,7 +476,6 @@ label_79988c:
     // 0x79988c: 0x3405ffff  ori         $a1, $zero, 0xFFFF (Delay Slot)
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)65535);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30FA98u;
     if (!runtime->callDirectStatic(rdram, ctx, &CreateObj_0x30fa98, 0x30FA98u, 0x799890u)) {
         return;
     }
@@ -676,7 +672,6 @@ label_799914:
     // 0x799914: 0x3405ffff  ori         $a1, $zero, 0xFFFF (Delay Slot)
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)65535);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30FA98u;
     if (!runtime->callDirectStatic(rdram, ctx, &CreateObj_0x30fa98, 0x30FA98u, 0x799918u)) {
         return;
     }
@@ -873,7 +868,6 @@ label_79999c:
     // 0x79999c: 0x3405ffff  ori         $a1, $zero, 0xFFFF (Delay Slot)
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)65535);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30FA98u;
     if (!runtime->callDirectStatic(rdram, ctx, &CreateObj_0x30fa98, 0x30FA98u, 0x7999A0u)) {
         return;
     }

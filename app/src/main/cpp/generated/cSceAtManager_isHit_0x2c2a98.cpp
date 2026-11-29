@@ -37,7 +37,6 @@ void cSceAtManager_isHit_0x2c2a98(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2c2aa4: 0xc0b0c46  jal         func_2C3118
     SET_GPR_U32(ctx, 31, 0x2C2AACu);
-    ctx->pc = 0x2C2AA8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2AA4u;
     // 0x2c2aa8: 0xc0802d  daddu       $s0, $a2, $zero (Delay Slot)
@@ -64,7 +63,6 @@ label_2c2aac:
     }
     // 0x2c2ab4: 0xc0b03b4  jal         func_2C0ED0
     SET_GPR_U32(ctx, 31, 0x2C2ABCu);
-    ctx->pc = 0x2C2AB8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2AB4u;
     // 0x2c2ab8: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

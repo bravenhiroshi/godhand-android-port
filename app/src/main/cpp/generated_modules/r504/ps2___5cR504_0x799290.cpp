@@ -44,7 +44,6 @@ void ps2___5cR504_0x799290(uint8_t* __restrict rdram, R5900Context* __restrict c
     ctx->pc = 0x7992a4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7992a8: 0x8c442f84  lw          $a0, 0x2F84($v0)
-    ctx->pc = 0x7992a8u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x7992ac: 0x24a592d8  addiu       $a1, $a1, -0x6D28
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294939352));
@@ -55,7 +54,6 @@ void ps2___5cR504_0x799290(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x7992b4: 0x2406ffff  addiu       $a2, $zero, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C3890u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_taskExec_2C3890_0x2c3890, 0x2C3890u, 0x7992B8u)) {
         return;
     }

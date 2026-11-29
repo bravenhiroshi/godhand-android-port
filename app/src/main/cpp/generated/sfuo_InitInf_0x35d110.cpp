@@ -61,7 +61,6 @@ void sfuo_InitInf_0x35d110(uint8_t* __restrict rdram, R5900Context* __restrict c
 label_35d140:
     // 0x35d140: 0xc0d7462  jal         func_35D188
     SET_GPR_U32(ctx, 31, 0x35D148u);
-    ctx->pc = 0x35D144u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35D140u;
     // 0x35d144: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -83,7 +82,6 @@ label_35d148:
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 16));
     // 0x35d15c: 0xc0d3082  jal         func_34C208
     SET_GPR_U32(ctx, 31, 0x35D164u);
-    ctx->pc = 0x35D160u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35D15Cu;
     // 0x35d160: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)

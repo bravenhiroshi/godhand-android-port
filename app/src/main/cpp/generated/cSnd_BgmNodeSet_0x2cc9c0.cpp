@@ -72,7 +72,6 @@ void cSnd_BgmNodeSet_0x2cc9c0(uint8_t* __restrict rdram, R5900Context* __restric
     SET_GPR_U64(ctx, 20, (uint64_t)GPR_U64(ctx, 9) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cca04: 0xc0b4b66  jal         func_2D2D98
     SET_GPR_U32(ctx, 31, 0x2CCA0Cu);
-    ctx->pc = 0x2CCA08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CCA04u;
     // 0x2cca08: 0x140a82d  daddu       $s5, $t2, $zero (Delay Slot)
@@ -84,7 +83,6 @@ void cSnd_BgmNodeSet_0x2cc9c0(uint8_t* __restrict rdram, R5900Context* __restric
 label_2cca0c:
     // 0x2cca0c: 0xc0b3fda  jal         func_2CFF68
     SET_GPR_U32(ctx, 31, 0x2CCA14u);
-    ctx->pc = 0x2CCA10u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CCA0Cu;
     // 0x2cca10: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)

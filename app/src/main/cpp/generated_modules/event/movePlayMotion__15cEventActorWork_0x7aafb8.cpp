@@ -92,7 +92,6 @@ void movePlayMotion__15cEventActorWork_0x7aafb8(uint8_t* __restrict rdram, R5900
     // 0x7aaffc: 0x44800800  mtc1        $zero, $f1
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
     // 0x7ab000: 0xc4405294  lwc1        $f0, 0x5294($v0)
-    ctx->pc = 0x7ab000u;
     { uint32_t bits = FAST_READ32(0x7B5294u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x7ab004: 0x46010032  c.eq.s      $f0, $f1
     ctx->fcr31 = (FPU_C_EQ_S(ctx->f[0], ctx->f[1])) ? (ctx->fcr31 | 0x800000) : (ctx->fcr31 & ~0x800000);
@@ -568,7 +567,6 @@ label_7ab1b8:
     // 0x7ab1e0: 0x402d  daddu       $t0, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x157568u;
     if (!runtime->callDirectStatic(rdram, ctx, &setMotionInfo_0x157568, 0x157568u, 0x7AB1E4u)) {
         return;
     }
@@ -758,8 +756,7 @@ label_7ab274:
     // 0x7ab2a0: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AB890u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AB890u, 0x7AB29Cu, 0x7AB2A4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ctrlChildObj__15cEventActorWorkbT1_0x7ab890, 0x7AB890u, 0x7AB2A4u)) {
         return;
     }
 label_7ab2a4:

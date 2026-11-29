@@ -61,7 +61,6 @@ void func_002C1AE0_0x2c1ae0(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x2c1b0c: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x2C1B14u);
-    ctx->pc = 0x2C1B10u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C1B0Cu;
     // 0x2c1b10: 0xc0982d  daddu       $s3, $a2, $zero (Delay Slot)
@@ -98,7 +97,6 @@ label_2c1b14:
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[0], sizeof(tmp)); ctx->f[0] = FPU_CVT_S_W(tmp); }
     // 0x2c1b44: 0xc0b075a  jal         func_2C1D68
     SET_GPR_U32(ctx, 31, 0x2C1B4Cu);
-    ctx->pc = 0x2C1B48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C1B44u;
     // 0x2c1b48: 0x46010502  mul.s       $f20, $f0, $f1 (Delay Slot)
@@ -231,7 +229,6 @@ label_2c1b94:
     ctx->f[12] = FPU_ADD_S(ctx->f[20], ctx->f[0]);
     // 0x2c1ba8: 0xc0b0c74  jal         func_2C31D0
     SET_GPR_U32(ctx, 31, 0x2C1BB0u);
-    ctx->pc = 0x2C1BACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C1BA8u;
     // 0x2c1bac: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -285,7 +282,6 @@ label_2c1bb8:
     ctx->f[12] = FPU_MUL_S(ctx->f[12], ctx->f[0]);
     // 0x2c1be8: 0xc0b0c74  jal         func_2C31D0
     SET_GPR_U32(ctx, 31, 0x2C1BF0u);
-    ctx->pc = 0x2C1BECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C1BE8u;
     // 0x2c1bec: 0x460ca300  add.s       $f12, $f20, $f12 (Delay Slot)
@@ -322,7 +318,6 @@ label_2c1bf8:
 label_2c1c04:
     // 0x2c1c04: 0xc07e0fa  jal         func_1F83E8
     SET_GPR_U32(ctx, 31, 0x2C1C0Cu);
-    ctx->pc = 0x2C1C08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C1C04u;
     // 0x2c1c08: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -441,7 +436,6 @@ label_2c1c6c:
     {
         const bool branch_taken_0x2c1c94 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x2c1c94) {
-            ctx->pc = 0x2C1C98u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2C1C94u;
             // 0x2c1c98: 0x182d  daddu       $v1, $zero, $zero (Delay Slot)

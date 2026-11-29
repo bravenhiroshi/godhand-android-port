@@ -62,7 +62,6 @@ void snextc__9streambuf_0x38b920(uint8_t* __restrict rdram, R5900Context* __rest
     }
     // 0x38b944: 0xc0e316e  jal         func_38C5B8
     SET_GPR_U32(ctx, 31, 0x38B94Cu);
-    ctx->pc = 0x38B948u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38B944u;
     // 0x38b948: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -130,7 +129,6 @@ label_38b968:
     }
     // 0x38b974: 0xc0e316e  jal         func_38C5B8
     SET_GPR_U32(ctx, 31, 0x38B97Cu);
-    ctx->pc = 0x38B978u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38B974u;
     // 0x38b978: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -147,7 +145,6 @@ label_38b97c:
     {
         const bool branch_taken_0x38b980 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
         if (branch_taken_0x38b980) {
-            ctx->pc = 0x38B984u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x38B980u;
             // 0x38b984: 0x2402ffff  addiu       $v0, $zero, -0x1 (Delay Slot)

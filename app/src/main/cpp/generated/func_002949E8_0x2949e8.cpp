@@ -47,8 +47,7 @@ void func_002949E8_0x2949e8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x294a00: 0x80882d  daddu       $s1, $a0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x2949FCu, 0x294A04u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x294A04u)) {
         return;
     }
     ctx->pc = 0x294A04u;
@@ -80,8 +79,7 @@ label_294a10:
     // 0x294a18: 0x307000ff  andi        $s0, $v1, 0xFF (Delay Slot)
     SET_GPR_U64(ctx, 16, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)255);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x294A14u, 0x294A1Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x294A1Cu)) {
         return;
     }
 label_294a1c:

@@ -77,7 +77,6 @@ void cTaskWork_kill_0x2d59f0(uint8_t* __restrict rdram, R5900Context* __restrict
         }
     }
     // 0x2d5a1c: 0xc0ebebc  jal         func_3AFAF0
-    ctx->pc = 0x2D5A1Cu;
     SET_GPR_U32(ctx, 31, 0x2D5A24u);
     if (!runtime->callDirectStatic(rdram, ctx, &TerminateThread_0x3afaf0, 0x3afaf0u, 0x2d5a24u)) {
         return;

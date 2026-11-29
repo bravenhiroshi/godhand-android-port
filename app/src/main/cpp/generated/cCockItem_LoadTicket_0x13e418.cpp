@@ -70,7 +70,6 @@ void cCockItem_LoadTicket_0x13e418(uint8_t* __restrict rdram, R5900Context* __re
     // 0x13e440: 0x3c060042  lui         $a2, 0x42
     SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)66 << 16));
     // 0x13e444: 0x8c442388  lw          $a0, 0x2388($v0)
-    ctx->pc = 0x13e444u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2388u));
     // 0x13e448: 0x3a0282d  daddu       $a1, $sp, $zero
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
@@ -78,7 +77,6 @@ void cCockItem_LoadTicket_0x13e418(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     // 0x13e450: 0xc0ab3ea  jal         func_2ACFA8
     SET_GPR_U32(ctx, 31, 0x13E458u);
-    ctx->pc = 0x13E454u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13E450u;
     // 0x13e454: 0x24c6e030  addiu       $a2, $a2, -0x1FD0 (Delay Slot)
@@ -144,7 +142,6 @@ label_13e49c:
     ctx->pc = 0x13e4a0u;
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 144)));
     // 0x13e4a4: 0x8c432384  lw          $v1, 0x2384($v0)
-    ctx->pc = 0x13e4a4u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C2384u));
     // 0x13e4a8: 0x24050019  addiu       $a1, $zero, 0x19
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 25));
@@ -166,7 +163,6 @@ label_13e4b4:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 25));
     // 0x13e4bc: 0xc0aa7a8  jal         func_2A9EA0
     SET_GPR_U32(ctx, 31, 0x13E4C4u);
-    ctx->pc = 0x13E4C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13E4BCu;
     // 0x13e4c0: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -178,7 +174,6 @@ label_13e4b4:
 label_13e4c4:
     // 0x13e4c4: 0xc0aaefa  jal         func_2ABBE8
     SET_GPR_U32(ctx, 31, 0x13E4CCu);
-    ctx->pc = 0x13E4C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13E4C4u;
     // 0x13e4c8: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

@@ -33,7 +33,6 @@ void ps2__DelayThreadHandler_0x3b0d20(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3b0d28: 0xc0ebf34  jal         func_3AFCD0
     SET_GPR_U32(ctx, 31, 0x3B0D30u);
-    ctx->pc = 0x3B0D2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B0D28u;
     // 0x3b0d2c: 0xe0202d  daddu       $a0, $a3, $zero (Delay Slot)

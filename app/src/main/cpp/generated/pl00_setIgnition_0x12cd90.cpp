@@ -26,7 +26,6 @@ void pl00_setIgnition_0x12cd90(uint8_t* __restrict rdram, R5900Context* __restri
     {
         const bool branch_taken_0x12cd94 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 5));
         if (branch_taken_0x12cd94) {
-            ctx->pc = 0x12CD98u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x12CD94u;
             // 0x12cd98: 0x24020034  addiu       $v0, $zero, 0x34 (Delay Slot)

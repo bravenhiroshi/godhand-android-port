@@ -34,7 +34,6 @@ void CutFrameCmd_resolveBefore_0x2b2d88(uint8_t* __restrict rdram, R5900Context*
     // 0x2b2d8c: 0x27bdffd0  addiu       $sp, $sp, -0x30
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967248));
     // 0x2b2d90: 0x8c437a84  lw          $v1, 0x7A84($v0)
-    ctx->pc = 0x2b2d90u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A84u));
     // 0x2b2d94: 0x3c052000  lui         $a1, 0x2000
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)8192 << 16));

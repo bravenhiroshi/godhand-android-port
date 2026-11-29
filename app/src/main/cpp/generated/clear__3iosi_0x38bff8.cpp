@@ -27,7 +27,6 @@ void clear__3iosi_0x38bff8(uint8_t* __restrict rdram, R5900Context* __restrict c
     {
         const bool branch_taken_0x38bffc = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x38bffc) {
-            ctx->pc = 0x38C000u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x38BFFCu;
             // 0x38c000: 0x34a50004  ori         $a1, $a1, 0x4 (Delay Slot)

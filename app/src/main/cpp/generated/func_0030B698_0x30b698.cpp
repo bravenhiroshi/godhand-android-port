@@ -37,7 +37,6 @@ void func_0030B698_0x30b698(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x30b69c: 0x27bdffe0  addiu       $sp, $sp, -0x20
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
     // 0x30b6a0: 0x8c627a24  lw          $v0, 0x7A24($v1)
-    ctx->pc = 0x30b6a0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A24u));
     // 0x30b6a4: 0x3c040075  lui         $a0, 0x75
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)117 << 16));
@@ -89,7 +88,6 @@ label_30b6cc:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x30b6e0: 0xc0b543a  jal         func_2D50E8
     SET_GPR_U32(ctx, 31, 0x30B6E8u);
-    ctx->pc = 0x30B6E4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30B6E0u;
     // 0x30b6e4: 0x24063000  addiu       $a2, $zero, 0x3000 (Delay Slot)
@@ -105,7 +103,6 @@ label_30b6e8:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x30b6f0: 0xc0b5470  jal         func_2D51C0
     SET_GPR_U32(ctx, 31, 0x30B6F8u);
-    ctx->pc = 0x30B6F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30B6F0u;
     // 0x30b6f4: 0x34068000  ori         $a2, $zero, 0x8000 (Delay Slot)
@@ -121,7 +118,6 @@ label_30b6f8:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x30b700: 0xc0b5470  jal         func_2D51C0
     SET_GPR_U32(ctx, 31, 0x30B708u);
-    ctx->pc = 0x30B704u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30B700u;
     // 0x30b704: 0x34068000  ori         $a2, $zero, 0x8000 (Delay Slot)
@@ -133,7 +129,6 @@ label_30b6f8:
 label_30b708:
     // 0x30b708: 0xc0b547c  jal         func_2D51F0
     SET_GPR_U32(ctx, 31, 0x30B710u);
-    ctx->pc = 0x30B70Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30B708u;
     // 0x30b70c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -144,7 +139,6 @@ label_30b708:
     }
 label_30b710:
     // 0x30b710: 0xc0b84d2  jal         func_2E1348
-    ctx->pc = 0x30B710u;
     SET_GPR_U32(ctx, 31, 0x30B718u);
     if (!runtime->callDirectStatic(rdram, ctx, &FileBuf_init_0x2e1348, 0x2e1348u, 0x30b718u)) {
         return;

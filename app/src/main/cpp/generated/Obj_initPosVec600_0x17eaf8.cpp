@@ -39,7 +39,6 @@ void Obj_initPosVec600_0x17eaf8(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x17eb04: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x17EB0Cu);
-    ctx->pc = 0x17EB08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17EB04u;
     // 0x17eb08: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -110,7 +109,6 @@ label_17eb0c:
 label_17eb5c:
     // 0x17eb5c: 0xc06f680  jal         func_1BDA00
     SET_GPR_U32(ctx, 31, 0x17EB64u);
-    ctx->pc = 0x17EB60u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17EB5Cu;
     // 0x17eb60: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -122,7 +120,6 @@ label_17eb5c:
 label_17eb64:
     // 0x17eb64: 0xc06f5a6  jal         func_1BD698
     SET_GPR_U32(ctx, 31, 0x17EB6Cu);
-    ctx->pc = 0x17EB68u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17EB64u;
     // 0x17eb68: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -140,7 +137,6 @@ label_17eb6c:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x17eb78: 0xc06f762  jal         func_1BDD88
     SET_GPR_U32(ctx, 31, 0x17EB80u);
-    ctx->pc = 0x17EB7Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17EB78u;
     // 0x17eb7c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

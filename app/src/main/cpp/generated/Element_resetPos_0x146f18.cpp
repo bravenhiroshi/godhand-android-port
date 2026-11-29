@@ -36,7 +36,6 @@ void Element_resetPos_0x146f18(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x146f24: 0xc04f186  jal         func_13C618
     SET_GPR_U32(ctx, 31, 0x146F2Cu);
-    ctx->pc = 0x146F28u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x146F24u;
     // 0x146f28: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -51,7 +50,6 @@ label_146f2c:
     // 0x146f30: 0x24040020  addiu       $a0, $zero, 0x20
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 32));
     // 0x146f34: 0x94437a50  lhu         $v1, 0x7A50($v0)
-    ctx->pc = 0x146f34u;
     SET_GPR_ZE32(ctx, 3, (uint16_t)FAST_READ16(0x747A50u));
     // 0x146f38: 0x54640008  bnel        $v1, $a0, . + 4 + (0x8 << 2)
     ctx->pc = 0x146F38u;

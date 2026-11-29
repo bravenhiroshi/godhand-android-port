@@ -31,7 +31,6 @@ void func_001B80C0_0x1b80c0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x1b80c4: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x1b80c8: 0x8c437a80  lw          $v1, 0x7A80($v0)
-    ctx->pc = 0x1b80c8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A80u));
     // 0x1b80cc: 0x3c052000  lui         $a1, 0x2000
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)8192 << 16));
@@ -53,7 +52,6 @@ void func_001B80C0_0x1b80c0(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x1b80dc: 0xc0a9d12  jal         func_2A7448
-    ctx->pc = 0x1B80DCu;
     SET_GPR_U32(ctx, 31, 0x1B80E4u);
     if (!runtime->callDirectStatic(rdram, ctx, &cGameObj_isClip_0x2a7448, 0x2a7448u, 0x1b80e4u)) {
         return;

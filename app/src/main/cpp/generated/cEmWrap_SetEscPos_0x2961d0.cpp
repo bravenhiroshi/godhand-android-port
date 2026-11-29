@@ -43,7 +43,6 @@ void cEmWrap_SetEscPos_0x2961d0(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2961e4: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x2961ECu);
-    ctx->pc = 0x2961E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2961E4u;
     // 0x2961e8: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -105,7 +104,6 @@ label_296204:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
     // 0x296210: 0xc0a240e  jal         func_289038
     SET_GPR_U32(ctx, 31, 0x296218u);
-    ctx->pc = 0x296214u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x296210u;
     // 0x296214: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

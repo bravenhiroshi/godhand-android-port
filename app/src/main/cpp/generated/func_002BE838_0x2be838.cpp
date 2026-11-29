@@ -40,8 +40,7 @@ void func_002BE838_0x2be838(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2be848: 0x862021  addu        $a0, $a0, $a2 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 6)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2BE560u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2BE560u, 0x2BE844u, 0x2BE84Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cRelSys_loadSlot_0x2be560, 0x2BE560u, 0x2BE84Cu)) {
         return;
     }
 label_2be84c:

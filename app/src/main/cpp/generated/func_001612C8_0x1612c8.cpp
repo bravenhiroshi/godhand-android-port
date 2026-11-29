@@ -114,7 +114,6 @@ label_16130c:
 label_161320:
     // 0x161320: 0xc0aa770  jal         func_2A9DC0
     SET_GPR_U32(ctx, 31, 0x161328u);
-    ctx->pc = 0x161324u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x161320u;
     // 0x161324: 0x260401e0  addiu       $a0, $s0, 0x1E0 (Delay Slot)
@@ -126,7 +125,6 @@ label_161320:
 label_161328:
     // 0x161328: 0xc0aa770  jal         func_2A9DC0
     SET_GPR_U32(ctx, 31, 0x161330u);
-    ctx->pc = 0x16132Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x161328u;
     // 0x16132c: 0x26040290  addiu       $a0, $s0, 0x290 (Delay Slot)
@@ -141,7 +139,6 @@ label_161330:
     WRITE32(ADD32(GPR_U32(ctx, 18), 112), GPR_U32(ctx, 19));
     // 0x161334: 0xc0aa770  jal         func_2A9DC0
     SET_GPR_U32(ctx, 31, 0x16133Cu);
-    ctx->pc = 0x161338u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x161334u;
     // 0x161338: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -176,7 +173,6 @@ label_161350:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 1440));
     // 0x161358: 0xc0aa770  jal         func_2A9DC0
     SET_GPR_U32(ctx, 31, 0x161360u);
-    ctx->pc = 0x16135Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x161358u;
     // 0x16135c: 0x26110620  addiu       $s1, $s0, 0x620 (Delay Slot)
@@ -193,7 +189,6 @@ label_161360:
     WRITE32(ADD32(GPR_U32(ctx, 17), 112), GPR_U32(ctx, 19));
     // 0x161368: 0xc0aa770  jal         func_2A9DC0
     SET_GPR_U32(ctx, 31, 0x161370u);
-    ctx->pc = 0x16136Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x161368u;
     // 0x16136c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -241,7 +236,6 @@ label_161388:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 2152));
     // 0x1613a0: 0xc0afa5a  jal         func_2BE968
     SET_GPR_U32(ctx, 31, 0x1613A8u);
-    ctx->pc = 0x1613A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1613A0u;
     // 0x1613a4: 0x26110880  addiu       $s1, $s0, 0x880 (Delay Slot)
@@ -262,7 +256,6 @@ label_1613a8:
     SET_GPR_S32(ctx, 20, (int32_t)ADD32(GPR_U32(ctx, 16), 2784));
     // 0x1613b8: 0xc0aa770  jal         func_2A9DC0
     SET_GPR_U32(ctx, 31, 0x1613C0u);
-    ctx->pc = 0x1613BCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1613B8u;
     // 0x1613bc: 0x26150ba0  addiu       $s5, $s0, 0xBA0 (Delay Slot)
@@ -297,7 +290,6 @@ label_1613d8:
     WRITE32(ADD32(GPR_U32(ctx, 18), 112), GPR_U32(ctx, 19));
     // 0x1613dc: 0xc0aa770  jal         func_2A9DC0
     SET_GPR_U32(ctx, 31, 0x1613E4u);
-    ctx->pc = 0x1613E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1613DCu;
     // 0x1613e0: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -330,7 +322,6 @@ label_1613f8:
     WRITE32(ADD32(GPR_U32(ctx, 20), 112), GPR_U32(ctx, 19));
     // 0x1613fc: 0xc0aa770  jal         func_2A9DC0
     SET_GPR_U32(ctx, 31, 0x161404u);
-    ctx->pc = 0x161400u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1613FCu;
     // 0x161400: 0x280202d  daddu       $a0, $s4, $zero (Delay Slot)
@@ -405,7 +396,6 @@ label_161448:
     WRITE128(ADD32(GPR_U32(ctx, 16), 3632), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x16144c: 0xc0aa770  jal         func_2A9DC0
     SET_GPR_U32(ctx, 31, 0x161454u);
-    ctx->pc = 0x161450u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x16144Cu;
     // 0x161450: 0x26040e50  addiu       $a0, $s0, 0xE50 (Delay Slot)

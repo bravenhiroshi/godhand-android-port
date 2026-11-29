@@ -65,7 +65,6 @@ void SFD_SetCond_0x359ec0(uint8_t* __restrict rdram, R5900Context* __restrict ct
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x359ee8: 0xc0d67de  jal         func_359F78
     SET_GPR_U32(ctx, 31, 0x359EF0u);
-    ctx->pc = 0x359EECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x359EE8u;
     // 0x359eec: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -101,7 +100,6 @@ label_359ef0:
     }
 label_359f08:
     // 0x359f08: 0xc0d37b2  jal         func_34DEC8
-    ctx->pc = 0x359F08u;
     SET_GPR_U32(ctx, 31, 0x359F10u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj34D8_SetGlobalEE0B8_IfField48_0x34dec8, 0x34dec8u, 0x359f10u)) {
         return;
@@ -155,7 +153,6 @@ label_359f38:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x359f40: 0xc0d6800  jal         func_35A000
     SET_GPR_U32(ctx, 31, 0x359F48u);
-    ctx->pc = 0x359F44u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x359F40u;
     // 0x359f44: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)
@@ -171,7 +168,6 @@ label_359f48:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x359f50: 0xc0d6814  jal         func_35A050
     SET_GPR_U32(ctx, 31, 0x359F58u);
-    ctx->pc = 0x359F54u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x359F50u;
     // 0x359f54: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)

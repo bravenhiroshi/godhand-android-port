@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -40,8 +41,7 @@ void sceMcMkdir_0x7cd8e0(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     // 0x7cd8ec: 0x24070040  addiu       $a3, $zero, 0x40 (Delay Slot)
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 64));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7CD7B8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CD7B8u, 0x7CD8E8u, 0x7CD8F0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &sceMcOpen_0x7cd7b8, 0x7CD7B8u, 0x7CD8F0u)) {
         return;
     }
 label_7cd8f0:

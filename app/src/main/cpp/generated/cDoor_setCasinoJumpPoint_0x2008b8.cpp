@@ -47,7 +47,6 @@ void cDoor_setCasinoJumpPoint_0x2008b8(uint8_t* __restrict rdram, R5900Context* 
     // 0x2008d4: 0x26500034  addiu       $s0, $s2, 0x34
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 18), 52));
     // 0x2008d8: 0x8c457a44  lw          $a1, 0x7A44($v0)
-    ctx->pc = 0x2008d8u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x747A44u));
     // 0x2008dc: 0x7fb10030  sq          $s1, 0x30($sp)
     ctx->pc = 0x2008dcu;
@@ -59,7 +58,6 @@ void cDoor_setCasinoJumpPoint_0x2008b8(uint8_t* __restrict rdram, R5900Context* 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2008e8: 0xc0afa64  jal         func_2BE990
     SET_GPR_U32(ctx, 31, 0x2008F0u);
-    ctx->pc = 0x2008ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2008E8u;
     // 0x2008ec: 0x30d100ff  andi        $s1, $a2, 0xFF (Delay Slot)
@@ -75,7 +73,6 @@ label_2008f0:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2008f8: 0xc0afac0  jal         func_2BEB00
     SET_GPR_U32(ctx, 31, 0x200900u);
-    ctx->pc = 0x2008FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2008F8u;
     // 0x2008fc: 0x260282d  daddu       $a1, $s3, $zero (Delay Slot)

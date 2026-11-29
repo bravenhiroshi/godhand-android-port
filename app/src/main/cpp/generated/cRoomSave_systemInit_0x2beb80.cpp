@@ -45,7 +45,6 @@ void cRoomSave_systemInit_0x2beb80(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)95 << 16));
     // 0x2beb9c: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2BEBA4u);
-    ctx->pc = 0x2BEBA0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BEB9Cu;
     // 0x2beba0: 0x24849cb8  addiu       $a0, $a0, -0x6348 (Delay Slot)
@@ -61,7 +60,6 @@ label_2beba4:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2bebac: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2BEBB4u);
-    ctx->pc = 0x2BEBB0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BEBACu;
     // 0x2bebb0: 0x24061650  addiu       $a2, $zero, 0x1650 (Delay Slot)

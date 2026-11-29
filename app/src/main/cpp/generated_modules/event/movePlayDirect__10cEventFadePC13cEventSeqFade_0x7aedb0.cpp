@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -52,8 +53,7 @@ void movePlayDirect__10cEventFadePC13cEventSeqFade_0x7aedb0(uint8_t* __restrict 
     // 0x7aedcc: 0x9047000e  lbu         $a3, 0xE($v0) (Delay Slot)
     SET_GPR_ZE32(ctx, 7, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 14)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AEFA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AEFA0u, 0x7AEDC8u, 0x7AEDD0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &setFade__10cEventFadeUcUcUcUc_0x7aefa0, 0x7AEFA0u, 0x7AEDD0u)) {
         return;
     }
 label_7aedd0:

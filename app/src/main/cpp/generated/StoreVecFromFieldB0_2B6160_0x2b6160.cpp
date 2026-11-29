@@ -47,7 +47,6 @@ void StoreVecFromFieldB0_2B6160_0x2b6160(uint8_t* __restrict rdram, R5900Context
     WRITE128(ADD32(GPR_U32(ctx, 29), 0), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x2b617c: 0xc0ad908  jal         func_2B6420
     SET_GPR_U32(ctx, 31, 0x2B6184u);
-    ctx->pc = 0x2B6180u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B617Cu;
     // 0x2b6180: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -61,7 +60,6 @@ label_2b6184:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 16), 176));
     // 0x2b6188: 0xc051f18  jal         func_147C60
     SET_GPR_U32(ctx, 31, 0x2B6190u);
-    ctx->pc = 0x2B618Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B6188u;
     // 0x2b618c: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

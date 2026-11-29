@@ -52,7 +52,6 @@ void ps2___cp_push_exception_0x321378(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x32139c: 0xc0c84b0  jal         func_3212C0
     SET_GPR_U32(ctx, 31, 0x3213A4u);
-    ctx->pc = 0x3213A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32139Cu;
     // 0x3213a0: 0x24040030  addiu       $a0, $zero, 0x30 (Delay Slot)

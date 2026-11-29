@@ -51,7 +51,6 @@ void Obj1930_Setup_1931F0_0x1931f0(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x193210: 0xc0709fa  jal         func_1C27E8
     SET_GPR_U32(ctx, 31, 0x193218u);
-    ctx->pc = 0x193214u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x193210u;
     // 0x193214: 0x26300620  addiu       $s0, $s1, 0x620 (Delay Slot)
@@ -90,7 +89,6 @@ label_193228:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x193240: 0xc05bd90  jal         func_16F640
     SET_GPR_U32(ctx, 31, 0x193248u);
-    ctx->pc = 0x193244u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x193240u;
     // 0x193244: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

@@ -45,7 +45,6 @@ void InitClearStructAndSet_1E79A8_0x1e79a8(uint8_t* __restrict rdram, R5900Conte
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1e79c4: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x1E79CCu);
-    ctx->pc = 0x1E79C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E79C4u;
     // 0x1e79c8: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

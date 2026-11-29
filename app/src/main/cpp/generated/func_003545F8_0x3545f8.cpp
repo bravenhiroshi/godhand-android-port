@@ -75,7 +75,6 @@ label_354614:
         }
     }
     // 0x354628: 0xc0d32be  jal         func_34CAF8
-    ctx->pc = 0x354628u;
     SET_GPR_U32(ctx, 31, 0x354630u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0034CAF8_0x34caf8, 0x34caf8u, 0x354630u)) {
         return;

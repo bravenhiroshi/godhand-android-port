@@ -77,7 +77,6 @@ label_2498e4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2498ec: 0xc051e62  jal         func_147988
     SET_GPR_U32(ctx, 31, 0x2498F4u);
-    ctx->pc = 0x2498F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2498ECu;
     // 0x2498f0: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
@@ -123,7 +122,6 @@ label_249918:
     ctx->pc = 0x249920u;
     ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 29), 64)));
     // 0x249924: 0xd8450000  lqc2        $vf5, 0x0($v0)
-    ctx->pc = 0x249924u;
     ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5850B0u));
     // 0x249928: 0x4bc52128  vadd.xyz    $vf4, $vf4, $vf5
     { __m128 res = PS2_VADD(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[4] = PS2_VBLEND(ctx->vu0_vf[4], res, _mm_castsi128_ps(mask)); }

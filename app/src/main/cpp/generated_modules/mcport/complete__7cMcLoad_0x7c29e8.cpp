@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -121,8 +122,7 @@ label_7c2a18:
     // 0x7c2a40: 0xae2500e8  sw          $a1, 0xE8($s1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 17), 232), GPR_U32(ctx, 5));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C7AE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C7AE0u, 0x7C2A3Cu, 0x7C2A44u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ClearProgressCnt__6cMcSys_0x7c7ae0, 0x7C7AE0u, 0x7C2A44u)) {
         return;
     }
 label_7c2a44:
@@ -136,7 +136,6 @@ label_7c2a44:
     // 0x7c2a50: 0x24050001  addiu       $a1, $zero, 0x1
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x7c2a54: 0x8c827a24  lw          $v0, 0x7A24($a0)
-    ctx->pc = 0x7c2a54u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A24u));
     // 0x7c2a58: 0x3463ffff  ori         $v1, $v1, 0xFFFF
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)65535);
@@ -214,7 +213,6 @@ label_7c2a98:
     // 0x7c2a9c: 0x220202d  daddu       $a0, $s1, $zero
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x7c2aa0: 0x8c437a24  lw          $v1, 0x7A24($v0)
-    ctx->pc = 0x7c2aa0u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A24u));
     // 0x7c2aa4: 0x34630040  ori         $v1, $v1, 0x40
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)64);
@@ -226,8 +224,7 @@ label_7c2a98:
     // 0x7c2aac: 0xac437a24  sw          $v1, 0x7A24($v0) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 2), 31268), GPR_U32(ctx, 3));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C2D08u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C2D08u, 0x7C2AA8u, 0x7C2AB0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &setLoadData__7cMcLoad_0x7c2d08, 0x7C2D08u, 0x7C2AB0u)) {
         return;
     }
 label_7c2ab0:

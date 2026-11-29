@@ -52,7 +52,6 @@ void ForwardIdBaseTransIfValid_13F208_0x13f208(uint8_t* __restrict rdram, R5900C
         }
     }
     // 0x13f220: 0xc0aab0a  jal         func_2AAC28
-    ctx->pc = 0x13F220u;
     SET_GPR_U32(ctx, 31, 0x13F228u);
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_trans_0x2aac28, 0x2aac28u, 0x13f228u)) {
         return;

@@ -55,7 +55,69 @@ bool isHexDigit(char c) {
     return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
 }
 
-void extractHexConstants(const std::string& text, std::unordered_set<uint32_t>& out) {
+std::string stripCommentsForHexScan(const std::string& text, bool stripHashComments) {
+    std::string out;
+    out.reserve(text.size());
+    const size_t n = text.size();
+    bool inStr = false;
+    bool inChar = false;
+    for (size_t i = 0; i < n;) {
+        if (inStr) {
+            if (text[i] == '\\' && i + 1 < n) {
+                out.push_back(text[i]);
+                out.push_back(text[i + 1]);
+                i += 2;
+                continue;
+            }
+            if (text[i] == '"') inStr = false;
+            out.push_back(text[i++]);
+            continue;
+        }
+        if (inChar) {
+            if (text[i] == '\\' && i + 1 < n) {
+                out.push_back(text[i]);
+                out.push_back(text[i + 1]);
+                i += 2;
+                continue;
+            }
+            if (text[i] == '\'') inChar = false;
+            out.push_back(text[i++]);
+            continue;
+        }
+        if (text[i] == '"') {
+            inStr = true;
+            out.push_back(text[i++]);
+            continue;
+        }
+        if (text[i] == '\'') {
+            inChar = true;
+            out.push_back(text[i++]);
+            continue;
+        }
+        if (i + 1 < n && text[i] == '/' && text[i + 1] == '/') {
+            while (i < n && text[i] != '\n') ++i;
+            out.push_back(' ');
+            continue;
+        }
+        if (i + 1 < n && text[i] == '/' && text[i + 1] == '*') {
+            i += 2;
+            while (i + 1 < n && !(text[i] == '*' && text[i + 1] == '/')) ++i;
+            if (i + 1 < n) i += 2;
+            out.push_back(' ');
+            continue;
+        }
+        if (stripHashComments && text[i] == '#') {
+            while (i < n && text[i] != '\n') ++i;
+            out.push_back(' ');
+            continue;
+        }
+        out.push_back(text[i++]);
+    }
+    return out;
+}
+
+void extractHexConstants(const std::string& rawText, std::unordered_set<uint32_t>& out, bool stripHashComments = false) {
+    const std::string text = stripCommentsForHexScan(rawText, stripHashComments);
     size_t i = 0;
     const size_t n = text.size();
     while (i + 2 < n) {
@@ -196,10 +258,13 @@ bool guardEntrySwitch(std::string& src, const std::string& entryHex) {
     return true;
 }
 
-bool convertDirectBootCalls(std::string& src,
-                            const std::unordered_set<uint32_t>& excluded,
-                            const std::unordered_map<uint32_t, std::string>& addrToSym,
-                            size_t& outConverted) {
+bool convertDirectCalls(std::string& src,
+                        const std::unordered_set<uint32_t>& excluded,
+                        const std::unordered_set<uint32_t>& relocCallSites,
+                        const std::unordered_map<uint32_t, std::string>& bootAddrToSym,
+                        const std::unordered_map<uint32_t, std::string>* moduleAddrToSym,
+                        bool qualifyBootNamespace,
+                        size_t& outConverted) {
     const std::string needle = "runtime->dispatchGuestBranch(rdram, ctx, ";
     const std::string suffix = ", PS2Runtime::GuestBranchKind::DirectCall, \"JAL\")";
     size_t pos = 0;
@@ -219,6 +284,7 @@ bool convertDirectBootCalls(std::string& src,
             continue;
         }
         const std::string targetTok = args.substr(0, c1);
+        const std::string sourceTok = args.substr(c1 + 1, c2 - (c1 + 1));
         std::string fallTok = args.substr(c2 + 1);
         while (!fallTok.empty() && std::isspace(static_cast<unsigned char>(fallTok.front()))) fallTok.erase(fallTok.begin());
 
@@ -227,19 +293,41 @@ bool convertDirectBootCalls(std::string& src,
             pos = sufPos + suffix.size();
             continue;
         }
-        if (targetPc < 0x00100000u || targetPc >= 0x00400000u || excluded.count(targetPc)) {
+        uint32_t sourcePc = 0;
+        if (parseU32HexToken(sourceTok, sourcePc) && relocCallSites.count(sourcePc)) {
             pos = sufPos + suffix.size();
             continue;
         }
-        auto it = addrToSym.find(targetPc);
-        if (it == addrToSym.end()) {
+        if (excluded.count(targetPc)) {
             pos = sufPos + suffix.size();
             continue;
         }
+
+        std::string resolvedSym;
+        if (targetPc >= 0x00100000u && targetPc < 0x00400000u) {
+            auto it = bootAddrToSym.find(targetPc);
+            if (it == bootAddrToSym.end()) {
+                pos = sufPos + suffix.size();
+                continue;
+            }
+            resolvedSym = qualifyBootNamespace ? ("::" + it->second) : it->second;
+        } else if (targetPc >= 0x00400000u && moduleAddrToSym != nullptr) {
+            // Same-overlay intra-module call only (never bind cross-overlay since overlays share RAM >= 0x799000).
+            auto it = moduleAddrToSym->find(targetPc);
+            if (it == moduleAddrToSym->end()) {
+                pos = sufPos + suffix.size();
+                continue;
+            }
+            resolvedSym = it->second;
+        } else {
+            pos = sufPos + suffix.size();
+            continue;
+        }
+
         std::string trimmedTarget = targetTok;
         while (!trimmedTarget.empty() && std::isspace(static_cast<unsigned char>(trimmedTarget.front())))
             trimmedTarget.erase(trimmedTarget.begin());
-        const std::string replacement = "runtime->callDirectStatic(rdram, ctx, &" + it->second +
+        const std::string replacement = "runtime->callDirectStatic(rdram, ctx, &" + resolvedSym +
                                         ", " + trimmedTarget + ", " + fallTok + ")";
         src.replace(pos, (sufPos + suffix.size()) - pos, replacement);
         pos += replacement.size();
@@ -265,6 +353,23 @@ bool isTopLevelPcAssign(const std::string& line) {
     return line.find(';') != std::string::npos;
 }
 
+bool hasNonFastMemOp(const std::string& line) {
+    for (const char* kw : {"READ", "WRITE"}) {
+        size_t pos = 0;
+        while ((pos = line.find(kw, pos)) != std::string::npos) {
+            const bool isFastPrefix = (pos >= 5 && line.compare(pos - 5, 5, "FAST_") == 0);
+            const bool prevIdent = (pos > 0 && (std::isalnum(static_cast<unsigned char>(line[pos - 1])) || line[pos - 1] == '_'));
+            if (!isFastPrefix && !prevIdent) return true;
+            pos += 4;
+        }
+    }
+    return false;
+}
+
+bool isTopLevelCallDirectStatic(const std::string& line) {
+    return line.rfind("    if (!runtime->callDirectStatic(", 0) == 0;
+}
+
 bool lineObservesPcOrControlFlow(const std::string& line) {
     if (line.empty()) return false;
     // Comments are harmless
@@ -273,11 +378,12 @@ bool lineObservesPcOrControlFlow(const std::string& line) {
     if (first == line.size() || line.compare(first, 2, "//") == 0) return false;
     if (line.compare(first, 1, "#") == 0) return true; // conservatively keep across preprocessor directives
 
-    // Anything touching memory, runtime, control flow, branches, calls, returns, or ctx->pc read is observable.
+    // Anything touching memory (non-FAST READ/WRITE), runtime, control flow, branches, calls, returns, or ctx->pc read is observable.
     // Passive `label_XXXX:` labels alone are safe: a jump targeting `label_XXXX:` lands after earlier pure-ALU
     // instructions and executes only pure-ALU until the next `ctx->pc = ...` before any observable instruction.
+    if (hasNonFastMemOp(line)) return true;
     static const char* kDanger[] = {
-        "READ", "WRITE", "FAST_", "runtime->", "SignalException", "Syscall", "SYSCALL",
+        "runtime->", "SignalException", "Syscall", "SYSCALL",
         "return", "goto ", "switch ", "case ", "if ", "if(", "else",
         "ctx->pc", "PS_LOG_", "throw", "abort"
     };
@@ -308,7 +414,7 @@ bool eliminateDeadPcAssignments(std::string& src, size_t& outRemoved) {
     for (size_t i = 0; i < lines.size(); ++i) {
         if (!isTopLevelPcAssign(lines[i])) continue;
         for (size_t j = i + 1; j < lines.size(); ++j) {
-            if (isTopLevelPcAssign(lines[j])) {
+            if (isTopLevelPcAssign(lines[j]) || isTopLevelCallDirectStatic(lines[j])) {
                 kill[i] = true;
                 ++outRemoved;
                 break;
@@ -382,12 +488,35 @@ int main(int argc, char** argv) {
 
     std::unordered_set<uint32_t> excluded;
     for (const auto& entry : fs::directory_iterator(cppDir / "src" / "godhand")) {
-        if (entry.is_regular_file()) extractHexConstants(readFile(entry.path()), excluded);
+        if (entry.is_regular_file()) extractHexConstants(readFile(entry.path()), excluded, false);
     }
-    extractHexConstants(readFile(root / "recomp" / "godhand.toml"), excluded);
-    extractHexConstants(readFile(root / "recomp" / "godhand_runtime_relocations.csv"), excluded);
+    extractHexConstants(readFile(root / "recomp" / "godhand.toml"), excluded, true);
+    const std::string relocCsvText = readFile(root / "recomp" / "godhand_runtime_relocations.csv");
+    extractHexConstants(relocCsvText, excluded, false);
 
-    std::cout << "Loaded " << addrToSym.size() << " boot symbols, " << excluded.size() << " excluded hex addresses\n";
+    std::unordered_set<uint32_t> relocCallSites;
+    {
+        size_t p = 0;
+        bool header = true;
+        while (p < relocCsvText.size()) {
+            size_t nl = relocCsvText.find('\n', p);
+            if (nl == std::string::npos) nl = relocCsvText.size();
+            if (!header) {
+                const size_t comma = relocCsvText.find(',', p);
+                if (comma != std::string::npos && comma < nl) {
+                    uint32_t site = 0;
+                    if (parseU32HexToken(relocCsvText.substr(p, comma - p), site)) {
+                        relocCallSites.insert(site);
+                    }
+                }
+            }
+            header = false;
+            p = nl + 1;
+        }
+    }
+
+    std::cout << "Loaded " << addrToSym.size() << " boot symbols, " << excluded.size()
+              << " excluded hex addresses, " << relocCallSites.size() << " reloc call sites\n";
 
     size_t bootRestrictChanged = 0;
     {
@@ -401,7 +530,6 @@ int main(int argc, char** argv) {
     }
 
     size_t bootCallsDevirt = 0;
-    (void)bootCallsDevirt;
     auto bootFiles = collectIncludedCpps(genUnityDir, "gh_unity_batch_");
     size_t bootDeadPc = 0, bootChanged = 0;
     for (const auto& f : bootFiles) {
@@ -412,18 +540,22 @@ int main(int argc, char** argv) {
         if (addRestrictToSignatureParams(cur)) {
             ++bootRestrictChanged;
         }
+        convertDirectCalls(cur, excluded, relocCallSites, addrToSym, nullptr, false, bootCallsDevirt);
         eliminateDeadPcAssignments(cur, bootDeadPc);
         if (writeFileIfChanged(f, cur, orig, crlf)) {
             ++bootChanged;
         }
     }
 
+    std::unordered_map<std::string, std::unordered_map<uint32_t, std::string>> modSymsByName;
     size_t modHeaderChanged = 0;
     for (const auto& modEntry : fs::directory_iterator(modDir)) {
         if (!modEntry.is_directory()) continue;
+        const std::string modName = modEntry.path().filename().string();
         for (const auto& f : fs::directory_iterator(modEntry.path())) {
             const std::string fn = f.path().filename().string();
             if (fn.size() > 12 && fn.substr(fn.size() - 12) == "_functions.h") {
+                loadDeclaredSymbols(f.path(), modSymsByName[modName]);
                 bool crlf = false;
                 std::string orig = readFile(f.path(), &crlf);
                 std::string cur = orig;
@@ -447,7 +579,10 @@ int main(int argc, char** argv) {
         if (extractEntryHexFromDef(cur, entryHex)) {
             if (guardEntrySwitch(cur, entryHex)) ++modSwGuarded;
         }
-        convertDirectBootCalls(cur, excluded, addrToSym, modCallsDevirt);
+        const std::string modName = f.parent_path().filename().string();
+        auto modIt = modSymsByName.find(modName);
+        const auto* sameModSyms = (modIt != modSymsByName.end()) ? &modIt->second : nullptr;
+        convertDirectCalls(cur, excluded, relocCallSites, addrToSym, sameModSyms, true, modCallsDevirt);
         eliminateDeadPcAssignments(cur, modDeadPc);
         if (writeFileIfChanged(f, cur, orig, crlf)) ++modChanged;
     }
@@ -455,12 +590,13 @@ int main(int argc, char** argv) {
     std::cout << "Boot files inspected: " << bootFiles.size()
               << ", modified: " << bootChanged
               << ", (__restrict): " << bootRestrictChanged
+              << ", direct calls: " << bootCallsDevirt
               << ", dead ctx->pc stripped: " << bootDeadPc << "\n";
     std::cout << "Module headers modified: " << modHeaderChanged << "\n";
     std::cout << "Module files inspected: " << modFiles.size()
               << ", modified: " << modChanged
               << ", switch-guarded: " << modSwGuarded
-              << ", direct boot calls: " << modCallsDevirt
+              << ", direct calls: " << modCallsDevirt
               << ", dead ctx->pc stripped: " << modDeadPc << "\n";
     return 0;
 }

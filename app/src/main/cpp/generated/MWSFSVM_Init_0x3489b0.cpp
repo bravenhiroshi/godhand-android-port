@@ -32,7 +32,6 @@ void MWSFSVM_Init_0x3489b0(uint8_t* __restrict rdram, R5900Context* __restrict c
     ctx->pc = 0x3489b4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3489b8: 0xc0cefa0  jal         func_33BE80
-    ctx->pc = 0x3489B8u;
     SET_GPR_U32(ctx, 31, 0x3489C0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0033BE80_0x33be80, 0x33be80u, 0x3489c0u)) {
         return;

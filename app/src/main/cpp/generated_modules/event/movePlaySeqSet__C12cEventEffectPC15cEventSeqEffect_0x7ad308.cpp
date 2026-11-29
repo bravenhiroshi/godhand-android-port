@@ -56,8 +56,7 @@ void movePlaySeqSet__C12cEventEffectPC15cEventSeqEffect_0x7ad308(uint8_t* __rest
     // 0x7ad328: 0x96050008  lhu         $a1, 0x8($s0) (Delay Slot)
     SET_GPR_ZE32(ctx, 5, (uint16_t)READ16(ADD32(GPR_U32(ctx, 16), 8)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B0438u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B0438u, 0x7AD324u, 0x7AD32Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getObjPtr__C12cEventMotionUsUc_0x7b0438, 0x7B0438u, 0x7AD32Cu)) {
         return;
     }
 label_7ad32c:
@@ -241,7 +240,6 @@ label_7ad32c:
     // 0x7ad41c: 0xafa00078  sw          $zero, 0x78($sp) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 29), 120), GPR_U32(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x306528u;
     if (!runtime->callDirectStatic(rdram, ctx, &SetEffect_0x306528, 0x306528u, 0x7AD420u)) {
         return;
     }
@@ -409,7 +407,6 @@ label_7ad4c8:
     // 0x7ad4e0: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)
     SET_GPR_U64(ctx, 9, GPR_U64(ctx, 9) | (uint64_t)(uint16_t)65535);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x306528u;
     if (!runtime->callDirectStatic(rdram, ctx, &SetEffect_0x306528, 0x306528u, 0x7AD4E4u)) {
         return;
     }

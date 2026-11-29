@@ -101,7 +101,6 @@ void cNode_construct_0x2b5c20(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE128(ADD32(GPR_U32(ctx, 16), 160), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x2b5c8c: 0xc0ad756  jal         func_2B5D58
     SET_GPR_U32(ctx, 31, 0x2B5C94u);
-    ctx->pc = 0x2B5C90u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B5C8Cu;
     // 0x2b5c90: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

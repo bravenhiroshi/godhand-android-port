@@ -100,7 +100,6 @@ void func_001AA478_0x1aa478(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->f[13] = FPU_MOV_S(ctx->f[12]);
     // 0x1aa4b0: 0xc06dc68  jal         func_1B71A0
     SET_GPR_U32(ctx, 31, 0x1AA4B8u);
-    ctx->pc = 0x1AA4B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1AA4B0u;
     // 0x1aa4b4: 0x46006386  mov.s       $f14, $f12 (Delay Slot)
@@ -134,7 +133,6 @@ label_1aa4c0:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x1aa4cc: 0xc06dc68  jal         func_1B71A0
     SET_GPR_U32(ctx, 31, 0x1AA4D4u);
-    ctx->pc = 0x1AA4D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1AA4CCu;
     // 0x1aa4d0: 0x46006b86  mov.s       $f14, $f13 (Delay Slot)
@@ -170,7 +168,6 @@ label_1aa4dc:
     ctx->f[13] = FPU_MOV_S(ctx->f[12]);
     // 0x1aa4ec: 0xc06dc68  jal         func_1B71A0
     SET_GPR_U32(ctx, 31, 0x1AA4F4u);
-    ctx->pc = 0x1AA4F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1AA4ECu;
     // 0x1aa4f0: 0x46006386  mov.s       $f14, $f12 (Delay Slot)

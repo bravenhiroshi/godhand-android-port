@@ -84,7 +84,6 @@ void cArea_HitCheckQuad_0x1f8488(uint8_t* __restrict rdram, R5900Context* __rest
     {
         const bool branch_taken_0x1f84cc = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f84cc) {
-            ctx->pc = 0x1F84D0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1F84CCu;
             // 0x1f84d0: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

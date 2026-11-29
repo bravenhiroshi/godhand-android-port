@@ -338,7 +338,6 @@ label_3003c4:
     SET_GPR_ZE32(ctx, 6, (uint8_t)READ8(ADD32(GPR_U32(ctx, 4), 258)));
     // 0x3003cc: 0xc0b67da  jal         func_2D9F68
     SET_GPR_U32(ctx, 31, 0x3003D4u);
-    ctx->pc = 0x3003D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3003CCu;
     // 0x3003d0: 0x24a5fa38  addiu       $a1, $a1, -0x5C8 (Delay Slot)

@@ -29,7 +29,6 @@ void SetSuspendScrollLayerAll_0x2db518(uint8_t* __restrict rdram, R5900Context* 
     // 0x2db518: 0x3c050075  lui         $a1, 0x75
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)117 << 16));
     // 0x2db51c: 0x8ca24c38  lw          $v0, 0x4C38($a1)
-    ctx->pc = 0x2db51cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x754C38u));
     // 0x2db520: 0x8c430008  lw          $v1, 0x8($v0)
     ctx->pc = 0x2db520u;

@@ -140,7 +140,6 @@ label_103394:
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), GPR_U32(ctx, 2)));
     // 0x1033dc: 0xc0b29c6  jal         func_2CA718
     SET_GPR_U32(ctx, 31, 0x1033E4u);
-    ctx->pc = 0x1033E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1033DCu;
     // 0x1033e0: 0x2228821  addu        $s1, $s1, $v0 (Delay Slot)
@@ -154,7 +153,6 @@ label_1033e4:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)87 << 16));
     // 0x1033e8: 0xc07e868  jal         func_1FA1A0
     SET_GPR_U32(ctx, 31, 0x1033F0u);
-    ctx->pc = 0x1033ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1033E8u;
     // 0x1033ec: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
@@ -168,7 +166,6 @@ label_1033f0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1033f4: 0xc04b0d2  jal         func_12C348
     SET_GPR_U32(ctx, 31, 0x1033FCu);
-    ctx->pc = 0x1033F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1033F4u;
     // 0x1033f8: 0x24050003  addiu       $a1, $zero, 0x3 (Delay Slot)
@@ -192,7 +189,6 @@ label_1033fc:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x103414: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x10341Cu);
-    ctx->pc = 0x103418u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x103414u;
     // 0x103418: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)
@@ -216,7 +212,6 @@ label_10341c:
     SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     // 0x103434: 0xc0c194a  jal         func_306528
     SET_GPR_U32(ctx, 31, 0x10343Cu);
-    ctx->pc = 0x103438u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x103434u;
     // 0x103438: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)
@@ -277,7 +272,6 @@ label_103464:
     // 0x103464: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x103468: 0x8c627a24  lw          $v0, 0x7A24($v1)
-    ctx->pc = 0x103468u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A24u));
     // 0x10346c: 0x34420008  ori         $v0, $v0, 0x8
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)8);

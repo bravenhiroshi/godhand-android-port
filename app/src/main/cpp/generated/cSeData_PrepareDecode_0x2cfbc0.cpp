@@ -40,7 +40,6 @@ void cSeData_PrepareDecode_0x2cfbc0(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2cfbcc: 0xc0b3f1a  jal         func_2CFC68
     SET_GPR_U32(ctx, 31, 0x2CFBD4u);
-    ctx->pc = 0x2CFBD0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CFBCCu;
     // 0x2cfbd0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -82,7 +81,6 @@ label_2cfbd4:
     SET_GPR_S32(ctx, 4, (int32_t)SRL32(GPR_U32(ctx, 4), 1));
     // 0x2cfbf4: 0xc0c3b82  jal         func_30EE08
     SET_GPR_U32(ctx, 31, 0x2CFBFCu);
-    ctx->pc = 0x2CFBF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CFBF4u;
     // 0x2cfbf8: 0x42080  sll         $a0, $a0, 2 (Delay Slot)
@@ -111,7 +109,6 @@ label_2cfbfc:
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 48)));
     // 0x2cfc18: 0xc07fe70  jal         func_1FF9C0
     SET_GPR_U32(ctx, 31, 0x2CFC20u);
-    ctx->pc = 0x2CFC1Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CFC18u;
     // 0x2cfc1c: 0x452821  addu        $a1, $v0, $a1 (Delay Slot)
@@ -131,7 +128,6 @@ label_2cfc20:
     SET_GPR_S32(ctx, 7, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 36)));
     // 0x2cfc2c: 0xc0c8a9a  jal         func_322A68
     SET_GPR_U32(ctx, 31, 0x2CFC34u);
-    ctx->pc = 0x2CFC30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CFC2Cu;
     // 0x2cfc30: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -160,7 +156,6 @@ label_2cfc34:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cfc40: 0xc0b3f2c  jal         func_2CFCB0
     SET_GPR_U32(ctx, 31, 0x2CFC48u);
-    ctx->pc = 0x2CFC44u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CFC40u;
     // 0x2cfc44: 0x24050004  addiu       $a1, $zero, 0x4 (Delay Slot)

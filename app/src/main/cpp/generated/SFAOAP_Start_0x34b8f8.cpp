@@ -39,7 +39,6 @@ void SFAOAP_Start_0x34b8f8(uint8_t* __restrict rdram, R5900Context* __restrict c
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x34b908: 0xc0d6872  jal         func_35A1C8
     SET_GPR_U32(ctx, 31, 0x34B910u);
-    ctx->pc = 0x34B90Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34B908u;
     // 0x34b90c: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -73,7 +72,6 @@ label_34b910:
         }
     }
     // 0x34b928: 0xc0d70b4  jal         func_35C2D0
-    ctx->pc = 0x34B928u;
     SET_GPR_U32(ctx, 31, 0x34B930u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0035C2D0_0x35c2d0, 0x35c2d0u, 0x34b930u)) {
         return;

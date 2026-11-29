@@ -146,7 +146,6 @@ label_369f9c:
     // 0x369f9c: 0x3e00008  jr          $ra
 label_369fa0:
     if (ctx->pc == 0x369FA0u) {
-        ctx->pc = 0x369FA0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x369F9Cu;
         // 0x369fa0: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)

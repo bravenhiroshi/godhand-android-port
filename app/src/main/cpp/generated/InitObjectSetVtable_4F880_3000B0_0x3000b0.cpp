@@ -49,7 +49,6 @@ void InitObjectSetVtable_4F880_3000B0_0x3000b0(uint8_t* __restrict rdram, R5900C
         }
     }
     // 0x3000c4: 0xc0bef32  jal         func_2FBCC8
-    ctx->pc = 0x3000C4u;
     SET_GPR_U32(ctx, 31, 0x3000CCu);
     if (!runtime->callDirectStatic(rdram, ctx, &InitObject_2FBCC8_0x2fbcc8, 0x2fbcc8u, 0x3000ccu)) {
         return;

@@ -36,7 +36,6 @@ void cEmWrap_getRot_0x295af8(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x295b04: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x295B0Cu);
-    ctx->pc = 0x295B08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295B04u;
     // 0x295b08: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -51,7 +50,6 @@ label_295b0c:
     {
         const bool branch_taken_0x295b0c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x295b0c) {
-            ctx->pc = 0x295B10u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x295B0Cu;
             // 0x295b10: 0x3c020074  lui         $v0, 0x74 (Delay Slot)

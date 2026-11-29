@@ -99,7 +99,6 @@ label_27c6fc:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x27c71c: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x27C724u);
-    ctx->pc = 0x27C720u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x27C71Cu;
     // 0x27c720: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -132,7 +131,6 @@ label_27c724:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 3)));
     // 0x27c748: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x27C750u);
-    ctx->pc = 0x27C74Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x27C748u;
     // 0x27c74c: 0xc33021  addu        $a2, $a2, $v1 (Delay Slot)

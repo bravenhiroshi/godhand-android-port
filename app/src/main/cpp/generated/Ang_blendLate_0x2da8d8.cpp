@@ -49,7 +49,6 @@ void Ang_blendLate_0x2da8d8(uint8_t* __restrict rdram, R5900Context* __restrict 
     { float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 16), bits); }
     // 0x2da8f4: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x2DA8FCu);
-    ctx->pc = 0x2DA8F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DA8F4u;
     // 0x2da8f8: 0x46006b06  mov.s       $f12, $f13 (Delay Slot)
@@ -63,7 +62,6 @@ label_2da8fc:
     ctx->f[20] = FPU_MOV_S(ctx->f[0]);
     // 0x2da900: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x2DA908u);
-    ctx->pc = 0x2DA904u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DA900u;
     // 0x2da904: 0x4600ab06  mov.s       $f12, $f21 (Delay Slot)
@@ -75,7 +73,6 @@ label_2da8fc:
 label_2da908:
     // 0x2da908: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x2DA910u);
-    ctx->pc = 0x2DA90Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DA908u;
     // 0x2da90c: 0x46140301  sub.s       $f12, $f0, $f20 (Delay Slot)
@@ -89,7 +86,6 @@ label_2da910:
     ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[22]);
     // 0x2da914: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x2DA91Cu);
-    ctx->pc = 0x2DA918u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DA914u;
     // 0x2da918: 0x4600a300  add.s       $f12, $f20, $f0 (Delay Slot)

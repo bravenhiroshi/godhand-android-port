@@ -99,7 +99,6 @@ label_155290:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x155294: 0xc0554b4  jal         func_1552D0
     SET_GPR_U32(ctx, 31, 0x15529Cu);
-    ctx->pc = 0x155298u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x155294u;
     // 0x155298: 0x260202d  daddu       $a0, $s3, $zero (Delay Slot)

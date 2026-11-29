@@ -36,7 +36,6 @@ void ResetBufferOnFirstEnterB_0x3394d0(uint8_t* __restrict rdram, R5900Context* 
     // 0x3394dc: 0x24503fb0  addiu       $s0, $v0, 0x3FB0
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 2), 16304));
     // 0x3394e0: 0x8e020000  lw          $v0, 0x0($s0)
-    ctx->pc = 0x3394e0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3E3FB0u));
     // 0x3394e4: 0x14400007  bnez        $v0, . + 4 + (0x7 << 2)
     ctx->pc = 0x3394E4u;
@@ -61,7 +60,6 @@ void ResetBufferOnFirstEnterB_0x3394d0(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 16312));
     // 0x3394f8: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x339500u);
-    ctx->pc = 0x3394FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3394F8u;
     // 0x3394fc: 0x24064000  addiu       $a2, $zero, 0x4000 (Delay Slot)

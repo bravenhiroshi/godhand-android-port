@@ -47,7 +47,6 @@ void Trans__12PetitDevilId_0x7995b8(uint8_t* __restrict rdram, R5900Context* __r
     // 0x7995cc: 0x26040010  addiu       $a0, $s0, 0x10 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AAC28u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_trans_0x2aac28, 0x2AAC28u, 0x7995D0u)) {
         return;
     }
@@ -59,7 +58,6 @@ label_7995d0:
     // 0x7995d4: 0x260406b0  addiu       $a0, $s0, 0x6B0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 1712));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AAC28u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_trans_0x2aac28, 0x2AAC28u, 0x7995D8u)) {
         return;
     }

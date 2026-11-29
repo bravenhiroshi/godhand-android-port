@@ -69,7 +69,6 @@ void ForwardEntityAndExit_2C2368_0x2c2368(uint8_t* __restrict rdram, R5900Contex
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 9124)));
     // 0x2c2394: 0xc0abad4  jal         func_2AEB50
     SET_GPR_U32(ctx, 31, 0x2C239Cu);
-    ctx->pc = 0x2C2398u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2394u;
     // 0x2c2398: 0x60302d  daddu       $a2, $v1, $zero (Delay Slot)
@@ -88,7 +87,6 @@ label_2c23a0:
     ctx->pc = 0x2c23a4u;
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 12)));
     // 0x2c23a8: 0x8e042f84  lw          $a0, 0x2F84($s0)
-    ctx->pc = 0x2c23a8u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x2c23ac: 0x60282d  daddu       $a1, $v1, $zero
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
@@ -98,7 +96,6 @@ label_2c23a0:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c23b8: 0xc0b1054  jal         func_2C4150
     SET_GPR_U32(ctx, 31, 0x2C23C0u);
-    ctx->pc = 0x2C23BCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C23B8u;
     // 0x2c23bc: 0x24090001  addiu       $t1, $zero, 0x1 (Delay Slot)

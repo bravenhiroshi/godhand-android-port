@@ -63,7 +63,6 @@ void MarkObj_setPulse_0x1f53a8(uint8_t* __restrict rdram, R5900Context* __restri
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
     // 0x1f53cc: 0xc0b59ec  jal         func_2D67B0
     SET_GPR_U32(ctx, 31, 0x1F53D4u);
-    ctx->pc = 0x1F53D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F53CCu;
     // 0x1f53d0: 0x24060010  addiu       $a2, $zero, 0x10 (Delay Slot)
@@ -129,7 +128,6 @@ label_1f53d4:
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) | GPR_U64(ctx, 3));
     // 0x1f5440: 0xc0b5a44  jal         func_2D6910
     SET_GPR_U32(ctx, 31, 0x1F5448u);
-    ctx->pc = 0x1F5444u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F5440u;
     // 0x1f5444: 0x24070004  addiu       $a3, $zero, 0x4 (Delay Slot)
@@ -157,7 +155,6 @@ label_1f5448:
 label_1f5450:
     // 0x1f5450: 0xc0b5a1c  jal         func_2D6870
     SET_GPR_U32(ctx, 31, 0x1F5458u);
-    ctx->pc = 0x1F5454u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F5450u;
     // 0x1f5454: 0x26040440  addiu       $a0, $s0, 0x440 (Delay Slot)
@@ -169,7 +166,6 @@ label_1f5450:
 label_1f5458:
     // 0x1f5458: 0xc0b5a52  jal         func_2D6948
     SET_GPR_U32(ctx, 31, 0x1F5460u);
-    ctx->pc = 0x1F545Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F5458u;
     // 0x1f545c: 0x260404bc  addiu       $a0, $s0, 0x4BC (Delay Slot)

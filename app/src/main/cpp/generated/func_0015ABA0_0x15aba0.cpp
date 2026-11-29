@@ -114,7 +114,6 @@ void func_0015ABA0_0x15aba0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x15ac20: 0x4480a800  mtc1        $zero, $f21
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[21], &bits, sizeof(bits)); }
     // 0x15ac24: 0xc04078a  jal         func_101E28
-    ctx->pc = 0x15AC24u;
     SET_GPR_U32(ctx, 31, 0x15AC2Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &Tramp_001F7DF8_00101E28_0x101e28, 0x101e28u, 0x15ac2cu)) {
         return;
@@ -233,7 +232,6 @@ label_15ac70:
     ctx->pc = 0x15acc8u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 64), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x15accc: 0xc04078a  jal         func_101E28
-    ctx->pc = 0x15ACCCu;
     SET_GPR_U32(ctx, 31, 0x15ACD4u);
     if (!runtime->callDirectStatic(rdram, ctx, &Tramp_001F7DF8_00101E28_0x101e28, 0x101e28u, 0x15acd4u)) {
         return;
@@ -304,7 +302,6 @@ label_15ad18:
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 29), 80));
     // 0x15ad28: 0xc0c2968  jal         func_30A5A0
     SET_GPR_U32(ctx, 31, 0x15AD30u);
-    ctx->pc = 0x15AD2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15AD28u;
     // 0x15ad2c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

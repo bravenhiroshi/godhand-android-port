@@ -79,7 +79,6 @@ void cosf_0x3a18f0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2R
     // 0x3a191c: 0x44806800  mtc1        $zero, $f13
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
     // 0x3a1920: 0xc0e8f20  jal         func_3A3C80
-    ctx->pc = 0x3A1920u;
     SET_GPR_U32(ctx, 31, 0x3A1928u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___kernel_cosf_0x3a3c80, 0x3a3c80u, 0x3a1928u)) {
         return;
@@ -134,7 +133,6 @@ label_3a1930:
 label_3a194c:
     // 0x3a194c: 0xc0e8dda  jal         func_3A3768
     SET_GPR_U32(ctx, 31, 0x3A1954u);
-    ctx->pc = 0x3A1950u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A194Cu;
     // 0x3a1950: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

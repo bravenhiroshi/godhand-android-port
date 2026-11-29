@@ -73,7 +73,6 @@ void func_002E1468_0x2e1468(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->f[15] = FPU_MOV_S(ctx->f[20]);
     // 0x2e14ac: 0xc0b854a  jal         func_2E1528
     SET_GPR_U32(ctx, 31, 0x2E14B4u);
-    ctx->pc = 0x2E14B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E14ACu;
     // 0x2e14b0: 0x4600a406  mov.s       $f16, $f20 (Delay Slot)

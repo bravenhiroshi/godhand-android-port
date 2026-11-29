@@ -247,7 +247,6 @@ label_17ddb8:
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 52), bits); }
     // 0x17de10: 0xc04ba64  jal         func_12E990
     SET_GPR_U32(ctx, 31, 0x17DE18u);
-    ctx->pc = 0x17DE14u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17DE10u;
     // 0x17de14: 0x26310001  addiu       $s1, $s1, 0x1 (Delay Slot)

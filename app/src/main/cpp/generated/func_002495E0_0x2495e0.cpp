@@ -92,7 +92,6 @@ void func_002495E0_0x2495e0(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x24963cu;
     ctx->vu0_vf[4] = _mm_castsi128_ps(READ128(ADD32(GPR_U32(ctx, 2), 0)));
     // 0x249640: 0xda250000  lqc2        $vf5, 0x0($s1)
-    ctx->pc = 0x249640u;
     ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x5850B0u));
     // 0x249644: 0x4bc5212c  vsub.xyz    $vf4, $vf4, $vf5
     { __m128 res = PS2_VSUB(ctx->vu0_vf[4], ctx->vu0_vf[5]); __m128i mask = _mm_set_epi32(0, -1, -1, -1); ctx->vu0_vf[4] = PS2_VBLEND(ctx->vu0_vf[4], res, _mm_castsi128_ps(mask)); }
@@ -138,7 +137,6 @@ void func_002495E0_0x2495e0(uint8_t* __restrict rdram, R5900Context* __restrict 
 label_249678:
     // 0x249678: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x249680u);
-    ctx->pc = 0x24967Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x249678u;
     // 0x24967c: 0x46160300  add.s       $f12, $f0, $f22 (Delay Slot)
@@ -154,7 +152,6 @@ label_249680:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x249688: 0xc051e62  jal         func_147988
     SET_GPR_U32(ctx, 31, 0x249690u);
-    ctx->pc = 0x24968Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x249688u;
     // 0x24968c: 0x4600b306  mov.s       $f12, $f22 (Delay Slot)
@@ -274,7 +271,6 @@ label_249714:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 260)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x24972c: 0xc0b687e  jal         func_2DA1F8
     SET_GPR_U32(ctx, 31, 0x249734u);
-    ctx->pc = 0x249730u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x24972Cu;
     // 0x249730: 0x460e0b82  mul.s       $f14, $f1, $f14 (Delay Slot)
@@ -294,7 +290,6 @@ label_249734:
     { float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 260), bits); }
     // 0x249740: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x249748u);
-    ctx->pc = 0x249744u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x249740u;
     // 0x249744: 0x46000b06  mov.s       $f12, $f1 (Delay Slot)

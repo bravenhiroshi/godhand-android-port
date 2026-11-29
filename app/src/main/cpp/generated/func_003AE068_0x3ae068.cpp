@@ -50,7 +50,6 @@ void func_003AE068_0x3ae068(uint8_t* __restrict rdram, R5900Context* __restrict 
     do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 0)); ps2TraceGuestWrite(rdram, 0x77DB88u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x77DB88u, _value); } while (0);
     // 0x3ae08c: 0xc0ec0ba  jal         func_3B02E8
     SET_GPR_U32(ctx, 31, 0x3AE094u);
-    ctx->pc = 0x3AE090u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3AE08Cu;
     // 0x3ae090: 0xe0302d  daddu       $a2, $a3, $zero (Delay Slot)

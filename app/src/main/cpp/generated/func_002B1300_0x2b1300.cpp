@@ -53,7 +53,6 @@ void func_002B1300_0x2b1300(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2b1324: 0x46006546  mov.s       $f21, $f12
     ctx->f[21] = FPU_MOV_S(ctx->f[12]);
     // 0x2b1328: 0x8c442388  lw          $a0, 0x2388($v0)
-    ctx->pc = 0x2b1328u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2388u));
     // 0x2b132c: 0x46006d06  mov.s       $f20, $f13
     ctx->f[20] = FPU_MOV_S(ctx->f[13]);
@@ -77,7 +76,6 @@ label_2b133c:
     // 0x2b1340: 0x3c020074  lui         $v0, 0x74
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)116 << 16));
     // 0x2b1344: 0x8c437a0c  lw          $v1, 0x7A0C($v0)
-    ctx->pc = 0x2b1344u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A0Cu));
     // 0x2b1348: 0x10600005  beqz        $v1, . + 4 + (0x5 << 2)
     ctx->pc = 0x2B1348u;

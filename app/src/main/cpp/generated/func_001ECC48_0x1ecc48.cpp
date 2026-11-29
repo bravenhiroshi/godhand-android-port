@@ -178,7 +178,6 @@ label_1ecc98:
     ctx->pc = 0x1ecd1cu;
     { float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 12), bits); }
     // 0x1ecd20: 0x8c442388  lw          $a0, 0x2388($v0)
-    ctx->pc = 0x1ecd20u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2388u));
     // 0x1ecd24: 0xc7a000c0  lwc1        $f0, 0xC0($sp)
     ctx->pc = 0x1ecd24u;
@@ -303,7 +302,6 @@ label_1ecd40:
     // 0x1ecdcc: 0x44810000  mtc1        $at, $f0
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x1ecdd0: 0x8c4811b0  lw          $t0, 0x11B0($v0)
-    ctx->pc = 0x1ecdd0u;
     SET_GPR_S32(ctx, 8, (int32_t)FAST_READ32(0x3C11B0u));
     // 0x1ecdd4: 0xafa30000  sw          $v1, 0x0($sp)
     ctx->pc = 0x1ecdd4u;
@@ -350,7 +348,6 @@ label_1ecdec:
 label_1ece04:
     // 0x1ece04: 0xc0aab0a  jal         func_2AAC28
     SET_GPR_U32(ctx, 31, 0x1ECE0Cu);
-    ctx->pc = 0x1ECE08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1ECE04u;
     // 0x1ece08: 0x26840010  addiu       $a0, $s4, 0x10 (Delay Slot)

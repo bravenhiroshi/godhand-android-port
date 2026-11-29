@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -103,8 +104,7 @@ void calcObjSync__9cEventEnv_0x7adf80(uint8_t* __restrict rdram, R5900Context* _
     // 0x7adfd8: 0x248458d8  addiu       $a0, $a0, 0x58D8 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 22744));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B03F8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B03F8u, 0x7ADFD4u, 0x7ADFDCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getObjIndex__C12cEventMotionUsUc_0x7b03f8, 0x7B03F8u, 0x7ADFDCu)) {
         return;
     }
 label_7adfdc:
@@ -159,8 +159,7 @@ label_7adfdc:
     // 0x7ae008: 0xc454000c  lwc1        $f20, 0xC($v0) (Delay Slot)
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 12)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[20] = f; }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7ACEE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7ACEE0u, 0x7AE004u, 0x7AE00Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getCutLength__C12cEventCamerai_0x7acee0, 0x7ACEE0u, 0x7AE00Cu)) {
         return;
     }
 label_7ae00c:
@@ -194,8 +193,7 @@ label_7ae014:
     // 0x7ae024: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7A9880u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7A9880u, 0x7AE020u, 0x7AE028u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getMainMotionLength__C11cEventActorSci_0x7a9880, 0x7A9880u, 0x7AE028u)) {
         return;
     }
 label_7ae028:
@@ -215,8 +213,7 @@ label_7ae028:
     // 0x7ae03c: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7A98C8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7A98C8u, 0x7AE038u, 0x7AE040u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getLoopMotionLength__C11cEventActorSci_0x7a98c8, 0x7A98C8u, 0x7AE040u)) {
         return;
     }
 label_7ae040:

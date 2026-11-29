@@ -47,7 +47,6 @@ void SFD_GetTrHn_0x35a1e0(uint8_t* __restrict rdram, R5900Context* __restrict ct
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x35a1fc: 0xc0d37b2  jal         func_34DEC8
     SET_GPR_U32(ctx, 31, 0x35A204u);
-    ctx->pc = 0x35A200u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35A1FCu;
     // 0x35a200: 0xa0902d  daddu       $s2, $a1, $zero (Delay Slot)
@@ -107,7 +106,6 @@ label_35a204:
 label_35a238:
     // 0x35a238: 0xc0d6898  jal         func_35A260
     SET_GPR_U32(ctx, 31, 0x35A240u);
-    ctx->pc = 0x35A23Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35A238u;
     // 0x35a23c: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)

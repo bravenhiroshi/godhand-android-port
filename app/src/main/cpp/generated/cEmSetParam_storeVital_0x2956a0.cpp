@@ -67,7 +67,6 @@ void cEmSetParam_storeVital_0x2956a0(uint8_t* __restrict rdram, R5900Context* __
         }
     }
     // 0x2956c8: 0xc0a5534  jal         func_2954D0
-    ctx->pc = 0x2956C8u;
     SET_GPR_U32(ctx, 31, 0x2956D0u);
     if (!runtime->callDirectStatic(rdram, ctx, &cEmSetParam_updateSetDataVital_0x2954d0, 0x2954d0u, 0x2956d0u)) {
         return;
@@ -91,7 +90,6 @@ label_2956d0:
 label_2956d8:
     // 0x2956d8: 0xc0a5534  jal         func_2954D0
     SET_GPR_U32(ctx, 31, 0x2956E0u);
-    ctx->pc = 0x2956DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2956D8u;
     // 0x2956dc: 0x24060001  addiu       $a2, $zero, 0x1 (Delay Slot)

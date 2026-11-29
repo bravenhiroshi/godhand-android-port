@@ -95,7 +95,6 @@ label_389d94:
     // 0x389d94: 0x3e00008  jr          $ra
 label_389d98:
     if (ctx->pc == 0x389D98u) {
-        ctx->pc = 0x389D98u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x389D94u;
         // 0x389d98: 0x27bd0020  addiu       $sp, $sp, 0x20 (Delay Slot)

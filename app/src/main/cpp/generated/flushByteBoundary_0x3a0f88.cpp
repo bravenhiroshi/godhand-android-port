@@ -36,7 +36,6 @@ void flushByteBoundary_0x3a0f88(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x3a0f94: 0xc0e837a  jal         func_3A0DE8
     SET_GPR_U32(ctx, 31, 0x3A0F9Cu);
-    ctx->pc = 0x3A0F98u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A0F94u;
     // 0x3a0f98: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

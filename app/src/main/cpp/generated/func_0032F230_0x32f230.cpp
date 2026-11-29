@@ -36,7 +36,6 @@ void func_0032F230_0x32f230(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x32f238u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x32f23c: 0xc0cff1c  jal         func_33FC70
-    ctx->pc = 0x32F23Cu;
     SET_GPR_U32(ctx, 31, 0x32F244u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj33F8_Tramp_0033B658_FC70_0x33fc70, 0x33fc70u, 0x32f244u)) {
         return;
@@ -51,7 +50,6 @@ label_32f244:
     // 0x32f250: 0x24841e70  addiu       $a0, $a0, 0x1E70
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 7792));
     // 0x32f254: 0x8e020000  lw          $v0, 0x0($s0)
-    ctx->pc = 0x32f254u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3D1E68u));
     // 0x32f258: 0x282d  daddu       $a1, $zero, $zero
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
@@ -71,7 +69,6 @@ label_32f244:
         }
     }
     // 0x32f264: 0xc0e94bc  jal         func_3A52F0
-    ctx->pc = 0x32F264u;
     SET_GPR_U32(ctx, 31, 0x32F26Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &memset_0x3a52f0, 0x3a52f0u, 0x32f26cu)) {
         return;

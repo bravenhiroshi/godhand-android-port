@@ -37,14 +37,12 @@ void cMessDrawFont_isListedCode_0x2b0eb8(uint8_t* __restrict rdram, R5900Context
     // 0x2b0ec4: 0xa0802d  daddu       $s0, $a1, $zero
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2b0ec8: 0x8c4423a4  lw          $a0, 0x23A4($v0)
-    ctx->pc = 0x2b0ec8u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C23A4u));
     // 0x2b0ecc: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x2b0eccu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2b0ed0: 0xc0abab4  jal         func_2AEAD0
     SET_GPR_U32(ctx, 31, 0x2B0ED8u);
-    ctx->pc = 0x2B0ED4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B0ED0u;
     // 0x2b0ed4: 0x24050004  addiu       $a1, $zero, 0x4 (Delay Slot)
@@ -72,7 +70,6 @@ label_2b0ee8:
     {
         const bool branch_taken_0x2b0eec = (GPR_U64(ctx, 5) != GPR_U64(ctx, 2));
         if (branch_taken_0x2b0eec) {
-            ctx->pc = 0x2B0EF0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2B0EECu;
             // 0x2b0ef0: 0x24840001  addiu       $a0, $a0, 0x1 (Delay Slot)

@@ -78,7 +78,6 @@ void cEm00_stepSetGrabPrompt_0x2478d8(uint8_t* __restrict rdram, R5900Context* _
     {
         const bool branch_taken_0x247900 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x247900) {
-            ctx->pc = 0x247904u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x247900u;
             // 0x247904: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)
@@ -287,7 +286,6 @@ label_2479a4:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 3)));
     // 0x2479d0: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x2479D8u);
-    ctx->pc = 0x2479D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2479D0u;
     // 0x2479d4: 0xc33021  addu        $a2, $a2, $v1 (Delay Slot)
@@ -479,7 +477,6 @@ label_247a7c:
 label_247a84:
     // 0x247a84: 0xc09d91a  jal         func_276468
     SET_GPR_U32(ctx, 31, 0x247A8Cu);
-    ctx->pc = 0x247A88u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x247A84u;
     // 0x247a88: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -512,7 +509,6 @@ label_247a8c:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 3)));
     // 0x247ab0: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x247AB8u);
-    ctx->pc = 0x247AB4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x247AB0u;
     // 0x247ab4: 0xc33021  addu        $a2, $a2, $v1 (Delay Slot)
@@ -554,7 +550,6 @@ label_247acc:
     }
     // 0x247ad4: 0xc09c176  jal         func_2705D8
     SET_GPR_U32(ctx, 31, 0x247ADCu);
-    ctx->pc = 0x247AD8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x247AD4u;
     // 0x247ad8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

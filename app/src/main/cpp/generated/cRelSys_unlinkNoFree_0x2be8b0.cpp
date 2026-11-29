@@ -56,7 +56,6 @@ void cRelSys_unlinkNoFree_0x2be8b0(uint8_t* __restrict rdram, R5900Context* __re
         }
     }
     // 0x2be8d0: 0xc0af99c  jal         func_2BE670
-    ctx->pc = 0x2BE8D0u;
     SET_GPR_U32(ctx, 31, 0x2BE8D8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002BE670_0x2be670, 0x2be670u, 0x2be8d8u)) {
         return;

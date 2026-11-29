@@ -38,8 +38,7 @@ void setStartFadeIn__9cEventEnv_0x7ae3f8(uint8_t* __restrict rdram, R5900Context
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7ae400: 0xc1ebb0e  jal         func_7AEC38
     SET_GPR_U32(ctx, 31, 0x7AE408u);
-    ctx->pc = 0x7AEC38u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AEC38u, 0x7AE400u, 0x7AE408u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugIsToolMode__C9cEventEnv_0x7aec38, 0x7AEC38u, 0x7AE408u)) {
         return;
     }
 label_7ae408:
@@ -61,7 +60,6 @@ label_7ae408:
     // 0x7ae410: 0x3c030058  lui         $v1, 0x58
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)88 << 16));
     // 0x7ae414: 0x8c636b34  lw          $v1, 0x6B34($v1)
-    ctx->pc = 0x7ae414u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x586B34u));
     // 0x7ae418: 0x310fa  dsrl        $v0, $v1, 3
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) >> 3);
@@ -101,7 +99,6 @@ label_7ae408:
     // 0x7ae444: 0x240a000f  addiu       $t2, $zero, 0xF (Delay Slot)
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 0), 15));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x307208u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_start_0x307208, 0x307208u, 0x7AE448u)) {
         return;
     }
@@ -162,7 +159,6 @@ label_7ae450:
     // 0x7ae480: 0x240a000f  addiu       $t2, $zero, 0xF (Delay Slot)
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 0), 15));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x307208u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_start_0x307208, 0x307208u, 0x7AE484u)) {
         return;
     }

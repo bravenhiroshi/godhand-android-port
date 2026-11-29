@@ -51,7 +51,6 @@ void IdScreen_refillEntries_0x13bcc0(uint8_t* __restrict rdram, R5900Context* __
     WRITE32(ADD32(GPR_U32(ctx, 16), 144), GPR_U32(ctx, 0));
     // 0x13bce0: 0xc0aaefa  jal         func_2ABBE8
     SET_GPR_U32(ctx, 31, 0x13BCE8u);
-    ctx->pc = 0x13BCE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13BCE0u;
     // 0x13bce4: 0x261200b0  addiu       $s2, $s0, 0xB0 (Delay Slot)
@@ -73,7 +72,6 @@ label_13bce8:
 label_13bcf8:
     // 0x13bcf8: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x13BD00u);
-    ctx->pc = 0x13BCFCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13BCF8u;
     // 0x13bcfc: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

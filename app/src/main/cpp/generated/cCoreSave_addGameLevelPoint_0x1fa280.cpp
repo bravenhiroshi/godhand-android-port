@@ -70,7 +70,6 @@ void cCoreSave_addGameLevelPoint_0x1fa280(uint8_t* __restrict rdram, R5900Contex
     // 0x1fa2a8: 0x3c040040  lui         $a0, 0x40
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)64 << 16));
     // 0x1fa2ac: 0x8c437a84  lw          $v1, 0x7A84($v0)
-    ctx->pc = 0x1fa2acu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A84u));
     // 0x1fa2b0: 0x641824  and         $v1, $v1, $a0
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 4));
@@ -91,7 +90,6 @@ void cCoreSave_addGameLevelPoint_0x1fa280(uint8_t* __restrict rdram, R5900Contex
     }
     // 0x1fa2bc: 0xc07e99e  jal         func_1FA678
     SET_GPR_U32(ctx, 31, 0x1FA2C4u);
-    ctx->pc = 0x1FA2C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA2BCu;
     // 0x1fa2c0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -168,7 +166,6 @@ label_1fa2c4:
 label_1fa2fc:
     // 0x1fa2fc: 0xc07e804  jal         func_1FA010
     SET_GPR_U32(ctx, 31, 0x1FA304u);
-    ctx->pc = 0x1FA300u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA2FCu;
     // 0x1fa300: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -195,7 +192,6 @@ label_1fa304:
     }
     // 0x1fa30c: 0xc07e804  jal         func_1FA010
     SET_GPR_U32(ctx, 31, 0x1FA314u);
-    ctx->pc = 0x1FA310u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA30Cu;
     // 0x1fa310: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -368,7 +364,6 @@ label_1fa390:
 label_1fa3a8:
     // 0x1fa3a8: 0xc07e804  jal         func_1FA010
     SET_GPR_U32(ctx, 31, 0x1FA3B0u);
-    ctx->pc = 0x1FA3ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA3A8u;
     // 0x1fa3ac: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -429,7 +424,6 @@ label_1fa3d8:
     // 0x1fa3e4: 0x24040801  addiu       $a0, $zero, 0x801
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 2049));
     // 0x1fa3e8: 0x94437a50  lhu         $v1, 0x7A50($v0)
-    ctx->pc = 0x1fa3e8u;
     SET_GPR_ZE32(ctx, 3, (uint16_t)FAST_READ16(0x747A50u));
     // 0x1fa3ec: 0x14640006  bne         $v1, $a0, . + 4 + (0x6 << 2)
     ctx->pc = 0x1FA3ECu;
@@ -508,7 +502,6 @@ label_1fa408:
 label_1fa450:
     // 0x1fa450: 0xc07e99e  jal         func_1FA678
     SET_GPR_U32(ctx, 31, 0x1FA458u);
-    ctx->pc = 0x1FA454u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA450u;
     // 0x1fa454: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -613,7 +606,6 @@ label_1fa4b4:
 label_1fa4bc:
     // 0x1fa4bc: 0xc07e804  jal         func_1FA010
     SET_GPR_U32(ctx, 31, 0x1FA4C4u);
-    ctx->pc = 0x1FA4C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA4BCu;
     // 0x1fa4c0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

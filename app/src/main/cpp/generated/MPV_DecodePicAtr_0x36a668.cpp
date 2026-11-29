@@ -138,7 +138,6 @@ label_36a6a4:
     // 0x36a6a4: 0x12200011  beqz        $s1, . + 4 + (0x11 << 2)
 label_36a6a8:
     if (ctx->pc == 0x36A6A8u) {
-        ctx->pc = 0x36A6A8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x36A6A4u;
         // 0x36a6a8: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
@@ -169,7 +168,6 @@ label_36a6b0:
         ctx->pc = 0x36A6B4u;
         goto label_36a6b4;
     }
-    ctx->pc = 0x36A6ACu;
     SET_GPR_U32(ctx, 31, 0x36A6B4u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0036A3E8_0x36a3e8, 0x36a3e8u, 0x36a6b4u)) {
         return;
@@ -192,7 +190,6 @@ label_36a6c4:
     // 0x36a6c4: 0x40f809  jalr        $v0
 label_36a6c8:
     if (ctx->pc == 0x36A6C8u) {
-        ctx->pc = 0x36A6C8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x36A6C4u;
         // 0x36a6c8: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -239,7 +236,6 @@ label_36a6e0:
     // 0x36a6e0: 0x40f809  jalr        $v0
 label_36a6e4:
     if (ctx->pc == 0x36A6E4u) {
-        ctx->pc = 0x36A6E4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x36A6E0u;
         // 0x36a6e4: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -290,7 +286,6 @@ label_36a700:
     // 0x36a700: 0x3e00008  jr          $ra
 label_36a704:
     if (ctx->pc == 0x36A704u) {
-        ctx->pc = 0x36A704u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x36A700u;
         // 0x36a704: 0x27bd0030  addiu       $sp, $sp, 0x30 (Delay Slot)

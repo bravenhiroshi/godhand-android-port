@@ -59,7 +59,6 @@ void SFH_IsSfdHeader_0x35d828(uint8_t* __restrict rdram, R5900Context* __restric
     SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
     // 0x35d854: 0xc0d75ea  jal         func_35D7A8
     SET_GPR_U32(ctx, 31, 0x35D85Cu);
-    ctx->pc = 0x35D858u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35D854u;
     // 0x35d858: 0x24510020  addiu       $s1, $v0, 0x20 (Delay Slot)
@@ -147,7 +146,6 @@ label_35d890:
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 24));
     // 0x35d898: 0xc0e942d  jal         func_3A50B4
     SET_GPR_U32(ctx, 31, 0x35D8A0u);
-    ctx->pc = 0x35D89Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35D898u;
     // 0x35d89c: 0x24a59c28  addiu       $a1, $a1, -0x63D8 (Delay Slot)

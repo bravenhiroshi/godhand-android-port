@@ -53,7 +53,6 @@ void func_002A48A8_0x2a48a8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2a48c4: 0x3c060058  lui         $a2, 0x58
     SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)88 << 16));
     // 0x2a48c8: 0xc4801190  lwc1        $f0, 0x1190($a0)
-    ctx->pc = 0x2a48c8u;
     { uint32_t bits = FAST_READ32(0x3C1190u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x2a48cc: 0x24c66c00  addiu       $a2, $a2, 0x6C00
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 27648));

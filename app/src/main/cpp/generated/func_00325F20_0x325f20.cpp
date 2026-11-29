@@ -35,28 +35,24 @@ void func_00325F20_0x325f20(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x325f24u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x325f28: 0xc0cefee  jal         func_33BFB8
-    ctx->pc = 0x325F28u;
     SET_GPR_U32(ctx, 31, 0x325F30u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0033BFB8_0x33bfb8, 0x33bfb8u, 0x325f30u)) {
         return;
     }
 label_325f30:
     // 0x325f30: 0xc0c977c  jal         func_325DF0
-    ctx->pc = 0x325F30u;
     SET_GPR_U32(ctx, 31, 0x325F38u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00325DF0_0x325df0, 0x325df0u, 0x325f38u)) {
         return;
     }
 label_325f38:
     // 0x325f38: 0xc0c97ea  jal         func_325FA8
-    ctx->pc = 0x325F38u;
     SET_GPR_U32(ctx, 31, 0x325F40u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00325FA8_0x325fa8, 0x325fa8u, 0x325f40u)) {
         return;
     }
 label_325f40:
     // 0x325f40: 0xc0c97be  jal         func_325EF8
-    ctx->pc = 0x325F40u;
     SET_GPR_U32(ctx, 31, 0x325F48u);
     if (!runtime->callDirectStatic(rdram, ctx, &SetFlagAndForward_325EF8_0x325ef8, 0x325ef8u, 0x325f48u)) {
         return;

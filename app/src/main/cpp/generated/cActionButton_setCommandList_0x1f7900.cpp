@@ -70,7 +70,6 @@ void cActionButton_setCommandList_0x1f7900(uint8_t* __restrict rdram, R5900Conte
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1f7930: 0xc07dde6  jal         func_1F7798
     SET_GPR_U32(ctx, 31, 0x1F7938u);
-    ctx->pc = 0x1F7934u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F7930u;
     // 0x1f7934: 0xa0a82d  daddu       $s5, $a1, $zero (Delay Slot)
@@ -252,7 +251,6 @@ label_1f79f8:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 21) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1f7a00: 0xc07de00  jal         func_1F7800
     SET_GPR_U32(ctx, 31, 0x1F7A08u);
-    ctx->pc = 0x1F7A04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F7A00u;
     // 0x1f7a04: 0x200302d  daddu       $a2, $s0, $zero (Delay Slot)

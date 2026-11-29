@@ -45,7 +45,6 @@ void cDataManager_retireSlot_0x1ff338(uint8_t* __restrict rdram, R5900Context* _
     {
         const bool branch_taken_0x1ff34c = (GPR_S64(ctx, 2) < 0);
         if (branch_taken_0x1ff34c) {
-            ctx->pc = 0x1FF350u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1FF34Cu;
             // 0x1ff350: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -94,7 +93,6 @@ void cDataManager_retireSlot_0x1ff338(uint8_t* __restrict rdram, R5900Context* _
     }
     // 0x1ff370: 0xc07fd8e  jal         func_1FF638
     SET_GPR_U32(ctx, 31, 0x1FF378u);
-    ctx->pc = 0x1FF374u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FF370u;
     // 0x1ff374: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -121,7 +119,6 @@ label_1ff378:
     }
     // 0x1ff380: 0xc07fce8  jal         func_1FF3A0
     SET_GPR_U32(ctx, 31, 0x1FF388u);
-    ctx->pc = 0x1FF384u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FF380u;
     // 0x1ff384: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

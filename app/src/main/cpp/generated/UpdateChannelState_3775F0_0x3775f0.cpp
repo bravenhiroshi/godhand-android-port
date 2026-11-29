@@ -67,7 +67,6 @@ void UpdateChannelState_3775F0_0x3775f0(uint8_t* __restrict rdram, R5900Context*
 label_377618:
     // 0x377618: 0xc0ddda2  jal         func_377688
     SET_GPR_U32(ctx, 31, 0x377620u);
-    ctx->pc = 0x37761Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x377618u;
     // 0x37761c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -170,7 +169,6 @@ label_377650:
     }
     // 0x377668: 0xc0dde8a  jal         func_377A28
     SET_GPR_U32(ctx, 31, 0x377670u);
-    ctx->pc = 0x37766Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x377668u;
     // 0x37766c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

@@ -46,7 +46,6 @@ void SFBUF_SetSupplySj_0x34bff8(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x34c010: 0xc0d3028  jal         func_34C0A0
     SET_GPR_U32(ctx, 31, 0x34C018u);
-    ctx->pc = 0x34C014u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34C010u;
     // 0x34c014: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -99,7 +98,6 @@ label_34c018:
 label_34c040:
     // 0x34c040: 0xc0d70e0  jal         func_35C380
     SET_GPR_U32(ctx, 31, 0x34C048u);
-    ctx->pc = 0x34C044u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34C040u;
     // 0x34c044: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -129,7 +127,6 @@ label_34c048:
         }
     }
     // 0x34c058: 0xc0d70e0  jal         func_35C380
-    ctx->pc = 0x34C058u;
     SET_GPR_U32(ctx, 31, 0x34C060u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj35C0_IsIndexedSet_1F3C_C380_0x35c380, 0x35c380u, 0x34c060u)) {
         return;
@@ -155,7 +152,6 @@ label_34c060:
         }
     }
     // 0x34c070: 0xc0d70e0  jal         func_35C380
-    ctx->pc = 0x34C070u;
     SET_GPR_U32(ctx, 31, 0x34C078u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj35C0_IsIndexedSet_1F3C_C380_0x35c380, 0x35c380u, 0x34c078u)) {
         return;

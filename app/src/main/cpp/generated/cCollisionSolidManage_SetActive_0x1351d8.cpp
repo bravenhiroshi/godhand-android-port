@@ -46,7 +46,6 @@ void cCollisionSolidManage_SetActive_0x1351d8(uint8_t* __restrict rdram, R5900Co
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1351e4: 0xc04d1b2  jal         func_1346C8
     SET_GPR_U32(ctx, 31, 0x1351ECu);
-    ctx->pc = 0x1351E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1351E4u;
     // 0x1351e8: 0xc0802d  daddu       $s0, $a2, $zero (Delay Slot)
@@ -73,7 +72,6 @@ label_1351ec:
     }
     // 0x1351f4: 0xc04d182  jal         func_134608
     SET_GPR_U32(ctx, 31, 0x1351FCu);
-    ctx->pc = 0x1351F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1351F4u;
     // 0x1351f8: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

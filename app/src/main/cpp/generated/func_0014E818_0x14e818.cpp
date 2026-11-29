@@ -88,7 +88,6 @@ label_14e860:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 260)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x14e864: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x14E86Cu);
-    ctx->pc = 0x14E868u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14E864u;
     // 0x14e868: 0x460c0301  sub.s       $f12, $f0, $f12 (Delay Slot)

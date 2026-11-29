@@ -212,8 +212,7 @@ label_1cfe08:
     // 0x1cfe10: 0xae0006a0  sw          $zero, 0x6A0($s0) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 16), 1696), GPR_U32(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31D000u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D000u, 0x1CFE0Cu, 0x1CFE14u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand0_1_0x31d000, 0x31D000u, 0x1CFE14u)) {
         return;
     }
 label_1cfe14:
@@ -235,8 +234,7 @@ label_1cfe14:
     // 0x1cfe2c: 0xe60006a4  swc1        $f0, 0x6A4($s0) (Delay Slot)
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 1700), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31D000u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D000u, 0x1CFE28u, 0x1CFE30u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand0_1_0x31d000, 0x31D000u, 0x1CFE30u)) {
         return;
     }
 label_1cfe30:
@@ -258,8 +256,7 @@ label_1cfe30:
     // 0x1cfe48: 0xe60006a8  swc1        $f0, 0x6A8($s0) (Delay Slot)
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 1704), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31D020u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D020u, 0x1CFE44u, 0x1CFE4Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand1_1_0x31d020, 0x31D020u, 0x1CFE4Cu)) {
         return;
     }
 label_1cfe4c:

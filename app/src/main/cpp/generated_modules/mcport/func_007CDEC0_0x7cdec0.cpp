@@ -25,7 +25,6 @@ void func_007CDEC0_0x7cdec0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x7cdec4: 0x3c032000  lui         $v1, 0x2000
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)8192 << 16));
     // 0x7cdec8: 0x8c4519a8  lw          $a1, 0x19A8($v0)
-    ctx->pc = 0x7cdec8u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x7D19A8u));
     // 0x7cdecc: 0x10a00003  beqz        $a1, . + 4 + (0x3 << 2)
     ctx->pc = 0x7CDECCu;
@@ -52,7 +51,6 @@ label_7cdedc:
     // 0x7cdedc: 0x3c02007d  lui         $v0, 0x7D
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)125 << 16));
     // 0x7cdee0: 0x8c4319ac  lw          $v1, 0x19AC($v0)
-    ctx->pc = 0x7cdee0u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x7D19ACu));
     // 0x7cdee4: 0x10600004  beqz        $v1, . + 4 + (0x4 << 2)
     ctx->pc = 0x7CDEE4u;

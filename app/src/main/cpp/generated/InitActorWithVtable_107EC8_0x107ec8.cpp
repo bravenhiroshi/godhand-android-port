@@ -55,7 +55,6 @@ void InitActorWithVtable_107EC8_0x107ec8(uint8_t* __restrict rdram, R5900Context
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x107ef4: 0xc04d1fa  jal         func_1347E8
     SET_GPR_U32(ctx, 31, 0x107EFCu);
-    ctx->pc = 0x107EF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x107EF4u;
     // 0x107ef8: 0x24842fc0  addiu       $a0, $a0, 0x2FC0 (Delay Slot)
@@ -69,7 +68,6 @@ label_107efc:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x107f00: 0xc0400b0  jal         func_1002C0
     SET_GPR_U32(ctx, 31, 0x107F08u);
-    ctx->pc = 0x107F04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x107F00u;
     // 0x107f04: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

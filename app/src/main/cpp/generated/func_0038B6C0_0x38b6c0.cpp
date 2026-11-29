@@ -32,7 +32,6 @@ void func_0038B6C0_0x38b6c0(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x38b6c4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38b6c8: 0xc0e33e8  jal         func_38CFA0
-    ctx->pc = 0x38B6C8u;
     SET_GPR_U32(ctx, 31, 0x38B6D0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0038CFA0_0x38cfa0, 0x38cfa0u, 0x38b6d0u)) {
         return;

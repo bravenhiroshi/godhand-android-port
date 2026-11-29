@@ -62,7 +62,6 @@ void SRD_ReqRdHst_0x331200(uint8_t* __restrict rdram, R5900Context* __restrict c
     WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
     // 0x331234: 0xc0ceda2  jal         func_33B688
     SET_GPR_U32(ctx, 31, 0x33123Cu);
-    ctx->pc = 0x331238u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x331234u;
     // 0x331238: 0xc0a82d  daddu       $s5, $a2, $zero (Delay Slot)
@@ -144,7 +143,6 @@ label_331258:
     WRITE32(ADD32(GPR_U32(ctx, 16), 4), GPR_U32(ctx, 0));
 label_331280:
     // 0x331280: 0xc0cedae  jal         func_33B6B8
-    ctx->pc = 0x331280u;
     SET_GPR_U32(ctx, 31, 0x331288u);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward33B5C8_33B6B8_0x33b6b8, 0x33b6b8u, 0x331288u)) {
         return;

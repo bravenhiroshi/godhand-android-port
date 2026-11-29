@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -61,8 +62,7 @@ void Rename__7cMcPortPCcT1b_0x7c36b8(uint8_t* __restrict rdram, R5900Context* __
     // 0x7c36e4: 0x8e250004  lw          $a1, 0x4($s1) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 4)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7CE8A8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CE8A8u, 0x7C36E0u, 0x7C36E8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &sceMcRename_0x7ce8a8, 0x7CE8A8u, 0x7C36E8u)) {
         return;
     }
 label_7c36e8:
@@ -103,8 +103,7 @@ label_7c36e8:
     // 0x7c36fc: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C3980u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C3980u, 0x7C36F8u, 0x7C3700u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &syncCommand__7cMcPort_0x7c3980, 0x7C3980u, 0x7C3700u)) {
         return;
     }
 label_7c3700:

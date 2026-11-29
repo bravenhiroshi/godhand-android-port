@@ -42,7 +42,6 @@ void cmd_sem_init_0x398638(uint8_t* __restrict rdram, R5900Context* __restrict c
     ctx->pc = 0x398648u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 80), GPR_U64(ctx, 31));
     // 0x39864c: 0x8e228668  lw          $v0, -0x7998($s1)
-    ctx->pc = 0x39864cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3F8668u));
     // 0x398650: 0xffb20040  sd          $s2, 0x40($sp)
     ctx->pc = 0x398650u;
@@ -65,7 +64,6 @@ void cmd_sem_init_0x398638(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x39865c: 0x3c100040  lui         $s0, 0x40
     SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)64 << 16));
     // 0x398660: 0x8e02866c  lw          $v0, -0x7994($s0)
-    ctx->pc = 0x398660u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3F866Cu));
     // 0x398664: 0x10430007  beq         $v0, $v1, . + 4 + (0x7 << 2)
     ctx->pc = 0x398664u;

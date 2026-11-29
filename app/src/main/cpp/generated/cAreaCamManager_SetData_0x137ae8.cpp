@@ -203,7 +203,6 @@ label_137b94:
     }
 label_137b9c:
     // 0x137b9c: 0xc04dea8  jal         func_137AA0
-    ctx->pc = 0x137B9Cu;
     SET_GPR_U32(ctx, 31, 0x137BA4u);
     if (!runtime->callDirectStatic(rdram, ctx, &InitStructDefaults_137AA0_0x137aa0, 0x137aa0u, 0x137ba4u)) {
         return;

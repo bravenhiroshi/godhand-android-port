@@ -73,8 +73,7 @@ label_197f00:
     // 0x197f08: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1B7380u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x1B7380u, 0x197F04u, 0x197F0Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cOmBase_checkDamage_0x1b7380, 0x1B7380u, 0x197F0Cu)) {
         return;
     }
 label_197f0c:
@@ -85,7 +84,6 @@ label_197f0c:
     {
         const bool branch_taken_0x197f10 = (GPR_U64(ctx, 5) != GPR_U64(ctx, 21));
         if (branch_taken_0x197f10) {
-            ctx->pc = 0x197F14u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x197F10u;
             // 0x197f14: 0x26520002  addiu       $s2, $s2, 0x2 (Delay Slot)

@@ -59,22 +59,85 @@ static bool writeAllLines(const fs::path& p, const std::vector<std::string>& lin
     return ofs.good();
 }
 
-static void extractAllHexU32(const std::string& text, std::unordered_set<uint32_t>& out) {
-    for (size_t i = 0; i + 2 < text.size(); ++i) {
-        if (text[i] == '0' && (text[i + 1] == 'x' || text[i + 1] == 'X') &&
-            std::isxdigit(static_cast<unsigned char>(text[i + 2]))) {
+static std::string stripCommentsForHexScan(const std::string& text, bool stripHashComments) {
+    std::string out;
+    out.reserve(text.size());
+    const size_t n = text.size();
+    bool inStr = false;
+    bool inChar = false;
+    for (size_t i = 0; i < n;) {
+        if (inStr) {
+            if (text[i] == '\\' && i + 1 < n) {
+                out.push_back(text[i]);
+                out.push_back(text[i + 1]);
+                i += 2;
+                continue;
+            }
+            if (text[i] == '"') inStr = false;
+            out.push_back(text[i++]);
+            continue;
+        }
+        if (inChar) {
+            if (text[i] == '\\' && i + 1 < n) {
+                out.push_back(text[i]);
+                out.push_back(text[i + 1]);
+                i += 2;
+                continue;
+            }
+            if (text[i] == '\'') inChar = false;
+            out.push_back(text[i++]);
+            continue;
+        }
+        if (text[i] == '"') {
+            inStr = true;
+            out.push_back(text[i++]);
+            continue;
+        }
+        if (text[i] == '\'') {
+            inChar = true;
+            out.push_back(text[i++]);
+            continue;
+        }
+        if (i + 1 < n && text[i] == '/' && text[i + 1] == '/') {
+            while (i < n && text[i] != '\n') ++i;
+            out.push_back(' ');
+            continue;
+        }
+        if (i + 1 < n && text[i] == '/' && text[i + 1] == '*') {
+            i += 2;
+            while (i + 1 < n && !(text[i] == '*' && text[i + 1] == '/')) ++i;
+            if (i + 1 < n) i += 2;
+            out.push_back(' ');
+            continue;
+        }
+        if (stripHashComments && text[i] == '#') {
+            while (i < n && text[i] != '\n') ++i;
+            out.push_back(' ');
+            continue;
+        }
+        out.push_back(text[i++]);
+    }
+    return out;
+}
+
+static void extractAllHexU32(const std::string& text, std::unordered_set<uint32_t>& out, bool stripHashComments = false) {
+    const std::string cleaned = stripCommentsForHexScan(text, stripHashComments);
+    for (size_t i = 0; i + 2 < cleaned.size(); ++i) {
+        if (cleaned[i] == '0' && (cleaned[i + 1] == 'x' || cleaned[i + 1] == 'X') &&
+            (i == 0 || (!std::isalnum(static_cast<unsigned char>(cleaned[i - 1])) && cleaned[i - 1] != '_')) &&
+            std::isxdigit(static_cast<unsigned char>(cleaned[i + 2]))) {
             size_t j = i + 2;
             uint64_t val = 0;
             int digits = 0;
-            while (j < text.size() && std::isxdigit(static_cast<unsigned char>(text[j]))) {
-                char c = text[j];
+            while (j < cleaned.size() && std::isxdigit(static_cast<unsigned char>(cleaned[j]))) {
+                char c = cleaned[j];
                 uint32_t d = (c >= '0' && c <= '9') ? (c - '0') :
                              (c >= 'a' && c <= 'f') ? (c - 'a' + 10) : (c - 'A' + 10);
                 val = (val << 4) | d;
                 ++j;
                 ++digits;
             }
-            if (digits >= 5 && digits <= 8 && val >= 0x00100000ULL && val < 0x00800000ULL) {
+            if (digits >= 5 && digits <= 8 && val >= 0x00100000ULL && val < 0x02000000ULL) {
                 out.insert(static_cast<uint32_t>(val));
             }
             i = j;
@@ -138,12 +201,22 @@ static bool isObserverLine(const std::string& trimmed) {
     if (trimmed.find("SignalException") != std::string::npos) return true;
     if (trimmed.find("READ8(") != std::string::npos || trimmed.find("READ16(") != std::string::npos ||
         trimmed.find("READ32(") != std::string::npos || trimmed.find("READ64(") != std::string::npos ||
-        trimmed.find("READ128(") != std::string::npos ||
-        trimmed.find("WRITE8(") != std::string::npos || trimmed.find("WRITE16(") != std::string::npos ||
-        trimmed.find("WRITE32(") != std::string::npos || trimmed.find("WRITE64(") != std::string::npos ||
-        trimmed.find("WRITE128(") != std::string::npos ||
-        trimmed.find("FAST_READ") != std::string::npos || trimmed.find("FAST_WRITE") != std::string::npos) {
-        return true;
+        trimmed.find("READ128(") != std::string::npos || trimmed.find("WRITE8(") != std::string::npos ||
+        trimmed.find("WRITE16(") != std::string::npos || trimmed.find("WRITE32(") != std::string::npos ||
+        trimmed.find("WRITE64(") != std::string::npos || trimmed.find("WRITE128(") != std::string::npos) {
+        if (trimmed.find("FAST_READ") == std::string::npos && trimmed.find("FAST_WRITE") == std::string::npos) {
+            return true;
+        }
+        // Still check if a non-FAST READ/WRITE appears alongside a FAST_ call on the same line:
+        for (const char* kw : {"READ8(", "READ16(", "READ32(", "READ64(", "READ128(",
+                               "WRITE8(", "WRITE16(", "WRITE32(", "WRITE64(", "WRITE128("}) {
+            size_t pos = 0;
+            while ((pos = trimmed.find(kw, pos)) != std::string::npos) {
+                if (pos < 5 || trimmed.compare(pos - 5, 5, "FAST_") != 0) return true;
+                pos += 5;
+            }
+        }
+        return false;
     }
     if (trimmed.find("ctx->pc") != std::string::npos) return true;
     return false;
@@ -220,7 +293,7 @@ int main(int argc, char** argv) {
         std::ifstream ifs(ef, std::ios::binary);
         if (!ifs) continue;
         std::string txt((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>());
-        extractAllHexU32(txt, excludedTargets);
+        extractAllHexU32(txt, excludedTargets, ef.extension() == ".toml");
     }
 
     // Also parse exact reloc source addresses from godhand_runtime_relocations.csv
@@ -284,7 +357,9 @@ int main(int argc, char** argv) {
                     parseHexToken(trimBoth(lines[i].substr(12, dash - 12)), fnEntryPc);
                 }
             }
-            if (lines[i].rfind("void ", 0) == 0 && lines[i].find("R5900Context* ctx, PS2Runtime *runtime) {") != std::string::npos) {
+            if (lines[i].rfind("void ", 0) == 0 &&
+                (lines[i].find("R5900Context* ctx, PS2Runtime *runtime) {") != std::string::npos ||
+                 lines[i].find("R5900Context* __restrict ctx, PS2Runtime* __restrict runtime) {") != std::string::npos)) {
                 fnBodyStart = i + 1;
                 break;
             }
@@ -419,7 +494,7 @@ int main(int argc, char** argv) {
             }
             const std::string tr = trimBoth(lines[i]);
             uint32_t pcVal = 0;
-            if (lines[i].rfind("    ctx->pc = ", 0) == 0 && isStandalonePcAssign(tr, pcVal)) {
+            if (isStandalonePcAssign(tr, pcVal)) {
                 if (!pcLive) {
                     keep[i] = false;
                     ++deadPcRemoved;
@@ -428,6 +503,11 @@ int main(int argc, char** argv) {
                     // This assignment satisfies any observer below; previous stores are overwritten by this one
                     pcLive = false;
                 }
+                continue;
+            }
+            if (tr.rfind("if (!runtime->callDirectStatic(", 0) == 0) {
+                // callDirectStatic writes ctx->pc = targetPc before observing ctx->pc.
+                pcLive = false;
                 continue;
             }
             if (isObserverLine(tr)) {

@@ -103,7 +103,6 @@ label_35fcd8:
         }
     }
     // 0x35fce8: 0xc0d7ff6  jal         func_35FFD8
-    ctx->pc = 0x35FCE8u;
     SET_GPR_U32(ctx, 31, 0x35FCF0u);
     if (!runtime->callDirectStatic(rdram, ctx, &SFXZ_SetTagInf_0x35ffd8, 0x35ffd8u, 0x35fcf0u)) {
         return;

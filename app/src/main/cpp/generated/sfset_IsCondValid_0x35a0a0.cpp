@@ -68,7 +68,6 @@ void sfset_IsCondValid_0x35a0a0(uint8_t* __restrict rdram, R5900Context* __restr
     {
         const bool branch_taken_0x35a0cc = (GPR_U64(ctx, 17) != GPR_U64(ctx, 2));
         if (branch_taken_0x35a0cc) {
-            ctx->pc = 0x35A0D0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x35A0CCu;
             // 0x35a0d0: 0x24020005  addiu       $v0, $zero, 0x5 (Delay Slot)
@@ -80,7 +79,6 @@ void sfset_IsCondValid_0x35a0a0(uint8_t* __restrict rdram, R5900Context* __restr
     }
     // 0x35a0d4: 0xc0d70e0  jal         func_35C380
     SET_GPR_U32(ctx, 31, 0x35A0DCu);
-    ctx->pc = 0x35A0D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35A0D4u;
     // 0x35a0d8: 0x24050003  addiu       $a1, $zero, 0x3 (Delay Slot)
@@ -143,7 +141,6 @@ label_35a0e8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x35a0fc: 0xc0d70e0  jal         func_35C380
     SET_GPR_U32(ctx, 31, 0x35A104u);
-    ctx->pc = 0x35A100u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35A0FCu;
     // 0x35a100: 0x24050002  addiu       $a1, $zero, 0x2 (Delay Slot)

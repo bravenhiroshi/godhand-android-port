@@ -55,7 +55,6 @@ void cScenario_isOmBreak_0x2c5110(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_U64(ctx, 5, READ64(ADD32(GPR_U32(ctx, 16), 1336)));
     // 0x2c512c: 0xc0afb42  jal         func_2BED08
     SET_GPR_U32(ctx, 31, 0x2C5134u);
-    ctx->pc = 0x2C5130u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C512Cu;
     // 0x2c5130: 0x24848658  addiu       $a0, $a0, -0x79A8 (Delay Slot)

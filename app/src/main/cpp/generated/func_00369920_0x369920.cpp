@@ -224,7 +224,6 @@ label_3699e8:
     {
         const bool branch_taken_0x369a30 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x369a30) {
-            ctx->pc = 0x369A34u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x369A30u;
             // 0x369a34: 0x25290005  addiu       $t1, $t1, 0x5 (Delay Slot)
@@ -522,7 +521,6 @@ label_369b6c:
     {
         const bool branch_taken_0x369b80 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x369b80) {
-            ctx->pc = 0x369B84u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x369B80u;
             // 0x369b84: 0xa5140  sll         $t2, $t2, 5 (Delay Slot)
@@ -624,7 +622,6 @@ label_369bec:
     {
         const bool branch_taken_0x369bfc = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x369bfc) {
-            ctx->pc = 0x369C00u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x369BFCu;
             // 0x369c00: 0xa52c0  sll         $t2, $t2, 11 (Delay Slot)
@@ -754,7 +751,6 @@ label_369c58:
     {
         const bool branch_taken_0x369c94 = (GPR_U64(ctx, 9) == GPR_U64(ctx, 0));
         if (branch_taken_0x369c94) {
-            ctx->pc = 0x369C98u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x369C94u;
             // 0x369c98: 0xe0502d  daddu       $t2, $a3, $zero (Delay Slot)
@@ -1005,7 +1001,6 @@ label_369d70:
     {
         const bool branch_taken_0x369d98 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
         if (branch_taken_0x369d98) {
-            ctx->pc = 0x369D9Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x369D98u;
             // 0x369d9c: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
@@ -1036,7 +1031,6 @@ label_369da8:
 label_369dac:
     // 0x369dac: 0xc0da4dc  jal         func_369370
     SET_GPR_U32(ctx, 31, 0x369DB4u);
-    ctx->pc = 0x369DB0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x369DACu;
     // 0x369db0: 0x240600cc  addiu       $a2, $zero, 0xCC (Delay Slot)
@@ -1064,7 +1058,6 @@ label_369db4:
         }
     }
     // 0x369dc0: 0xc0da476  jal         func_3691D8
-    ctx->pc = 0x369DC0u;
     SET_GPR_U32(ctx, 31, 0x369DC8u);
     if (!runtime->callDirectStatic(rdram, ctx, &MPV_CheckDelim_0x3691d8, 0x3691d8u, 0x369dc8u)) {
         return;

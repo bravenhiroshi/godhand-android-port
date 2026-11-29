@@ -65,7 +65,6 @@ void _sceRpcGetFPacket2_0x3b2bc0(uint8_t* __restrict rdram, R5900Context* __rest
     }
 label_3b2bdc:
     // 0x3b2bdc: 0xc0ecae4  jal         func_3B2B90
-    ctx->pc = 0x3B2BDCu;
     SET_GPR_U32(ctx, 31, 0x3B2BE4u);
     if (!runtime->callDirectStatic(rdram, ctx, &_sceRpcGetFPacket_0x3b2b90, 0x3b2b90u, 0x3b2be4u)) {
         return;

@@ -69,7 +69,6 @@ void func_001CCDE0_0x1ccde0(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 144), GPR_U64(ctx, 31));
     // 0x1cce04: 0xc0a4bd4  jal         func_292F50
     SET_GPR_U32(ctx, 31, 0x1CCE0Cu);
-    ctx->pc = 0x1CCE08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CCE04u;
     // 0x1cce08: 0x260464f0  addiu       $a0, $s0, 0x64F0 (Delay Slot)
@@ -252,7 +251,6 @@ label_1cce88:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1ccecc: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x1CCED4u);
-    ctx->pc = 0x1CCED0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CCECCu;
     // 0x1cced0: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -417,7 +415,6 @@ label_1ccf6c:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1ccfa0: 0xc04c784  jal         func_131E10
     SET_GPR_U32(ctx, 31, 0x1CCFA8u);
-    ctx->pc = 0x1CCFA4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CCFA0u;
     // 0x1ccfa4: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -494,7 +491,6 @@ label_1ccfd0:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1ccff0: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x1CCFF8u);
-    ctx->pc = 0x1CCFF4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CCFF0u;
     // 0x1ccff4: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -519,7 +515,6 @@ label_1ccff8:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1cd010: 0xc0c1a0e  jal         func_306838
     SET_GPR_U32(ctx, 31, 0x1CD018u);
-    ctx->pc = 0x1CD014u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD010u;
     // 0x1cd014: 0x2408ffff  addiu       $t0, $zero, -0x1 (Delay Slot)
@@ -531,7 +526,6 @@ label_1ccff8:
 label_1cd018:
     // 0x1cd018: 0xc074206  jal         func_1D0818
     SET_GPR_U32(ctx, 31, 0x1CD020u);
-    ctx->pc = 0x1CD01Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD018u;
     // 0x1cd01c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -562,7 +556,6 @@ label_1cd024:
     }
     // 0x1cd02c: 0xc07f662  jal         func_1FD988
     SET_GPR_U32(ctx, 31, 0x1CD034u);
-    ctx->pc = 0x1CD030u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD02Cu;
     // 0x1cd030: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -677,7 +670,6 @@ label_1cd07c:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 1616)));
     // 0x1cd08c: 0xc07f59a  jal         func_1FD668
     SET_GPR_U32(ctx, 31, 0x1CD094u);
-    ctx->pc = 0x1CD090u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD08Cu;
     // 0x1cd090: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -754,7 +746,6 @@ label_1cd0cc:
     }
     // 0x1cd0d4: 0xc07f662  jal         func_1FD988
     SET_GPR_U32(ctx, 31, 0x1CD0DCu);
-    ctx->pc = 0x1CD0D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD0D4u;
     // 0x1cd0d8: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -844,7 +835,6 @@ label_1cd130:
 label_1cd134:
     // 0x1cd134: 0xc0a4bdc  jal         func_292F70
     SET_GPR_U32(ctx, 31, 0x1CD13Cu);
-    ctx->pc = 0x1CD138u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD134u;
     // 0x1cd138: 0x266464f0  addiu       $a0, $s3, 0x64F0 (Delay Slot)
@@ -882,7 +872,6 @@ label_1cd13c:
     }
     // 0x1cd158: 0xc074206  jal         func_1D0818
     SET_GPR_U32(ctx, 31, 0x1CD160u);
-    ctx->pc = 0x1CD15Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD158u;
     // 0x1cd15c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -907,7 +896,6 @@ label_1cd160:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1cd178: 0xc0c1a0e  jal         func_306838
     SET_GPR_U32(ctx, 31, 0x1CD180u);
-    ctx->pc = 0x1CD17Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CD178u;
     // 0x1cd17c: 0x2408ffff  addiu       $t0, $zero, -0x1 (Delay Slot)

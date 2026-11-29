@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r305_functions.h"
 
 #include "ps2_syscalls.h"
@@ -62,8 +63,7 @@ label_799558:
     // 0x799564: 0x912021  addu        $a0, $a0, $s1 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 17)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7997F0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7997F0u, 0x799560u, 0x799568u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Main__15cR305_Chihuahua_0x7997f0, 0x7997F0u, 0x799568u)) {
         return;
     }
 label_799568:

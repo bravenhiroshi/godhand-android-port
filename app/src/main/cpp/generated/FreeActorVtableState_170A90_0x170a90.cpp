@@ -71,7 +71,6 @@ void FreeActorVtableState_170A90_0x170a90(uint8_t* __restrict rdram, R5900Contex
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
     // 0x170ac4: 0xc07f89e  jal         func_1FE278
     SET_GPR_U32(ctx, 31, 0x170ACCu);
-    ctx->pc = 0x170AC8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x170AC4u;
     // 0x170ac8: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -89,7 +88,6 @@ label_170ad0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x170ad4: 0xc06fec0  jal         func_1BFB00
     SET_GPR_U32(ctx, 31, 0x170ADCu);
-    ctx->pc = 0x170AD8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x170AD4u;
     // 0x170ad8: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

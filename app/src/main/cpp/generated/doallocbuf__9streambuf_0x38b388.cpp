@@ -32,7 +32,6 @@ void doallocbuf__9streambuf_0x38b388(uint8_t* __restrict rdram, R5900Context* __
     ctx->pc = 0x38b38cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38b390: 0xc0e31fc  jal         func_38C7F0
-    ctx->pc = 0x38B390u;
     SET_GPR_U32(ctx, 31, 0x38B398u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0038C7F0_0x38c7f0, 0x38c7f0u, 0x38b398u)) {
         return;

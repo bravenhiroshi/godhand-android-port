@@ -36,7 +36,6 @@ void ps2___assert_0x3a7b58(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x3a7b64: 0xa0402d  daddu       $t0, $a1, $zero
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3a7b68: 0x8c43a62c  lw          $v1, -0x59D4($v0)
-    ctx->pc = 0x3a7b68u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3FA62Cu));
     // 0x3a7b6c: 0x80382d  daddu       $a3, $a0, $zero
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
@@ -47,7 +46,6 @@ void ps2___assert_0x3a7b58(uint8_t* __restrict rdram, R5900Context* __restrict c
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 12)));
     // 0x3a7b78: 0xc0eb862  jal         func_3AE188
     SET_GPR_U32(ctx, 31, 0x3A7B80u);
-    ctx->pc = 0x3A7B7Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A7B78u;
     // 0x3a7b7c: 0x24a5f5c0  addiu       $a1, $a1, -0xA40 (Delay Slot)
@@ -58,7 +56,6 @@ void ps2___assert_0x3a7b58(uint8_t* __restrict rdram, R5900Context* __restrict c
     }
 label_3a7b80:
     // 0x3a7b80: 0xc0e9ed2  jal         func_3A7B48
-    ctx->pc = 0x3A7B80u;
     SET_GPR_U32(ctx, 31, 0x3A7B88u);
     if (!runtime->callDirectStatic(rdram, ctx, &abort_0x3a7b48, 0x3a7b48u, 0x3a7b88u)) {
         return;

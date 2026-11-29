@@ -46,7 +46,6 @@ void CustomIDWork__dtor_0x2d5d80(uint8_t* __restrict rdram, R5900Context* __rest
         }
     }
     // 0x2d5d90: 0xc0c3d68  jal         func_30F5A0
-    ctx->pc = 0x2D5D90u;
     SET_GPR_U32(ctx, 31, 0x2D5D98u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x30f5a0, 0x30f5a0u, 0x2d5d98u)) {
         return;

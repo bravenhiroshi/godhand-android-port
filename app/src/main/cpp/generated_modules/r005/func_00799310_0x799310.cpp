@@ -751,7 +751,6 @@ label_7995b8:
     // 0x799648: 0x8e049e80  lw          $a0, -0x6180($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4294942336)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1E6780u;
     if (!runtime->callDirectStatic(rdram, ctx, &Slot2_SetSlotLayer_0x1e6780, 0x1E6780u, 0x79964Cu)) {
         return;
     }
@@ -842,7 +841,6 @@ label_799698:
     // 0x79969c: 0x100202d  daddu       $a0, $t0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C5420u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScrArray_SearchScroll_0x2c5420, 0x2C5420u, 0x7996A0u)) {
         return;
     }
@@ -935,7 +933,6 @@ label_7996f0:
     // 0x7996f4: 0x100202d  daddu       $a0, $t0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C5420u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScrArray_SearchScroll_0x2c5420, 0x2C5420u, 0x7996F8u)) {
         return;
     }
@@ -1028,7 +1025,6 @@ label_799748:
     // 0x79974c: 0x100202d  daddu       $a0, $t0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C5420u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScrArray_SearchScroll_0x2c5420, 0x2C5420u, 0x799750u)) {
         return;
     }
@@ -1121,7 +1117,6 @@ label_7997a0:
     // 0x7997a4: 0x100202d  daddu       $a0, $t0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C5420u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScrArray_SearchScroll_0x2c5420, 0x2C5420u, 0x7997A8u)) {
         return;
     }
@@ -1156,7 +1151,6 @@ label_7997a8:
     // 0x7997d4: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1E47C0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Slot2_Initialize_0x1e47c0, 0x1E47C0u, 0x7997D8u)) {
         return;
     }

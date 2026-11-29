@@ -24,13 +24,11 @@ void cSndBgmNode_Link_0x2cc5c0(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x2cc5c4: 0x2463ee00  addiu       $v1, $v1, -0x1200
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294962688));
     // 0x2cc5c8: 0x8c620018  lw          $v0, 0x18($v1)
-    ctx->pc = 0x2cc5c8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x5FEE18u));
     // 0x2cc5cc: 0xac820088  sw          $v0, 0x88($a0)
     ctx->pc = 0x2cc5ccu;
     WRITE32(ADD32(GPR_U32(ctx, 4), 136), GPR_U32(ctx, 2));
     // 0x2cc5d0: 0x8c620018  lw          $v0, 0x18($v1)
-    ctx->pc = 0x2cc5d0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x5FEE18u));
     // 0x2cc5d4: 0x54400001  bnel        $v0, $zero, . + 4 + (0x1 << 2)
     ctx->pc = 0x2CC5D4u;

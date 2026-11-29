@@ -33,7 +33,6 @@ void cScenario_checkEnd_0x2c4e18(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x2c4e1c: 0x27bdffe0  addiu       $sp, $sp, -0x20
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
     // 0x2c4e20: 0x8cc57a84  lw          $a1, 0x7A84($a2)
-    ctx->pc = 0x2c4e20u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x747A84u));
     // 0x2c4e24: 0x3c022000  lui         $v0, 0x2000
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)8192 << 16));
@@ -140,7 +139,6 @@ void cScenario_checkEnd_0x2c4e18(uint8_t* __restrict rdram, R5900Context* __rest
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 29808));
     // 0x2c4e90: 0xc0c1c82  jal         func_307208
     SET_GPR_U32(ctx, 31, 0x2C4E98u);
-    ctx->pc = 0x2C4E94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C4E90u;
     // 0x2c4e94: 0x24060008  addiu       $a2, $zero, 0x8 (Delay Slot)
@@ -158,7 +156,6 @@ label_2c4e98:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 20208));
     // 0x2c4ea4: 0xc0b0e24  jal         func_2C3890
     SET_GPR_U32(ctx, 31, 0x2C4EACu);
-    ctx->pc = 0x2C4EA8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C4EA4u;
     // 0x2c4ea8: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -173,7 +170,6 @@ label_2c4eac:
     // 0x2c4eb0: 0x24050058  addiu       $a1, $zero, 0x58
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 88));
     // 0x2c4eb4: 0x8c622f84  lw          $v0, 0x2F84($v1)
-    ctx->pc = 0x2c4eb4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x2c4eb8: 0x8c44010c  lw          $a0, 0x10C($v0)
     ctx->pc = 0x2c4eb8u;
@@ -185,7 +181,6 @@ label_2c4eac:
     { int64_t result = (int64_t)GPR_S32(ctx, 4) * (int64_t)GPR_S32(ctx, 5); ctx->lo = (uint64_t)(int64_t)(int32_t)result; ctx->hi = (uint64_t)(int64_t)(int32_t)(result >> 32); SET_GPR_S32(ctx, 4, (int32_t)result); }
     // 0x2c4ec4: 0xc0b567c  jal         func_2D59F0
     SET_GPR_U32(ctx, 31, 0x2C4ECCu);
-    ctx->pc = 0x2C4EC8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C4EC4u;
     // 0x2c4ec8: 0x642021  addu        $a0, $v1, $a0 (Delay Slot)

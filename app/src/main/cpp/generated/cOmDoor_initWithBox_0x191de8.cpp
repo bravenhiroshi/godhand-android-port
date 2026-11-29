@@ -49,7 +49,6 @@ void cOmDoor_initWithBox_0x191de8(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x191e00: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x191E08u);
-    ctx->pc = 0x191E04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x191E00u;
     // 0x191e04: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -184,7 +183,6 @@ label_191e90:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x191eb8: 0xc07f676  jal         func_1FD9D8
     SET_GPR_U32(ctx, 31, 0x191EC0u);
-    ctx->pc = 0x191EBCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x191EB8u;
     // 0x191ebc: 0x26050080  addiu       $a1, $s0, 0x80 (Delay Slot)
@@ -237,7 +235,6 @@ label_191ec0:
 label_191eec:
     // 0x191eec: 0xc06f48a  jal         func_1BD228
     SET_GPR_U32(ctx, 31, 0x191EF4u);
-    ctx->pc = 0x191EF0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x191EECu;
     // 0x191ef0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

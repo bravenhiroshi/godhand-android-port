@@ -72,7 +72,6 @@ void ResetField214FreeField180_1C2820_0x1c2820(uint8_t* __restrict rdram, R5900C
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1c2854: 0xc07f89e  jal         func_1FE278
     SET_GPR_U32(ctx, 31, 0x1C285Cu);
-    ctx->pc = 0x1C2858u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C2854u;
     // 0x1c2858: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -109,7 +108,6 @@ label_1c2860:
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1536)));
     // 0x1c2870: 0xc07f89e  jal         func_1FE278
     SET_GPR_U32(ctx, 31, 0x1C2878u);
-    ctx->pc = 0x1C2874u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C2870u;
     // 0x1c2874: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -127,7 +125,6 @@ label_1c287c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1c2880: 0xc06dbce  jal         func_1B6F38
     SET_GPR_U32(ctx, 31, 0x1C2888u);
-    ctx->pc = 0x1C2884u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C2880u;
     // 0x1c2884: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

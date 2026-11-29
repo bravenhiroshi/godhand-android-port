@@ -40,7 +40,6 @@ void StartTimerSystemTime_0x3b6b90(uint8_t* __restrict rdram, R5900Context* __re
     ctx->pc = 0x3b6b98u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x3b6b9c: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x3B6B9Cu;
     SET_GPR_U32(ctx, 31, 0x3B6BA4u);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x3b6ba4u)) {
         return;
@@ -82,7 +81,6 @@ label_3b6ba4:
         }
     }
     // 0x3b6bc8: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B6BC8u;
     SET_GPR_U32(ctx, 31, 0x3B6BD0u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b6bd0u)) {
         return;
@@ -112,7 +110,6 @@ label_3b6bd8:
     SET_GPR_U64(ctx, 4, GPR_U64(ctx, 2) & GPR_U64(ctx, 4));
     // 0x3b6be4: 0xc0eda84  jal         func_3B6A10
     SET_GPR_U32(ctx, 31, 0x3B6BECu);
-    ctx->pc = 0x3B6BE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B6BE4u;
     // 0x3b6be8: 0x34840080  ori         $a0, $a0, 0x80 (Delay Slot)
@@ -123,7 +120,6 @@ label_3b6bd8:
     }
 label_3b6bec:
     // 0x3b6bec: 0xc0edc4c  jal         func_3B7130
-    ctx->pc = 0x3B6BECu;
     SET_GPR_U32(ctx, 31, 0x3B6BF4u);
     if (!runtime->callDirectStatic(rdram, ctx, &iGetTimerSystemTime_0x3b7130, 0x3b7130u, 0x3b6bf4u)) {
         return;
@@ -131,7 +127,6 @@ label_3b6bec:
 label_3b6bf4:
     // 0x3b6bf4: 0xc0edb0a  jal         func_3B6C28
     SET_GPR_U32(ctx, 31, 0x3B6BFCu);
-    ctx->pc = 0x3B6BF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B6BF4u;
     // 0x3b6bf8: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
@@ -157,7 +152,6 @@ label_3b6bfc:
         }
     }
     // 0x3b6c04: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B6C04u;
     SET_GPR_U32(ctx, 31, 0x3B6C0Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b6c0cu)) {
         return;

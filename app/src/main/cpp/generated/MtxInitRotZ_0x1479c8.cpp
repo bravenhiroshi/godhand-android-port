@@ -53,7 +53,6 @@ void MtxInitRotZ_0x1479c8(uint8_t* __restrict rdram, R5900Context* __restrict ct
     WRITE128(ADD32(GPR_U32(ctx, 4), 0), _mm_castps_si128(ctx->vu0_vf[7]));
     // 0x1479f0: 0xc0c2994  jal         func_30A650
     SET_GPR_U32(ctx, 31, 0x1479F8u);
-    ctx->pc = 0x1479F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1479F0u;
     // 0x1479f4: 0x80282d  daddu       $a1, $a0, $zero (Delay Slot)

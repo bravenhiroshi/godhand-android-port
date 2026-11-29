@@ -37,7 +37,6 @@ void GetBuiltPackedAddr_1FFA28_0x1ffa28(uint8_t* __restrict rdram, R5900Context*
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1ffa34: 0xc07fe9a  jal         func_1FFA68
     SET_GPR_U32(ctx, 31, 0x1FFA3Cu);
-    ctx->pc = 0x1FFA38u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FFA34u;
     // 0x1ffa38: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -64,7 +63,6 @@ label_1ffa3c:
     }
     // 0x1ffa44: 0xc07ff66  jal         func_1FFD98
     SET_GPR_U32(ctx, 31, 0x1FFA4Cu);
-    ctx->pc = 0x1FFA48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FFA44u;
     // 0x1ffa48: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)

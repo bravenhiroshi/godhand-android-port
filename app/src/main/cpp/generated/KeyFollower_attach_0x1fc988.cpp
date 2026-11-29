@@ -46,7 +46,6 @@ void KeyFollower_attach_0x1fc988(uint8_t* __restrict rdram, R5900Context* __rest
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 10) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fc9a4: 0xc0ae808  jal         func_2BA020
     SET_GPR_U32(ctx, 31, 0x1FC9ACu);
-    ctx->pc = 0x1FC9A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FC9A4u;
     // 0x1fc9a8: 0x24848040  addiu       $a0, $a0, -0x7FC0 (Delay Slot)
@@ -93,7 +92,6 @@ label_1fc9bc:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fc9c4: 0xc0aec32  jal         func_2BB0C8
     SET_GPR_U32(ctx, 31, 0x1FC9CCu);
-    ctx->pc = 0x1FC9C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FC9C4u;
     // 0x1fc9c8: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

@@ -45,7 +45,6 @@ void cDamageManage_CreateDamageGive_0x1fe0e8(uint8_t* __restrict rdram, R5900Con
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1fe100: 0xc07f878  jal         func_1FE1E0
     SET_GPR_U32(ctx, 31, 0x1FE108u);
-    ctx->pc = 0x1FE104u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FE100u;
     // 0x1fe104: 0xc0902d  daddu       $s2, $a2, $zero (Delay Slot)
@@ -76,7 +75,6 @@ label_1fe108:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fe118: 0xc07f4b0  jal         func_1FD2C0
     SET_GPR_U32(ctx, 31, 0x1FE120u);
-    ctx->pc = 0x1FE11Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FE118u;
     // 0x1fe11c: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)

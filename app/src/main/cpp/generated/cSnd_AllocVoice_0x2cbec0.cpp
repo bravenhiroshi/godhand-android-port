@@ -53,7 +53,6 @@ void cSnd_AllocVoice_0x2cbec0(uint8_t* __restrict rdram, R5900Context* __restric
 label_2cbee0:
     // 0x2cbee0: 0xc0b3132  jal         func_2CC4C8
     SET_GPR_U32(ctx, 31, 0x2CBEE8u);
-    ctx->pc = 0x2CBEE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CBEE0u;
     // 0x2cbee4: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -65,7 +64,6 @@ label_2cbee0:
 label_2cbee8:
     // 0x2cbee8: 0xc0b368e  jal         func_2CDA38
     SET_GPR_U32(ctx, 31, 0x2CBEF0u);
-    ctx->pc = 0x2CBEECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CBEE8u;
     // 0x2cbeec: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
@@ -80,7 +78,6 @@ label_2cbef0:
     {
         const bool branch_taken_0x2cbef0 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x2cbef0) {
-            ctx->pc = 0x2CBEF4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2CBEF0u;
             // 0x2cbef4: 0x26100001  addiu       $s0, $s0, 0x1 (Delay Slot)
@@ -94,7 +91,6 @@ label_2cbef0:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cbefc: 0xc0b3132  jal         func_2CC4C8
     SET_GPR_U32(ctx, 31, 0x2CBF04u);
-    ctx->pc = 0x2CBF00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CBEFCu;
     // 0x2cbf00: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -106,7 +102,6 @@ label_2cbef0:
 label_2cbf04:
     // 0x2cbf04: 0xc0b3692  jal         func_2CDA48
     SET_GPR_U32(ctx, 31, 0x2CBF0Cu);
-    ctx->pc = 0x2CBF08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CBF04u;
     // 0x2cbf08: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
@@ -120,7 +115,6 @@ label_2cbf0c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cbf10: 0xc0b3132  jal         func_2CC4C8
     SET_GPR_U32(ctx, 31, 0x2CBF18u);
-    ctx->pc = 0x2CBF14u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CBF10u;
     // 0x2cbf14: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

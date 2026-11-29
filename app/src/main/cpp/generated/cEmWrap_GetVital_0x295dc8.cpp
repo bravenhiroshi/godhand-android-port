@@ -36,7 +36,6 @@ void cEmWrap_GetVital_0x295dc8(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x295dd4: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x295DDCu);
-    ctx->pc = 0x295DD8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295DD4u;
     // 0x295dd8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

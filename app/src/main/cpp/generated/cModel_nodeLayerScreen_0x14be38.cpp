@@ -113,7 +113,6 @@ void cModel_nodeLayerScreen_0x14be38(uint8_t* __restrict rdram, R5900Context* __
     {
         const bool branch_taken_0x14bec8 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x14bec8) {
-            ctx->pc = 0x14BECCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x14BEC8u;
             // 0x14becc: 0x2407001e  addiu       $a3, $zero, 0x1E (Delay Slot)

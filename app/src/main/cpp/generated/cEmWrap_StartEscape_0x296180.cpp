@@ -38,7 +38,6 @@ void cEmWrap_StartEscape_0x296180(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x29618c: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x296194u);
-    ctx->pc = 0x296190u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x29618Cu;
     // 0x296190: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

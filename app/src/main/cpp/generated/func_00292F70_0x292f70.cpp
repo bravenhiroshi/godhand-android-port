@@ -48,7 +48,6 @@ void func_00292F70_0x292f70(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x292f88: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x292F90u);
-    ctx->pc = 0x292F8Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x292F88u;
     // 0x292f8c: 0xa0902d  daddu       $s2, $a1, $zero (Delay Slot)
@@ -63,7 +62,6 @@ label_292f90:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 240)));
     // 0x292f94: 0xc07dfac  jal         func_1F7EB0
     SET_GPR_U32(ctx, 31, 0x292F9Cu);
-    ctx->pc = 0x292F98u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x292F94u;
     // 0x292f98: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -128,7 +126,6 @@ label_292f9c:
         }
     }
     // 0x292fdc: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x292FDCu;
     SET_GPR_U32(ctx, 31, 0x292FE4u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x292fe4u)) {
         return;
@@ -159,7 +156,6 @@ label_292fec:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
     // 0x293000: 0xc0b680e  jal         func_2DA038
     SET_GPR_U32(ctx, 31, 0x293008u);
-    ctx->pc = 0x293004u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x293000u;
     // 0x293004: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -276,7 +272,6 @@ label_293070:
     {
         const bool branch_taken_0x293078 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x293078) {
-            ctx->pc = 0x29307Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x293078u;
             // 0x29307c: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)

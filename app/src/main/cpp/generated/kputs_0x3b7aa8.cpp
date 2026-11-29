@@ -38,7 +38,6 @@ void kputs_0x3b7aa8(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x3b7ab8: 0xc0ec034  jal         func_3B00D0
     SET_GPR_U32(ctx, 31, 0x3B7AC0u);
-    ctx->pc = 0x3B7ABCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B7AB8u;
     // 0x3b7abc: 0x24040010  addiu       $a0, $zero, 0x10 (Delay Slot)

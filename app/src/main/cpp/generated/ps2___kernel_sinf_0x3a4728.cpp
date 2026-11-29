@@ -42,7 +42,6 @@ void ps2___kernel_sinf_0x3a4728(uint8_t* __restrict rdram, R5900Context* __restr
     {
         const bool branch_taken_0x3a474c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3a474c) {
-            ctx->pc = 0x3A4750u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A474Cu;
             // 0x3a4750: 0x460c6142  mul.s       $f5, $f12, $f12 (Delay Slot)
@@ -63,7 +62,6 @@ void ps2___kernel_sinf_0x3a4728(uint8_t* __restrict rdram, R5900Context* __restr
     {
         const bool branch_taken_0x3a4760 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3a4760) {
-            ctx->pc = 0x3A4764u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A4760u;
             // 0x3a4764: 0x460c6142  mul.s       $f5, $f12, $f12 (Delay Slot)

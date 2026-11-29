@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -39,7 +40,6 @@ void Sleep__6cMcSysi_0x7c8b28(uint8_t* __restrict rdram, R5900Context* __restric
     ctx->pc = 0x7c8b30u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 17));
     // 0x7c8b34: 0x8c437a88  lw          $v1, 0x7A88($v0)
-    ctx->pc = 0x7c8b34u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A88u));
     // 0x7c8b38: 0x80882d  daddu       $s1, $a0, $zero
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
@@ -93,8 +93,7 @@ label_7c8b60:
     // 0x7c8b64: 0x2610ffff  addiu       $s0, $s0, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C8BB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8BB8u, 0x7C8B60u, 0x7C8B68u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Move__6cMcSys_0x7c8bb8, 0x7C8BB8u, 0x7C8B68u)) {
         return;
     }
 label_7c8b68:
@@ -105,8 +104,7 @@ label_7c8b68:
     // 0x7c8b6c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C8C18u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8C18u, 0x7C8B68u, 0x7C8B70u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Trans__6cMcSys_0x7c8c18, 0x7C8C18u, 0x7C8B70u)) {
         return;
     }
 label_7c8b70:
@@ -120,8 +118,7 @@ label_7c8b70:
     // 0x7c8b78: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x7C8B74u, 0x7C8B7Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x7C8B7Cu)) {
         return;
     }
 label_7c8b7c:

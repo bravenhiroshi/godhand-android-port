@@ -47,7 +47,6 @@ void quitPlay__14cEventScrLayer_0x7b0b70(uint8_t* __restrict rdram, R5900Context
     // 0x7b0b84: 0x26040038  addiu       $a0, $s0, 0x38 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 56));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2DB518u;
     if (!runtime->callDirectStatic(rdram, ctx, &SetSuspendScrollLayerAll_0x2db518, 0x2DB518u, 0x7B0B88u)) {
         return;
     }
@@ -59,7 +58,6 @@ label_7b0b88:
     // 0x7b0b8c: 0x26040058  addiu       $a0, $s0, 0x58 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 88));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2DB620u;
     if (!runtime->callDirectStatic(rdram, ctx, &SetViewScrollIdAll_0x2db620, 0x2DB620u, 0x7B0B90u)) {
         return;
     }

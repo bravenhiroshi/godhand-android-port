@@ -32,7 +32,6 @@ void Tramp_func_001B79B0_001A7EA0_0x1a7ea0(uint8_t* __restrict rdram, R5900Conte
     ctx->pc = 0x1a7ea4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1a7ea8: 0xc06de6c  jal         func_1B79B0
-    ctx->pc = 0x1A7EA8u;
     SET_GPR_U32(ctx, 31, 0x1A7EB0u);
     if (!runtime->callDirectStatic(rdram, ctx, &cOmBase_dieCommon_0x1b79b0, 0x1b79b0u, 0x1a7eb0u)) {
         return;

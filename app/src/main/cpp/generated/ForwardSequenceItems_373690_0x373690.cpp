@@ -48,7 +48,6 @@ void ForwardSequenceItems_373690_0x373690(uint8_t* __restrict rdram, R5900Contex
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3736ac: 0xc0dce94  jal         func_373A50
     SET_GPR_U32(ctx, 31, 0x3736B4u);
-    ctx->pc = 0x3736B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3736ACu;
     // 0x3736b0: 0xa0902d  daddu       $s2, $a1, $zero (Delay Slot)
@@ -97,7 +96,6 @@ label_3736b4:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3736d0: 0xc0dd208  jal         func_374820
     SET_GPR_U32(ctx, 31, 0x3736D8u);
-    ctx->pc = 0x3736D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3736D0u;
     // 0x3736d4: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)
@@ -127,7 +125,6 @@ label_3736e0:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3736e4: 0xc0dd048  jal         func_374120
     SET_GPR_U32(ctx, 31, 0x3736ECu);
-    ctx->pc = 0x3736E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3736E4u;
     // 0x3736e8: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)

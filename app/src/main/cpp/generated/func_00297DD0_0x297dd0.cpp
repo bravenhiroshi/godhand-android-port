@@ -49,7 +49,6 @@ void func_00297DD0_0x297dd0(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4)));
     // 0x297de0: 0xc0a5f70  jal         func_297DC0
     SET_GPR_U32(ctx, 31, 0x297DE8u);
-    ctx->pc = 0x297DE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x297DE0u;
     // 0x297de4: 0x24a50010  addiu       $a1, $a1, 0x10 (Delay Slot)
@@ -79,7 +78,6 @@ label_297df0:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x297df4: 0xc0a5f70  jal         func_297DC0
     SET_GPR_U32(ctx, 31, 0x297DFCu);
-    ctx->pc = 0x297DF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x297DF4u;
     // 0x297df8: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)

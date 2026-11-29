@@ -42,7 +42,6 @@ void SetEventCutEffect_0x2fa158(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 128), GPR_U64(ctx, 31));
     // 0x2fa16c: 0xc0c18cc  jal         func_306330
     SET_GPR_U32(ctx, 31, 0x2FA174u);
-    ctx->pc = 0x2FA170u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FA16Cu;
     // 0x2fa170: 0x24040004  addiu       $a0, $zero, 0x4 (Delay Slot)
@@ -54,7 +53,6 @@ void SetEventCutEffect_0x2fa158(uint8_t* __restrict rdram, R5900Context* __restr
 label_2fa174:
     // 0x2fa174: 0xc0be84a  jal         func_2FA128
     SET_GPR_U32(ctx, 31, 0x2FA17Cu);
-    ctx->pc = 0x2FA178u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FA174u;
     // 0x2fa178: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -184,7 +182,6 @@ label_2fa17c:
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2fa220: 0xc0c194a  jal         func_306528
     SET_GPR_U32(ctx, 31, 0x2FA228u);
-    ctx->pc = 0x2FA224u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FA220u;
     // 0x2fa224: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)

@@ -46,7 +46,6 @@ void allocateWork__9cEventEnv_0x7ad540(uint8_t* __restrict rdram, R5900Context* 
     // 0x7ad554: 0x80802d  daddu       $s0, $a0, $zero
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x7ad558: 0x8c463cf0  lw          $a2, 0x3CF0($v0)
-    ctx->pc = 0x7ad558u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x3C3CF0u));
     // 0x7ad55c: 0x8e040008  lw          $a0, 0x8($s0)
     ctx->pc = 0x7ad55cu;
@@ -58,7 +57,6 @@ void allocateWork__9cEventEnv_0x7ad540(uint8_t* __restrict rdram, R5900Context* 
     // 0x7ad564: 0x42100  sll         $a0, $a0, 4 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)SLL32(GPR_U32(ctx, 4), 4));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30EE08u;
     if (!runtime->callDirectStatic(rdram, ctx, &EnsureInitThenForward_2A9538_30EE08_0x30ee08, 0x30EE08u, 0x7AD568u)) {
         return;
     }
@@ -92,7 +90,6 @@ label_7ad568:
     // 0x7ad580: 0x63100  sll         $a2, $a2, 4 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)SLL32(GPR_U32(ctx, 6), 4));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A52F0u;
     if (!runtime->callDirectStatic(rdram, ctx, &memset_0x3a52f0, 0x3A52F0u, 0x7AD584u)) {
         return;
     }

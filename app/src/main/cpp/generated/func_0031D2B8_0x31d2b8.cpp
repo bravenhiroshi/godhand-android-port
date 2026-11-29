@@ -28,10 +28,8 @@ void func_0031D2B8_0x31d2b8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x31d2c4: 0x24c658a8  addiu       $a2, $a2, 0x58A8
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 22696));
     // 0x31d2c8: 0x91020600  lbu         $v0, 0x600($t0)
-    ctx->pc = 0x31d2c8u;
     SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x747AA0u));
     // 0x31d2cc: 0x91070600  lbu         $a3, 0x600($t0)
-    ctx->pc = 0x31d2ccu;
     SET_GPR_ZE32(ctx, 7, (uint8_t)FAST_READ8(0x747AA0u));
     // 0x31d2d0: 0x40182d  daddu       $v1, $v0, $zero
     SET_GPR_U64(ctx, 3, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));

@@ -48,7 +48,6 @@ void capVu0Acos_0x1f8140(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     // 0x1f8164: 0x460c0304  c1          0xC0304
     ctx->f[12] = ps2FpuSqrt(ctx->fcr31, ctx->f[12]);
     // 0x1f8168: 0xc07e060  jal         func_1F8180
-    ctx->pc = 0x1F8168u;
     SET_GPR_U32(ctx, 31, 0x1F8170u);
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Atan2_0x1f8180, 0x1f8180u, 0x1f8170u)) {
         return;

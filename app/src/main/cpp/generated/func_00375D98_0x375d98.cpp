@@ -57,7 +57,6 @@ void func_00375D98_0x375d98(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     // 0x375db8: 0xc0dd778  jal         func_375DE0
     SET_GPR_U32(ctx, 31, 0x375DC0u);
-    ctx->pc = 0x375DBCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x375DB8u;
     // 0x375dbc: 0xc0282d  daddu       $a1, $a2, $zero (Delay Slot)
@@ -84,7 +83,6 @@ label_375dc0:
     }
 label_375dc8:
     // 0x375dc8: 0xc0dd79e  jal         func_375E78
-    ctx->pc = 0x375DC8u;
     SET_GPR_U32(ctx, 31, 0x375DD0u);
     if (!runtime->callDirectStatic(rdram, ctx, &BuildSoundEventEntry_375E78_0x375e78, 0x375e78u, 0x375dd0u)) {
         return;

@@ -49,7 +49,6 @@ void ADXT_GetOutPan_0x32a880(uint8_t* __restrict rdram, R5900Context* __restrict
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)69 << 16));
     // 0x32a894: 0xc0cfc4c  jal         func_33F130
     SET_GPR_U32(ctx, 31, 0x32A89Cu);
-    ctx->pc = 0x32A898u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32A894u;
     // 0x32a898: 0x24842228  addiu       $a0, $a0, 0x2228 (Delay Slot)

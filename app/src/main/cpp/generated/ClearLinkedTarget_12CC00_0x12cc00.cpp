@@ -99,7 +99,6 @@ void ClearLinkedTarget_12CC00_0x12cc00(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 121));
     // 0x12cc40: 0xc0c185a  jal         func_306168
     SET_GPR_U32(ctx, 31, 0x12CC48u);
-    ctx->pc = 0x12CC44u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12CC40u;
     // 0x12cc44: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)
@@ -116,7 +115,6 @@ label_12cc4c:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 97));
     // 0x12cc50: 0xc0c185a  jal         func_306168
     SET_GPR_U32(ctx, 31, 0x12CC58u);
-    ctx->pc = 0x12CC54u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12CC50u;
     // 0x12cc54: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)

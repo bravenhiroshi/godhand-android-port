@@ -279,7 +279,6 @@ label_39af88:
     SET_GPR_S32(ctx, 23, (int32_t)ADD32(GPR_U32(ctx, 5), 1));
 label_39af98:
     // 0x39af98: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x39AF98u;
     SET_GPR_U32(ctx, 31, 0x39AFA0u);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x39afa0u)) {
         return;
@@ -331,7 +330,6 @@ label_39afa0:
         }
     }
     // 0x39afdc: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x39AFDCu;
     SET_GPR_U32(ctx, 31, 0x39AFE4u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x39afe4u)) {
         return;
@@ -373,7 +371,6 @@ label_39aff8:
         }
     }
     // 0x39b014: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x39B014u;
     SET_GPR_U32(ctx, 31, 0x39B01Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x39b01cu)) {
         return;
@@ -425,7 +422,6 @@ label_39b01c:
         }
     }
     // 0x39b058: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x39B058u;
     SET_GPR_U32(ctx, 31, 0x39B060u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x39b060u)) {
         return;

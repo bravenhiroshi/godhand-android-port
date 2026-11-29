@@ -52,7 +52,6 @@ void func_003430C8_0x3430c8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x3430ec: 0x3c080008  lui         $t0, 0x8
     SET_GPR_S32(ctx, 8, (int32_t)((uint32_t)8 << 16));
     // 0x3430f0: 0x8c49c7d0  lw          $t1, -0x3830($v0)
-    ctx->pc = 0x3430f0u;
     SET_GPR_S32(ctx, 9, (int32_t)FAST_READ32(0x3EC7D0u));
     // 0x3430f4: 0x350840d0  ori         $t0, $t0, 0x40D0
     SET_GPR_U64(ctx, 8, GPR_U64(ctx, 8) | (uint64_t)(uint16_t)16592);
@@ -114,7 +113,6 @@ void func_003430C8_0x3430c8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x343134: 0x3c02003f  lui         $v0, 0x3F
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)63 << 16));
     // 0x343138: 0x8c42c7d4  lw          $v0, -0x382C($v0)
-    ctx->pc = 0x343138u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3EC7D4u));
     // 0x34313c: 0x45182a  slt         $v1, $v0, $a1
     SET_GPR_U64(ctx, 3, ((int64_t)GPR_S64(ctx, 2) < (int64_t)GPR_S64(ctx, 5)) ? 1 : 0);
@@ -155,10 +153,8 @@ void func_003430C8_0x3430c8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x343158: 0x24428a30  addiu       $v0, $v0, -0x75D0
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294937136));
     // 0x34315c: 0x8c430004  lw          $v1, 0x4($v0)
-    ctx->pc = 0x34315cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x758A34u));
     // 0x343160: 0x8c440000  lw          $a0, 0x0($v0)
-    ctx->pc = 0x343160u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x758A30u));
     // 0x343164: 0xae030004  sw          $v1, 0x4($s0)
     ctx->pc = 0x343164u;
@@ -200,7 +196,6 @@ label_343170:
     // NOP
 label_343180:
     // 0x343180: 0xc0d115a  jal         func_344568
-    ctx->pc = 0x343180u;
     SET_GPR_U32(ctx, 31, 0x343188u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00344568_0x344568, 0x344568u, 0x343188u)) {
         return;
@@ -235,7 +230,6 @@ label_34319c:
     {
         const bool branch_taken_0x3431a0 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x3431a0) {
-            ctx->pc = 0x3431A4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3431A0u;
             // 0x3431a4: 0x2412ffff  addiu       $s2, $zero, -0x1 (Delay Slot)

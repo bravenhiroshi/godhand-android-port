@@ -206,7 +206,6 @@ label_1ec410:
     {
         const bool branch_taken_0x1ec43c = (GPR_U64(ctx, 11) == GPR_U64(ctx, 2));
         if (branch_taken_0x1ec43c) {
-            ctx->pc = 0x1EC440u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1EC43Cu;
             // 0x1ec440: 0x3a61021  addu        $v0, $sp, $a2 (Delay Slot)

@@ -73,7 +73,6 @@ void cScenario_execUpCut_0x2c40c8(uint8_t* __restrict rdram, R5900Context* __res
         }
     }
     // 0x2c4100: 0xc0c738e  jal         func_31CE38
-    ctx->pc = 0x2C4100u;
     SET_GPR_U32(ctx, 31, 0x2C4108u);
     if (!runtime->callDirectStatic(rdram, ctx, &SearchCameraData_0x31ce38, 0x31ce38u, 0x2c4108u)) {
         return;
@@ -110,7 +109,6 @@ label_2c4118:
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 20) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c4128: 0xc0b1054  jal         func_2C4150
     SET_GPR_U32(ctx, 31, 0x2C4130u);
-    ctx->pc = 0x2C412Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C4128u;
     // 0x2c412c: 0x40302d  daddu       $a2, $v0, $zero (Delay Slot)

@@ -42,7 +42,6 @@ void ForwardAndSyncPosition_102EE0_0x102ee0(uint8_t* __restrict rdram, R5900Cont
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x102ef0: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x102EF8u);
-    ctx->pc = 0x102EF4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x102EF0u;
     // 0x102ef4: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -158,7 +157,6 @@ label_102f44:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 2)));
     // 0x102f68: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x102F70u);
-    ctx->pc = 0x102F6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x102F68u;
     // 0x102f6c: 0xc23021  addu        $a2, $a2, $v0 (Delay Slot)
@@ -188,7 +186,6 @@ label_102f80:
     {
         const bool branch_taken_0x102f84 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
         if (branch_taken_0x102f84) {
-            ctx->pc = 0x102F88u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x102F84u;
             // 0x102f88: 0x26030100  addiu       $v1, $s0, 0x100 (Delay Slot)

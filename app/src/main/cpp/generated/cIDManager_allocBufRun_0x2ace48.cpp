@@ -75,7 +75,6 @@ void cIDManager_allocBufRun_0x2ace48(uint8_t* __restrict rdram, R5900Context* __
     {
         const bool branch_taken_0x2ace84 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
         if (branch_taken_0x2ace84) {
-            ctx->pc = 0x2ACE88u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2ACE84u;
             // 0x2ace88: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

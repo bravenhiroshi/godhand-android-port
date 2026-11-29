@@ -33,7 +33,6 @@ void cEmManage_setBigHitEff_0x292e80(uint8_t* __restrict rdram, R5900Context* __
     // 0x292e84: 0x27bdffe0  addiu       $sp, $sp, -0x20
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
     // 0x292e88: 0x8c627a30  lw          $v0, 0x7A30($v1)
-    ctx->pc = 0x292e88u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A30u));
     // 0x292e8c: 0x7fb00010  sq          $s0, 0x10($sp)
     ctx->pc = 0x292e8cu;
@@ -59,7 +58,6 @@ void cEmManage_setBigHitEff_0x292e80(uint8_t* __restrict rdram, R5900Context* __
         }
     }
     // 0x292ea0: 0xc0a4bc2  jal         func_292F08
-    ctx->pc = 0x292EA0u;
     SET_GPR_U32(ctx, 31, 0x292EA8u);
     if (!runtime->callDirectStatic(rdram, ctx, &cEmManage_CkBigHitEffWait_0x292f08, 0x292f08u, 0x292ea8u)) {
         return;
@@ -94,7 +92,6 @@ label_292ea8:
     SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     // 0x292ec8: 0xc0c194a  jal         func_306528
     SET_GPR_U32(ctx, 31, 0x292ED0u);
-    ctx->pc = 0x292ECCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x292EC8u;
     // 0x292ecc: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)
@@ -108,7 +105,6 @@ label_292ed0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x292ed4: 0xc0a4bbc  jal         func_292EF0
     SET_GPR_U32(ctx, 31, 0x292EDCu);
-    ctx->pc = 0x292ED8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x292ED4u;
     // 0x292ed8: 0x24050002  addiu       $a1, $zero, 0x2 (Delay Slot)

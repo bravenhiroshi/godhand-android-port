@@ -95,7 +95,6 @@ void WorldPosition__3UFO_0x7a0358(uint8_t* __restrict rdram, R5900Context* __res
     // 0x7a03bc: 0x46016301  sub.s       $f12, $f12, $f1 (Delay Slot)
     ctx->f[12] = FPU_SUB_S(ctx->f[12], ctx->f[1]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F7EF0u;
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Sin_0x1f7ef0, 0x1F7EF0u, 0x7A03C0u)) {
         return;
     }

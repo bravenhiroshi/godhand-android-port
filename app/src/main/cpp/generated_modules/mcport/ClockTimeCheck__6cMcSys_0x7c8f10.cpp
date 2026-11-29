@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -35,8 +36,7 @@ void ClockTimeCheck__6cMcSys_0x7c8f10(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7c8f18: 0xc1f2340  jal         func_7C8D00
     SET_GPR_U32(ctx, 31, 0x7C8F20u);
-    ctx->pc = 0x7C8D00u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8D00u, 0x7C8F18u, 0x7C8F20u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &GetNewFile__6cMcSys_0x7c8d00, 0x7C8D00u, 0x7C8F20u)) {
         return;
     }
 label_7c8f20:

@@ -293,7 +293,6 @@ label_3a4f38:
     { uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
     // 0x3a4f3c: 0xc0e93e2  jal         func_3A4F88
     SET_GPR_U32(ctx, 31, 0x3A4F44u);
-    ctx->pc = 0x3A4F40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A4F3Cu;
     // 0x3a4f40: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

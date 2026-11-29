@@ -132,7 +132,6 @@ void strlen_0x3a58dc(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS
     {
         const bool branch_taken_0x3a5950 = (GPR_U64(ctx, 6) != GPR_U64(ctx, 0));
         if (branch_taken_0x3a5950) {
-            ctx->pc = 0x3A5954u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A5950u;
             // 0x3a5954: 0xa0202d  daddu       $a0, $a1, $zero (Delay Slot)
@@ -165,7 +164,6 @@ label_3a595c:
     {
         const bool branch_taken_0x3a5978 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
         if (branch_taken_0x3a5978) {
-            ctx->pc = 0x3A597Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A5978u;
             // 0x3a597c: 0x24a50010  addiu       $a1, $a1, 0x10 (Delay Slot)
@@ -224,7 +222,6 @@ label_3a5988:
     {
         const bool branch_taken_0x3a59b8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3a59b8) {
-            ctx->pc = 0x3A59BCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A59B8u;
             // 0x3a59bc: 0xa0202d  daddu       $a0, $a1, $zero (Delay Slot)
@@ -267,7 +264,6 @@ label_3a59e0:
     {
         const bool branch_taken_0x3a59f4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x3a59f4) {
-            ctx->pc = 0x3A59F8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A59F4u;
             // 0x3a59f8: 0x24a50008  addiu       $a1, $a1, 0x8 (Delay Slot)
@@ -297,7 +293,6 @@ label_3a5a00:
     {
         const bool branch_taken_0x3a5a10 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3a5a10) {
-            ctx->pc = 0x3A5A14u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A5A10u;
             // 0x3a5a14: 0x24840001  addiu       $a0, $a0, 0x1 (Delay Slot)

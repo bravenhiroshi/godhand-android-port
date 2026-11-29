@@ -97,7 +97,6 @@ label_3977f0:
     // 0x397818: 0x24b1c300  addiu       $s1, $a1, -0x3D00
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 5), 4294951680));
     // 0x39781c: 0x8c4385d4  lw          $v1, -0x7A2C($v0)
-    ctx->pc = 0x39781cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3F85D4u));
     // 0x397820: 0x3c040078  lui         $a0, 0x78
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)120 << 16));
@@ -224,7 +223,6 @@ label_397890:
         }
     }
     // 0x39789c: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x39789Cu;
     SET_GPR_U32(ctx, 31, 0x3978A4u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3978a4u)) {
         return;

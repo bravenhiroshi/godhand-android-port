@@ -36,7 +36,6 @@ void matherr_0x3a4ac8(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     SET_GPR_U64(ctx, 4, READ64(ADD32(GPR_U32(ctx, 4), 8)));
     // 0x3a4ad4: 0xc0c7a1c  jal         func_31E870
     SET_GPR_U32(ctx, 31, 0x3A4ADCu);
-    ctx->pc = 0x3A4AD8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A4AD4u;
     // 0x3a4ad8: 0x80282d  daddu       $a1, $a0, $zero (Delay Slot)

@@ -35,28 +35,24 @@ void func_00375F68_0x375f68(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x375f6cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x375f70: 0xc0dd7e8  jal         func_375FA0
-    ctx->pc = 0x375F70u;
     SET_GPR_U32(ctx, 31, 0x375F78u);
     if (!runtime->callDirectStatic(rdram, ctx, &ClearEventFlagsPending_375FA0_0x375fa0, 0x375fa0u, 0x375f78u)) {
         return;
     }
 label_375f78:
     // 0x375f78: 0xc0dd802  jal         func_376008
-    ctx->pc = 0x375F78u;
     SET_GPR_U32(ctx, 31, 0x375F80u);
     if (!runtime->callDirectStatic(rdram, ctx, &ClearPendingEntries_376008_0x376008, 0x376008u, 0x375f80u)) {
         return;
     }
 label_375f80:
     // 0x375f80: 0xc0dd8dc  jal         func_376370
-    ctx->pc = 0x375F80u;
     SET_GPR_U32(ctx, 31, 0x375F88u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00376370_0x376370, 0x376370u, 0x375f88u)) {
         return;
     }
 label_375f88:
     // 0x375f88: 0xc0defa6  jal         func_37BE98
-    ctx->pc = 0x375F88u;
     SET_GPR_U32(ctx, 31, 0x375F90u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0037BE98_0x37be98, 0x37be98u, 0x375f90u)) {
         return;

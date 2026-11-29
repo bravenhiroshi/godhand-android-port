@@ -34,21 +34,18 @@ void func_00339520_0x339520(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x339524u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x339528: 0xc0ce27e  jal         func_3389F8
-    ctx->pc = 0x339528u;
     SET_GPR_U32(ctx, 31, 0x339530u);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward33B658_3389F8_0x3389f8, 0x3389f8u, 0x339530u)) {
         return;
     }
 label_339530:
     // 0x339530: 0xc0ce554  jal         func_339550
-    ctx->pc = 0x339530u;
     SET_GPR_U32(ctx, 31, 0x339538u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00339550_0x339550, 0x339550u, 0x339538u)) {
         return;
     }
 label_339538:
     // 0x339538: 0xc0ce284  jal         func_338A10
-    ctx->pc = 0x339538u;
     SET_GPR_U32(ctx, 31, 0x339540u);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward33B670_338A10_0x338a10, 0x338a10u, 0x339540u)) {
         return;

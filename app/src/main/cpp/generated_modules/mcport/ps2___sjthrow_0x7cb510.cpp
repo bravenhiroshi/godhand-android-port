@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -567,8 +568,7 @@ label_7cb634:
         goto label_7cb638;
     }
     SET_GPR_U32(ctx, 31, 0x7CB638u);
-    ctx->pc = 0x7CB350u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CB350u, 0x7CB630u, 0x7CB638u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___terminate_0x7cb350, 0x7CB350u, 0x7CB638u)) {
         return;
     }
 label_7cb638:
@@ -650,8 +650,7 @@ label_7cb65c:
         goto label_7cb660;
     }
     SET_GPR_U32(ctx, 31, 0x7CB660u);
-    ctx->pc = 0x7CB350u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CB350u, 0x7CB658u, 0x7CB660u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___terminate_0x7cb350, 0x7CB350u, 0x7CB660u)) {
         return;
     }
 label_7cb660:

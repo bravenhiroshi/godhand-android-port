@@ -47,7 +47,6 @@ void serialPutchar_0x3b0e30(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
     // 0x3b0e40: 0xc0ec352  jal         func_3B0D48
     SET_GPR_U32(ctx, 31, 0x3B0E48u);
-    ctx->pc = 0x3B0E44u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B0E40u;
     // 0x3b0e44: 0x2404000d  addiu       $a0, $zero, 0xD (Delay Slot)

@@ -63,7 +63,6 @@ label_38bb08:
     // 0x38bb08: 0x1440000b  bnez        $v0, . + 4 + (0xB << 2)
 label_38bb0c:
     if (ctx->pc == 0x38BB0Cu) {
-        ctx->pc = 0x38BB0Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38BB08u;
         // 0x38bb0c: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -101,7 +100,6 @@ label_38bb1c:
     // 0x38bb1c: 0x14400006  bnez        $v0, . + 4 + (0x6 << 2)
 label_38bb20:
     if (ctx->pc == 0x38BB20u) {
-        ctx->pc = 0x38BB20u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38BB1Cu;
         // 0x38bb20: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -140,7 +138,6 @@ label_38bb30:
     // 0x38bb30: 0x40f809  jalr        $v0
 label_38bb34:
     if (ctx->pc == 0x38BB34u) {
-        ctx->pc = 0x38BB34u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38BB30u;
         // 0x38bb34: 0xa42021  addu        $a0, $a1, $a0 (Delay Slot)
@@ -172,7 +169,6 @@ label_38bb3c:
     // 0x38bb3c: 0x3e00008  jr          $ra
 label_38bb40:
     if (ctx->pc == 0x38BB40u) {
-        ctx->pc = 0x38BB40u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38BB3Cu;
         // 0x38bb40: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)

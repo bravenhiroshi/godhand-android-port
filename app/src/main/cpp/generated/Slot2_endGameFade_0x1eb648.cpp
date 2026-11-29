@@ -93,7 +93,6 @@ void Slot2_endGameFade_0x1eb648(uint8_t* __restrict rdram, R5900Context* __restr
     ctx->f[13] = FPU_MOV_S(ctx->f[21]);
     // 0x1eb6a0: 0xc0b45da  jal         func_2D1768
     SET_GPR_U32(ctx, 31, 0x1EB6A8u);
-    ctx->pc = 0x1EB6A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EB6A0u;
     // 0x1eb6a4: 0x4600a386  mov.s       $f14, $f20 (Delay Slot)
@@ -113,7 +112,6 @@ label_1eb6a8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1eb6b8: 0xc0b45da  jal         func_2D1768
     SET_GPR_U32(ctx, 31, 0x1EB6C0u);
-    ctx->pc = 0x1EB6BCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EB6B8u;
     // 0x1eb6bc: 0x24050024  addiu       $a1, $zero, 0x24 (Delay Slot)
@@ -127,7 +125,6 @@ label_1eb6c0:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x1eb6c4: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1EB6CCu);
-    ctx->pc = 0x1EB6C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EB6C4u;
     // 0x1eb6c8: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -140,11 +137,9 @@ label_1eb6cc:
     // 0x1eb6cc: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x1eb6d0: 0x8c44d6e8  lw          $a0, -0x2918($v0)
-    ctx->pc = 0x1eb6d0u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3BD6E8u));
     // 0x1eb6d4: 0xc050ea4  jal         func_143A90
     SET_GPR_U32(ctx, 31, 0x1EB6DCu);
-    ctx->pc = 0x1EB6D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EB6D4u;
     // 0x1eb6d8: 0x24841ae0  addiu       $a0, $a0, 0x1AE0 (Delay Slot)

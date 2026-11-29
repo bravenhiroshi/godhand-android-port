@@ -53,7 +53,6 @@ label_38d048:
     {
         const bool branch_taken_0x38d048 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 4));
         if (branch_taken_0x38d048) {
-            ctx->pc = 0x38D04Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x38D048u;
             // 0x38d04c: 0x60282d  daddu       $a1, $v1, $zero (Delay Slot)

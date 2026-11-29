@@ -37,7 +37,6 @@ void func_0079BA60_0x79ba60(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x79ba68u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x79ba6c: 0x8c62c800  lw          $v0, -0x3800($v1)
-    ctx->pc = 0x79ba6cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x79C800u));
     // 0x79ba70: 0x44800800  mtc1        $zero, $f1
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[1], &bits, sizeof(bits)); }
@@ -65,7 +64,6 @@ void func_0079BA60_0x79ba60(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
     // 0x79ba88: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x79BA90u);
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x79BA90u)) {
         return;
     }

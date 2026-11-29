@@ -94,7 +94,6 @@ void func_00306AF0_0x306af0(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x306b34 = (GPR_U64(ctx, 4) != GPR_U64(ctx, 0));
         if (branch_taken_0x306b34) {
-            ctx->pc = 0x306B38u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x306B34u;
             // 0x306b38: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -134,7 +133,6 @@ label_306b50:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x306b58: 0xc0c1a92  jal         func_306A48
     SET_GPR_U32(ctx, 31, 0x306B60u);
-    ctx->pc = 0x306B5Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x306B58u;
     // 0x306b5c: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)

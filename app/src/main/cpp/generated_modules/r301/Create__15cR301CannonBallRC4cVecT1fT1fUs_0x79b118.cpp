@@ -205,7 +205,6 @@ label_79b160:
     // 0x79b160: 0x240403b2  addiu       $a0, $zero, 0x3B2 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 946));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30FA98u;
     if (!runtime->callDirectStatic(rdram, ctx, &CreateObj_0x30fa98, 0x30FA98u, 0x79B164u)) {
         return;
     }
@@ -429,7 +428,6 @@ label_79b1e4:
     // 0x79b1e4: 0x4600ab06  mov.s       $f12, $f21 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[21]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1B3910u;
     if (!runtime->callDirectStatic(rdram, ctx, &cOmb2_SetMove_0x1b3910, 0x1B3910u, 0x79B1E8u)) {
         return;
     }
@@ -531,7 +529,6 @@ label_79b244:
     // 0x79b244: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)
     SET_GPR_U64(ctx, 9, GPR_U64(ctx, 9) | (uint64_t)(uint16_t)65535);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x306528u;
     if (!runtime->callDirectStatic(rdram, ctx, &SetEffect_0x306528, 0x306528u, 0x79B248u)) {
         return;
     }
@@ -580,7 +577,6 @@ label_79b26c:
     // 0x79b26c: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 11, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2CBA48u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSnd_SeCall_2CBA48_0x2cba48, 0x2CBA48u, 0x79B270u)) {
         return;
     }

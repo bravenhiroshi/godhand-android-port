@@ -61,7 +61,6 @@ void DogRace_0x1e90f8(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1e9120: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x1E9128u);
-    ctx->pc = 0x1E9124u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E9120u;
     // 0x1e9124: 0x24110004  addiu       $s1, $zero, 0x4 (Delay Slot)
@@ -81,7 +80,6 @@ label_1e9130:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1e9134: 0xc07b9da  jal         func_1EE768
     SET_GPR_U32(ctx, 31, 0x1E913Cu);
-    ctx->pc = 0x1E9138u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E9134u;
     // 0x1e9138: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
@@ -113,7 +111,6 @@ label_1e913c:
     }
     // 0x1e9148: 0xc07b2a0  jal         func_1ECA80
     SET_GPR_U32(ctx, 31, 0x1E9150u);
-    ctx->pc = 0x1E914Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E9148u;
     // 0x1e914c: 0x26440210  addiu       $a0, $s2, 0x210 (Delay Slot)
@@ -125,7 +122,6 @@ label_1e913c:
 label_1e9150:
     // 0x1e9150: 0xc07b552  jal         func_1ED548
     SET_GPR_U32(ctx, 31, 0x1E9158u);
-    ctx->pc = 0x1E9154u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E9150u;
     // 0x1e9154: 0x26441840  addiu       $a0, $s2, 0x1840 (Delay Slot)
@@ -137,7 +133,6 @@ label_1e9150:
 label_1e9158:
     // 0x1e9158: 0xc07b78e  jal         func_1EDE38
     SET_GPR_U32(ctx, 31, 0x1E9160u);
-    ctx->pc = 0x1E915Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E9158u;
     // 0x1e915c: 0x26441b90  addiu       $a0, $s2, 0x1B90 (Delay Slot)

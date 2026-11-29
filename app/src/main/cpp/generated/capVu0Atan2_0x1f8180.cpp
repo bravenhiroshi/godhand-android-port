@@ -358,7 +358,6 @@ label_1f8318:
     {
         const bool branch_taken_0x1f8320 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f8320) {
-            ctx->pc = 0x1F8324u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1F8320u;
             // 0x1f8324: 0x46000847  neg.s       $f1, $f1 (Delay Slot)

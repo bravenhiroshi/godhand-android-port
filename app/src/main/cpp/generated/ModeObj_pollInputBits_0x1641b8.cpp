@@ -41,7 +41,6 @@ void ModeObj_pollInputBits_0x1641b8(uint8_t* __restrict rdram, R5900Context* __r
     // 0x1641cc: 0x3c032000  lui         $v1, 0x2000
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)8192 << 16));
     // 0x1641d0: 0xdca201a0  ld          $v0, 0x1A0($a1)
-    ctx->pc = 0x1641d0u;
     SET_GPR_U64(ctx, 2, FAST_READ64(0x747640u));
     // 0x1641d4: 0x431024  and         $v0, $v0, $v1
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 3));
@@ -102,7 +101,6 @@ label_1641e8:
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x164214: 0xc0b2e28  jal         func_2CB8A0
     SET_GPR_U32(ctx, 31, 0x16421Cu);
-    ctx->pc = 0x164218u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x164214u;
     // 0x164218: 0x502d  daddu       $t2, $zero, $zero (Delay Slot)

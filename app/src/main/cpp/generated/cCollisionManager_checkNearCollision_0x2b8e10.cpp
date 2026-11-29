@@ -65,7 +65,6 @@ void cCollisionManager_checkNearCollision_0x2b8e10(uint8_t* __restrict rdram, R5
     WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
     // 0x2b8e44: 0xc0ae28c  jal         func_2B8A30
     SET_GPR_U32(ctx, 31, 0x2B8E4Cu);
-    ctx->pc = 0x2B8E48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B8E44u;
     // 0x2b8e48: 0x460c6502  mul.s       $f20, $f12, $f12 (Delay Slot)
@@ -235,7 +234,6 @@ label_2b8e78:
 label_2b8ef0:
     // 0x2b8ef0: 0xc07df8a  jal         func_1F7E28
     SET_GPR_U32(ctx, 31, 0x2B8EF8u);
-    ctx->pc = 0x2B8EF4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B8EF0u;
     // 0x2b8ef4: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

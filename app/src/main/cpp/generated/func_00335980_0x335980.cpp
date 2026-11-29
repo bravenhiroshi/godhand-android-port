@@ -129,7 +129,6 @@ label_3359b0:
         }
     }
     // 0x3359d8: 0xc0ca0da  jal         func_328368
-    ctx->pc = 0x3359D8u;
     SET_GPR_U32(ctx, 31, 0x3359E0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00328368_0x328368, 0x328368u, 0x3359e0u)) {
         return;
@@ -145,7 +144,6 @@ label_3359e4:
 label_3359e8:
     // 0x3359e8: 0xc0cd612  jal         func_335848
     SET_GPR_U32(ctx, 31, 0x3359F0u);
-    ctx->pc = 0x3359ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3359E8u;
     // 0x3359ec: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

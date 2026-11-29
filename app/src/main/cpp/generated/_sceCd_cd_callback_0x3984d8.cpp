@@ -48,13 +48,11 @@ void _sceCd_cd_callback_0x3984d8(uint8_t* __restrict rdram, R5900Context* __rest
     ctx->pc = 0x3984f4u;
     do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x3F86A0u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x3F86A0u, _value); } while (0);
     // 0x3984f8: 0x8e0286a0  lw          $v0, -0x7960($s0)
-    ctx->pc = 0x3984f8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3F86A0u));
     // 0x3984fc: 0xac8286a4  sw          $v0, -0x795C($a0)
     ctx->pc = 0x3984fcu;
     do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 2)); ps2TraceGuestWrite(rdram, 0x3F86A4u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x3F86A4u, _value); } while (0);
     // 0x398500: 0x8e0386a0  lw          $v1, -0x7960($s0)
-    ctx->pc = 0x398500u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3F86A0u));
     // 0x398504: 0x14650006  bne         $v1, $a1, . + 4 + (0x6 << 2)
     ctx->pc = 0x398504u;
@@ -99,7 +97,6 @@ label_398520:
     ctx->pc = 0x398520u;
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4294936168)));
     // 0x398524: 0xc0ebf34  jal         func_3AFCD0
-    ctx->pc = 0x398524u;
     SET_GPR_U32(ctx, 31, 0x39852Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &iSignalSema_0x3afcd0, 0x3afcd0u, 0x39852cu)) {
         return;
@@ -108,7 +105,6 @@ label_39852c:
     // 0x39852c: 0x3c030040  lui         $v1, 0x40
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)64 << 16));
     // 0x398530: 0x8c628654  lw          $v0, -0x79AC($v1)
-    ctx->pc = 0x398530u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3F8654u));
     // 0x398534: 0x10400009  beqz        $v0, . + 4 + (0x9 << 2)
     ctx->pc = 0x398534u;
@@ -147,7 +143,6 @@ label_39852c:
     ctx->pc = 0x398548u;
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 4294936160)));
     // 0x39854c: 0xc0ebf34  jal         func_3AFCD0
-    ctx->pc = 0x39854Cu;
     SET_GPR_U32(ctx, 31, 0x398554u);
     if (!runtime->callDirectStatic(rdram, ctx, &iSignalSema_0x3afcd0, 0x3afcd0u, 0x398554u)) {
         return;

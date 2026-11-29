@@ -32,7 +32,6 @@ void Tramp__IO_flush_all_38B4F0_0x38b4f0(uint8_t* __restrict rdram, R5900Context
     ctx->pc = 0x38b4f4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38b4f8: 0xc0e3396  jal         func_38CE58
-    ctx->pc = 0x38B4F8u;
     SET_GPR_U32(ctx, 31, 0x38B500u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2__IO_flush_all_0x38ce58, 0x38ce58u, 0x38b500u)) {
         return;

@@ -49,7 +49,6 @@ void TimerBusClock2USec_0x3b7590(uint8_t* __restrict rdram, R5900Context* __rest
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3b75b0: 0xc0ee3a2  jal         func_3B8E88
     SET_GPR_U32(ctx, 31, 0x3B75B8u);
-    ctx->pc = 0x3B75B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B75B0u;
     // 0x3b75b4: 0x3c0508ca  lui         $a1, 0x8CA (Delay Slot)
@@ -126,7 +125,6 @@ label_3b75c8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 3));
     // 0x3b760c: 0xc0ee3a2  jal         func_3B8E88
     SET_GPR_U32(ctx, 31, 0x3B7614u);
-    ctx->pc = 0x3B7610u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B760Cu;
     // 0x3b7610: 0x421b8  dsll        $a0, $a0, 6 (Delay Slot)

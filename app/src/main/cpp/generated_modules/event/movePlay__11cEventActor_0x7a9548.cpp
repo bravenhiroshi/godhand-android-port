@@ -67,8 +67,7 @@ void movePlay__11cEventActor_0x7a9548(uint8_t* __restrict rdram, R5900Context* _
     // 0x7a9578: 0xe7b40050  swc1        $f20, 0x50($sp) (Delay Slot)
     { float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 80), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B4A00u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B4A00u, 0x7A9574u, 0x7A957Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00, 0x7B4A00u, 0x7A957Cu)) {
         return;
     }
 label_7a957c:
@@ -91,7 +90,6 @@ label_7a957c:
     }
     // 0x7a9588: 0xc0b6db0  jal         func_2DB6C0
     SET_GPR_U32(ctx, 31, 0x7A9590u);
-    ctx->pc = 0x2DB6C0u;
     if (!runtime->callDirectStatic(rdram, ctx, &GetJacket_0x2db6c0, 0x2DB6C0u, 0x7A9590u)) {
         return;
     }
@@ -164,8 +162,7 @@ label_7a95c0:
     // 0x7a95d4: 0x912021  addu        $a0, $a0, $s1 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 17)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AABE8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AABE8u, 0x7A95D0u, 0x7A95D8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &movePlay__15cEventActorWorkif_0x7aabe8, 0x7AABE8u, 0x7A95D8u)) {
         return;
     }
 label_7a95d8:

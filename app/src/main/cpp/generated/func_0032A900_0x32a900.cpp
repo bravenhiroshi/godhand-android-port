@@ -121,7 +121,6 @@ label_32a948:
     // 0x32a948: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x32a94c: 0x8c437410  lw          $v1, 0x7410($v0)
-    ctx->pc = 0x32a94cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C7410u));
     // 0x32a950: 0x54600007  bnel        $v1, $zero, . + 4 + (0x7 << 2)
     ctx->pc = 0x32A950u;
@@ -173,7 +172,6 @@ label_32a964:
 label_32a970:
     // 0x32a970: 0xc0c9904  jal         func_326410
     SET_GPR_U32(ctx, 31, 0x32A978u);
-    ctx->pc = 0x32A974u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32A970u;
     // 0x32a974: 0x2405ff80  addiu       $a1, $zero, -0x80 (Delay Slot)

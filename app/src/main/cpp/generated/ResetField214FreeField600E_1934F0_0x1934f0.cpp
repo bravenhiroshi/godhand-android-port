@@ -71,7 +71,6 @@ void ResetField214FreeField600E_1934F0_0x1934f0(uint8_t* __restrict rdram, R5900
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
     // 0x193524: 0xc07f89e  jal         func_1FE278
     SET_GPR_U32(ctx, 31, 0x19352Cu);
-    ctx->pc = 0x193528u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x193524u;
     // 0x193528: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -89,7 +88,6 @@ label_193530:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x193534: 0xc070a08  jal         func_1C2820
     SET_GPR_U32(ctx, 31, 0x19353Cu);
-    ctx->pc = 0x193538u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x193534u;
     // 0x193538: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

@@ -32,7 +32,6 @@ void Tramp___as__22_IO_istream_withassignR7istream_389960_0x389960(uint8_t* __re
     ctx->pc = 0x389964u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x389968: 0xc0e3c50  jal         func_38F140
-    ctx->pc = 0x389968u;
     SET_GPR_U32(ctx, 31, 0x389970u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___as__22_IO_istream_withassignR7istream_0x38f140, 0x38f140u, 0x389970u)) {
         return;

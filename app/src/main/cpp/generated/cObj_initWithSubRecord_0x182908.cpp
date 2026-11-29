@@ -53,7 +53,6 @@ void cObj_initWithSubRecord_0x182908(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 2832));
     // 0x182930: 0xc0ab4a2  jal         func_2AD288
     SET_GPR_U32(ctx, 31, 0x182938u);
-    ctx->pc = 0x182934u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x182930u;
     // 0x182934: 0x24050002  addiu       $a1, $zero, 0x2 (Delay Slot)
@@ -67,7 +66,6 @@ label_182938:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x18293c: 0xc06dbce  jal         func_1B6F38
     SET_GPR_U32(ctx, 31, 0x182944u);
-    ctx->pc = 0x182940u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18293Cu;
     // 0x182940: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

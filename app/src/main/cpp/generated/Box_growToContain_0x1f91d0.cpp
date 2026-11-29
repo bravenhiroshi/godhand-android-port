@@ -61,7 +61,6 @@ void Box_growToContain_0x1f91d0(uint8_t* __restrict rdram, R5900Context* __restr
     {
         const bool branch_taken_0x1f9200 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f9200) {
-            ctx->pc = 0x1F9204u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1F9200u;
             // 0x1f9204: 0x46000306  mov.s       $f12, $f0 (Delay Slot)
@@ -85,7 +84,6 @@ label_1f9208:
     {
         const bool branch_taken_0x1f9218 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f9218) {
-            ctx->pc = 0x1F921Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1F9218u;
             // 0x1f921c: 0x46000346  mov.s       $f13, $f0 (Delay Slot)
@@ -121,7 +119,6 @@ label_1f9220:
     {
         const bool branch_taken_0x1f9240 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f9240) {
-            ctx->pc = 0x1F9244u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1F9240u;
             // 0x1f9244: 0x46000386  mov.s       $f14, $f0 (Delay Slot)
@@ -145,7 +142,6 @@ label_1f9248:
     {
         const bool branch_taken_0x1f9258 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f9258) {
-            ctx->pc = 0x1F925Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1F9258u;
             // 0x1f925c: 0x460003c6  mov.s       $f15, $f0 (Delay Slot)
@@ -181,7 +177,6 @@ label_1f9260:
     {
         const bool branch_taken_0x1f9280 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f9280) {
-            ctx->pc = 0x1F9284u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1F9280u;
             // 0x1f9284: 0x46000406  mov.s       $f16, $f0 (Delay Slot)
@@ -205,7 +200,6 @@ label_1f9288:
     {
         const bool branch_taken_0x1f9298 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f9298) {
-            ctx->pc = 0x1F929Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1F9298u;
             // 0x1f929c: 0x46000446  mov.s       $f17, $f0 (Delay Slot)
@@ -218,7 +212,6 @@ label_1f9288:
 label_1f92a0:
     // 0x1f92a0: 0xc07e2a2  jal         func_1F8A88
     SET_GPR_U32(ctx, 31, 0x1F92A8u);
-    ctx->pc = 0x1F92A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F92A0u;
     // 0x1f92a4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

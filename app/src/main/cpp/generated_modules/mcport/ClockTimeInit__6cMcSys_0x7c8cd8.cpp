@@ -45,7 +45,6 @@ void ClockTimeInit__6cMcSys_0x7c8cd8(uint8_t* __restrict rdram, R5900Context* __
     // 0x7c8cec: 0x24060008  addiu       $a2, $zero, 0x8 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A52F0u;
     if (!runtime->callDirectStatic(rdram, ctx, &memset_0x3a52f0, 0x3A52F0u, 0x7C8CF0u)) {
         return;
     }

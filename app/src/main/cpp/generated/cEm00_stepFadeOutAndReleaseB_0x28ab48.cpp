@@ -96,7 +96,6 @@ void cEm00_stepFadeOutAndReleaseB_0x28ab48(uint8_t* __restrict rdram, R5900Conte
 label_28ab80:
     // 0x28ab80: 0xc0a3ec2  jal         func_28FB08
     SET_GPR_U32(ctx, 31, 0x28AB88u);
-    ctx->pc = 0x28AB84u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28AB80u;
     // 0x28ab84: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -161,7 +160,6 @@ label_28ab98:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 25840));
     // 0x28abc8: 0xc0a41dc  jal         func_290770
     SET_GPR_U32(ctx, 31, 0x28ABD0u);
-    ctx->pc = 0x28ABCCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28ABC8u;
     // 0x28abcc: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

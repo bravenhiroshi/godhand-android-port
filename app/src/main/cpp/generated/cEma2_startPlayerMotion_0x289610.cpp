@@ -54,7 +54,6 @@ void cEma2_startPlayerMotion_0x289610(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x289634: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x28963Cu);
-    ctx->pc = 0x289638u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x289634u;
     // 0x289638: 0x46006506  mov.s       $f20, $f12 (Delay Slot)
@@ -81,7 +80,6 @@ label_28963c:
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), GPR_U32(ctx, 3)));
     // 0x289654: 0xc0c7b42  jal         func_31ED08
     SET_GPR_U32(ctx, 31, 0x28965Cu);
-    ctx->pc = 0x289658u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x289654u;
     // 0x289658: 0x2238821  addu        $s1, $s1, $v1 (Delay Slot)
@@ -105,7 +103,6 @@ label_28965c:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x289674: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x28967Cu);
-    ctx->pc = 0x289678u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x289674u;
     // 0x289678: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)

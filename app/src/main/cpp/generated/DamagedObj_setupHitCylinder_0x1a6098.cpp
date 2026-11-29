@@ -44,7 +44,6 @@ void DamagedObj_setupHitCylinder_0x1a6098(uint8_t* __restrict rdram, R5900Contex
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x1a60ac: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x1A60B4u);
-    ctx->pc = 0x1A60B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A60ACu;
     // 0x1a60b0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -172,7 +171,6 @@ label_1a611c:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 20)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x1a6154: 0xc07f700  jal         func_1FDC00
     SET_GPR_U32(ctx, 31, 0x1A615Cu);
-    ctx->pc = 0x1A6158u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A6154u;
     // 0x1a6158: 0x46006b42  mul.s       $f13, $f13, $f0 (Delay Slot)

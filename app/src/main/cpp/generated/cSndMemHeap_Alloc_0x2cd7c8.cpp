@@ -53,7 +53,6 @@ void cSndMemHeap_Alloc_0x2cd7c8(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2cd7f0: 0xc0b365a  jal         func_2CD968
     SET_GPR_U32(ctx, 31, 0x2CD7F8u);
-    ctx->pc = 0x2CD7F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD7F0u;
     // 0x2cd7f4: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
@@ -70,7 +69,6 @@ label_2cd7f8:
     {
         const bool branch_taken_0x2cd7fc = (GPR_U64(ctx, 16) == GPR_U64(ctx, 0));
         if (branch_taken_0x2cd7fc) {
-            ctx->pc = 0x2CD800u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2CD7FCu;
             // 0x2cd800: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -82,7 +80,6 @@ label_2cd7f8:
     }
     // 0x2cd804: 0xc0b364c  jal         func_2CD930
     SET_GPR_U32(ctx, 31, 0x2CD80Cu);
-    ctx->pc = 0x2CD808u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD804u;
     // 0x2cd808: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)

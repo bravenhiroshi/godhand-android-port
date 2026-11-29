@@ -56,7 +56,6 @@ void cSnd_GetBgmHitScale_0x2d2cf0(uint8_t* __restrict rdram, R5900Context* __res
     }
     // 0x2d2d0c: 0xc0e959e  jal         func_3A5678
     SET_GPR_U32(ctx, 31, 0x2D2D14u);
-    ctx->pc = 0x2D2D10u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D2D0Cu;
     // 0x2d2d10: 0x24a5d100  addiu       $a1, $a1, -0x2F00 (Delay Slot)

@@ -33,7 +33,6 @@ void cMessage_ckMessage_0x2aeda0(uint8_t* __restrict rdram, R5900Context* __rest
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2aeda8: 0xc0abb50  jal         func_2AED40
     SET_GPR_U32(ctx, 31, 0x2AEDB0u);
-    ctx->pc = 0x2AEDACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AEDA8u;
     // 0x2aedac: 0x30a5ffff  andi        $a1, $a1, 0xFFFF (Delay Slot)

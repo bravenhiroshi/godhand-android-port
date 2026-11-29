@@ -69,7 +69,6 @@ void cScenario_execUpCutData_0x2c4150(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 9) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c4180: 0xc0b0e24  jal         func_2C3890
     SET_GPR_U32(ctx, 31, 0x2C4188u);
-    ctx->pc = 0x2C4184u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C4180u;
     // 0x2c4184: 0x24a541c8  addiu       $a1, $a1, 0x41C8 (Delay Slot)
@@ -125,7 +124,6 @@ label_2c4188:
     }
 label_2c41b0:
     // 0x2c41b0: 0xc0b1072  jal         func_2C41C8
-    ctx->pc = 0x2C41B0u;
     SET_GPR_U32(ctx, 31, 0x2C41B8u);
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_upCutTask_0x2c41c8, 0x2c41c8u, 0x2c41b8u)) {
         return;

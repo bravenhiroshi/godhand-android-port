@@ -99,7 +99,6 @@ label_347188:
 label_347190:
     // 0x347190: 0xc0d22f8  jal         func_348BE0
     SET_GPR_U32(ctx, 31, 0x347198u);
-    ctx->pc = 0x347194u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x347190u;
     // 0x347194: 0x24848928  addiu       $a0, $a0, -0x76D8 (Delay Slot)

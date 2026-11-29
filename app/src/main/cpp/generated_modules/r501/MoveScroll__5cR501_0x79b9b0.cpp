@@ -72,7 +72,6 @@ void MoveScroll__5cR501_0x79b9b0(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x79b9dc: 0xe7b40050  swc1        $f20, 0x50($sp) (Delay Slot)
     { float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 80), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x79B9E0u)) {
         return;
     }
@@ -109,7 +108,6 @@ label_79b9e0:
     // 0x79ba14: 0x46166301  sub.s       $f12, $f12, $f22 (Delay Slot)
     ctx->f[12] = FPU_SUB_S(ctx->f[12], ctx->f[22]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F7EF0u;
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Sin_0x1f7ef0, 0x1F7EF0u, 0x79BA18u)) {
         return;
     }
@@ -142,7 +140,6 @@ label_79ba18:
     // 0x79ba44: 0x46166301  sub.s       $f12, $f12, $f22 (Delay Slot)
     ctx->f[12] = FPU_SUB_S(ctx->f[12], ctx->f[22]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F7EF0u;
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Sin_0x1f7ef0, 0x1F7EF0u, 0x79BA48u)) {
         return;
     }
@@ -319,7 +316,6 @@ label_79bad8:
     // 0x79bb14: 0x46006301  sub.s       $f12, $f12, $f0 (Delay Slot)
     ctx->f[12] = FPU_SUB_S(ctx->f[12], ctx->f[0]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F7D48u;
     if (!runtime->callDirectStatic(rdram, ctx, &Adjust_theta_0x1f7d48, 0x1F7D48u, 0x79BB18u)) {
         return;
     }
@@ -386,7 +382,6 @@ label_79bb4c:
     // 0x79bb58: 0x46006301  sub.s       $f12, $f12, $f0 (Delay Slot)
     ctx->f[12] = FPU_SUB_S(ctx->f[12], ctx->f[0]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F7D48u;
     if (!runtime->callDirectStatic(rdram, ctx, &Adjust_theta_0x1f7d48, 0x1F7D48u, 0x79BB5Cu)) {
         return;
     }

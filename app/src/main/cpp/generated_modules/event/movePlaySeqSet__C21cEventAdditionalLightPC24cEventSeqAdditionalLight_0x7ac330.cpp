@@ -289,7 +289,6 @@ label_7ac454:
     // 0x7ac458: 0x3c048000  lui         $a0, 0x8000
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)32768 << 16));
     // 0x7ac45c: 0x8c624ff8  lw          $v0, 0x4FF8($v1)
-    ctx->pc = 0x7ac45cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7B4FF8u));
     // 0x7ac460: 0x3c054000  lui         $a1, 0x4000
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)16384 << 16));
@@ -332,7 +331,6 @@ label_7ac490:
     // 0x7ac494: 0x3c058000  lui         $a1, 0x8000
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)32768 << 16));
     // 0x7ac498: 0x8c624ff8  lw          $v0, 0x4FF8($v1)
-    ctx->pc = 0x7ac498u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7B4FF8u));
     // 0x7ac49c: 0x3c040080  lui         $a0, 0x80
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)128 << 16));
@@ -541,7 +539,6 @@ label_7ac554:
     // 0x7ac56c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D9158u;
     if (!runtime->callDirectStatic(rdram, ctx, &cWorldLight_Del_LightData_0x2d9158, 0x2D9158u, 0x7AC570u)) {
         return;
     }
@@ -555,7 +552,6 @@ label_7ac570:
     // 0x7ac578: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D90B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cWorldLight_Set_LightData_0x2d90b0, 0x2D90B0u, 0x7AC57Cu)) {
         return;
     }
@@ -588,8 +584,7 @@ label_7ac584:
     // 0x7ac590: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7ABE60u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7ABE60u, 0x7AC58Cu, 0x7AC594u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_007ABE60_0x7abe60, 0x7ABE60u, 0x7AC594u)) {
         return;
     }
 label_7ac594:

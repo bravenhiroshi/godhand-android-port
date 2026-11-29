@@ -98,7 +98,6 @@ label_395094:
     // 0x3950c8: 0x34a55000  ori         $a1, $a1, 0x5000
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) | (uint64_t)(uint16_t)20480);
     // 0x3950cc: 0x78460000  lq          $a2, 0x0($v0)
-    ctx->pc = 0x3950ccu;
     SET_GPR_VEC(ctx, 6, FAST_READ128(0x3F8530u));
     // 0x3950d0: 0x3c030040  lui         $v1, 0x40
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)64 << 16));
@@ -112,7 +111,6 @@ label_395094:
     // 0x3950e0: 0x34843000  ori         $a0, $a0, 0x3000
     SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)12288);
     // 0x3950e4: 0x78620000  lq          $v0, 0x0($v1)
-    ctx->pc = 0x3950e4u;
     SET_GPR_VEC(ctx, 2, FAST_READ128(0x3F8540u));
     // 0x3950e8: 0x7ca20000  sq          $v0, 0x0($a1)
     ctx->pc = 0x3950e8u;

@@ -104,7 +104,6 @@ void SetBlendField4BCColor_1DDC60_0x1ddc60(uint8_t* __restrict rdram, R5900Conte
     SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) | GPR_U64(ctx, 3));
     // 0x1ddce0: 0xc0b5a44  jal         func_2D6910
     SET_GPR_U32(ctx, 31, 0x1DDCE8u);
-    ctx->pc = 0x1DDCE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DDCE0u;
     // 0x1ddce4: 0x24070003  addiu       $a3, $zero, 0x3 (Delay Slot)
@@ -132,7 +131,6 @@ label_1ddce8:
 label_1ddcf0:
     // 0x1ddcf0: 0xc0b5a52  jal         func_2D6948
     SET_GPR_U32(ctx, 31, 0x1DDCF8u);
-    ctx->pc = 0x1DDCF4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DDCF0u;
     // 0x1ddcf4: 0x24e404bc  addiu       $a0, $a3, 0x4BC (Delay Slot)

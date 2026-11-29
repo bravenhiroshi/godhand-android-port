@@ -79,8 +79,7 @@ void func_001FF3A0_0x1ff3a0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x1ff3d4: 0x8ca4ffe0  lw          $a0, -0x20($a1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4294967264)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x1FF3D0u, 0x1FF3D8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cHeap_free_0x2a9680, 0x2A9680u, 0x1FF3D8u)) {
         return;
     }
 label_1ff3d8:
@@ -116,7 +115,6 @@ label_1ff400:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 20), 4294962688));
     // 0x1ff408: 0xc0b2cd0  jal         func_2CB340
     SET_GPR_U32(ctx, 31, 0x1FF410u);
-    ctx->pc = 0x1FF40Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FF408u;
     // 0x1ff40c: 0x2652ffff  addiu       $s2, $s2, -0x1 (Delay Slot)

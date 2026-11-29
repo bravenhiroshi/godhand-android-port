@@ -52,7 +52,6 @@ void cWorldLight_startFade_0x2d8e18(uint8_t* __restrict rdram, R5900Context* __r
     // 0x2d8e3c: 0x3c042000  lui         $a0, 0x2000
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)8192 << 16));
     // 0x2d8e40: 0x8c627a84  lw          $v0, 0x7A84($v1)
-    ctx->pc = 0x2d8e40u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A84u));
     // 0x2d8e44: 0x182d  daddu       $v1, $zero, $zero
     SET_GPR_U64(ctx, 3, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));

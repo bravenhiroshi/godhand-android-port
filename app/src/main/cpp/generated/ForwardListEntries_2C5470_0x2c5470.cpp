@@ -32,7 +32,6 @@ void ForwardListEntries_2C5470_0x2c5470(uint8_t* __restrict rdram, R5900Context*
     // 0x2c5474: 0x27bdffd0  addiu       $sp, $sp, -0x30
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967248));
     // 0x2c5478: 0x8c437a78  lw          $v1, 0x7A78($v0)
-    ctx->pc = 0x2c5478u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A78u));
     // 0x2c547c: 0x3c050800  lui         $a1, 0x800
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)2048 << 16));
@@ -95,7 +94,6 @@ void ForwardListEntries_2C5470_0x2c5470(uint8_t* __restrict rdram, R5900Context*
 label_2c54b8:
     // 0x2c54b8: 0xc0c6548  jal         func_319520
     SET_GPR_U32(ctx, 31, 0x2C54C0u);
-    ctx->pc = 0x2C54BCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C54B8u;
     // 0x2c54bc: 0x26100004  addiu       $s0, $s0, 0x4 (Delay Slot)

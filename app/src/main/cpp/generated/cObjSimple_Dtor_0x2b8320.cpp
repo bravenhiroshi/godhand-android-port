@@ -32,7 +32,6 @@ void cObjSimple_Dtor_0x2b8320(uint8_t* __restrict rdram, R5900Context* __restric
     ctx->pc = 0x2b8324u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2b8328: 0xc053a8a  jal         func_14EA28
-    ctx->pc = 0x2B8328u;
     SET_GPR_U32(ctx, 31, 0x2B8330u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0014EA28_0x14ea28, 0x14ea28u, 0x2b8330u)) {
         return;

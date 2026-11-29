@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r505_functions.h"
 
 #include "ps2_syscalls.h"
@@ -46,8 +47,7 @@ void fptoui_0x79b058(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS
     // 0x79b06c: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79A6C8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79A6C8u, 0x79B068u, 0x79B070u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___unpack_f_0x79a6c8, 0x79A6C8u, 0x79B070u)) {
         return;
     }
 label_79b070:

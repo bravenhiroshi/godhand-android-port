@@ -99,7 +99,6 @@ label_3a2938:
     {
         const bool branch_taken_0x3a2944 = (GPR_U64(ctx, 7) == GPR_U64(ctx, 0));
         if (branch_taken_0x3a2944) {
-            ctx->pc = 0x3A2948u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A2944u;
             // 0x3a2948: 0x46006006  mov.s       $f0, $f12 (Delay Slot)
@@ -312,14 +311,12 @@ label_3a29fc:
     // 0x3a2a1c: 0x3c020046  lui         $v0, 0x46
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)70 << 16));
     // 0x3a2a20: 0xc441eae8  lwc1        $f1, -0x1518($v0)
-    ctx->pc = 0x3a2a20u;
     { uint32_t bits = FAST_READ32(0x45EAE8u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x3a2a24: 0x3c030046  lui         $v1, 0x46
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)70 << 16));
     // 0x3a2a28: 0x46020000  add.s       $f0, $f0, $f2
     ctx->f[0] = FPU_ADD_S(ctx->f[0], ctx->f[2]);
     // 0x3a2a2c: 0xc463eaf0  lwc1        $f3, -0x1510($v1)
-    ctx->pc = 0x3a2a2cu;
     { uint32_t bits = FAST_READ32(0x45EAF0u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
     // 0x3a2a30: 0x460000a4  .word       0x460000A4                   # cvt.w.s     $f2, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     { int32_t tmp = FPU_CVT_W_S(ctx->f[0]); std::memcpy(&ctx->f[2], &tmp, sizeof(tmp)); }
@@ -363,7 +360,6 @@ label_3a2a54:
     {
         const bool branch_taken_0x3a2a60 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3a2a60) {
-            ctx->pc = 0x3A2A64u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A2A60u;
             // 0x3a2a64: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -394,7 +390,6 @@ label_3a2a54:
     {
         const bool branch_taken_0x3a2a88 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x3a2a88) {
-            ctx->pc = 0x3A2A8Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A2A88u;
             // 0x3a2a8c: 0x460c6142  mul.s       $f5, $f12, $f12 (Delay Slot)

@@ -56,8 +56,7 @@ void func_007CBAA0_0x7cbaa0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x7cbac0: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7CBA18u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CBA18u, 0x7CBABCu, 0x7CBAC4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_007CBA18_0x7cba18, 0x7CBA18u, 0x7CBAC4u)) {
         return;
     }
 label_7cbac4:
@@ -74,8 +73,7 @@ label_7cbac4:
     // 0x7cbad4: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7CBA18u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CBA18u, 0x7CBAD0u, 0x7CBAD8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_007CBA18_0x7cba18, 0x7CBA18u, 0x7CBAD8u)) {
         return;
     }
 label_7cbad8:
@@ -117,7 +115,6 @@ label_7cbafc:
     // 0x7cbb00: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A5148u;
     if (!runtime->callDirectStatic(rdram, ctx, &memcpy_0x3a5148, 0x3A5148u, 0x7CBB04u)) {
         return;
     }

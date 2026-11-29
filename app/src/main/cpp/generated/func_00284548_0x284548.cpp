@@ -113,7 +113,6 @@ void func_00284548_0x284548(uint8_t* __restrict rdram, R5900Context* __restrict 
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[20], &bits, sizeof(bits)); }
     // 0x28459c: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2845A4u);
-    ctx->pc = 0x2845A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28459Cu;
     // 0x2845a0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

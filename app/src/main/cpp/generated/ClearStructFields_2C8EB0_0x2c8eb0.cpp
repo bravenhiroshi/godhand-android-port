@@ -46,7 +46,6 @@ void ClearStructFields_2C8EB0_0x2c8eb0(uint8_t* __restrict rdram, R5900Context* 
     WRITE32(ADD32(GPR_U32(ctx, 16), 0), GPR_U32(ctx, 0));
     // 0x2c8ecc: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2C8ED4u);
-    ctx->pc = 0x2C8ED0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C8ECCu;
     // 0x2c8ed0: 0x26040004  addiu       $a0, $s0, 0x4 (Delay Slot)
@@ -62,7 +61,6 @@ label_2c8ed4:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c8edc: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2C8EE4u);
-    ctx->pc = 0x2C8EE0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C8EDCu;
     // 0x2c8ee0: 0x24060080  addiu       $a2, $zero, 0x80 (Delay Slot)

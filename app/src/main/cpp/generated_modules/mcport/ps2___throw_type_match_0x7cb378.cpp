@@ -44,7 +44,6 @@ void ps2___throw_type_match_0x7cb378(uint8_t* __restrict rdram, R5900Context* __
     // 0x7cb388: 0xc0802d  daddu       $s0, $a2, $zero (Delay Slot)
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A5678u;
     if (!runtime->callDirectStatic(rdram, ctx, &strcmp_0x3a5678, 0x3A5678u, 0x7CB38Cu)) {
         return;
     }

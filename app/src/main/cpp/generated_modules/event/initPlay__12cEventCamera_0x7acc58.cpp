@@ -52,7 +52,6 @@ void initPlay__12cEventCamera_0x7acc58(uint8_t* __restrict rdram, R5900Context* 
     // 0x7acc78: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x138DB8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCamManager_setMotCamera_0x138db8, 0x138DB8u, 0x7ACC7Cu)) {
         return;
     }

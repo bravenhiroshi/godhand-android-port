@@ -126,7 +126,6 @@ label_3a1b20:
 label_3a1b3c:
     // 0x3a1b3c: 0xc0e8dda  jal         func_3A3768
     SET_GPR_U32(ctx, 31, 0x3A1B44u);
-    ctx->pc = 0x3A1B40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A1B3Cu;
     // 0x3a1b40: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -152,7 +151,6 @@ label_3a1b44:
     SET_GPR_S32(ctx, 4, (int32_t)SUB32(GPR_U32(ctx, 4), GPR_U32(ctx, 2)));
 label_3a1b5c:
     // 0x3a1b5c: 0xc0e920c  jal         func_3A4830
-    ctx->pc = 0x3A1B5Cu;
     SET_GPR_U32(ctx, 31, 0x3A1B64u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___kernel_tanf_0x3a4830, 0x3a4830u, 0x3a1b64u)) {
         return;

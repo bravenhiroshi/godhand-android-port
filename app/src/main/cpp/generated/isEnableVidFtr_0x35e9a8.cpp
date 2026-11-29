@@ -36,7 +36,6 @@ void isEnableVidFtr_0x35e9a8(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x35e9b4: 0xc0d7a7a  jal         func_35E9E8
     SET_GPR_U32(ctx, 31, 0x35E9BCu);
-    ctx->pc = 0x35E9B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35E9B4u;
     // 0x35e9b8: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)

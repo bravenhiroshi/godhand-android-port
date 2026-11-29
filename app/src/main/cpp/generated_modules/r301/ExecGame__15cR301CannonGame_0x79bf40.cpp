@@ -70,7 +70,6 @@ void ExecGame__15cR301CannonGame_0x79bf40(uint8_t* __restrict rdram, R5900Contex
     // 0x79bf5c: 0x80882d  daddu       $s1, $a0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x79BF60u)) {
         return;
     }
@@ -316,7 +315,6 @@ label_79bfe0:
     ctx->pc = 0x79c010u;
     { uint32_t addr = ADD32(GPR_U32(ctx, 7), 8); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint64_t mem = READ64(aligned_addr); uint32_t shift = offset << 3; uint64_t keepMask = (offset == 0) ? 0ull : (0xFFFFFFFFFFFFFFFFull << ((8u - offset) << 3)); SET_GPR_U64(ctx, 5, (GPR_U64(ctx, 5) & keepMask) | (mem >> shift)); }
     // 0x79c014: 0x8ce60010  lw          $a2, 0x10($a3)
-    ctx->pc = 0x79c014u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x79DEF8u));
     // 0x79c018: 0xb3a40007  sdl         $a0, 0x7($sp)
     ctx->pc = 0x79c018u;
@@ -446,8 +444,7 @@ label_79c07c:
     }
     // 0x79c088: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x79C090u);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x79C088u, 0x79C090u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::irand_0x31cfe0, 0x31CFE0u, 0x79C090u)) {
         return;
     }
 label_79c090:
@@ -460,8 +457,7 @@ label_79c090:
     // 0x79c098: 0x30450003  andi        $a1, $v0, 0x3 (Delay Slot)
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)3);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79C7E0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79C7E0u, 0x79C094u, 0x79C09Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &CreateCannonBall__15cR301CannonGameUs_0x79c7e0, 0x79C7E0u, 0x79C09Cu)) {
         return;
     }
 label_79c09c:
@@ -716,8 +712,7 @@ label_79c15c:
     // 0x79c198: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79C9B0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79C9B0u, 0x79C194u, 0x79C19Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ChkReflectKeyInput__15cR301CannonGameP15cR301CannonBall_0x79c9b0, 0x79C9B0u, 0x79C19Cu)) {
         return;
     }
 label_79c19c:
@@ -821,7 +816,6 @@ label_79c1d0:
     // 0x79c1f4: 0x46006b86  mov.s       $f14, $f13 (Delay Slot)
     ctx->f[14] = FPU_MOV_S(ctx->f[13]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1B71A0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cOmBase_setMeshColorFromLayer_0x1b71a0, 0x1B71A0u, 0x79C1F8u)) {
         return;
     }
@@ -871,7 +865,6 @@ label_79c214:
     // 0x79c218: 0x3c040060  lui         $a0, 0x60
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)96 << 16));
     // 0x79c21c: 0x8c47aff0  lw          $a3, -0x5010($v0)
-    ctx->pc = 0x79c21cu;
     SET_GPR_S32(ctx, 7, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x79c220: 0x2484ee00  addiu       $a0, $a0, -0x1200
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294962688));
@@ -890,7 +883,6 @@ label_79c214:
     // 0x79c238: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2CB968u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSnd_SeCall_0x2cb968, 0x2CB968u, 0x79C23Cu)) {
         return;
     }
@@ -946,7 +938,6 @@ label_79c254:
     // 0x79c274: 0x46006386  mov.s       $f14, $f12 (Delay Slot)
     ctx->f[14] = FPU_MOV_S(ctx->f[12]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1B71A0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cOmBase_setMeshColorFromLayer_0x1b71a0, 0x1B71A0u, 0x79C278u)) {
         return;
     }
@@ -1017,8 +1008,7 @@ label_79c290:
     // 0x79c2a0: 0x240802d  daddu       $s0, $s2, $zero (Delay Slot)
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79CD88u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79CD88u, 0x79C29Cu, 0x79C2A4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ChkCannonBallReflect__15cR301CannonGame_0x79cd88, 0x79CD88u, 0x79C2A4u)) {
         return;
     }
 label_79c2a4:
@@ -1045,8 +1035,7 @@ label_79c2a8:
     }
     // 0x79c2b4: 0xc1e6cc8  jal         func_79B320
     SET_GPR_U32(ctx, 31, 0x79C2BCu);
-    ctx->pc = 0x79B320u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B320u, 0x79C2B4u, 0x79C2BCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Main__15cR301CannonBall_0x79b320, 0x79B320u, 0x79C2BCu)) {
         return;
     }
 label_79c2bc:
@@ -1075,8 +1064,7 @@ label_79c2bc:
     // 0x79c2c8: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79C590u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79C590u, 0x79C2C4u, 0x79C2CCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ChkMastCannonBallHit__15cR301CannonGame_0x79c590, 0x79C590u, 0x79C2CCu)) {
         return;
     }
 label_79c2cc:
@@ -1125,8 +1113,7 @@ label_79c2f8:
     // 0x79c2fc: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79C978u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79C978u, 0x79C2F8u, 0x79C300u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &DeleteCannonBall__15cR301CannonGameUs_0x79c978, 0x79C978u, 0x79C300u)) {
         return;
     }
 label_79c300:
@@ -1163,7 +1150,6 @@ label_79c300:
     // 0x79c31c: 0x2484ee00  addiu       $a0, $a0, -0x1200 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294962688));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D0AB8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSnd_SetBgmState_0x2d0ab8, 0x2D0AB8u, 0x79C320u)) {
         return;
     }
@@ -1199,8 +1185,7 @@ label_79c334:
     // 0x79c338: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79CBF0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79CBF0u, 0x79C334u, 0x79C33Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ChkPlCannonBallHit__15cR301CannonGame_0x79cbf0, 0x79CBF0u, 0x79C33Cu)) {
         return;
     }
 label_79c33c:

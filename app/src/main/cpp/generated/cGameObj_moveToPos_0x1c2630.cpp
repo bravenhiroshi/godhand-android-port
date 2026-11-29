@@ -74,7 +74,6 @@ void cGameObj_moveToPos_0x1c2630(uint8_t* __restrict rdram, R5900Context* __rest
 label_1c266c:
     // 0x1c266c: 0xc070114  jal         func_1C0450
     SET_GPR_U32(ctx, 31, 0x1C2674u);
-    ctx->pc = 0x1C2670u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C266Cu;
     // 0x1c2670: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

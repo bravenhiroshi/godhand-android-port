@@ -57,7 +57,6 @@ void sfadxt_GetTimeTst_0x34b0f0(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 96), GPR_U64(ctx, 31));
     // 0x34b118: 0xc0ca7e6  jal         func_329F98
     SET_GPR_U32(ctx, 31, 0x34B120u);
-    ctx->pc = 0x34B11Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34B118u;
     // 0x34b11c: 0xc0902d  daddu       $s2, $a2, $zero (Delay Slot)

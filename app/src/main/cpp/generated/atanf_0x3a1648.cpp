@@ -130,7 +130,6 @@ label_3a1698:
     ctx->pc = 0x3a16a4u;
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 4294961684)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x3a16a8: 0xc460ea24  lwc1        $f0, -0x15DC($v1)
-    ctx->pc = 0x3a16a8u;
     { uint32_t bits = FAST_READ32(0x45EA24u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x3a16ac: 0x1000008b  b           . + 4 + (0x8B << 2)
     ctx->pc = 0x3A16ACu;
@@ -154,7 +153,6 @@ label_3a16b4:
     ctx->pc = 0x3a16b8u;
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 4294961684)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x3a16bc: 0xc461ea24  lwc1        $f1, -0x15DC($v1)
-    ctx->pc = 0x3a16bcu;
     { uint32_t bits = FAST_READ32(0x45EA24u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x3a16c0: 0x46000007  neg.s       $f0, $f0
     ctx->f[0] = FPU_NEG_S(ctx->f[0]);
@@ -235,7 +233,6 @@ label_3a16cc:
     {
         const bool branch_taken_0x3a1710 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x3a1710) {
-            ctx->pc = 0x3A1714u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A1710u;
             // 0x3a1714: 0x460c6282  mul.s       $f10, $f12, $f12 (Delay Slot)
@@ -262,7 +259,6 @@ label_3a16cc:
     }
 label_3a1720:
     // 0x3a1720: 0xc0e8676  jal         func_3A19D8
-    ctx->pc = 0x3A1720u;
     SET_GPR_U32(ctx, 31, 0x3A1728u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A19D8_0x3a19d8, 0x3a19d8u, 0x3a1728u)) {
         return;
@@ -452,47 +448,36 @@ label_3a1800:
     // 0x3a1804: 0x2462ea28  addiu       $v0, $v1, -0x15D8
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 3), 4294961704));
     // 0x3a1808: 0xc469ea28  lwc1        $f9, -0x15D8($v1)
-    ctx->pc = 0x3a1808u;
     { uint32_t bits = FAST_READ32(0x45EA28u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
     // 0x3a180c: 0xc4430028  lwc1        $f3, 0x28($v0)
-    ctx->pc = 0x3a180cu;
     { uint32_t bits = FAST_READ32(0x45EA50u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
     // 0x3a1810: 0x460a5002  mul.s       $f0, $f10, $f10
     ctx->f[0] = FPU_MUL_S(ctx->f[10], ctx->f[10]);
     // 0x3a1814: 0xc4450020  lwc1        $f5, 0x20($v0)
-    ctx->pc = 0x3a1814u;
     { uint32_t bits = FAST_READ32(0x45EA48u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
     // 0x3a1818: 0xc4440024  lwc1        $f4, 0x24($v0)
-    ctx->pc = 0x3a1818u;
     { uint32_t bits = FAST_READ32(0x45EA4Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
     // 0x3a181c: 0xc441001c  lwc1        $f1, 0x1C($v0)
-    ctx->pc = 0x3a181cu;
     { uint32_t bits = FAST_READ32(0x45EA44u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x3a1820: 0x460300c2  mul.s       $f3, $f0, $f3
     ctx->f[3] = FPU_MUL_S(ctx->f[0], ctx->f[3]);
     // 0x3a1824: 0xc4460018  lwc1        $f6, 0x18($v0)
-    ctx->pc = 0x3a1824u;
     { uint32_t bits = FAST_READ32(0x45EA40u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
     // 0x3a1828: 0x46040102  mul.s       $f4, $f0, $f4
     ctx->f[4] = FPU_MUL_S(ctx->f[0], ctx->f[4]);
     // 0x3a182c: 0xc4420014  lwc1        $f2, 0x14($v0)
-    ctx->pc = 0x3a182cu;
     { uint32_t bits = FAST_READ32(0x45EA3Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
     // 0x3a1830: 0xc4470010  lwc1        $f7, 0x10($v0)
-    ctx->pc = 0x3a1830u;
     { uint32_t bits = FAST_READ32(0x45EA38u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[7] = f; }
     // 0x3a1834: 0x46032940  add.s       $f5, $f5, $f3
     ctx->f[5] = FPU_ADD_S(ctx->f[5], ctx->f[3]);
     // 0x3a1838: 0xc4480008  lwc1        $f8, 0x8($v0)
-    ctx->pc = 0x3a1838u;
     { uint32_t bits = FAST_READ32(0x45EA30u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[8] = f; }
     // 0x3a183c: 0x46040840  add.s       $f1, $f1, $f4
     ctx->f[1] = FPU_ADD_S(ctx->f[1], ctx->f[4]);
     // 0x3a1840: 0xc443000c  lwc1        $f3, 0xC($v0)
-    ctx->pc = 0x3a1840u;
     { uint32_t bits = FAST_READ32(0x45EA34u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
     // 0x3a1844: 0xc4440004  lwc1        $f4, 0x4($v0)
-    ctx->pc = 0x3a1844u;
     { uint32_t bits = FAST_READ32(0x45EA2Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
     // 0x3a1848: 0x46050142  mul.s       $f5, $f0, $f5
     ctx->f[5] = FPU_MUL_S(ctx->f[0], ctx->f[5]);

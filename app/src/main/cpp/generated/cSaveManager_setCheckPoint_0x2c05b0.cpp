@@ -56,7 +56,6 @@ void cSaveManager_setCheckPoint_0x2c05b0(uint8_t* __restrict rdram, R5900Context
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2c05d8: 0xc07e6e2  jal         func_1F9B88
     SET_GPR_U32(ctx, 31, 0x2C05E0u);
-    ctx->pc = 0x2C05DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C05D8u;
     // 0x2c05dc: 0x26049b70  addiu       $a0, $s0, -0x6490 (Delay Slot)
@@ -70,7 +69,6 @@ label_2c05e0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c05e4: 0xc0c70d4  jal         func_31C350
     SET_GPR_U32(ctx, 31, 0x2C05ECu);
-    ctx->pc = 0x2C05E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C05E4u;
     // 0x2c05e8: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)

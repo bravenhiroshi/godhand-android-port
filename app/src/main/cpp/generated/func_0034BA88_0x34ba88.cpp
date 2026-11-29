@@ -110,7 +110,6 @@ label_34bae4:
     // 0x34bae4: 0x4010  mfhi        $t0
     SET_GPR_U64(ctx, 8, ctx->hi);
     // 0x34bae8: 0xc0d2f00  jal         func_34BC00
-    ctx->pc = 0x34BAE8u;
     SET_GPR_U32(ctx, 31, 0x34BAF0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0034BC00_0x34bc00, 0x34bc00u, 0x34baf0u)) {
         return;
@@ -140,7 +139,6 @@ label_34baf0:
         }
     }
     // 0x34bb08: 0xc0d2f00  jal         func_34BC00
-    ctx->pc = 0x34BB08u;
     SET_GPR_U32(ctx, 31, 0x34BB10u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0034BC00_0x34bc00, 0x34bc00u, 0x34bb10u)) {
         return;
@@ -171,7 +169,6 @@ label_34bb10:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34bb28: 0xc0d2f00  jal         func_34BC00
     SET_GPR_U32(ctx, 31, 0x34BB30u);
-    ctx->pc = 0x34BB2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34BB28u;
     // 0x34bb2c: 0x220302d  daddu       $a2, $s1, $zero (Delay Slot)
@@ -204,7 +201,6 @@ label_34bb30:
     }
     // 0x34bb44: 0xc0d2f80  jal         func_34BE00
     SET_GPR_U32(ctx, 31, 0x34BB4Cu);
-    ctx->pc = 0x34BB48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34BB44u;
     // 0x34bb48: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)
@@ -222,7 +218,6 @@ label_34bb4c:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34bb58: 0xc0d2fae  jal         func_34BEB8
     SET_GPR_U32(ctx, 31, 0x34BB60u);
-    ctx->pc = 0x34BB5Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34BB58u;
     // 0x34bb5c: 0x24070004  addiu       $a3, $zero, 0x4 (Delay Slot)
@@ -242,7 +237,6 @@ label_34bb60:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34bb70: 0xc0d2f80  jal         func_34BE00
     SET_GPR_U32(ctx, 31, 0x34BB78u);
-    ctx->pc = 0x34BB74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34BB70u;
     // 0x34bb74: 0x220382d  daddu       $a3, $s1, $zero (Delay Slot)
@@ -260,7 +254,6 @@ label_34bb78:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34bb84: 0xc0d2fae  jal         func_34BEB8
     SET_GPR_U32(ctx, 31, 0x34BB8Cu);
-    ctx->pc = 0x34BB88u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34BB84u;
     // 0x34bb88: 0x24070006  addiu       $a3, $zero, 0x6 (Delay Slot)
@@ -278,7 +271,6 @@ label_34bb8c:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34bb98: 0xc0d2fd6  jal         func_34BF58
     SET_GPR_U32(ctx, 31, 0x34BBA0u);
-    ctx->pc = 0x34BB9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34BB98u;
     // 0x34bb9c: 0x24070007  addiu       $a3, $zero, 0x7 (Delay Slot)

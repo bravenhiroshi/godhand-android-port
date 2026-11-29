@@ -91,7 +91,6 @@ label_397d64:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 7) + (uint64_t)GPR_U64(ctx, 0));
     // 0x397d68: 0xc0e5ef2  jal         func_397BC8
     SET_GPR_U32(ctx, 31, 0x397D70u);
-    ctx->pc = 0x397D6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397D68u;
     // 0x397d6c: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)
@@ -108,7 +107,6 @@ label_397d70:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x397d78: 0xc0e9452  jal         func_3A5148
     SET_GPR_U32(ctx, 31, 0x397D80u);
-    ctx->pc = 0x397D7Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397D78u;
     // 0x397d7c: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)

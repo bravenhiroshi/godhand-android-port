@@ -43,7 +43,6 @@ void NpcTask__5cR503_0x799430(uint8_t* __restrict rdram, R5900Context* __restric
     // 0x79943c: 0x3c052000  lui         $a1, 0x2000
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)8192 << 16));
     // 0x799440: 0x8c839b70  lw          $v1, -0x6490($a0)
-    ctx->pc = 0x799440u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x569B70u));
     // 0x799444: 0x8c620014  lw          $v0, 0x14($v1)
     ctx->pc = 0x799444u;
@@ -81,7 +80,6 @@ void NpcTask__5cR503_0x799430(uint8_t* __restrict rdram, R5900Context* __restric
     // 0x799468: 0x24050016  addiu       $a1, $zero, 0x16 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 22));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2952D0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmSetParam_setEm_0x2952d0, 0x2952D0u, 0x79946Cu)) {
         return;
     }
@@ -95,7 +93,6 @@ label_79946c:
     // 0x799474: 0x240503d0  addiu       $a1, $zero, 0x3D0 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 976));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x295E38u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmWrap_setDropItem_0x295e38, 0x295E38u, 0x799478u)) {
         return;
     }
@@ -143,7 +140,6 @@ label_799478:
     // 0x7994bc: 0xe440000c  swc1        $f0, 0xC($v0) (Delay Slot)
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 12), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2961D0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmWrap_SetEscPos_0x2961d0, 0x2961D0u, 0x7994C0u)) {
         return;
     }
@@ -155,7 +151,6 @@ label_7994c0:
     // 0x7994c4: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x296180u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmWrap_StartEscape_0x296180, 0x296180u, 0x7994C8u)) {
         return;
     }
@@ -174,7 +169,6 @@ label_7994cc:
     // 0x7994d4: 0x8c640020  lw          $a0, 0x20($v1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5A48u;
     if (!runtime->callDirectStatic(rdram, ctx, &cTaskWork_exit_0x2d5a48, 0x2D5A48u, 0x7994D8u)) {
         return;
     }

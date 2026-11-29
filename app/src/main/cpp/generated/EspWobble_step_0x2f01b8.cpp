@@ -45,7 +45,6 @@ void EspWobble_step_0x2f01b8(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2f01c8: 0xc0befb4  jal         func_2FBED0
     SET_GPR_U32(ctx, 31, 0x2F01D0u);
-    ctx->pc = 0x2F01CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2F01C8u;
     // 0x2f01cc: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

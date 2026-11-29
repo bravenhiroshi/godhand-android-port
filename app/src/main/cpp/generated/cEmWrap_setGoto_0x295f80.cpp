@@ -58,7 +58,6 @@ void cEmWrap_setGoto_0x295f80(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x295fac: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x295FB4u);
-    ctx->pc = 0x295FB0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295FACu;
     // 0x295fb0: 0x46006506  mov.s       $f20, $f12 (Delay Slot)
@@ -109,7 +108,6 @@ label_295fb4:
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 1196)));
     // 0x295fd0: 0xc0e959e  jal         func_3A5678
     SET_GPR_U32(ctx, 31, 0x295FD8u);
-    ctx->pc = 0x295FD4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295FD0u;
     // 0x295fd4: 0x2484a870  addiu       $a0, $a0, -0x5790 (Delay Slot)
@@ -145,7 +143,6 @@ label_295fd8:
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x295ff0: 0xc09ba62  jal         func_26E988
     SET_GPR_U32(ctx, 31, 0x295FF8u);
-    ctx->pc = 0x295FF4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295FF0u;
     // 0x295ff4: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

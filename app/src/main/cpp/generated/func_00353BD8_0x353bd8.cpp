@@ -98,7 +98,6 @@ void func_00353BD8_0x353bd8(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
 label_353c20:
     // 0x353c20: 0xc0d556a  jal         func_3555A8
-    ctx->pc = 0x353C20u;
     SET_GPR_U32(ctx, 31, 0x353C28u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003555A8_0x3555a8, 0x3555a8u, 0x353c28u)) {
         return;

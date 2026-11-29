@@ -88,11 +88,9 @@ label_1e6744:
     // 0x1e6744: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x1e6748: 0x8c44d6e8  lw          $a0, -0x2918($v0)
-    ctx->pc = 0x1e6748u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3BD6E8u));
     // 0x1e674c: 0xc050ea4  jal         func_143A90
     SET_GPR_U32(ctx, 31, 0x1E6754u);
-    ctx->pc = 0x1E6750u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E674Cu;
     // 0x1e6750: 0x24841ae0  addiu       $a0, $a0, 0x1AE0 (Delay Slot)

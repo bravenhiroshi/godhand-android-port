@@ -36,7 +36,6 @@ void InitPilotVtable_1B0B70_0x1b0b70(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1b0b7c: 0xc06f560  jal         func_1BD580
     SET_GPR_U32(ctx, 31, 0x1B0B84u);
-    ctx->pc = 0x1B0B80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B0B7Cu;
     // 0x1b0b80: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

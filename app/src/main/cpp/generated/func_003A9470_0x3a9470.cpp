@@ -31,14 +31,12 @@ void func_003A9470_0x3a9470(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x3a9474: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x3a9478: 0x8c46a62c  lw          $a2, -0x59D4($v0)
-    ctx->pc = 0x3a9478u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x3FA62Cu));
     // 0x3a947c: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x3a947cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3a9480: 0xc0ea526  jal         func_3A9498
     SET_GPR_U32(ctx, 31, 0x3A9488u);
-    ctx->pc = 0x3A9484u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A9480u;
     // 0x3a9484: 0x24c6005c  addiu       $a2, $a2, 0x5C (Delay Slot)

@@ -56,7 +56,6 @@ void cSceAtManager_getCenterPos_0x2c2a48(uint8_t* __restrict rdram, R5900Context
         }
     }
     // 0x2c2a64: 0xc0b0c46  jal         func_2C3118
-    ctx->pc = 0x2C2A64u;
     SET_GPR_U32(ctx, 31, 0x2C2A6Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_getUnit_0x2c3118, 0x2c3118u, 0x2c2a6cu)) {
         return;
@@ -79,7 +78,6 @@ label_2c2a6c:
     }
     // 0x2c2a74: 0xc0b039e  jal         func_2C0E78
     SET_GPR_U32(ctx, 31, 0x2C2A7Cu);
-    ctx->pc = 0x2C2A78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2A74u;
     // 0x2c2a78: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

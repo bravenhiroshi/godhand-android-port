@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -66,8 +67,7 @@ void movePlaySuspend__15cEventActorWork_0x7ab640(uint8_t* __restrict rdram, R590
     // 0x7ab674: 0xace20250  sw          $v0, 0x250($a3) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 7), 592), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AB890u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AB890u, 0x7AB670u, 0x7AB678u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ctrlChildObj__15cEventActorWorkbT1_0x7ab890, 0x7AB890u, 0x7AB678u)) {
         return;
     }
 label_7ab678:

@@ -104,7 +104,6 @@ void Turn_dest_Y_0x2da468(uint8_t* __restrict rdram, R5900Context* __restrict ct
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 4)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x2da4d8: 0xc07dfa0  jal         func_1F7E80
     SET_GPR_U32(ctx, 31, 0x2DA4E0u);
-    ctx->pc = 0x2DA4DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DA4D8u;
     // 0x2da4dc: 0x460116c1  sub.s       $f27, $f2, $f1 (Delay Slot)
@@ -140,7 +139,6 @@ label_2da4e0:
     // 0x2da4f8: 0x4615b303  div.s       $f12, $f22, $f21
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[22], ctx->f[21]);
     // 0x2da4fc: 0xc0e8592  jal         func_3A1648
-    ctx->pc = 0x2DA4FCu;
     SET_GPR_U32(ctx, 31, 0x2DA504u);
     if (!runtime->callDirectStatic(rdram, ctx, &atanf_0x3a1648, 0x3a1648u, 0x2da504u)) {
         return;
@@ -200,7 +198,6 @@ label_2da528:
     {
         const bool branch_taken_0x2da538 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2da538) {
-            ctx->pc = 0x2DA53Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DA538u;
             // 0x2da53c: 0x461a6301  sub.s       $f12, $f12, $f26 (Delay Slot)
@@ -301,7 +298,6 @@ label_2da5bc:
     {
         const bool branch_taken_0x2da5d0 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2da5d0) {
-            ctx->pc = 0x2DA5D4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DA5D0u;
             // 0x2da5d4: 0x46006007  neg.s       $f0, $f12 (Delay Slot)
@@ -320,7 +316,6 @@ label_2da5bc:
     {
         const bool branch_taken_0x2da5e0 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2da5e0) {
-            ctx->pc = 0x2DA5E4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DA5E0u;
             // 0x2da5e4: 0x46006007  neg.s       $f0, $f12 (Delay Slot)
@@ -418,7 +413,6 @@ label_2da620:
     // 0x2da640: 0x460cdb03  div.s       $f12, $f27, $f12
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[27], ctx->f[12]);
     // 0x2da644: 0xc0e8592  jal         func_3A1648
-    ctx->pc = 0x2DA644u;
     SET_GPR_U32(ctx, 31, 0x2DA64Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &atanf_0x3a1648, 0x3a1648u, 0x2da64cu)) {
         return;
@@ -478,7 +472,6 @@ label_2da670:
     {
         const bool branch_taken_0x2da680 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2da680) {
-            ctx->pc = 0x2DA684u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DA680u;
             // 0x2da684: 0x461c6301  sub.s       $f12, $f12, $f28 (Delay Slot)
@@ -579,7 +572,6 @@ label_2da704:
     {
         const bool branch_taken_0x2da718 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2da718) {
-            ctx->pc = 0x2DA71Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DA718u;
             // 0x2da71c: 0x46006007  neg.s       $f0, $f12 (Delay Slot)
@@ -598,7 +590,6 @@ label_2da704:
     {
         const bool branch_taken_0x2da728 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2da728) {
-            ctx->pc = 0x2DA72Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DA728u;
             // 0x2da72c: 0x46006007  neg.s       $f0, $f12 (Delay Slot)

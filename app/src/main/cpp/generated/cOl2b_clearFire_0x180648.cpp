@@ -58,7 +58,6 @@ void cOl2b_clearFire_0x180648(uint8_t* __restrict rdram, R5900Context* __restric
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
     // 0x180668: 0xc0c185a  jal         func_306168
     SET_GPR_U32(ctx, 31, 0x180670u);
-    ctx->pc = 0x18066Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x180668u;
     // 0x18066c: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)

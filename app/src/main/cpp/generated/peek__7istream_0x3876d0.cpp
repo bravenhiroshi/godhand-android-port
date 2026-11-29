@@ -105,7 +105,6 @@ void peek__7istream_0x3876d0(uint8_t* __restrict rdram, R5900Context* __restrict
     }
     // 0x387714: 0xc0e249a  jal         func_389268
     SET_GPR_U32(ctx, 31, 0x38771Cu);
-    ctx->pc = 0x387718u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x387714u;
     // 0x387718: 0xc0202d  daddu       $a0, $a2, $zero (Delay Slot)
@@ -147,7 +146,6 @@ label_387724:
     }
     // 0x387738: 0xc0e316e  jal         func_38C5B8
     SET_GPR_U32(ctx, 31, 0x387740u);
-    ctx->pc = 0x38773Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x387738u;
     // 0x38773c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

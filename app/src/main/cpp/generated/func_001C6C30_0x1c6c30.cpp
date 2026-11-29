@@ -110,7 +110,6 @@ label_1c6c94:
     { float f = ctx->f[14]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 340), bits); }
     // 0x1c6c98: 0xc071c4e  jal         func_1C7138
     SET_GPR_U32(ctx, 31, 0x1C6CA0u);
-    ctx->pc = 0x1C6C9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C6C98u;
     // 0x1c6c9c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -122,7 +121,6 @@ label_1c6c94:
 label_1c6ca0:
     // 0x1c6ca0: 0xc071cc4  jal         func_1C7310
     SET_GPR_U32(ctx, 31, 0x1C6CA8u);
-    ctx->pc = 0x1C6CA4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C6CA0u;
     // 0x1c6ca4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

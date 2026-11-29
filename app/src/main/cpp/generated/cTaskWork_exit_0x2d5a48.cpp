@@ -66,7 +66,6 @@ void cTaskWork_exit_0x2d5a48(uint8_t* __restrict rdram, R5900Context* __restrict
     }
     // 0x2d5a70: 0xc0ebecc  jal         func_3AFB30
     SET_GPR_U32(ctx, 31, 0x2D5A78u);
-    ctx->pc = 0x2D5A74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D5A70u;
     // 0x2d5a74: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

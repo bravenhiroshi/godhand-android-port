@@ -36,7 +36,6 @@ void dcast__C16__user_type_infoRC9type_infoiPvPC9type_infoT3_0x31eee8(uint8_t* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x31eef4: 0xc0c7b90  jal         func_31EE40
     SET_GPR_U32(ctx, 31, 0x31EEFCu);
-    ctx->pc = 0x31EEF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31EEF4u;
     // 0x31eef8: 0xe0802d  daddu       $s0, $a3, $zero (Delay Slot)

@@ -37,7 +37,6 @@ void sfaoap_OutputServer_0x34b778(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x34b784: 0xc0d2dea  jal         func_34B7A8
     SET_GPR_U32(ctx, 31, 0x34B78Cu);
-    ctx->pc = 0x34B788u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34B784u;
     // 0x34b788: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -49,7 +48,6 @@ void sfaoap_OutputServer_0x34b778(uint8_t* __restrict rdram, R5900Context* __res
 label_34b78c:
     // 0x34b78c: 0xc0d2e06  jal         func_34B818
     SET_GPR_U32(ctx, 31, 0x34B794u);
-    ctx->pc = 0x34B790u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34B78Cu;
     // 0x34b790: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -94,7 +94,6 @@ label_34c138:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34c140: 0xc0d3056  jal         func_34C158
     SET_GPR_U32(ctx, 31, 0x34C148u);
-    ctx->pc = 0x34C144u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34C140u;
     // 0x34c144: 0x7382b  sltu        $a3, $zero, $a3 (Delay Slot)

@@ -68,7 +68,6 @@ void sceSifSetDmaInternal_0x3b2080(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3b20b0: 0xc0e9452  jal         func_3A5148
     SET_GPR_U32(ctx, 31, 0x3B20B8u);
-    ctx->pc = 0x3B20B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B20B0u;
     // 0x3b20b4: 0x200302d  daddu       $a2, $s0, $zero (Delay Slot)
@@ -87,7 +86,6 @@ label_3b20b8:
     // 0x3b20c4: 0x24630040  addiu       $v1, $v1, 0x40
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 64));
     // 0x3b20c8: 0x8c45e520  lw          $a1, -0x1AE0($v0)
-    ctx->pc = 0x3b20c8u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x77E520u));
     // 0x3b20cc: 0x3b02021  addu        $a0, $sp, $s0
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), GPR_U32(ctx, 16)));

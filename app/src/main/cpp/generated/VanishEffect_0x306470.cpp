@@ -68,7 +68,6 @@ void VanishEffect_0x306470(uint8_t* __restrict rdram, R5900Context* __restrict c
     {
         const bool branch_taken_0x306498 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x306498) {
-            ctx->pc = 0x30649Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x306498u;
             // 0x30649c: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)
@@ -142,7 +141,6 @@ label_3064b0:
 label_3064c0:
     // 0x3064c0: 0xc0c02ba  jal         func_300AE8
     SET_GPR_U32(ctx, 31, 0x3064C8u);
-    ctx->pc = 0x3064C4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3064C0u;
     // 0x3064c4: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
@@ -174,7 +172,6 @@ label_3064d0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3064d8: 0xc0beede  jal         func_2FBB78
     SET_GPR_U32(ctx, 31, 0x3064E0u);
-    ctx->pc = 0x3064DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3064D8u;
     // 0x3064dc: 0x220382d  daddu       $a3, $s1, $zero (Delay Slot)
@@ -204,7 +201,6 @@ label_3064e8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3064ec: 0xc0beede  jal         func_2FBB78
     SET_GPR_U32(ctx, 31, 0x3064F4u);
-    ctx->pc = 0x3064F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3064ECu;
     // 0x3064f0: 0x220382d  daddu       $a3, $s1, $zero (Delay Slot)
@@ -218,7 +214,6 @@ label_3064f4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3064f8: 0xc0c02ba  jal         func_300AE8
     SET_GPR_U32(ctx, 31, 0x306500u);
-    ctx->pc = 0x3064FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3064F8u;
     // 0x3064fc: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

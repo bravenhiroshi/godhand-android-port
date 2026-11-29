@@ -39,7 +39,6 @@ void sfvom_IsTerm_0x35d360(uint8_t* __restrict rdram, R5900Context* __restrict c
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x35d370: 0xc0d6872  jal         func_35A1C8
     SET_GPR_U32(ctx, 31, 0x35D378u);
-    ctx->pc = 0x35D374u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35D370u;
     // 0x35d374: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -81,7 +80,6 @@ label_35d378:
     }
 label_35d388:
     // 0x35d388: 0xc0d6e6c  jal         func_35B9B0
-    ctx->pc = 0x35D388u;
     SET_GPR_U32(ctx, 31, 0x35D390u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0035B9B0_0x35b9b0, 0x35b9b0u, 0x35d390u)) {
         return;

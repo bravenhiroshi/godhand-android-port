@@ -47,7 +47,6 @@ void KeySlotTable_set_0x2bb0c8(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2bb0e4: 0xc0aec1a  jal         func_2BB068
     SET_GPR_U32(ctx, 31, 0x2BB0ECu);
-    ctx->pc = 0x2BB0E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BB0E4u;
     // 0x2bb0e8: 0xc0882d  daddu       $s1, $a2, $zero (Delay Slot)
@@ -84,7 +83,6 @@ label_2bb0ec:
 label_2bb0fc:
     // 0x2bb0fc: 0xc0aec26  jal         func_2BB098
     SET_GPR_U32(ctx, 31, 0x2BB104u);
-    ctx->pc = 0x2BB100u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BB0FCu;
     // 0x2bb100: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

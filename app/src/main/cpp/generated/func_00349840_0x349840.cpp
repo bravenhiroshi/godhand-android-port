@@ -40,7 +40,6 @@ void func_00349840_0x349840(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x34984c: 0x24030001  addiu       $v1, $zero, 0x1
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x349850: 0x8c52c7dc  lw          $s2, -0x3824($v0)
-    ctx->pc = 0x349850u;
     SET_GPR_S32(ctx, 18, (int32_t)FAST_READ32(0x3EC7DCu));
     // 0x349854: 0xffb00000  sd          $s0, 0x0($sp)
     ctx->pc = 0x349854u;
@@ -64,7 +63,6 @@ void func_00349840_0x349840(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x349864: 0xc0d14ac  jal         func_3452B0
-    ctx->pc = 0x349864u;
     SET_GPR_U32(ctx, 31, 0x34986Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &GetD003EC7E0_3452B0_0x3452b0, 0x3452b0u, 0x34986cu)) {
         return;
@@ -74,7 +72,6 @@ label_34986c:
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x349870: 0xc0d22f2  jal         func_348BC8
     SET_GPR_U32(ctx, 31, 0x349878u);
-    ctx->pc = 0x349874u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x349870u;
     // 0x349874: 0x26240058  addiu       $a0, $s1, 0x58 (Delay Slot)
@@ -102,7 +99,6 @@ label_349878:
         }
     }
     // 0x349884: 0xc0d2608  jal         func_349820
-    ctx->pc = 0x349884u;
     SET_GPR_U32(ctx, 31, 0x34988Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00349820_0x349820, 0x349820u, 0x34988cu)) {
         return;
@@ -131,7 +127,6 @@ label_349898:
     {
         const bool branch_taken_0x349898 = (GPR_U64(ctx, 16) == GPR_U64(ctx, 0));
         if (branch_taken_0x349898) {
-            ctx->pc = 0x34989Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x349898u;
             // 0x34989c: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
@@ -143,7 +138,6 @@ label_349898:
     }
     // 0x3498a0: 0xc0d1fc8  jal         func_347F20
     SET_GPR_U32(ctx, 31, 0x3498A8u);
-    ctx->pc = 0x3498A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3498A0u;
     // 0x3498a4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r000_functions.h"
 
 #include "ps2_syscalls.h"
@@ -49,8 +50,7 @@ void ps2____17cSkillListManager_0x7991c8(uint8_t* __restrict rdram, R5900Context
     // 0x7991e0: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799210u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799210u, 0x7991DCu, 0x7991E4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &AllRelease__17cSkillListManager_0x799210, 0x799210u, 0x7991E4u)) {
         return;
     }
 label_7991e4:
@@ -78,8 +78,7 @@ label_7991e4:
     // 0x7991f4: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79AA40u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79AA40u, 0x7991F0u, 0x7991F8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x79aa40, 0x79AA40u, 0x7991F8u)) {
         return;
     }
 label_7991f8:

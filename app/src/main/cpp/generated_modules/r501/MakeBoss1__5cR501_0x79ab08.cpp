@@ -49,7 +49,6 @@ void MakeBoss1__5cR501_0x79ab08(uint8_t* __restrict rdram, R5900Context* __restr
     // 0x79ab1c: 0x248464f0  addiu       $a0, $a0, 0x64F0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 25840));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2908C0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmManage_ReleaseEmAll_0x2908c0, 0x2908C0u, 0x79AB20u)) {
         return;
     }
@@ -63,7 +62,6 @@ label_79ab20:
     // 0x79ab28: 0x248464e0  addiu       $a0, $a0, 0x64E0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 25824));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FEF30u;
     if (!runtime->callDirectStatic(rdram, ctx, &cDataManager_clear_0x1fef30, 0x1FEF30u, 0x79AB2Cu)) {
         return;
     }
@@ -73,7 +71,6 @@ label_79ab2c:
     // 0x79ab30: 0x3c100058  lui         $s0, 0x58
     SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)88 << 16));
     // 0x79ab34: 0x8c447a4c  lw          $a0, 0x7A4C($v0)
-    ctx->pc = 0x79ab34u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x747A4Cu));
     // 0x79ab38: 0x3c05007a  lui         $a1, 0x7A
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)122 << 16));
@@ -88,7 +85,6 @@ label_79ab2c:
     // 0x79ab48: 0x24a507f0  addiu       $a1, $a1, 0x7F0 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 2032));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31CCF0u;
     if (!runtime->callDirectStatic(rdram, ctx, &SearchData_0x31ccf0, 0x31CCF0u, 0x79AB4Cu)) {
         return;
     }
@@ -102,7 +98,6 @@ label_79ab4c:
     // 0x79ab54: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x294B60u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmSetParam_rewriteDataSet_0x294b60, 0x294B60u, 0x79AB58u)) {
         return;
     }

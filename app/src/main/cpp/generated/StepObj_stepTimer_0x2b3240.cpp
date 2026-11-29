@@ -89,7 +89,6 @@ void StepObj_stepTimer_0x2b3240(uint8_t* __restrict rdram, R5900Context* __restr
 label_2b326c:
     // 0x2b326c: 0xc0ad174  jal         func_2B45D0
     SET_GPR_U32(ctx, 31, 0x2B3274u);
-    ctx->pc = 0x2B3270u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B326Cu;
     // 0x2b3270: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -110,7 +109,6 @@ label_2b3274:
 label_2b3280:
     // 0x2b3280: 0xc0ad176  jal         func_2B45D8
     SET_GPR_U32(ctx, 31, 0x2B3288u);
-    ctx->pc = 0x2B3284u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B3280u;
     // 0x2b3284: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -225,7 +223,6 @@ label_2b32dc:
     ctx->pc = 0x2b32fcu;
     SET_GPR_U64(ctx, 3, READ64(ADD32(GPR_U32(ctx, 6), 376)));
     // 0x2b3300: 0xdc443d48  ld          $a0, 0x3D48($v0)
-    ctx->pc = 0x2b3300u;
     SET_GPR_U64(ctx, 4, FAST_READ64(0x3C3D48u));
     // 0x2b3304: 0x641824  and         $v1, $v1, $a0
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 4));

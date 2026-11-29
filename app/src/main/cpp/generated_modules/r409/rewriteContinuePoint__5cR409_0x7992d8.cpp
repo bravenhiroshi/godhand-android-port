@@ -41,7 +41,6 @@ void rewriteContinuePoint__5cR409_0x7992d8(uint8_t* __restrict rdram, R5900Conte
     // 0x7992e4: 0x3c062000  lui         $a2, 0x2000
     SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)8192 << 16));
     // 0x7992e8: 0x8c448658  lw          $a0, -0x79A8($v0)
-    ctx->pc = 0x7992e8u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x5E8658u));
     // 0x7992ec: 0x27a30010  addiu       $v1, $sp, 0x10
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
@@ -109,7 +108,6 @@ void rewriteContinuePoint__5cR409_0x7992d8(uint8_t* __restrict rdram, R5900Conte
     ctx->pc = 0x799358u;
     WRITE32(ADD32(GPR_U32(ctx, 29), 24), GPR_U32(ctx, 0));
     // 0x79935c: 0x8d04264c  lw          $a0, 0x264C($t0)
-    ctx->pc = 0x79935cu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C264Cu));
     // 0x799360: 0xc0b016c  jal         func_2C05B0
     SET_GPR_U32(ctx, 31, 0x799368u);
@@ -119,7 +117,6 @@ void rewriteContinuePoint__5cR409_0x7992d8(uint8_t* __restrict rdram, R5900Conte
     // 0x799364: 0xe464000c  swc1        $f4, 0xC($v1) (Delay Slot)
     { float f = ctx->f[4]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 12), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C05B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSaveManager_setCheckPoint_0x2c05b0, 0x2C05B0u, 0x799368u)) {
         return;
     }
@@ -135,7 +132,6 @@ label_799368:
     // 0x799374: 0x2484ea60  addiu       $a0, $a0, -0x15A0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294961760));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C29F8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_SetDisableById_0x2c29f8, 0x2C29F8u, 0x799378u)) {
         return;
     }
@@ -143,7 +139,6 @@ label_799378:
     // 0x799378: 0x3c03003c  lui         $v1, 0x3C
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)60 << 16));
     // 0x79937c: 0x8c622f84  lw          $v0, 0x2F84($v1)
-    ctx->pc = 0x79937cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x799380: 0xc0b5692  jal         func_2D5A48
     SET_GPR_U32(ctx, 31, 0x799388u);
@@ -153,7 +148,6 @@ label_799378:
     // 0x799384: 0x8c440020  lw          $a0, 0x20($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5A48u;
     if (!runtime->callDirectStatic(rdram, ctx, &cTaskWork_exit_0x2d5a48, 0x2D5A48u, 0x799388u)) {
         return;
     }

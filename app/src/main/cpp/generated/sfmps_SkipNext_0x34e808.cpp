@@ -87,7 +87,6 @@ void sfmps_SkipNext_0x34e808(uint8_t* __restrict rdram, R5900Context* __restrict
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34e850: 0xc0d3a3a  jal         func_34E8E8
     SET_GPR_U32(ctx, 31, 0x34E858u);
-    ctx->pc = 0x34E854u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34E850u;
     // 0x34e854: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -137,7 +136,6 @@ label_34e870:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34e874: 0xc0da28a  jal         func_368A28
     SET_GPR_U32(ctx, 31, 0x34E87Cu);
-    ctx->pc = 0x34E878u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34E874u;
     // 0x34e878: 0x26310001  addiu       $s1, $s1, 0x1 (Delay Slot)
@@ -210,7 +208,6 @@ label_34e898:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 21) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34e8ac: 0xc0d3a4a  jal         func_34E928
     SET_GPR_U32(ctx, 31, 0x34E8B4u);
-    ctx->pc = 0x34E8B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34E8ACu;
     // 0x34e8b0: 0x2302821  addu        $a1, $s1, $s0 (Delay Slot)

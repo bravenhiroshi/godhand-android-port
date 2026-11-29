@@ -56,7 +56,6 @@ void func_0034DBC8_0x34dbc8(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x34dbec: 0xc0d9b14  jal         func_366C50
     SET_GPR_U32(ctx, 31, 0x34DBF4u);
-    ctx->pc = 0x34DBF0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34DBECu;
     // 0x34dbf0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -74,7 +73,6 @@ label_34dbf4:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294940512));
     // 0x34dc00: 0xc0d9a58  jal         func_366960
     SET_GPR_U32(ctx, 31, 0x34DC08u);
-    ctx->pc = 0x34DC04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34DC00u;
     // 0x34dc04: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -101,7 +99,6 @@ label_34dc08:
     WRITE32(ADD32(GPR_U32(ctx, 16), 408), GPR_U32(ctx, 0));
     // 0x34dc1c: 0xc0d3750  jal         func_34DD40
     SET_GPR_U32(ctx, 31, 0x34DC24u);
-    ctx->pc = 0x34DC20u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34DC1Cu;
     // 0x34dc20: 0x2604019c  addiu       $a0, $s0, 0x19C (Delay Slot)
@@ -127,7 +124,6 @@ label_34dc24:
 label_34dc30:
     // 0x34dc30: 0xc0d2e9a  jal         func_34BA68
     SET_GPR_U32(ctx, 31, 0x34DC38u);
-    ctx->pc = 0x34DC34u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34DC30u;
     // 0x34dc34: 0x260401bc  addiu       $a0, $s0, 0x1BC (Delay Slot)
@@ -139,7 +135,6 @@ label_34dc30:
 label_34dc38:
     // 0x34dc38: 0xc0d3722  jal         func_34DC88
     SET_GPR_U32(ctx, 31, 0x34DC40u);
-    ctx->pc = 0x34DC3Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34DC38u;
     // 0x34dc3c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -190,7 +185,6 @@ label_34dc48:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)63 << 16));
     // 0x34dc6c: 0xc0d6ee8  jal         func_35BBA0
     SET_GPR_U32(ctx, 31, 0x34DC74u);
-    ctx->pc = 0x34DC70u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34DC6Cu;
     // 0x34dc70: 0x2484e280  addiu       $a0, $a0, -0x1D80 (Delay Slot)

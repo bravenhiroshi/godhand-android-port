@@ -48,7 +48,6 @@ void HideModelMgr_ResetHiddenModels_0x308a38(uint8_t* __restrict rdram, R5900Con
     ctx->pc = 0x308a50u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x308a54: 0x8c834c38  lw          $v1, 0x4C38($a0)
-    ctx->pc = 0x308a54u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x754C38u));
     // 0x308a58: 0x8c620008  lw          $v0, 0x8($v1)
     ctx->pc = 0x308a58u;
@@ -79,7 +78,6 @@ void HideModelMgr_ResetHiddenModels_0x308a38(uint8_t* __restrict rdram, R5900Con
 label_308a70:
     // 0x308a70: 0xc052dbe  jal         func_14B6F8
     SET_GPR_U32(ctx, 31, 0x308A78u);
-    ctx->pc = 0x308A74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x308A70u;
     // 0x308a74: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -244,7 +242,6 @@ label_308b08:
     {
         const bool branch_taken_0x308b0c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x308b0c) {
-            ctx->pc = 0x308B10u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x308B0Cu;
             // 0x308b10: 0x24070001  addiu       $a3, $zero, 0x1 (Delay Slot)
@@ -283,7 +280,6 @@ label_308b28:
     {
         const bool branch_taken_0x308b2c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x308b2c) {
-            ctx->pc = 0x308B30u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x308B2Cu;
             // 0x308b30: 0x24070001  addiu       $a3, $zero, 0x1 (Delay Slot)
@@ -322,7 +318,6 @@ label_308b48:
     {
         const bool branch_taken_0x308b4c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x308b4c) {
-            ctx->pc = 0x308B50u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x308B4Cu;
             // 0x308b50: 0x24070001  addiu       $a3, $zero, 0x1 (Delay Slot)

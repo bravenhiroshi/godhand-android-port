@@ -41,7 +41,6 @@ void DoorObj_construct_0x1a8200(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x1a8210: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x1A8218u);
-    ctx->pc = 0x1A8214u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A8210u;
     // 0x1a8214: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -142,7 +141,6 @@ label_1a8218:
 label_1a8294:
     // 0x1a8294: 0xc06f48a  jal         func_1BD228
     SET_GPR_U32(ctx, 31, 0x1A829Cu);
-    ctx->pc = 0x1A8298u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A8294u;
     // 0x1a8298: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -105,7 +105,6 @@ void func_001F85D0_0x1f85d0(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x1f863c = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1f863c) {
-            ctx->pc = 0x1F8640u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1F863Cu;
             // 0x1f8640: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

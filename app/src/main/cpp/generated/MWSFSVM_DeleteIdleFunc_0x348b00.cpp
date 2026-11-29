@@ -29,7 +29,6 @@ void MWSFSVM_DeleteIdleFunc_0x348b00(uint8_t* __restrict rdram, R5900Context* __
     // 0x348b0c: 0x24040005  addiu       $a0, $zero, 0x5
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
     // 0x348b10: 0x8c450d8c  lw          $a1, 0xD8C($v0)
-    ctx->pc = 0x348b10u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x760D8Cu));
     // 0x348b14: 0xdfbf0000  ld          $ra, 0x0($sp)
     ctx->pc = 0x348b14u;

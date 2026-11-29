@@ -41,7 +41,6 @@ void AddSoundEntry_374F30_0x374f30(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x374f44: 0xc0df45c  jal         func_37D170
     SET_GPR_U32(ctx, 31, 0x374F4Cu);
-    ctx->pc = 0x374F48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x374F44u;
     // 0x374f48: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)

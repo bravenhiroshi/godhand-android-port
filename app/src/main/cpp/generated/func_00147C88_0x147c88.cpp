@@ -84,7 +84,6 @@ void func_00147C88_0x147c88(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x147cc0: 0xc052058  jal         func_148160
     SET_GPR_U32(ctx, 31, 0x147CC8u);
-    ctx->pc = 0x147CC4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147CC0u;
     // 0x147cc4: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -162,7 +161,6 @@ label_147cf8:
     // 0x147d0c: 0x46146b43  div.s       $f13, $f13, $f20
     ctx->f[13] = ps2FpuDivide(ctx->fcr31, ctx->f[13], ctx->f[20]);
     // 0x147d10: 0xc07e060  jal         func_1F8180
-    ctx->pc = 0x147D10u;
     SET_GPR_U32(ctx, 31, 0x147D18u);
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Atan2_0x1f8180, 0x1f8180u, 0x147d18u)) {
         return;
@@ -248,7 +246,6 @@ label_147d18:
     }
 label_147d7c:
     // 0x147d7c: 0xc0e86de  jal         func_3A1B78
-    ctx->pc = 0x147D7Cu;
     SET_GPR_U32(ctx, 31, 0x147D84u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A1B78_0x3a1b78, 0x3a1b78u, 0x147d84u)) {
         return;
@@ -299,7 +296,6 @@ label_147da0:
     // 0x147db8: 0x46146303  div.s       $f12, $f12, $f20
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[12], ctx->f[20]);
     // 0x147dbc: 0xc07e060  jal         func_1F8180
-    ctx->pc = 0x147DBCu;
     SET_GPR_U32(ctx, 31, 0x147DC4u);
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Atan2_0x1f8180, 0x1f8180u, 0x147dc4u)) {
         return;
@@ -323,7 +319,6 @@ label_147dc4:
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[12], ctx->f[22]);
     // 0x147de0: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x147DE8u);
-    ctx->pc = 0x147DE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147DE0u;
     // 0x147de4: 0x460005c6  mov.s       $f23, $f0 (Delay Slot)
@@ -414,7 +409,6 @@ label_147e38:
     }
 label_147e4c:
     // 0x147e4c: 0xc0e86de  jal         func_3A1B78
-    ctx->pc = 0x147E4Cu;
     SET_GPR_U32(ctx, 31, 0x147E54u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A1B78_0x3a1b78, 0x3a1b78u, 0x147e54u)) {
         return;
@@ -514,7 +508,6 @@ label_147e5c:
     }
 label_147ebc:
     // 0x147ebc: 0xc0e86de  jal         func_3A1B78
-    ctx->pc = 0x147EBCu;
     SET_GPR_U32(ctx, 31, 0x147EC4u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A1B78_0x3a1b78, 0x3a1b78u, 0x147ec4u)) {
         return;
@@ -539,7 +532,6 @@ label_147ec8:
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[12], ctx->f[22]);
     // 0x147ee0: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x147EE8u);
-    ctx->pc = 0x147EE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147EE0u;
     // 0x147ee4: 0x460005c6  mov.s       $f23, $f0 (Delay Slot)
@@ -567,7 +559,6 @@ label_147ee8:
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[12], ctx->f[21]);
     // 0x147f04: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x147F0Cu);
-    ctx->pc = 0x147F08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147F04u;
     // 0x147f08: 0x46000506  mov.s       $f20, $f0 (Delay Slot)
@@ -608,7 +599,6 @@ label_147f14:
     // 0x147f28: 0x46156b43  div.s       $f13, $f13, $f21
     ctx->f[13] = ps2FpuDivide(ctx->fcr31, ctx->f[13], ctx->f[21]);
     // 0x147f2c: 0xc07e060  jal         func_1F8180
-    ctx->pc = 0x147F2Cu;
     SET_GPR_U32(ctx, 31, 0x147F34u);
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Atan2_0x1f8180, 0x1f8180u, 0x147f34u)) {
         return;
@@ -630,7 +620,6 @@ label_147f34:
     ctx->f[13] = ps2FpuDivide(ctx->fcr31, ctx->f[13], ctx->f[22]);
     // 0x147f4c: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x147F54u);
-    ctx->pc = 0x147F50u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147F4Cu;
     // 0x147f50: 0x460005c6  mov.s       $f23, $f0 (Delay Slot)
@@ -701,7 +690,6 @@ label_147f54:
         }
     }
     // 0x147fa4: 0xc0e86de  jal         func_3A1B78
-    ctx->pc = 0x147FA4u;
     SET_GPR_U32(ctx, 31, 0x147FACu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A1B78_0x3a1b78, 0x3a1b78u, 0x147facu)) {
         return;
@@ -801,7 +789,6 @@ label_147fb4:
     }
 label_148014:
     // 0x148014: 0xc0e86de  jal         func_3A1B78
-    ctx->pc = 0x148014u;
     SET_GPR_U32(ctx, 31, 0x14801Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A1B78_0x3a1b78, 0x3a1b78u, 0x14801cu)) {
         return;
@@ -824,7 +811,6 @@ label_148020:
     ctx->f[13] = ps2FpuDivide(ctx->fcr31, ctx->f[13], ctx->f[20]);
     // 0x148034: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x14803Cu);
-    ctx->pc = 0x148038u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x148034u;
     // 0x148038: 0x460005c6  mov.s       $f23, $f0 (Delay Slot)
@@ -856,7 +842,6 @@ label_148054:
     // 0x14805c: 0x46166303  div.s       $f12, $f12, $f22
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[12], ctx->f[22]);
     // 0x148060: 0xc07e060  jal         func_1F8180
-    ctx->pc = 0x148060u;
     SET_GPR_U32(ctx, 31, 0x148068u);
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Atan2_0x1f8180, 0x1f8180u, 0x148068u)) {
         return;
@@ -895,7 +880,6 @@ label_148070:
     // 0x148088: 0x46146303  div.s       $f12, $f12, $f20
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[12], ctx->f[20]);
     // 0x14808c: 0xc07e060  jal         func_1F8180
-    ctx->pc = 0x14808Cu;
     SET_GPR_U32(ctx, 31, 0x148094u);
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Atan2_0x1f8180, 0x1f8180u, 0x148094u)) {
         return;
@@ -981,7 +965,6 @@ label_148094:
     }
 label_1480f8:
     // 0x1480f8: 0xc0e86de  jal         func_3A1B78
-    ctx->pc = 0x1480F8u;
     SET_GPR_U32(ctx, 31, 0x148100u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A1B78_0x3a1b78, 0x3a1b78u, 0x148100u)) {
         return;
@@ -1006,7 +989,6 @@ label_148104:
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[12], ctx->f[21]);
     // 0x14811c: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x148124u);
-    ctx->pc = 0x148120u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14811Cu;
     // 0x148120: 0x46000506  mov.s       $f20, $f0 (Delay Slot)
@@ -1025,7 +1007,6 @@ label_148128:
     ctx->f[13] = FPU_MOV_S(ctx->f[20]);
     // 0x148130: 0xc0541c4  jal         func_150710
     SET_GPR_U32(ctx, 31, 0x148138u);
-    ctx->pc = 0x148134u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x148130u;
     // 0x148134: 0x46000386  mov.s       $f14, $f0 (Delay Slot)

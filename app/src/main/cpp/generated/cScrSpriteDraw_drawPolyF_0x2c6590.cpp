@@ -38,7 +38,6 @@ void cScrSpriteDraw_drawPolyF_0x2c6590(uint8_t* __restrict rdram, R5900Context* 
     ctx->pc = 0x2c6598u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 160), GPR_VEC(ctx, 16));
     // 0x2c659c: 0xc441118c  lwc1        $f1, 0x118C($v0)
-    ctx->pc = 0x2c659cu;
     { uint32_t bits = FAST_READ32(0x3C118Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x2c65a0: 0x46800860  cvt.s.w     $f1, $f1
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[1], sizeof(tmp)); ctx->f[1] = FPU_CVT_S_W(tmp); }
@@ -248,7 +247,6 @@ label_2c66b8:
 label_2c66d8:
     // 0x2c66d8: 0xc0c7b42  jal         func_31ED08
     SET_GPR_U32(ctx, 31, 0x2C66E0u);
-    ctx->pc = 0x2C66DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C66D8u;
     // 0x2c66dc: 0x460c0302  mul.s       $f12, $f0, $f12 (Delay Slot)
@@ -319,7 +317,6 @@ label_2c6708:
 label_2c6724:
     // 0x2c6724: 0xc0c7b42  jal         func_31ED08
     SET_GPR_U32(ctx, 31, 0x2C672Cu);
-    ctx->pc = 0x2C6728u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C6724u;
     // 0x2c6728: 0x460c0302  mul.s       $f12, $f0, $f12 (Delay Slot)
@@ -390,7 +387,6 @@ label_2c6754:
 label_2c6770:
     // 0x2c6770: 0xc0c7b42  jal         func_31ED08
     SET_GPR_U32(ctx, 31, 0x2C6778u);
-    ctx->pc = 0x2C6774u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C6770u;
     // 0x2c6774: 0x460c0302  mul.s       $f12, $f0, $f12 (Delay Slot)
@@ -459,7 +455,6 @@ label_2c6798:
 label_2c67b8:
     // 0x2c67b8: 0xc0c7b42  jal         func_31ED08
     SET_GPR_U32(ctx, 31, 0x2C67C0u);
-    ctx->pc = 0x2C67BCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C67B8u;
     // 0x2c67bc: 0x460c0302  mul.s       $f12, $f0, $f12 (Delay Slot)

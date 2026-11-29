@@ -223,7 +223,6 @@ label_283a74:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 8608)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[13] = f; }
     // 0x283a90: 0xc040e38  jal         func_1038E0
     SET_GPR_U32(ctx, 31, 0x283A98u);
-    ctx->pc = 0x283A94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x283A90u;
     // 0x283a94: 0x248605b0  addiu       $a2, $a0, 0x5B0 (Delay Slot)

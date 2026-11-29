@@ -22,7 +22,6 @@ void Obj0000_Get_D_003C80A4_NE_0_325620_0x325620(uint8_t* __restrict rdram, R590
     // 0x325620: 0x3c03003d  lui         $v1, 0x3D
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)61 << 16));
     // 0x325624: 0x8c6280a4  lw          $v0, -0x7F5C($v1)
-    ctx->pc = 0x325624u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C80A4u));
     // 0x325628: 0x3e00008  jr          $ra
     ctx->pc = 0x325628u;

@@ -52,7 +52,6 @@ void func_00138CA8_0x138ca8(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x138cbc = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
         if (branch_taken_0x138cbc) {
-            ctx->pc = 0x138CC0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x138CBCu;
             // 0x138cc0: 0x30e20002  andi        $v0, $a3, 0x2 (Delay Slot)
@@ -106,7 +105,6 @@ label_138ce0:
     {
         const bool branch_taken_0x138cec = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
         if (branch_taken_0x138cec) {
-            ctx->pc = 0x138CF0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x138CECu;
             // 0x138cf0: 0x30e20008  andi        $v0, $a3, 0x8 (Delay Slot)

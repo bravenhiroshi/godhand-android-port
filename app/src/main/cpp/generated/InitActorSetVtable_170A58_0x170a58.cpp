@@ -36,7 +36,6 @@ void InitActorSetVtable_170A58_0x170a58(uint8_t* __restrict rdram, R5900Context*
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x170a64: 0xc06feb2  jal         func_1BFAC8
     SET_GPR_U32(ctx, 31, 0x170A6Cu);
-    ctx->pc = 0x170A68u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x170A64u;
     // 0x170a68: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

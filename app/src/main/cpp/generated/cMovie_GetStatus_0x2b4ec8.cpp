@@ -33,7 +33,6 @@ void cMovie_GetStatus_0x2b4ec8(uint8_t* __restrict rdram, R5900Context* __restri
     ctx->pc = 0x2b4eccu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2b4ed0: 0xc0ad3e6  jal         func_2B4F98
-    ctx->pc = 0x2B4ED0u;
     SET_GPR_U32(ctx, 31, 0x2B4ED8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B4F98_0x2b4f98, 0x2b4f98u, 0x2b4ed8u)) {
         return;
@@ -44,7 +43,6 @@ label_2b4ed8:
     {
         const bool branch_taken_0x2b4ed8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x2b4ed8) {
-            ctx->pc = 0x2B4EDCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2B4ED8u;
             // 0x2b4edc: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -56,7 +54,6 @@ label_2b4ed8:
     }
     // 0x2b4ee0: 0xc0b5084  jal         func_2D4210
     SET_GPR_U32(ctx, 31, 0x2B4EE8u);
-    ctx->pc = 0x2B4EE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B4EE0u;
     // 0x2b4ee4: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)

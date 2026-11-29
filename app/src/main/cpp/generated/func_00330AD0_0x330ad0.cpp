@@ -112,7 +112,6 @@ label_330af4:
     // 0x330af4: 0x80cc0b8  j           func_3302E0
 label_330af8:
     if (ctx->pc == 0x330AF8u) {
-        ctx->pc = 0x330AF8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x330AF4u;
         // 0x330af8: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)
@@ -145,7 +144,6 @@ label_330b08:
     // 0x330b08: 0x50400009  beql        $v0, $zero, . + 4 + (0x9 << 2)
 label_330b0c:
     if (ctx->pc == 0x330B0Cu) {
-        ctx->pc = 0x330B0Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x330B08u;
         // 0x330b0c: 0x3c040045  lui         $a0, 0x45 (Delay Slot)
@@ -158,7 +156,6 @@ label_330b0c:
     {
         const bool branch_taken_0x330b08 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x330b08) {
-            ctx->pc = 0x330B0Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x330B08u;
             // 0x330b0c: 0x3c040045  lui         $a0, 0x45 (Delay Slot)
@@ -212,7 +209,6 @@ label_330b24:
     // 0x330b24: 0x80cc244  j           func_330910
 label_330b28:
     if (ctx->pc == 0x330B28u) {
-        ctx->pc = 0x330B28u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x330B24u;
         // 0x330b28: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)
@@ -249,7 +245,6 @@ label_330b3c:
     // 0x330b3c: 0x80cc0b8  j           func_3302E0
 label_330b40:
     if (ctx->pc == 0x330B40u) {
-        ctx->pc = 0x330B40u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x330B3Cu;
         // 0x330b40: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)

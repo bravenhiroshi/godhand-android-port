@@ -71,7 +71,6 @@ void FreeObjSlotD_199040_0x199040(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
     // 0x199074: 0xc07f89e  jal         func_1FE278
     SET_GPR_U32(ctx, 31, 0x19907Cu);
-    ctx->pc = 0x199078u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x199074u;
     // 0x199078: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -89,7 +88,6 @@ label_199080:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x199084: 0xc071f78  jal         func_1C7DE0
     SET_GPR_U32(ctx, 31, 0x19908Cu);
-    ctx->pc = 0x199088u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x199084u;
     // 0x199088: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

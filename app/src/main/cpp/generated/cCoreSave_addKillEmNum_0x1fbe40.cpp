@@ -55,7 +55,6 @@ void cCoreSave_addKillEmNum_0x1fbe40(uint8_t* __restrict rdram, R5900Context* __
         }
     }
     // 0x1fbe5c: 0xc07e804  jal         func_1FA010
-    ctx->pc = 0x1FBE5Cu;
     SET_GPR_U32(ctx, 31, 0x1FBE64u);
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_getGameLevel_0x1fa010, 0x1fa010u, 0x1fbe64u)) {
         return;

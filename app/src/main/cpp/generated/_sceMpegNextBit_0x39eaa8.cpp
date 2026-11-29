@@ -43,7 +43,6 @@ void _sceMpegNextBit_0x39eaa8(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x39eabc: 0xc0e7b2e  jal         func_39ECB8
     SET_GPR_U32(ctx, 31, 0x39EAC4u);
-    ctx->pc = 0x39EAC0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39EABCu;
     // 0x39eac0: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -224,7 +223,6 @@ label_39eb60:
 label_39eb64:
     // 0x39eb64: 0xc0e7a4a  jal         func_39E928
     SET_GPR_U32(ctx, 31, 0x39EB6Cu);
-    ctx->pc = 0x39EB68u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39EB64u;
     // 0x39eb68: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

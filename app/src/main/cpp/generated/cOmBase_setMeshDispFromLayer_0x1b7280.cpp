@@ -44,7 +44,6 @@ void cOmBase_setMeshDispFromLayer_0x1b7280(uint8_t* __restrict rdram, R5900Conte
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1b7298: 0xc052dbe  jal         func_14B6F8
     SET_GPR_U32(ctx, 31, 0x1B72A0u);
-    ctx->pc = 0x1B729Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B7298u;
     // 0x1b729c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

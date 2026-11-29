@@ -58,7 +58,6 @@ void cSceAtUnit_getCenterPos_0x2c0e78(uint8_t* __restrict rdram, R5900Context* _
     }
     // 0x2c0e98: 0xc07e26a  jal         func_1F89A8
     SET_GPR_U32(ctx, 31, 0x2C0EA0u);
-    ctx->pc = 0x2C0E9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C0E98u;
     // 0x2c0e9c: 0x24840004  addiu       $a0, $a0, 0x4 (Delay Slot)

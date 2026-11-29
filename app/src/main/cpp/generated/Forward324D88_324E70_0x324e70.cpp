@@ -31,10 +31,8 @@ void Forward324D88_324E70_0x324e70(uint8_t* __restrict rdram, R5900Context* __re
     // 0x324e80: 0x2442814c  addiu       $v0, $v0, -0x7EB4
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294934860));
     // 0x324e84: 0x8c6580c8  lw          $a1, -0x7F38($v1)
-    ctx->pc = 0x324e84u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x3C80C8u));
     // 0x324e88: 0x8c440000  lw          $a0, 0x0($v0)
-    ctx->pc = 0x324e88u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C814Cu));
     // 0x324e8c: 0xdfbf0000  ld          $ra, 0x0($sp)
     ctx->pc = 0x324e8cu;

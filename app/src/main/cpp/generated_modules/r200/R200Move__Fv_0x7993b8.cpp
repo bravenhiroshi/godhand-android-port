@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r200_functions.h"
 
 #include "ps2_syscalls.h"
@@ -70,7 +71,6 @@ void R200Move__Fv_0x7993b8(uint8_t* __restrict rdram, R5900Context* __restrict c
     ctx->pc = 0x7993f4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7993f8: 0x8ec2aac0  lw          $v0, -0x5540($s6)
-    ctx->pc = 0x7993f8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x79AAC0u));
     // 0x7993fc: 0x0  nop
     // NOP
@@ -86,8 +86,7 @@ label_799400:
     // 0x79940c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79A8F8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79A8F8u, 0x799408u, 0x799410u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &isActive__13cR200catapult_0x79a8f8, 0x79A8F8u, 0x799410u)) {
         return;
     }
 label_799410:

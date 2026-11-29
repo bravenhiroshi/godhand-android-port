@@ -134,7 +134,6 @@ label_277b64:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 2)));
     // 0x277b88: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x277B90u);
-    ctx->pc = 0x277B8Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x277B88u;
     // 0x277b8c: 0xc23021  addu        $a2, $a2, $v0 (Delay Slot)
@@ -187,8 +186,7 @@ label_277b9c:
     // 0x277bbc: 0x460c0302  mul.s       $f12, $f0, $f12 (Delay Slot)
     ctx->f[12] = FPU_MUL_S(ctx->f[0], ctx->f[12]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A7498u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A7498u, 0x277BB8u, 0x277BC0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cGameObj_SetTgtTurn_0x2a7498, 0x2A7498u, 0x277BC0u)) {
         return;
     }
 label_277bc0:

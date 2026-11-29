@@ -67,7 +67,6 @@ void sceDmaSync_0x397550(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     }
 label_397570:
     // 0x397570: 0xc0e5c0a  jal         func_397028
-    ctx->pc = 0x397570u;
     SET_GPR_U32(ctx, 31, 0x397578u);
     if (!runtime->callDirectStatic(rdram, ctx, &WaitDma_0x397028, 0x397028u, 0x397578u)) {
         return;

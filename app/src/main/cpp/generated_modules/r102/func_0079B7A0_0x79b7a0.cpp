@@ -83,7 +83,6 @@ label_79b7d8:
     // 0x79b7e0: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C2A98u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_isHit_0x2c2a98, 0x2C2A98u, 0x79B7E4u)) {
         return;
     }
@@ -137,8 +136,7 @@ label_79b800:
     // 0x79b808: 0x8c440020  lw          $a0, 0x20($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x79B804u, 0x79B80Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x79B80Cu)) {
         return;
     }
 label_79b80c:
@@ -184,7 +182,6 @@ label_79b814:
     // 0x79b834: 0x24050015  addiu       $a1, $zero, 0x15 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 21));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2952D0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmSetParam_setEm_0x2952d0, 0x2952D0u, 0x79B838u)) {
         return;
     }
@@ -192,7 +189,6 @@ label_79b838:
     // 0x79b838: 0x3c11007a  lui         $s1, 0x7A
     SET_GPR_S32(ctx, 17, (int32_t)((uint32_t)122 << 16));
     // 0x79b83c: 0x8e23c000  lw          $v1, -0x4000($s1)
-    ctx->pc = 0x79b83cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x79C000u));
     // 0x79b840: 0x200202d  daddu       $a0, $s0, $zero
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
@@ -218,7 +214,6 @@ label_79b838:
     // 0x79b860: 0x93a50010  lbu         $a1, 0x10($sp) (Delay Slot)
     SET_GPR_ZE32(ctx, 5, (uint8_t)READ8(ADD32(GPR_U32(ctx, 29), 16)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2952D0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmSetParam_setEm_0x2952d0, 0x2952D0u, 0x79B864u)) {
         return;
     }
@@ -239,7 +234,6 @@ label_79b864:
     // 0x79b874: 0xac620000  sw          $v0, 0x0($v1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 3), 0), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x79B878u)) {
         return;
     }
@@ -260,7 +254,6 @@ label_79b878:
     // 0x79b88c: 0x382d  daddu       $a3, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x295F80u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmWrap_setGoto_0x295f80, 0x295F80u, 0x79B890u)) {
         return;
     }
@@ -272,7 +265,6 @@ label_79b890:
     // 0x79b894: 0x27b00010  addiu       $s0, $sp, 0x10 (Delay Slot)
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x79B898u)) {
         return;
     }
@@ -293,7 +285,6 @@ label_79b898:
     // 0x79b8ac: 0x382d  daddu       $a3, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x295F80u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmWrap_setGoto_0x295f80, 0x295F80u, 0x79B8B0u)) {
         return;
     }
@@ -301,7 +292,6 @@ label_79b8b0:
     // 0x79b8b0: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x79b8b4: 0x8c432f84  lw          $v1, 0x2F84($v0)
-    ctx->pc = 0x79b8b4u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x79b8b8: 0xc0b5692  jal         func_2D5A48
     SET_GPR_U32(ctx, 31, 0x79B8C0u);
@@ -311,7 +301,6 @@ label_79b8b0:
     // 0x79b8bc: 0x8c640020  lw          $a0, 0x20($v1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5A48u;
     if (!runtime->callDirectStatic(rdram, ctx, &cTaskWork_exit_0x2d5a48, 0x2D5A48u, 0x79B8C0u)) {
         return;
     }

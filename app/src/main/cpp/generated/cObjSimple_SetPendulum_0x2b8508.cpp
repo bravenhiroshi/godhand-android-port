@@ -62,7 +62,6 @@ void cObjSimple_SetPendulum_0x2b8508(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 5), 5024));
     // 0x2b8540: 0xc0b7a60  jal         func_2DE980
     SET_GPR_U32(ctx, 31, 0x2B8548u);
-    ctx->pc = 0x2B8544u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B8540u;
     // 0x2b8544: 0x220382d  daddu       $a3, $s1, $zero (Delay Slot)
@@ -89,7 +88,6 @@ label_2b8548:
     }
     // 0x2b8550: 0xc0b7e4e  jal         func_2DF938
     SET_GPR_U32(ctx, 31, 0x2B8558u);
-    ctx->pc = 0x2B8554u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B8550u;
     // 0x2b8554: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

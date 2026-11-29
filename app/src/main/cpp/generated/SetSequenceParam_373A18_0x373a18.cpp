@@ -41,7 +41,6 @@ void SetSequenceParam_373A18_0x373a18(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x373a2c: 0xc0dce94  jal         func_373A50
     SET_GPR_U32(ctx, 31, 0x373A34u);
-    ctx->pc = 0x373A30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x373A2Cu;
     // 0x373a30: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)

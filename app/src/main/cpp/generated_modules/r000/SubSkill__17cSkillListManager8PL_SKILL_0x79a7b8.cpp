@@ -61,7 +61,6 @@ void SubSkill__17cSkillListManager8PL_SKILL_0x79a7b8(uint8_t* __restrict rdram, 
     // 0x79a7d4: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294941552));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FAF20u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_setSkill_0x1faf20, 0x1FAF20u, 0x79A7D8u)) {
         return;
     }

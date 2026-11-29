@@ -516,7 +516,6 @@ label_2d5fb4:
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[12], sizeof(tmp)); ctx->f[12] = FPU_CVT_S_W(tmp); }
     // 0x2d5fe4: 0xc07dfbc  jal         func_1F7EF0
     SET_GPR_U32(ctx, 31, 0x2D5FECu);
-    ctx->pc = 0x2D5FE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D5FE4u;
     // 0x2d5fe8: 0x46006302  mul.s       $f12, $f12, $f0 (Delay Slot)
@@ -577,7 +576,6 @@ label_2d6000:
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[12], sizeof(tmp)); ctx->f[12] = FPU_CVT_S_W(tmp); }
     // 0x2d602c: 0xc07dfbc  jal         func_1F7EF0
     SET_GPR_U32(ctx, 31, 0x2D6034u);
-    ctx->pc = 0x2D6030u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D602Cu;
     // 0x2d6030: 0x46006302  mul.s       $f12, $f12, $f0 (Delay Slot)
@@ -911,7 +909,6 @@ label_2d61d4:
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[12], sizeof(tmp)); ctx->f[12] = FPU_CVT_S_W(tmp); }
     // 0x2d61f0: 0xc07dfbc  jal         func_1F7EF0
     SET_GPR_U32(ctx, 31, 0x2D61F8u);
-    ctx->pc = 0x2D61F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D61F0u;
     // 0x2d61f4: 0x46146302  mul.s       $f12, $f12, $f20 (Delay Slot)
@@ -966,7 +963,6 @@ label_2d61f8:
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[12], sizeof(tmp)); ctx->f[12] = FPU_CVT_S_W(tmp); }
     // 0x2d6244: 0xc07dfbc  jal         func_1F7EF0
     SET_GPR_U32(ctx, 31, 0x2D624Cu);
-    ctx->pc = 0x2D6248u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D6244u;
     // 0x2d6248: 0x46146302  mul.s       $f12, $f12, $f20 (Delay Slot)
@@ -1021,7 +1017,6 @@ label_2d624c:
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[12], sizeof(tmp)); ctx->f[12] = FPU_CVT_S_W(tmp); }
     // 0x2d6298: 0xc07dfbc  jal         func_1F7EF0
     SET_GPR_U32(ctx, 31, 0x2D62A0u);
-    ctx->pc = 0x2D629Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D6298u;
     // 0x2d629c: 0x46146302  mul.s       $f12, $f12, $f20 (Delay Slot)
@@ -1076,7 +1071,6 @@ label_2d62a0:
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[12], sizeof(tmp)); ctx->f[12] = FPU_CVT_S_W(tmp); }
     // 0x2d62ec: 0xc07dfbc  jal         func_1F7EF0
     SET_GPR_U32(ctx, 31, 0x2D62F4u);
-    ctx->pc = 0x2D62F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D62ECu;
     // 0x2d62f0: 0x46146302  mul.s       $f12, $f12, $f20 (Delay Slot)
@@ -1332,7 +1326,6 @@ label_2d6408:
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[12], sizeof(tmp)); ctx->f[12] = FPU_CVT_S_W(tmp); }
     // 0x2d6424: 0xc07dfbc  jal         func_1F7EF0
     SET_GPR_U32(ctx, 31, 0x2D642Cu);
-    ctx->pc = 0x2D6428u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D6424u;
     // 0x2d6428: 0x46146302  mul.s       $f12, $f12, $f20 (Delay Slot)
@@ -1371,7 +1364,6 @@ label_2d642c:
     { int32_t tmp; std::memcpy(&tmp, &ctx->f[12], sizeof(tmp)); ctx->f[12] = FPU_CVT_S_W(tmp); }
     // 0x2d6458: 0xc07dfbc  jal         func_1F7EF0
     SET_GPR_U32(ctx, 31, 0x2D6460u);
-    ctx->pc = 0x2D645Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D6458u;
     // 0x2d645c: 0x46146302  mul.s       $f12, $f12, $f20 (Delay Slot)

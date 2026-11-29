@@ -22,7 +22,6 @@ void Rnd_0x31cef8(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2Ru
     // 0x31cef8: 0x3c050074  lui         $a1, 0x74
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)116 << 16));
     // 0x31cefc: 0x94a47b10  lhu         $a0, 0x7B10($a1)
-    ctx->pc = 0x31cefcu;
     SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x747B10u));
     // 0x31cf00: 0x41080  sll         $v0, $a0, 2
     SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 4), 2));

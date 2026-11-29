@@ -77,7 +77,6 @@ label_1f7ff0:
     // 0x1f7ffc: 0x2508f140  addiu       $t0, $t0, -0xEC0
     SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 8), 4294963520));
     // 0x1f8000: 0xd9050000  lqc2        $vf5, 0x0($t0)
-    ctx->pc = 0x1f8000u;
     ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x3BF140u));
     // 0x1f8004: 0x4a26333d  vmr32.w     $vf6, $vf6
     { __m128 res = _mm_shuffle_ps(ctx->vu0_vf[6], ctx->vu0_vf[6], _MM_SHUFFLE(0,3,2,1)); __m128i mask = _mm_set_epi32(-1, 0, 0, 0); ctx->vu0_vf[6] = _mm_blendv_ps(ctx->vu0_vf[6], res, _mm_castsi128_ps(mask)); }

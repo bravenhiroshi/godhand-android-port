@@ -43,7 +43,6 @@ void func_00384B98_0x384b98(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 24));
     // 0x384bb4: 0xc0b837a  jal         func_2E0DE8
     SET_GPR_U32(ctx, 31, 0x384BBCu);
-    ctx->pc = 0x384BB8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x384BB4u;
     // 0x384bb8: 0x24060008  addiu       $a2, $zero, 0x8 (Delay Slot)

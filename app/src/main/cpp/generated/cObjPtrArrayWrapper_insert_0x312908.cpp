@@ -90,7 +90,6 @@ label_31293c:
     {
         const bool branch_taken_0x312940 = (GPR_U64(ctx, 16) == GPR_U64(ctx, 0));
         if (branch_taken_0x312940) {
-            ctx->pc = 0x312944u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x312940u;
             // 0x312944: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -220,7 +219,6 @@ label_312998:
 label_3129a8:
     // 0x3129a8: 0xc0c5ffc  jal         func_317FF0
     SET_GPR_U32(ctx, 31, 0x3129B0u);
-    ctx->pc = 0x3129ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3129A8u;
     // 0x3129ac: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -120,7 +120,6 @@ label_79a478:
     // 0x79a47c: 0x100202d  daddu       $a0, $t0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x14FD98u;
     if (!runtime->callDirectStatic(rdram, ctx, &cObjBaseArray_SearchOM_0x14fd98, 0x14FD98u, 0x79A480u)) {
         return;
     }
@@ -147,7 +146,6 @@ label_79a480:
     // 0x79a48c: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1A4F18u;
     if (!runtime->callDirectStatic(rdram, ctx, &cOm4f_isActive_0x1a4f18, 0x1A4F18u, 0x79A490u)) {
         return;
     }

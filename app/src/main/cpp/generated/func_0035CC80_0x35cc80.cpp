@@ -68,7 +68,6 @@ void func_0035CC80_0x35cc80(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x35ccb4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 520), GPR_U64(ctx, 31));
     // 0x35ccb8: 0x8c620000  lw          $v0, 0x0($v1)
-    ctx->pc = 0x35ccb8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3EE320u));
     // 0x35ccbc: 0x1040005a  beqz        $v0, . + 4 + (0x5A << 2)
     ctx->pc = 0x35CCBCu;
@@ -95,7 +94,6 @@ void func_0035CC80_0x35cc80(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 30), 280)));
     // 0x35ccd0: 0xc0db248  jal         func_36C920
     SET_GPR_U32(ctx, 31, 0x35CCD8u);
-    ctx->pc = 0x35CCD4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35CCD0u;
     // 0x35ccd4: 0x26109aa8  addiu       $s0, $s0, -0x6558 (Delay Slot)
@@ -115,7 +113,6 @@ label_35ccd8:
     SET_GPR_U64(ctx, 22, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x35cce4: 0xc0edff8  jal         func_3B7FE0
     SET_GPR_U32(ctx, 31, 0x35CCECu);
-    ctx->pc = 0x35CCE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35CCE4u;
     // 0x35cce8: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -266,7 +263,6 @@ label_35ccec:
     ctx->pc = 0x35cdb4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 2));
     // 0x35cdb8: 0x8c62e0a4  lw          $v0, -0x1F5C($v1)
-    ctx->pc = 0x35cdb8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3EE0A4u));
     // 0x35cdbc: 0xffb20008  sd          $s2, 0x8($sp)
     ctx->pc = 0x35cdbcu;
@@ -322,7 +318,6 @@ label_35cdf4:
     ctx->pc = 0x35cdf8u;
     SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 18), 0)));
     // 0x35cdfc: 0x8c85e31c  lw          $a1, -0x1CE4($a0)
-    ctx->pc = 0x35cdfcu;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x3EE31Cu));
     // 0x35ce00: 0x8e230000  lw          $v1, 0x0($s1)
     ctx->pc = 0x35ce00u;
@@ -353,7 +348,6 @@ label_35cdf4:
     // 0x35ce1c: 0x3c02003f  lui         $v0, 0x3F
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)63 << 16));
     // 0x35ce20: 0x8c43e32c  lw          $v1, -0x1CD4($v0)
-    ctx->pc = 0x35ce20u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3EE32Cu));
     // 0x35ce24: 0xae230000  sw          $v1, 0x0($s1)
     ctx->pc = 0x35ce24u;

@@ -38,7 +38,6 @@ void cScenario_release_0x2c3858(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2c3864: 0xc0b1378  jal         func_2C4DE0
     SET_GPR_U32(ctx, 31, 0x2C386Cu);
-    ctx->pc = 0x2C3868u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3864u;
     // 0x2c3868: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -50,7 +49,6 @@ void cScenario_release_0x2c3858(uint8_t* __restrict rdram, R5900Context* __restr
 label_2c386c:
     // 0x2c386c: 0xc0b0e08  jal         func_2C3820
     SET_GPR_U32(ctx, 31, 0x2C3874u);
-    ctx->pc = 0x2C3870u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C386Cu;
     // 0x2c3870: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -62,7 +60,6 @@ label_2c386c:
 label_2c3874:
     // 0x2c3874: 0xc0b55aa  jal         func_2D56A8
     SET_GPR_U32(ctx, 31, 0x2C387Cu);
-    ctx->pc = 0x2C3878u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3874u;
     // 0x2c3878: 0x2604001c  addiu       $a0, $s0, 0x1C (Delay Slot)

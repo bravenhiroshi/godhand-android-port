@@ -106,7 +106,6 @@ label_1e90c4:
     {
         const bool branch_taken_0x1e90e4 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1e90e4) {
-            ctx->pc = 0x1E90E8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E90E4u;
             // 0x1e90e8: 0x46020841  sub.s       $f1, $f1, $f2 (Delay Slot)

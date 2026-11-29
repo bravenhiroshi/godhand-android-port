@@ -31,7 +31,6 @@ void func_0033FD70_0x33fd70(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x33fd74: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x33fd78: 0x8c4388fc  lw          $v1, -0x7704($v0)
-    ctx->pc = 0x33fd78u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x7588FCu));
     // 0x33fd7c: 0x2402ffff  addiu       $v0, $zero, -0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
@@ -56,7 +55,6 @@ void func_0033FD70_0x33fd70(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x33fd90: 0xc0cff34  jal         func_33FCD0
-    ctx->pc = 0x33FD90u;
     SET_GPR_U32(ctx, 31, 0x33FD98u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0033FCD0_0x33fcd0, 0x33fcd0u, 0x33fd98u)) {
         return;

@@ -59,8 +59,7 @@ void cGameObj_pickDropItem_0x1b0150(uint8_t* __restrict rdram, R5900Context* __r
     }
     // 0x1b0170: 0xc0c7400  jal         func_31D000
     SET_GPR_U32(ctx, 31, 0x1B0178u);
-    ctx->pc = 0x31D000u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D000u, 0x1B0170u, 0x1B0178u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand0_1_0x31d000, 0x31D000u, 0x1B0178u)) {
         return;
     }
 label_1b0178:
@@ -149,7 +148,6 @@ label_1b01e0:
     {
         const bool branch_taken_0x1b01ec = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x1b01ec) {
-            ctx->pc = 0x1B01F0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1B01ECu;
             // 0x1b01f0: 0x24a50001  addiu       $a1, $a1, 0x1 (Delay Slot)

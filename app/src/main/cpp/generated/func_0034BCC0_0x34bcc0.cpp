@@ -96,7 +96,6 @@ label_34bd08:
     WRITE32(ADD32(GPR_U32(ctx, 16), 20), GPR_U32(ctx, 0));
     // 0x34bd14: 0xc0ce568  jal         func_3395A0
     SET_GPR_U32(ctx, 31, 0x34BD1Cu);
-    ctx->pc = 0x34BD18u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34BD14u;
     // 0x34bd18: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)

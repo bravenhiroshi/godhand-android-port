@@ -38,7 +38,6 @@ void func_0079AAD0_0x79aad0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79aad8: 0x3c030075  lui         $v1, 0x75
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)117 << 16));
     // 0x79aadc: 0x8044b800  lb          $a0, -0x4800($v0)
-    ctx->pc = 0x79aadcu;
     SET_GPR_S32(ctx, 4, (int8_t)FAST_READ8(0x79B800u));
     // 0x79aae0: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x79aae0u;
@@ -124,7 +123,6 @@ label_79ab28:
     // 0x79ab2c: 0x100202d  daddu       $a0, $t0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x14FD98u;
     if (!runtime->callDirectStatic(rdram, ctx, &cObjBaseArray_SearchOM_0x14fd98, 0x14FD98u, 0x79AB30u)) {
         return;
     }
@@ -151,7 +149,6 @@ label_79ab30:
     // 0x79ab3c: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x17FAF0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cOl29_isOpen_0x17faf0, 0x17FAF0u, 0x79AB40u)) {
         return;
     }

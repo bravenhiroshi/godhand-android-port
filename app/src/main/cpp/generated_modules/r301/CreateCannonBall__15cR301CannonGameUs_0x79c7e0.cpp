@@ -167,7 +167,6 @@ label_79c840:
     // 0x79c854: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C2A48u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSceAtManager_getCenterPos_0x2c2a48, 0x2C2A48u, 0x79C858u)) {
         return;
     }
@@ -215,7 +214,6 @@ label_79c858:
     // 0x79c890: 0xc7ad0018  lwc1        $f13, 0x18($sp) (Delay Slot)
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 24)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[13] = f; }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F8180u;
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Atan2_0x1f8180, 0x1F8180u, 0x79C894u)) {
         return;
     }
@@ -252,7 +250,6 @@ label_79c894:
     // 0x79c8c0: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x147728u;
     if (!runtime->callDirectStatic(rdram, ctx, &MtxInitRotVec_0x147728, 0x147728u, 0x79C8C4u)) {
         return;
     }
@@ -274,7 +271,6 @@ label_79c8c4:
     // 0x79c8dc: 0x260202d  daddu       $a0, $s3, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30A2B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &sceVu0ApplyMatrix_0x30a2b0, 0x30A2B0u, 0x79C8E0u)) {
         return;
     }
@@ -313,8 +309,7 @@ label_79c8e0:
     // 0x79c914: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B118u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B118u, 0x79C910u, 0x79C918u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Create__15cR301CannonBallRC4cVecT1fT1fUs_0x79b118, 0x79B118u, 0x79C918u)) {
         return;
     }
 label_79c918:

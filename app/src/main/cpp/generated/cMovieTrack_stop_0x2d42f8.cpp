@@ -56,7 +56,6 @@ void cMovieTrack_stop_0x2d42f8(uint8_t* __restrict rdram, R5900Context* __restri
         }
     }
     // 0x2d4314: 0xc0d16e2  jal         func_345B88
-    ctx->pc = 0x2D4314u;
     SET_GPR_U32(ctx, 31, 0x2D431Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00345B88_0x345b88, 0x345b88u, 0x2d431cu)) {
         return;
@@ -82,7 +81,6 @@ label_2d431c:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     // 0x2d4328: 0xc0d17d2  jal         func_345F48
     SET_GPR_U32(ctx, 31, 0x2D4330u);
-    ctx->pc = 0x2D432Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D4328u;
     // 0x2d432c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

@@ -32,7 +32,6 @@ void Obj3260_CallReturn0_003388F8_D498_0x326498(uint8_t* __restrict rdram, R5900
     ctx->pc = 0x32649cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3264a0: 0xc0ce23e  jal         func_3388F8
-    ctx->pc = 0x3264A0u;
     SET_GPR_U32(ctx, 31, 0x3264A8u);
     if (!runtime->callDirectStatic(rdram, ctx, &RefreshEntryIfActive_0x3388f8, 0x3388f8u, 0x3264a8u)) {
         return;

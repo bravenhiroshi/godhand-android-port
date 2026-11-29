@@ -41,7 +41,6 @@ void cNode_setLocalScale_0x2b61d8(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2b61ec: 0xc0ad900  jal         func_2B6400
     SET_GPR_U32(ctx, 31, 0x2B61F4u);
-    ctx->pc = 0x2B61F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B61ECu;
     // 0x2b61f0: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)

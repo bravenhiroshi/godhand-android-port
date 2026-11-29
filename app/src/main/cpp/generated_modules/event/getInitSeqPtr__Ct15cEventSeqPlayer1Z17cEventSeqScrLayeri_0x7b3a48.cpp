@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -59,8 +60,7 @@ void getInitSeqPtr__Ct15cEventSeqPlayer1Z17cEventSeqScrLayeri_0x7b3a48(uint8_t* 
     // 0x7b3a74: 0x248458d8  addiu       $a0, $a0, 0x58D8 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 22744));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B05C8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B05C8u, 0x7B3A70u, 0x7B3A78u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &isHaveMainMotion__12cEventMotionScUc_0x7b05c8, 0x7B05C8u, 0x7B3A78u)) {
         return;
     }
 label_7b3a78:

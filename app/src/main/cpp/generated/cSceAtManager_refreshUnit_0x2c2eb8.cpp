@@ -68,7 +68,6 @@ void cSceAtManager_refreshUnit_0x2c2eb8(uint8_t* __restrict rdram, R5900Context*
         }
     }
     // 0x2c2ee4: 0xc0b0388  jal         func_2C0E20
-    ctx->pc = 0x2C2EE4u;
     SET_GPR_U32(ctx, 31, 0x2C2EECu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002C0E20_0x2c0e20, 0x2c0e20u, 0x2c2eecu)) {
         return;

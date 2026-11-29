@@ -85,7 +85,6 @@ void sceGsResetGraph_0x3951f8(uint8_t* __restrict rdram, R5900Context* __restric
     {
         const bool branch_taken_0x39523c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x39523c) {
-            ctx->pc = 0x395240u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x39523Cu;
             // 0x395240: 0x24020005  addiu       $v0, $zero, 0x5 (Delay Slot)
@@ -226,7 +225,6 @@ label_3952a4:
     }
     // 0x3952b4: 0xc0ec1b6  jal         func_3B06D8
     SET_GPR_U32(ctx, 31, 0x3952BCu);
-    ctx->pc = 0x3952B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3952B4u;
     // 0x3952b8: 0x24040002  addiu       $a0, $zero, 0x2 (Delay Slot)
@@ -241,7 +239,6 @@ label_3952bc:
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 12)));
     // 0x3952c0: 0xc0ebe68  jal         func_3AF9A0
     SET_GPR_U32(ctx, 31, 0x3952C8u);
-    ctx->pc = 0x3952C4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3952C0u;
     // 0x3952c4: 0x24040002  addiu       $a0, $zero, 0x2 (Delay Slot)

@@ -32,7 +32,6 @@ void cSnd_SeEndCk_0x2cbcf0(uint8_t* __restrict rdram, R5900Context* __restrict c
     ctx->pc = 0x2cbcf4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2cbcf8: 0xc0b2fd2  jal         func_2CBF48
-    ctx->pc = 0x2CBCF8u;
     SET_GPR_U32(ctx, 31, 0x2CBD00u);
     if (!runtime->callDirectStatic(rdram, ctx, &cSnd_FindVoiceByHandle_0x2cbf48, 0x2cbf48u, 0x2cbd00u)) {
         return;

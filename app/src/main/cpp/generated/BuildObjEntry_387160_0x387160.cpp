@@ -45,7 +45,6 @@ void BuildObjEntry_387160_0x387160(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x387178: 0xc0dde66  jal         func_377998
     SET_GPR_U32(ctx, 31, 0x387180u);
-    ctx->pc = 0x38717Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x387178u;
     // 0x38717c: 0x48c03  sra         $s1, $a0, 16 (Delay Slot)

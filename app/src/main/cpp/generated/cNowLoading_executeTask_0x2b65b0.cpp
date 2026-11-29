@@ -31,7 +31,6 @@ void cNowLoading_executeTask_0x2b65b0(uint8_t* __restrict rdram, R5900Context* _
     // 0x2b65b4: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x2b65b8: 0x90622554  lbu         $v0, 0x2554($v1)
-    ctx->pc = 0x2b65b8u;
     SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x3C2554u));
     // 0x2b65bc: 0x14400009  bnez        $v0, . + 4 + (0x9 << 2)
     ctx->pc = 0x2B65BCu;
@@ -63,7 +62,6 @@ void cNowLoading_executeTask_0x2b65b0(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 26112));
     // 0x2b65dc: 0xc0b551c  jal         func_2D5470
     SET_GPR_U32(ctx, 31, 0x2B65E4u);
-    ctx->pc = 0x2B65E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B65DCu;
     // 0x2b65e0: 0x2406ffff  addiu       $a2, $zero, -0x1 (Delay Slot)

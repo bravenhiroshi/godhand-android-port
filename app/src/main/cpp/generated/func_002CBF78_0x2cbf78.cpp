@@ -290,7 +290,6 @@ label_2cc014:
     {
         const bool branch_taken_0x2cc020 = (GPR_U64(ctx, 10) == GPR_U64(ctx, 0));
         if (branch_taken_0x2cc020) {
-            ctx->pc = 0x2CC024u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2CC020u;
             // 0x2cc024: 0x60502d  daddu       $t2, $v1, $zero (Delay Slot)

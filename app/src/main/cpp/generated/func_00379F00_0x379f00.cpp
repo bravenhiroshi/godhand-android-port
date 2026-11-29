@@ -54,7 +54,6 @@ void func_00379F00_0x379f00(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x379f24 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x379f24) {
-            ctx->pc = 0x379F28u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x379F24u;
             // 0x379f28: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)

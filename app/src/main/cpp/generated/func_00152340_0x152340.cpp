@@ -90,7 +90,6 @@ label_152370:
     SET_GPR_U64(ctx, 5, ctx->hi);
     // 0x152398: 0xc05458c  jal         func_151630
     SET_GPR_U32(ctx, 31, 0x1523A0u);
-    ctx->pc = 0x15239Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x152398u;
     // 0x15239c: 0x658821  addu        $s1, $v1, $a1 (Delay Slot)

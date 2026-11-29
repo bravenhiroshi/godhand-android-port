@@ -71,7 +71,6 @@ void d2b_0x3901a8(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2Ru
     WRITE64(ADD32(GPR_U32(ctx, 29), 128), GPR_U64(ctx, 31));
     // 0x3901e8: 0xc0e3d6e  jal         func_38F5B8
     SET_GPR_U32(ctx, 31, 0x3901F0u);
-    ctx->pc = 0x3901ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3901E8u;
     // 0x3901ec: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -135,7 +134,6 @@ label_390220:
     }
     // 0x390228: 0xc0e3e30  jal         func_38F8C0
     SET_GPR_U32(ctx, 31, 0x390230u);
-    ctx->pc = 0x39022Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x390228u;
     // 0x39022c: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -237,7 +235,6 @@ label_390288:
     SET_GPR_U64(ctx, 4, GPR_U64(ctx, 29) | (uint64_t)(uint16_t)4);
     // 0x39028c: 0xc0e3e30  jal         func_38F8C0
     SET_GPR_U32(ctx, 31, 0x390294u);
-    ctx->pc = 0x390290u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39028Cu;
     // 0x390290: 0x24100001  addiu       $s0, $zero, 0x1 (Delay Slot)

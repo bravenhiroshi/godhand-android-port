@@ -37,7 +37,6 @@ void ps2___eh_alloc_0x7c9f48(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7c9f50: 0xc0e9f1c  jal         func_3A7C70
     SET_GPR_U32(ctx, 31, 0x7C9F58u);
-    ctx->pc = 0x3A7C70u;
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A7C70_0x3a7c70, 0x3A7C70u, 0x7C9F58u)) {
         return;
     }
@@ -59,8 +58,7 @@ label_7c9f58:
     }
     // 0x7c9f60: 0xc1f279a  jal         func_7C9E68
     SET_GPR_U32(ctx, 31, 0x7C9F68u);
-    ctx->pc = 0x7C9E68u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C9E68u, 0x7C9F60u, 0x7C9F68u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &terminate__Fv_0x7c9e68, 0x7C9E68u, 0x7C9F68u)) {
         return;
     }
 label_7c9f68:

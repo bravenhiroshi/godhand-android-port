@@ -46,7 +46,6 @@ void ClearHeadAndSubblocksReturnSelf_0x2c8e60(uint8_t* __restrict rdram, R5900Co
     WRITE32(ADD32(GPR_U32(ctx, 16), 0), GPR_U32(ctx, 0));
     // 0x2c8e7c: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2C8E84u);
-    ctx->pc = 0x2C8E80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C8E7Cu;
     // 0x2c8e80: 0x26040004  addiu       $a0, $s0, 0x4 (Delay Slot)
@@ -62,7 +61,6 @@ label_2c8e84:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c8e8c: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2C8E94u);
-    ctx->pc = 0x2C8E90u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C8E8Cu;
     // 0x2c8e90: 0x24060080  addiu       $a2, $zero, 0x80 (Delay Slot)

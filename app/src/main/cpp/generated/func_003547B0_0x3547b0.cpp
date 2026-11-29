@@ -41,7 +41,6 @@ void func_003547B0_0x3547b0(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x3547bc: 0xc0d526a  jal         func_3549A8
     SET_GPR_U32(ctx, 31, 0x3547C4u);
-    ctx->pc = 0x3547C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3547BCu;
     // 0x3547c0: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)
@@ -137,7 +136,6 @@ label_3547e8:
     ctx->pc = 0x354828u;
     { uint32_t addr = ADD32(GPR_U32(ctx, 7), 24); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint64_t mem = READ64(aligned_addr); uint32_t shift = offset << 3; uint64_t keepMask = (offset == 0) ? 0ull : (0xFFFFFFFFFFFFFFFFull << ((8u - offset) << 3)); SET_GPR_U64(ctx, 3, (GPR_U64(ctx, 3) & keepMask) | (mem >> shift)); }
     // 0x35482c: 0x8ce50020  lw          $a1, 0x20($a3)
-    ctx->pc = 0x35482cu;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x766BC8u));
     // 0x354830: 0xb2030023  sdl         $v1, 0x23($s0)
     ctx->pc = 0x354830u;
@@ -335,7 +333,6 @@ label_354930:
     WRITE32(ADD32(GPR_U32(ctx, 16), 136), GPR_U32(ctx, 0));
     // 0x354938: 0xc0d52c8  jal         func_354B20
     SET_GPR_U32(ctx, 31, 0x354940u);
-    ctx->pc = 0x35493Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x354938u;
     // 0x35493c: 0x2604008c  addiu       $a0, $s0, 0x8C (Delay Slot)
@@ -362,7 +359,6 @@ label_354940:
     WRITE32(ADD32(GPR_U32(ctx, 16), 276), GPR_U32(ctx, 2));
     // 0x354958: 0xc0d482c  jal         func_3520B0
     SET_GPR_U32(ctx, 31, 0x354960u);
-    ctx->pc = 0x35495Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x354958u;
     // 0x35495c: 0x26040118  addiu       $a0, $s0, 0x118 (Delay Slot)
@@ -374,7 +370,6 @@ label_354940:
 label_354960:
     // 0x354960: 0xc0d52d0  jal         func_354B40
     SET_GPR_U32(ctx, 31, 0x354968u);
-    ctx->pc = 0x354964u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x354960u;
     // 0x354964: 0x26041080  addiu       $a0, $s0, 0x1080 (Delay Slot)

@@ -24,12 +24,10 @@ void PostInc_D_00566E10_0015B0F0_15B0F0_0x15b0f0(uint8_t* __restrict rdram, R590
     // 0x15b0f4: 0x3c050006  lui         $a1, 0x6
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)6 << 16));
     // 0x15b0f8: 0x8c6276b0  lw          $v0, 0x76B0($v1)
-    ctx->pc = 0x15b0f8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7476B0u));
     // 0x15b0fc: 0x3c070056  lui         $a3, 0x56
     SET_GPR_S32(ctx, 7, (int32_t)((uint32_t)86 << 16));
     // 0x15b100: 0x8ce66e10  lw          $a2, 0x6E10($a3)
-    ctx->pc = 0x15b100u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x566E10u));
     // 0x15b104: 0x3c030050  lui         $v1, 0x50
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)80 << 16));

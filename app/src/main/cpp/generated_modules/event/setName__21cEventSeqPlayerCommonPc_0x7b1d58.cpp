@@ -36,7 +36,6 @@ void setName__21cEventSeqPlayerCommonPc_0x7b1d58(uint8_t* __restrict rdram, R590
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7b1d60: 0xc0e95f1  jal         func_3A57C4
     SET_GPR_U32(ctx, 31, 0x7B1D68u);
-    ctx->pc = 0x3A57C4u;
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A57C4_0x3a57c4, 0x3A57C4u, 0x7B1D68u)) {
         return;
     }

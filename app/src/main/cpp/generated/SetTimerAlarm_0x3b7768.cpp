@@ -96,7 +96,6 @@ void SetTimerAlarm_0x3b7768(uint8_t* __restrict rdram, R5900Context* __restrict 
 label_3b77a8:
     // 0x3b77a8: 0xc0ed8e8  jal         func_3B63A0
     SET_GPR_U32(ctx, 31, 0x3B77B0u);
-    ctx->pc = 0x3B77ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B77A8u;
     // 0x3b77ac: 0x3c120078  lui         $s2, 0x78 (Delay Slot)
@@ -150,7 +149,6 @@ label_3b77c4:
         }
     }
     // 0x3b77d4: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B77D4u;
     SET_GPR_U32(ctx, 31, 0x3B77DCu);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b77dcu)) {
         return;
@@ -175,7 +173,6 @@ label_3b77dc:
     }
 label_3b77e8:
     // 0x3b77e8: 0xc0edc9c  jal         func_3B7270
-    ctx->pc = 0x3B77E8u;
     SET_GPR_U32(ctx, 31, 0x3B77F0u);
     if (!runtime->callDirectStatic(rdram, ctx, &AllocTimerCounter_0x3b7270, 0x3b7270u, 0x3b77f0u)) {
         return;
@@ -226,7 +223,6 @@ label_3b77f0:
         }
     }
     // 0x3b7814: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B7814u;
     SET_GPR_U32(ctx, 31, 0x3B781Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b781cu)) {
         return;
@@ -264,7 +260,6 @@ label_3b7824:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3b783c: 0xc0edd44  jal         func_3B7510
     SET_GPR_U32(ctx, 31, 0x3B7844u);
-    ctx->pc = 0x3B7840u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B783Cu;
     // 0x3b7840: 0x200382d  daddu       $a3, $s0, $zero (Delay Slot)
@@ -276,7 +271,6 @@ label_3b7824:
 label_3b7844:
     // 0x3b7844: 0xc0edce0  jal         func_3B7380
     SET_GPR_U32(ctx, 31, 0x3B784Cu);
-    ctx->pc = 0x3B7848u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B7844u;
     // 0x3b7848: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -302,7 +296,6 @@ label_3b784c:
         }
     }
     // 0x3b7854: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B7854u;
     SET_GPR_U32(ctx, 31, 0x3B785Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b785cu)) {
         return;

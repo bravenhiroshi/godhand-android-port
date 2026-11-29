@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -53,8 +54,7 @@ void Main__7cMcSave_0x7c3d00(uint8_t* __restrict rdram, R5900Context* __restrict
     // 0x7c3d14: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C3A20u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C3A20u, 0x7C3D10u, 0x7C3D18u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Initialize__7cMcSave_0x7c3a20, 0x7C3A20u, 0x7C3D18u)) {
         return;
     }
 label_7c3d18:
@@ -130,8 +130,7 @@ label_7c3d4c:
     // 0x7c3d50: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C3DC8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C3DC8u, 0x7C3D4Cu, 0x7C3D54u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &modeInit__7cMcSave_0x7c3dc8, 0x7C3DC8u, 0x7C3D54u)) {
         return;
     }
 label_7c3d54:
@@ -158,8 +157,7 @@ label_7c3d5c:
     // 0x7c3d60: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C3E18u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C3E18u, 0x7C3D5Cu, 0x7C3D64u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &modeFadeInWait__7cMcSave_0x7c3e18, 0x7C3E18u, 0x7C3D64u)) {
         return;
     }
 label_7c3d64:
@@ -186,8 +184,7 @@ label_7c3d6c:
     // 0x7c3d70: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C3EC0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C3EC0u, 0x7C3D6Cu, 0x7C3D74u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &modeMain__7cMcSave_0x7c3ec0, 0x7C3EC0u, 0x7C3D74u)) {
         return;
     }
 label_7c3d74:
@@ -214,8 +211,7 @@ label_7c3d7c:
     // 0x7c3d80: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C3F48u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C3F48u, 0x7C3D7Cu, 0x7C3D84u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &modeFadeOutWait__7cMcSave_0x7c3f48, 0x7C3F48u, 0x7C3D84u)) {
         return;
     }
 label_7c3d84:
@@ -242,8 +238,7 @@ label_7c3d8c:
     // 0x7c3d90: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C3FA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C3FA0u, 0x7C3D8Cu, 0x7C3D94u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &modeExit__7cMcSave_0x7c3fa0, 0x7C3FA0u, 0x7C3D94u)) {
         return;
     }
 label_7c3d94:
@@ -257,8 +252,7 @@ label_7c3d98:
     // 0x7c3d9c: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C8B28u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8B28u, 0x7C3D98u, 0x7C3DA0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Sleep__6cMcSysi_0x7c8b28, 0x7C8B28u, 0x7C3DA0u)) {
         return;
     }
 label_7c3da0:
@@ -267,7 +261,6 @@ label_7c3da0:
     // 0x7c3da4: 0x24427a84  addiu       $v0, $v0, 0x7A84
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 31364));
     // 0x7c3da8: 0x8c430004  lw          $v1, 0x4($v0)
-    ctx->pc = 0x7c3da8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A88u));
     // 0x7c3dac: 0x462ffde  bltzl       $v1, . + 4 + (-0x22 << 2)
     ctx->pc = 0x7C3DACu;

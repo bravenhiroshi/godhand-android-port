@@ -31,13 +31,11 @@ void func_0031C8B8_0x31c8b8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x31c8bc: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x31c8c0: 0x8c463cf0  lw          $a2, 0x3CF0($v0)
-    ctx->pc = 0x31c8c0u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x3C3CF0u));
     // 0x31c8c4: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x31c8c4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x31c8c8: 0xc0c3b82  jal         func_30EE08
-    ctx->pc = 0x31C8C8u;
     SET_GPR_U32(ctx, 31, 0x31C8D0u);
     if (!runtime->callDirectStatic(rdram, ctx, &EnsureInitThenForward_2A9538_30EE08_0x30ee08, 0x30ee08u, 0x31c8d0u)) {
         return;

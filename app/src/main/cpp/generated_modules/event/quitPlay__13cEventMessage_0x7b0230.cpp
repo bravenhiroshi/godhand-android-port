@@ -65,7 +65,6 @@ void quitPlay__13cEventMessage_0x7b0230(uint8_t* __restrict rdram, R5900Context*
     // 0x7b0250: 0x8c4423a4  lw          $a0, 0x23A4($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 9124)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AEBF8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cMessage_deleteWorkId_0x2aebf8, 0x2AEBF8u, 0x7B0254u)) {
         return;
     }

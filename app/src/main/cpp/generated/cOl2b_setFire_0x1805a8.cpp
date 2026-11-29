@@ -69,7 +69,6 @@ void cOl2b_setFire_0x1805a8(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     // 0x1805dc: 0xc0c194a  jal         func_306528
     SET_GPR_U32(ctx, 31, 0x1805E4u);
-    ctx->pc = 0x1805E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1805DCu;
     // 0x1805e0: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)
@@ -139,7 +138,6 @@ label_180608:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x180624: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x18062Cu);
-    ctx->pc = 0x180628u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x180624u;
     // 0x180628: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)

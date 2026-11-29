@@ -52,7 +52,6 @@ void SetEv61HumanAlive_0x298d78(uint8_t* __restrict rdram, R5900Context* __restr
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 7), 27376));
     // 0x298da0: 0xc0a5f20  jal         func_297C80
     SET_GPR_U32(ctx, 31, 0x298DA8u);
-    ctx->pc = 0x298DA4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x298DA0u;
     // 0x298da4: 0x24a58db8  addiu       $a1, $a1, -0x7248 (Delay Slot)

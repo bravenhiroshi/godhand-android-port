@@ -111,7 +111,6 @@ label_3b28a0:
     // 0x3b28a0: 0x11400014  beqz        $t2, . + 4 + (0x14 << 2)
 label_3b28a4:
     if (ctx->pc == 0x3B28A4u) {
-        ctx->pc = 0x3B28A4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x3B28A0u;
         // 0x3b28a4: 0x254affff  addiu       $t2, $t2, -0x1 (Delay Slot)

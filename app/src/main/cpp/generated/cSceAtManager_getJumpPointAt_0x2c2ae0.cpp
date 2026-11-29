@@ -46,7 +46,6 @@ void cSceAtManager_getJumpPointAt_0x2c2ae0(uint8_t* __restrict rdram, R5900Conte
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2c2af8: 0xc0b0c30  jal         func_2C30C0
     SET_GPR_U32(ctx, 31, 0x2C2B00u);
-    ctx->pc = 0x2C2AFCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2AF8u;
     // 0x2c2afc: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -106,7 +105,6 @@ label_2c2b10:
 label_2c2b24:
     // 0x2c2b24: 0xc0b0c32  jal         func_2C30C8
     SET_GPR_U32(ctx, 31, 0x2C2B2Cu);
-    ctx->pc = 0x2C2B28u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2B24u;
     // 0x2c2b28: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

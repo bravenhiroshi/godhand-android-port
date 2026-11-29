@@ -34,7 +34,6 @@ void R007Move__Fv_0x799488(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x79948c: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x799490: 0x8c627a2c  lw          $v0, 0x7A2C($v1)
-    ctx->pc = 0x799490u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A2Cu));
     // 0x799494: 0x24647a2c  addiu       $a0, $v1, 0x7A2C
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 3), 31276));
@@ -90,7 +89,6 @@ void R007Move__Fv_0x799488(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x7994c8: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FA750u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_addGold_0x1fa750, 0x1FA750u, 0x7994CCu)) {
         return;
     }

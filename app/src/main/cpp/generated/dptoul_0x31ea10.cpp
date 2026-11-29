@@ -39,7 +39,6 @@ void dptoul_0x31ea10(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS
     WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
     // 0x31ea20: 0xc0c77ea  jal         func_31DFA8
     SET_GPR_U32(ctx, 31, 0x31EA28u);
-    ctx->pc = 0x31EA24u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31EA20u;
     // 0x31ea24: 0x27a40020  addiu       $a0, $sp, 0x20 (Delay Slot)
@@ -156,7 +155,6 @@ label_31ea48:
     {
         const bool branch_taken_0x31ea64 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x31ea64) {
-            ctx->pc = 0x31EA68u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x31EA64u;
             // 0x31ea68: 0x2882003d  slti        $v0, $a0, 0x3D (Delay Slot)

@@ -59,7 +59,6 @@ void func_002DB008_0x2db008(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x2db040 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x2db040) {
-            ctx->pc = 0x2DB044u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DB040u;
             // 0x2db044: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -78,7 +77,6 @@ void func_002DB008_0x2db008(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x2db050 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x2db050) {
-            ctx->pc = 0x2DB054u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DB050u;
             // 0x2db054: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -117,7 +115,6 @@ void func_002DB008_0x2db008(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x2db084 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2db084) {
-            ctx->pc = 0x2DB088u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DB084u;
             // 0x2db088: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

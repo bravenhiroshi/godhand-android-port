@@ -54,7 +54,6 @@ void cOmBase_setMeshColorFromLayer_0x1b71a0(uint8_t* __restrict rdram, R5900Cont
     ctx->f[20] = FPU_MOV_S(ctx->f[14]);
     // 0x1b71c8: 0xc052dbe  jal         func_14B6F8
     SET_GPR_U32(ctx, 31, 0x1B71D0u);
-    ctx->pc = 0x1B71CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B71C8u;
     // 0x1b71cc: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

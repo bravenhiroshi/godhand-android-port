@@ -91,7 +91,6 @@ label_17dba4:
     {
         const bool branch_taken_0x17dba8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 17));
         if (branch_taken_0x17dba8) {
-            ctx->pc = 0x17DBACu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x17DBA8u;
             // 0x17dbac: 0x26020630  addiu       $v0, $s0, 0x630 (Delay Slot)
@@ -174,8 +173,7 @@ label_17dbec:
     WRITE128(ADD32(GPR_U32(ctx, 29), 0), _mm_castps_si128(ctx->vu0_vf[4]));
     // 0x17dc0c: 0xc0c7400  jal         func_31D000
     SET_GPR_U32(ctx, 31, 0x17DC14u);
-    ctx->pc = 0x31D000u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D000u, 0x17DC0Cu, 0x17DC14u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand0_1_0x31d000, 0x31D000u, 0x17DC14u)) {
         return;
     }
 label_17dc14:

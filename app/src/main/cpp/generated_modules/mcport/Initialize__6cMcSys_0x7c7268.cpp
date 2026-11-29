@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -67,7 +68,6 @@ void Initialize__6cMcSys_0x7c7268(uint8_t* __restrict rdram, R5900Context* __res
     ctx->pc = 0x7c729cu;
     WRITE32(ADD32(GPR_U32(ctx, 16), 208), GPR_U32(ctx, 0));
     // 0x7c72a0: 0x92220569  lbu         $v0, 0x569($s1)
-    ctx->pc = 0x7c72a0u;
     SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x747A09u));
     // 0x7c72a4: 0xc1f2336  jal         func_7C8CD8
     SET_GPR_U32(ctx, 31, 0x7C72ACu);
@@ -77,8 +77,7 @@ void Initialize__6cMcSys_0x7c7268(uint8_t* __restrict rdram, R5900Context* __res
     // 0x7c72a8: 0xae0200dc  sw          $v0, 0xDC($s0) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 16), 220), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C8CD8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8CD8u, 0x7C72A4u, 0x7C72ACu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ClockTimeInit__6cMcSys_0x7c8cd8, 0x7C8CD8u, 0x7C72ACu)) {
         return;
     }
 label_7c72ac:

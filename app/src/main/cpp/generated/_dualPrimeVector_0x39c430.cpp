@@ -49,7 +49,6 @@ void _dualPrimeVector_0x39c430(uint8_t* __restrict rdram, R5900Context* __restri
     {
         const bool branch_taken_0x39c444 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x39c444) {
-            ctx->pc = 0x39C448u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x39C444u;
             // 0x39c448: 0x71040  sll         $v0, $a3, 1 (Delay Slot)

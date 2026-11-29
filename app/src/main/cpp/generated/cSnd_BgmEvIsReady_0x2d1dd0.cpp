@@ -33,7 +33,6 @@ void cSnd_BgmEvIsReady_0x2d1dd0(uint8_t* __restrict rdram, R5900Context* __restr
     ctx->pc = 0x2d1dd4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2d1dd8: 0xc0b48ac  jal         func_2D22B0
-    ctx->pc = 0x2D1DD8u;
     SET_GPR_U32(ctx, 31, 0x2D1DE0u);
     if (!runtime->callDirectStatic(rdram, ctx, &cSnd_FindBgmNode_0x2d22b0, 0x2d22b0u, 0x2d1de0u)) {
         return;
@@ -44,7 +43,6 @@ label_2d1de0:
     {
         const bool branch_taken_0x2d1de0 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x2d1de0) {
-            ctx->pc = 0x2D1DE4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2D1DE0u;
             // 0x2d1de4: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
@@ -56,7 +54,6 @@ label_2d1de0:
     }
     // 0x2d1de8: 0xc0b329e  jal         func_2CCA78
     SET_GPR_U32(ctx, 31, 0x2D1DF0u);
-    ctx->pc = 0x2D1DECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D1DE8u;
     // 0x2d1dec: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)

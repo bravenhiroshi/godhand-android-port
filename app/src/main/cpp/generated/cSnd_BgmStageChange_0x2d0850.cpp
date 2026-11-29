@@ -131,7 +131,6 @@ label_2d0898:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x2d08b4: 0xc0b352a  jal         func_2CD4A8
     SET_GPR_U32(ctx, 31, 0x2D08BCu);
-    ctx->pc = 0x2D08B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D08B4u;
     // 0x2d08b8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

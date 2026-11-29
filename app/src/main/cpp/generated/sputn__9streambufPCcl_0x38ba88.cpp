@@ -58,7 +58,6 @@ label_38ba9c:
     // 0x38ba9c: 0x40f809  jalr        $v0
 label_38baa0:
     if (ctx->pc == 0x38BAA0u) {
-        ctx->pc = 0x38BAA0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38BA9Cu;
         // 0x38baa0: 0x872021  addu        $a0, $a0, $a3 (Delay Slot)
@@ -90,7 +89,6 @@ label_38baa8:
     // 0x38baa8: 0x3e00008  jr          $ra
 label_38baac:
     if (ctx->pc == 0x38BAACu) {
-        ctx->pc = 0x38BAACu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38BAA8u;
         // 0x38baac: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)

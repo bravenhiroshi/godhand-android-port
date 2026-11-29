@@ -208,7 +208,6 @@ label_1b1820:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1b1840: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x1B1848u);
-    ctx->pc = 0x1B1844u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B1840u;
     // 0x1b1844: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)

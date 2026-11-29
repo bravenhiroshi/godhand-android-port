@@ -39,7 +39,6 @@ void BuildGifPacket_2A5930_0x2a5930(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2a5940: 0xc0a93cc  jal         func_2A4F30
     SET_GPR_U32(ctx, 31, 0x2A5948u);
-    ctx->pc = 0x2A5944u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A5940u;
     // 0x2a5944: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

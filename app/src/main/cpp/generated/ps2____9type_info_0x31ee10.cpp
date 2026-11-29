@@ -53,7 +53,6 @@ void ps2____9type_info_0x31ee10(uint8_t* __restrict rdram, R5900Context* __restr
         }
     }
     // 0x31ee2c: 0xc0c3d68  jal         func_30F5A0
-    ctx->pc = 0x31EE2Cu;
     SET_GPR_U32(ctx, 31, 0x31EE34u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x30f5a0, 0x30f5a0u, 0x31ee34u)) {
         return;

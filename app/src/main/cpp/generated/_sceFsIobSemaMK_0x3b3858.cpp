@@ -40,7 +40,6 @@ void _sceFsIobSemaMK_0x3b3858(uint8_t* __restrict rdram, R5900Context* __restric
     ctx->pc = 0x3b3868u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
     // 0x3b386c: 0x8e02aee8  lw          $v0, -0x5118($s0)
-    ctx->pc = 0x3b386cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3FAEE8u));
     // 0x3b3870: 0x14430012  bne         $v0, $v1, . + 4 + (0x12 << 2)
     ctx->pc = 0x3B3870u;

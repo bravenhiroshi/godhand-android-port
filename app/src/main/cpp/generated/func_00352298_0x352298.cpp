@@ -352,7 +352,6 @@ label_3523d8:
     {
         const bool branch_taken_0x3523e8 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x3523e8) {
-            ctx->pc = 0x3523ECu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3523E8u;
             // 0x3523ec: 0x2407ffff  addiu       $a3, $zero, -0x1 (Delay Slot)

@@ -47,7 +47,6 @@ void cSnd_BgmEventSet_0x2d15a8(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2d15c4: 0xc0b488a  jal         func_2D2228
     SET_GPR_U32(ctx, 31, 0x2D15CCu);
-    ctx->pc = 0x2D15C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D15C4u;
     // 0x2d15c8: 0xe0902d  daddu       $s2, $a3, $zero (Delay Slot)
@@ -86,7 +85,6 @@ label_2d15cc:
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
     // 0x2d15ec: 0xc0b3270  jal         func_2CC9C0
     SET_GPR_U32(ctx, 31, 0x2D15F4u);
-    ctx->pc = 0x2D15F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D15ECu;
     // 0x2d15f0: 0x3508ffff  ori         $t0, $t0, 0xFFFF (Delay Slot)

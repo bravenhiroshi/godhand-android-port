@@ -101,7 +101,6 @@ label_2fc1c8:
     {
         const bool branch_taken_0x2fc1d4 = (GPR_S64(ctx, 3) < 0);
         if (branch_taken_0x2fc1d4) {
-            ctx->pc = 0x2FC1D8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2FC1D4u;
             // 0x2fc1d8: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -1204,7 +1203,6 @@ label_2fc744:
     // 0x2fc74c: 0x246374a0  addiu       $v1, $v1, 0x74A0
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 29856));
     // 0x2fc750: 0xc4610574  lwc1        $f1, 0x574($v1)
-    ctx->pc = 0x2fc750u;
     { uint32_t bits = FAST_READ32(0x747A14u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x2fc754: 0xc4400420  lwc1        $f0, 0x420($v0)
     ctx->pc = 0x2fc754u;
@@ -1243,7 +1241,6 @@ label_2fc744:
     ctx->pc = 0x2fc784u;
     { float f = ctx->f[3]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 9), 392), bits); }
     // 0x2fc788: 0xc4610574  lwc1        $f1, 0x574($v1)
-    ctx->pc = 0x2fc788u;
     { uint32_t bits = FAST_READ32(0x747A14u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x2fc78c: 0xc4400420  lwc1        $f0, 0x420($v0)
     ctx->pc = 0x2fc78cu;
@@ -1258,7 +1255,6 @@ label_2fc744:
     ctx->pc = 0x2fc79cu;
     { float f = ctx->f[5]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 9), 396), bits); }
     // 0x2fc7a0: 0xc4610574  lwc1        $f1, 0x574($v1)
-    ctx->pc = 0x2fc7a0u;
     { uint32_t bits = FAST_READ32(0x747A14u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x2fc7a4: 0xc4400420  lwc1        $f0, 0x420($v0)
     ctx->pc = 0x2fc7a4u;
@@ -1276,7 +1272,6 @@ label_2fc744:
     ctx->pc = 0x2fc7b8u;
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 1056)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x2fc7bc: 0xc4610574  lwc1        $f1, 0x574($v1)
-    ctx->pc = 0x2fc7bcu;
     { uint32_t bits = FAST_READ32(0x747A14u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x2fc7c0: 0x46010002  mul.s       $f0, $f0, $f1
     ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[1]);
@@ -1489,7 +1484,6 @@ label_2fc870:
     }
     // 0x2fc894: 0xc0bef94  jal         func_2FBE50
     SET_GPR_U32(ctx, 31, 0x2FC89Cu);
-    ctx->pc = 0x2FC898u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FC894u;
     // 0x2fc898: 0x120202d  daddu       $a0, $t1, $zero (Delay Slot)
@@ -1696,7 +1690,6 @@ label_2fc954:
     {
         const bool branch_taken_0x2fc970 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x2fc970) {
-            ctx->pc = 0x2FC974u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2FC970u;
             // 0x2fc974: 0x46001046  mov.s       $f1, $f2 (Delay Slot)

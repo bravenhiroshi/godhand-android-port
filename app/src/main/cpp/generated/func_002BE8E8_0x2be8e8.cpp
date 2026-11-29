@@ -81,7 +81,6 @@ label_2be918:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2be91c: 0xc0af954  jal         func_2BE550
     SET_GPR_U32(ctx, 31, 0x2BE924u);
-    ctx->pc = 0x2BE920u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BE91Cu;
     // 0x2be920: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)

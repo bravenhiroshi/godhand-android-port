@@ -44,7 +44,6 @@ void cWorldTime_getGlobalHMS_0x2d9db8(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2d9dd4: 0xc0b6754  jal         func_2D9D50
     SET_GPR_U32(ctx, 31, 0x2D9DDCu);
-    ctx->pc = 0x2D9DD8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D9DD4u;
     // 0x2d9dd8: 0x40382d  daddu       $a3, $v0, $zero (Delay Slot)

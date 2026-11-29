@@ -53,7 +53,6 @@ void InitVtableField5C_1337E0_0x1337e0(uint8_t* __restrict rdram, R5900Context* 
         }
     }
     // 0x1337fc: 0xc0c3d68  jal         func_30F5A0
-    ctx->pc = 0x1337FCu;
     SET_GPR_U32(ctx, 31, 0x133804u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x30f5a0, 0x30f5a0u, 0x133804u)) {
         return;

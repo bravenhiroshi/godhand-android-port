@@ -33,7 +33,6 @@ void setbuf__7filebufPci_0x38ef60(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38ef68: 0xc0e4a8c  jal         func_392A30
     SET_GPR_U32(ctx, 31, 0x38EF70u);
-    ctx->pc = 0x38EF6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38EF68u;
     // 0x38ef6c: 0xc0302d  daddu       $a2, $a2, $zero (Delay Slot)

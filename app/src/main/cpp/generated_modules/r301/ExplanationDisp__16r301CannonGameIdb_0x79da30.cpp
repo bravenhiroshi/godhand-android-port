@@ -52,7 +52,6 @@ void ExplanationDisp__16r301CannonGameIdb_0x79da30(uint8_t* __restrict rdram, R5
     // 0x79da4c: 0x26040250  addiu       $a0, $s0, 0x250 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 592));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D6490u;
     if (!runtime->callDirectStatic(rdram, ctx, &CustomIDWork_SetDisp_0x2d6490, 0x2D6490u, 0x79DA50u)) {
         return;
     }
@@ -66,7 +65,6 @@ label_79da50:
     // 0x79da58: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D6490u;
     if (!runtime->callDirectStatic(rdram, ctx, &CustomIDWork_SetDisp_0x2d6490, 0x2D6490u, 0x79DA5Cu)) {
         return;
     }

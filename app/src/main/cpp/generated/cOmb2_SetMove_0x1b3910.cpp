@@ -83,7 +83,6 @@ label_1b3940:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1b3958: 0xc071ada  jal         func_1C6B68
     SET_GPR_U32(ctx, 31, 0x1B3960u);
-    ctx->pc = 0x1B395Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B3958u;
     // 0x1b395c: 0x2406ffff  addiu       $a2, $zero, -0x1 (Delay Slot)

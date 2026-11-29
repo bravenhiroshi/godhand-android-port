@@ -116,7 +116,6 @@ label_33a630:
     // 0x33a630: 0x10000008  b           . + 4 + (0x8 << 2)
 label_33a634:
     if (ctx->pc == 0x33A634u) {
-        ctx->pc = 0x33A634u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33A630u;
         // 0x33a634: 0x24a55bd8  addiu       $a1, $a1, 0x5BD8 (Delay Slot)
@@ -147,7 +146,6 @@ label_33a63c:
     // 0x33a63c: 0x5440000a  bnel        $v0, $zero, . + 4 + (0xA << 2)
 label_33a640:
     if (ctx->pc == 0x33A640u) {
-        ctx->pc = 0x33A640u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33A63Cu;
         // 0x33a640: 0x2ca20004  sltiu       $v0, $a1, 0x4 (Delay Slot)
@@ -160,7 +158,6 @@ label_33a640:
     {
         const bool branch_taken_0x33a63c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x33a63c) {
-            ctx->pc = 0x33A640u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x33A63Cu;
             // 0x33a640: 0x2ca20004  sltiu       $v0, $a1, 0x4 (Delay Slot)
@@ -190,7 +187,6 @@ label_33a658:
         ctx->pc = 0x33A65Cu;
         goto label_33a65c;
     }
-    ctx->pc = 0x33A654u;
     SET_GPR_U32(ctx, 31, 0x33A65Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0033A048_0x33a048, 0x33a048u, 0x33a65cu)) {
         return;
@@ -200,7 +196,6 @@ label_33a65c:
     // 0x33a65c: 0x10000018  b           . + 4 + (0x18 << 2)
 label_33a660:
     if (ctx->pc == 0x33A660u) {
-        ctx->pc = 0x33A660u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33A65Cu;
         // 0x33a660: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -231,7 +226,6 @@ label_33a668:
     // 0x33a668: 0x14400009  bnez        $v0, . + 4 + (0x9 << 2)
 label_33a66c:
     if (ctx->pc == 0x33A66Cu) {
-        ctx->pc = 0x33A66Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33A668u;
         // 0x33a66c: 0x51080  sll         $v0, $a1, 2 (Delay Slot)
@@ -262,7 +256,6 @@ label_33a674:
     // 0x33a674: 0x50400012  beql        $v0, $zero, . + 4 + (0x12 << 2)
 label_33a678:
     if (ctx->pc == 0x33A678u) {
-        ctx->pc = 0x33A678u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33A674u;
         // 0x33a678: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -275,7 +268,6 @@ label_33a678:
     {
         const bool branch_taken_0x33a674 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x33a674) {
-            ctx->pc = 0x33A678u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x33A674u;
             // 0x33a678: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -293,7 +285,6 @@ label_33a680:
     // 0x33a680: 0x40f809  jalr        $v0
 label_33a684:
     if (ctx->pc == 0x33A684u) {
-        ctx->pc = 0x33A684u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33A680u;
         // 0x33a684: 0x2405fffd  addiu       $a1, $zero, -0x3 (Delay Slot)
@@ -322,7 +313,6 @@ label_33a688:
     // 0x33a688: 0x1000000d  b           . + 4 + (0xD << 2)
 label_33a68c:
     if (ctx->pc == 0x33A68Cu) {
-        ctx->pc = 0x33A68Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33A688u;
         // 0x33a68c: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -356,7 +346,6 @@ label_33a698:
     // 0x33a698: 0x10800008  beqz        $a0, . + 4 + (0x8 << 2)
 label_33a69c:
     if (ctx->pc == 0x33A69Cu) {
-        ctx->pc = 0x33A69Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33A698u;
         // 0x33a69c: 0x182d  daddu       $v1, $zero, $zero (Delay Slot)
@@ -401,7 +390,6 @@ label_33a6b4:
     // 0x33a6b4: 0x1480fffa  bnez        $a0, . + 4 + (-0x6 << 2)
 label_33a6b8:
     if (ctx->pc == 0x33A6B8u) {
-        ctx->pc = 0x33A6B8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33A6B4u;
         // 0x33a6b8: 0x621821  addu        $v1, $v1, $v0 (Delay Slot)
@@ -438,7 +426,6 @@ label_33a6c4:
     // 0x33a6c4: 0x3e00008  jr          $ra
 label_33a6c8:
     if (ctx->pc == 0x33A6C8u) {
-        ctx->pc = 0x33A6C8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x33A6C4u;
         // 0x33a6c8: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)

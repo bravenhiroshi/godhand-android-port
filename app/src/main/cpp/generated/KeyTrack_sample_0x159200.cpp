@@ -185,7 +185,6 @@ label_159258:
     {
         const bool branch_taken_0x1592c4 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x1592c4) {
-            ctx->pc = 0x1592C8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1592C4u;
             // 0x1592c8: 0x460e6042  mul.s       $f1, $f12, $f14 (Delay Slot)
@@ -197,7 +196,6 @@ label_159258:
     }
 label_1592cc:
     // 0x1592cc: 0xc0b6a36  jal         func_2DA8D8
-    ctx->pc = 0x1592CCu;
     SET_GPR_U32(ctx, 31, 0x1592D4u);
     if (!runtime->callDirectStatic(rdram, ctx, &Ang_blendLate_0x2da8d8, 0x2da8d8u, 0x1592d4u)) {
         return;

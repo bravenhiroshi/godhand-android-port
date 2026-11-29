@@ -32,7 +32,6 @@ void LogPrintf_0x326050(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     // 0x326054: 0x27bdff10  addiu       $sp, $sp, -0xF0
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967056));
     // 0x326058: 0x8c43f9e0  lw          $v1, -0x620($v0)
-    ctx->pc = 0x326058u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3CF9E0u));
     // 0x32605c: 0xffa500b8  sd          $a1, 0xB8($sp)
     ctx->pc = 0x32605cu;
@@ -101,7 +100,6 @@ void LogPrintf_0x326050(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
         }
     }
     // 0x3260ac: 0xc0e9eba  jal         func_3A7AE8
-    ctx->pc = 0x3260ACu;
     SET_GPR_U32(ctx, 31, 0x3260B4u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A7AE8_0x3a7ae8, 0x3a7ae8u, 0x3260b4u)) {
         return;

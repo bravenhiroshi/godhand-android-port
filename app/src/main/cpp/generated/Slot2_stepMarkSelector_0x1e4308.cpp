@@ -114,7 +114,6 @@ void Slot2_stepMarkSelector_0x1e4308(uint8_t* __restrict rdram, R5900Context* __
     ctx->pc = 0x1e436cu;
     { uint32_t addr = ADD32(GPR_U32(ctx, 8), 8); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint64_t mem = READ64(aligned_addr); uint32_t shift = offset << 3; uint64_t keepMask = (offset == 0) ? 0ull : (0xFFFFFFFFFFFFFFFFull << ((8u - offset) << 3)); SET_GPR_U64(ctx, 6, (GPR_U64(ctx, 6) & keepMask) | (mem >> shift)); }
     // 0x1e4370: 0x8d070010  lw          $a3, 0x10($t0)
-    ctx->pc = 0x1e4370u;
     SET_GPR_S32(ctx, 7, (int32_t)FAST_READ32(0x42B8E0u));
     // 0x1e4374: 0xb3a40007  sdl         $a0, 0x7($sp)
     ctx->pc = 0x1e4374u;

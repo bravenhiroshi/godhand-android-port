@@ -134,7 +134,6 @@ label_1295d4:
     SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     // 0x1295ec: 0xc0c194a  jal         func_306528
     SET_GPR_U32(ctx, 31, 0x1295F4u);
-    ctx->pc = 0x1295F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1295ECu;
     // 0x1295f0: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)
@@ -174,7 +173,6 @@ label_1295fc:
     SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     // 0x129614: 0xc0c194a  jal         func_306528
     SET_GPR_U32(ctx, 31, 0x12961Cu);
-    ctx->pc = 0x129618u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x129614u;
     // 0x129618: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)

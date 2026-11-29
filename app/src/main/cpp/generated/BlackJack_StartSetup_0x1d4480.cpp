@@ -57,11 +57,9 @@ void BlackJack_StartSetup_0x1d4480(uint8_t* __restrict rdram, R5900Context* __re
     // 0x1d449c: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x1d44a0: 0x8c44d6e8  lw          $a0, -0x2918($v0)
-    ctx->pc = 0x1d44a0u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3BD6E8u));
     // 0x1d44a4: 0xc050ea4  jal         func_143A90
     SET_GPR_U32(ctx, 31, 0x1D44ACu);
-    ctx->pc = 0x1D44A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D44A4u;
     // 0x1d44a8: 0x24841ae0  addiu       $a0, $a0, 0x1AE0 (Delay Slot)

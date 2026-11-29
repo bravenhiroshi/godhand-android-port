@@ -148,7 +148,6 @@ label_12eddc:
     {
         const bool branch_taken_0x12eddc = (GPR_U64(ctx, 19) == GPR_U64(ctx, 2));
         if (branch_taken_0x12eddc) {
-            ctx->pc = 0x12EDE0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x12EDDCu;
             // 0x12ede0: 0x268200f0  addiu       $v0, $s4, 0xF0 (Delay Slot)
@@ -273,7 +272,6 @@ label_12ee40:
     ctx->pc = 0x12ee60u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 32), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x12ee64: 0xc04078a  jal         func_101E28
-    ctx->pc = 0x12EE64u;
     SET_GPR_U32(ctx, 31, 0x12EE6Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &Tramp_001F7DF8_00101E28_0x101e28, 0x101e28u, 0x12ee6cu)) {
         return;
@@ -717,7 +715,6 @@ label_12f058:
     SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 18), 2));
     // 0x12f060: 0xc04bdd4  jal         func_12F750
     SET_GPR_U32(ctx, 31, 0x12F068u);
-    ctx->pc = 0x12F064u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12F060u;
     // 0x12f064: 0x2610ffff  addiu       $s0, $s0, -0x1 (Delay Slot)
@@ -807,7 +804,6 @@ label_12f0a8:
     SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 18), 2));
     // 0x12f0b0: 0xc04bdd4  jal         func_12F750
     SET_GPR_U32(ctx, 31, 0x12F0B8u);
-    ctx->pc = 0x12F0B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12F0B0u;
     // 0x12f0b4: 0x2610ffff  addiu       $s0, $s0, -0x1 (Delay Slot)
@@ -903,7 +899,6 @@ label_12f100:
     SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 18), 2));
     // 0x12f108: 0xc04bdd4  jal         func_12F750
     SET_GPR_U32(ctx, 31, 0x12F110u);
-    ctx->pc = 0x12F10Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12F108u;
     // 0x12f10c: 0x2610ffff  addiu       $s0, $s0, -0x1 (Delay Slot)
@@ -1123,7 +1118,6 @@ label_12f1a0:
     WRITE128(ADD32(GPR_U32(ctx, 29), 32), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x12f1ac: 0xc04078a  jal         func_101E28
     SET_GPR_U32(ctx, 31, 0x12F1B4u);
-    ctx->pc = 0x12F1B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12F1ACu;
     // 0x12f1b0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

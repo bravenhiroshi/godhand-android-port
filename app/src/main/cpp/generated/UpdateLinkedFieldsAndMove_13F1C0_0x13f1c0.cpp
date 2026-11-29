@@ -68,7 +68,6 @@ void UpdateLinkedFieldsAndMove_13F1C0_0x13f1c0(uint8_t* __restrict rdram, R5900C
 label_13f1f4:
     // 0x13f1f4: 0xc0aaa90  jal         func_2AAA40
     SET_GPR_U32(ctx, 31, 0x13F1FCu);
-    ctx->pc = 0x13F1F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13F1F4u;
     // 0x13f1f8: 0xa0202d  daddu       $a0, $a1, $zero (Delay Slot)

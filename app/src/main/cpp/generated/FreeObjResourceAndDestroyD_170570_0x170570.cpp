@@ -71,7 +71,6 @@ void FreeObjResourceAndDestroyD_170570_0x170570(uint8_t* __restrict rdram, R5900
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1705a4: 0xc07f89e  jal         func_1FE278
     SET_GPR_U32(ctx, 31, 0x1705ACu);
-    ctx->pc = 0x1705A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1705A4u;
     // 0x1705a8: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -89,7 +88,6 @@ label_1705b0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1705b4: 0xc06fec0  jal         func_1BFB00
     SET_GPR_U32(ctx, 31, 0x1705BCu);
-    ctx->pc = 0x1705B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1705B4u;
     // 0x1705b8: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

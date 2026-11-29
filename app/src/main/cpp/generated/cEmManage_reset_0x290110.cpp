@@ -53,7 +53,6 @@ void cEmManage_reset_0x290110(uint8_t* __restrict rdram, R5900Context* __restric
 label_290130:
     // 0x290130: 0xc0a400a  jal         func_290028
     SET_GPR_U32(ctx, 31, 0x290138u);
-    ctx->pc = 0x290134u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x290130u;
     // 0x290134: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -106,8 +105,7 @@ label_290138:
     // 0x290168: 0xe6200548  swc1        $f0, 0x548($s1) (Delay Slot)
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 17), 1352), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x290164u, 0x29016Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x29016Cu)) {
         return;
     }
     ctx->pc = 0x29016Cu;

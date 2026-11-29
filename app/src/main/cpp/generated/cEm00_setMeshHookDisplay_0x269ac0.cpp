@@ -56,7 +56,6 @@ void cEm00_setMeshHookDisplay_0x269ac0(uint8_t* __restrict rdram, R5900Context* 
     }
     // 0x269adc: 0xc052dcc  jal         func_14B730
     SET_GPR_U32(ctx, 31, 0x269AE4u);
-    ctx->pc = 0x269AE0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x269ADCu;
     // 0x269ae0: 0x24a5cab8  addiu       $a1, $a1, -0x3548 (Delay Slot)

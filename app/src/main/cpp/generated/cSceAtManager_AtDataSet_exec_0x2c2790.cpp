@@ -59,7 +59,6 @@ void cSceAtManager_AtDataSet_exec_0x2c2790(uint8_t* __restrict rdram, R5900Conte
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2c27c0: 0xc0b0c46  jal         func_2C3118
     SET_GPR_U32(ctx, 31, 0x2C27C8u);
-    ctx->pc = 0x2C27C4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C27C0u;
     // 0x2c27c4: 0x120a02d  daddu       $s4, $t1, $zero (Delay Slot)
@@ -94,7 +93,6 @@ label_2c27c8:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c27e0: 0xc0b09d4  jal         func_2C2750
     SET_GPR_U32(ctx, 31, 0x2C27E8u);
-    ctx->pc = 0x2C27E4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C27E0u;
     // 0x2c27e4: 0x280482d  daddu       $t1, $s4, $zero (Delay Slot)

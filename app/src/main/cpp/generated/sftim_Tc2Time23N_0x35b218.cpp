@@ -43,7 +43,6 @@ void sftim_Tc2Time23N_0x35b218(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x35b230: 0xc0d6c62  jal         func_35B188
     SET_GPR_U32(ctx, 31, 0x35B238u);
-    ctx->pc = 0x35B234u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35B230u;
     // 0x35b234: 0xe0802d  daddu       $s0, $a3, $zero (Delay Slot)

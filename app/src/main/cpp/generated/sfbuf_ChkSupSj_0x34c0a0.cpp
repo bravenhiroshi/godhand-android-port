@@ -93,7 +93,6 @@ void sfbuf_ChkSupSj_0x34c0a0(uint8_t* __restrict rdram, R5900Context* __restrict
     {
         const bool branch_taken_0x34c0d4 = (GPR_S64(ctx, 3) <= 0);
         if (branch_taken_0x34c0d4) {
-            ctx->pc = 0x34C0D8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x34C0D4u;
             // 0x34c0d8: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

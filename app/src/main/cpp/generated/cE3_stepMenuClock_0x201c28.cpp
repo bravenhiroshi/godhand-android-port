@@ -49,7 +49,6 @@ void cE3_stepMenuClock_0x201c28(uint8_t* __restrict rdram, R5900Context* __restr
     // 0x201c44: 0x244474a0  addiu       $a0, $v0, 0x74A0
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), 29856));
     // 0x201c48: 0x948205b0  lhu         $v0, 0x5B0($a0)
-    ctx->pc = 0x201c48u;
     SET_GPR_ZE32(ctx, 2, (uint16_t)FAST_READ16(0x747A50u));
     // 0x201c4c: 0x5043002f  beql        $v0, $v1, . + 4 + (0x2F << 2)
     ctx->pc = 0x201C4Cu;
@@ -150,7 +149,6 @@ label_201c78:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x201c98: 0xc0b676e  jal         func_2D9DB8
     SET_GPR_U32(ctx, 31, 0x201CA0u);
-    ctx->pc = 0x201C9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201C98u;
     // 0x201c9c: 0x382d  daddu       $a3, $zero, $zero (Delay Slot)
@@ -187,7 +185,6 @@ label_201ca0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x201cb8: 0xc0807a0  jal         func_201E80
     SET_GPR_U32(ctx, 31, 0x201CC0u);
-    ctx->pc = 0x201CBCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201CB8u;
     // 0x201cbc: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -219,7 +216,6 @@ label_201cc4:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294952912));
     // 0x201ce0: 0xc0807d2  jal         func_201F48
     SET_GPR_U32(ctx, 31, 0x201CE8u);
-    ctx->pc = 0x201CE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201CE0u;
     // 0x201ce4: 0xc73023  subu        $a2, $a2, $a3 (Delay Slot)
@@ -232,7 +228,6 @@ label_201ce8:
     // 0x201ce8: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x201cec: 0x8c627a24  lw          $v0, 0x7A24($v1)
-    ctx->pc = 0x201cecu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A24u));
     // 0x201cf0: 0x210fa  dsrl        $v0, $v0, 3
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) >> 3);
@@ -255,7 +250,6 @@ label_201ce8:
     }
     // 0x201d00: 0xc0807a0  jal         func_201E80
     SET_GPR_U32(ctx, 31, 0x201D08u);
-    ctx->pc = 0x201D04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201D00u;
     // 0x201d04: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

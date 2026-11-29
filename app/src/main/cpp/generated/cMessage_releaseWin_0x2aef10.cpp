@@ -71,7 +71,6 @@ void cMessage_releaseWin_0x2aef10(uint8_t* __restrict rdram, R5900Context* __res
 label_2aef3c:
     // 0x2aef3c: 0xc0ac8d2  jal         func_2B2348
     SET_GPR_U32(ctx, 31, 0x2AEF44u);
-    ctx->pc = 0x2AEF40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AEF3Cu;
     // 0x2aef40: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -83,7 +82,6 @@ label_2aef3c:
 label_2aef44:
     // 0x2aef44: 0xc0ac8c6  jal         func_2B2318
     SET_GPR_U32(ctx, 31, 0x2AEF4Cu);
-    ctx->pc = 0x2AEF48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AEF44u;
     // 0x2aef48: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -106,7 +104,6 @@ label_2aef4c:
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2aef60: 0xc0ac8ba  jal         func_2B22E8
     SET_GPR_U32(ctx, 31, 0x2AEF68u);
-    ctx->pc = 0x2AEF64u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AEF60u;
     // 0x2aef64: 0x402d  daddu       $t0, $zero, $zero (Delay Slot)

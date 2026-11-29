@@ -44,7 +44,6 @@ void ActBtnHandler_Variant2_0x1e9f18(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_ZE32(ctx, 5, (uint16_t)READ16(ADD32(GPR_U32(ctx, 16), 432)));
     // 0x1e9f30: 0xc0b0a7e  jal         func_2C29F8
     SET_GPR_U32(ctx, 31, 0x1E9F38u);
-    ctx->pc = 0x1E9F34u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E9F30u;
     // 0x1e9f34: 0x2484ea60  addiu       $a0, $a0, -0x15A0 (Delay Slot)
@@ -59,7 +58,6 @@ label_1e9f38:
     // 0x1e9f3c: 0x3c05001f  lui         $a1, 0x1F
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)31 << 16));
     // 0x1e9f40: 0x8c642f84  lw          $a0, 0x2F84($v1)
-    ctx->pc = 0x1e9f40u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x1e9f44: 0x200302d  daddu       $a2, $s0, $zero
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
@@ -67,7 +65,6 @@ label_1e9f38:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294942568));
     // 0x1e9f4c: 0xc0b0e48  jal         func_2C3920
     SET_GPR_U32(ctx, 31, 0x1E9F54u);
-    ctx->pc = 0x1E9F50u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E9F4Cu;
     // 0x1e9f50: 0x2407ffff  addiu       $a3, $zero, -0x1 (Delay Slot)

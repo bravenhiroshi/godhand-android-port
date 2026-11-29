@@ -35,7 +35,6 @@ void func_0030E598_0x30e598(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x30e5a4: 0xc0c395a  jal         func_30E568
     SET_GPR_U32(ctx, 31, 0x30E5ACu);
-    ctx->pc = 0x30E5A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30E5A4u;
     // 0x30e5a8: 0x3405ffff  ori         $a1, $zero, 0xFFFF (Delay Slot)

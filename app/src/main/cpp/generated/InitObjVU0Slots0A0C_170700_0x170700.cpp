@@ -60,7 +60,6 @@ void InitObjVU0Slots0A0C_170700_0x170700(uint8_t* __restrict rdram, R5900Context
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x170738: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x170740u);
-    ctx->pc = 0x17073Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x170738u;
     // 0x17073c: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -86,7 +85,6 @@ label_170740:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x17075c: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x170764u);
-    ctx->pc = 0x170760u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17075Cu;
     // 0x170760: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)

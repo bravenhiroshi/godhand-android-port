@@ -32,7 +32,6 @@ void sceCdGetDiskType_0x3999a8(uint8_t* __restrict rdram, R5900Context* __restri
     ctx->pc = 0x3999acu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3999b0: 0xc0e6644  jal         func_399910
-    ctx->pc = 0x3999B0u;
     SET_GPR_U32(ctx, 31, 0x3999B8u);
     if (!runtime->callDirectStatic(rdram, ctx, &sceCdGetDiskType2_0x399910, 0x399910u, 0x3999b8u)) {
         return;

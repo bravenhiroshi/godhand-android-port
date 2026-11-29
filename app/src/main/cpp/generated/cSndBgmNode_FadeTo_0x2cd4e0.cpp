@@ -33,7 +33,6 @@ void cSndBgmNode_FadeTo_0x2cd4e0(uint8_t* __restrict rdram, R5900Context* __rest
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2cd4e8: 0xc0dcd78  jal         func_3735E0
     SET_GPR_U32(ctx, 31, 0x2CD4F0u);
-    ctx->pc = 0x2CD4ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD4E8u;
     // 0x2cd4ec: 0x2405ffff  addiu       $a1, $zero, -0x1 (Delay Slot)

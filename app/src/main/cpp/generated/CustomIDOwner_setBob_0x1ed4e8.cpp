@@ -58,7 +58,6 @@ void CustomIDOwner_setBob_0x1ed4e8(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967293));
     // 0x1ed504: 0xc0b5a0e  jal         func_2D6838
     SET_GPR_U32(ctx, 31, 0x1ED50Cu);
-    ctx->pc = 0x1ED508u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1ED504u;
     // 0x1ed508: 0x24060010  addiu       $a2, $zero, 0x10 (Delay Slot)
@@ -74,7 +73,6 @@ label_1ed50c:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
     // 0x1ed514: 0xc0b5a0e  jal         func_2D6838
     SET_GPR_U32(ctx, 31, 0x1ED51Cu);
-    ctx->pc = 0x1ED518u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1ED514u;
     // 0x1ed518: 0x24060010  addiu       $a2, $zero, 0x10 (Delay Slot)
@@ -102,7 +100,6 @@ label_1ed51c:
 label_1ed524:
     // 0x1ed524: 0xc0b5a1c  jal         func_2D6870
     SET_GPR_U32(ctx, 31, 0x1ED52Cu);
-    ctx->pc = 0x1ED528u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1ED524u;
     // 0x1ed528: 0x260410d8  addiu       $a0, $s0, 0x10D8 (Delay Slot)
@@ -114,7 +111,6 @@ label_1ed524:
 label_1ed52c:
     // 0x1ed52c: 0xc0b5a1c  jal         func_2D6870
     SET_GPR_U32(ctx, 31, 0x1ED534u);
-    ctx->pc = 0x1ED530u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1ED52Cu;
     // 0x1ed530: 0x26041154  addiu       $a0, $s0, 0x1154 (Delay Slot)

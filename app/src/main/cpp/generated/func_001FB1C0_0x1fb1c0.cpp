@@ -31,7 +31,6 @@ void func_001FB1C0_0x1fb1c0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x1fb1c4: 0x80602d  daddu       $t4, $a0, $zero
     SET_GPR_U64(ctx, 12, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fb1c8: 0x90437a51  lbu         $v1, 0x7A51($v0)
-    ctx->pc = 0x1fb1c8u;
     SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x747A51u));
     // 0x1fb1cc: 0x1060003f  beqz        $v1, . + 4 + (0x3F << 2)
     ctx->pc = 0x1FB1CCu;

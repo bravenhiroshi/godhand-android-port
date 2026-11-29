@@ -247,7 +247,6 @@ label_320e7c:
     // 0x320e7c: 0x40f809  jalr        $v0
 label_320e80:
     if (ctx->pc == 0x320E80u) {
-        ctx->pc = 0x320E80u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x320E7Cu;
         // 0x320e80: 0x3a0f02d  daddu       $fp, $sp, $zero (Delay Slot)
@@ -325,7 +324,6 @@ label_320ea4:
         ctx->pc = 0x320EA8u;
         goto label_320ea8;
     }
-    ctx->pc = 0x320EA0u;
     SET_GPR_U32(ctx, 31, 0x320EA8u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___terminate_0x320280, 0x320280u, 0x320ea8u)) {
         return;
@@ -379,7 +377,6 @@ label_320ec4:
     // 0x320ec4: 0xc0c895c  jal         func_322570
 label_320ec8:
     if (ctx->pc == 0x320EC8u) {
-        ctx->pc = 0x320EC8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x320EC4u;
         // 0x320ec8: 0x24e40ebc  addiu       $a0, $a3, 0xEBC (Delay Slot)
@@ -389,7 +386,6 @@ label_320ec8:
         goto label_320ecc;
     }
     SET_GPR_U32(ctx, 31, 0x320ECCu);
-    ctx->pc = 0x320EC8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x320EC4u;
     // 0x320ec8: 0x24e40ebc  addiu       $a0, $a3, 0xEBC (Delay Slot)
@@ -437,7 +433,6 @@ label_320edc:
         ctx->pc = 0x320EE0u;
         goto label_320ee0;
     }
-    ctx->pc = 0x320ED8u;
     SET_GPR_U32(ctx, 31, 0x320EE0u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___terminate_0x320280, 0x320280u, 0x320ee0u)) {
         return;
@@ -562,7 +557,6 @@ label_320f50:
     // 0x320f50: 0xc0c82ba  jal         func_320AE8
 label_320f54:
     if (ctx->pc == 0x320F54u) {
-        ctx->pc = 0x320F54u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x320F50u;
         // 0x320f54: 0x24a5ffff  addiu       $a1, $a1, -0x1 (Delay Slot)
@@ -572,7 +566,6 @@ label_320f54:
         goto label_320f58;
     }
     SET_GPR_U32(ctx, 31, 0x320F58u);
-    ctx->pc = 0x320F54u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x320F50u;
     // 0x320f54: 0x24a5ffff  addiu       $a1, $a1, -0x1 (Delay Slot)
@@ -649,7 +642,6 @@ label_320f88:
     // 0x320f88: 0x800008  jr          $a0
 label_320f8c:
     if (ctx->pc == 0x320F8Cu) {
-        ctx->pc = 0x320F8Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x320F88u;
         // 0x320f8c: 0x3a3e821  addu        $sp, $sp, $v1 (Delay Slot)
@@ -767,7 +759,6 @@ label_320fec:
     // 0x320fec: 0x3e00008  jr          $ra
 label_320ff0:
     if (ctx->pc == 0x320FF0u) {
-        ctx->pc = 0x320FF0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x320FECu;
         // 0x320ff0: 0x27bd06f0  addiu       $sp, $sp, 0x6F0 (Delay Slot)

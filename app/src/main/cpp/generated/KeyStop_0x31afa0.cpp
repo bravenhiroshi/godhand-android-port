@@ -31,7 +31,6 @@ void KeyStop_0x31afa0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     // 0x31afa4: 0x3c060200  lui         $a2, 0x200
     SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)512 << 16));
     // 0x31afa8: 0x8c627a78  lw          $v0, 0x7A78($v1)
-    ctx->pc = 0x31afa8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A78u));
     // 0x31afac: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));

@@ -37,7 +37,6 @@ void func_00325E78_0x325e78(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x325e84: 0x245180fc  addiu       $s1, $v0, -0x7F04
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 2), 4294934780));
     // 0x325e88: 0x8e230000  lw          $v1, 0x0($s1)
-    ctx->pc = 0x325e88u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C80FCu));
     // 0x325e8c: 0x24040001  addiu       $a0, $zero, 0x1
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
@@ -117,7 +116,6 @@ label_325ec8:
     ctx->pc = 0x325ec8u;
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     // 0x325ecc: 0xc0ebef4  jal         func_3AFBD0
-    ctx->pc = 0x325ECCu;
     SET_GPR_U32(ctx, 31, 0x325ED4u);
     if (!runtime->callDirectStatic(rdram, ctx, &WakeupThread_0x3afbd0, 0x3afbd0u, 0x325ed4u)) {
         return;

@@ -33,7 +33,6 @@ void cMc_Trans_0x2ae718(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     ctx->pc = 0x2ae71cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2ae720: 0xc0c3d94  jal         func_30F650
-    ctx->pc = 0x2AE720u;
     SET_GPR_U32(ctx, 31, 0x2AE728u);
     if (!runtime->callDirectStatic(rdram, ctx, &ObjTrans_0x30f650, 0x30f650u, 0x2ae728u)) {
         return;

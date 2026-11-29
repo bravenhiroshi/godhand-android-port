@@ -56,7 +56,6 @@ void cDamageUnit_UpdateDamageCollFlash_0x1fd770(uint8_t* __restrict rdram, R5900
 label_1fd788:
     // 0x1fd788: 0xc07f330  jal         func_1FCCC0
     SET_GPR_U32(ctx, 31, 0x1FD790u);
-    ctx->pc = 0x1FD78Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FD788u;
     // 0x1fd78c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

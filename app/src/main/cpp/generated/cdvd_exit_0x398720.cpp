@@ -37,7 +37,6 @@ void cdvd_exit_0x398720(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     // 0x398724: 0x27bdffe0  addiu       $sp, $sp, -0x20
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
     // 0x398728: 0x8c438654  lw          $v1, -0x79AC($v0)
-    ctx->pc = 0x398728u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3F8654u));
     // 0x39872c: 0xffbf0010  sd          $ra, 0x10($sp)
     ctx->pc = 0x39872cu;
@@ -152,7 +151,6 @@ label_398780:
     }
 label_398788:
     // 0x398788: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x398788u;
     SET_GPR_U32(ctx, 31, 0x398790u);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x398790u)) {
         return;

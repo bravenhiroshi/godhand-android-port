@@ -142,7 +142,6 @@ label_268580:
     ctx->f[14] = FPU_MOV_S(ctx->f[12]);
     // 0x268588: 0xc0c1a40  jal         func_306900
     SET_GPR_U32(ctx, 31, 0x268590u);
-    ctx->pc = 0x26858Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x268588u;
     // 0x26858c: 0x24080003  addiu       $t0, $zero, 0x3 (Delay Slot)

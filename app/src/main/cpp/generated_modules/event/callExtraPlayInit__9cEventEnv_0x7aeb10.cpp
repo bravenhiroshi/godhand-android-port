@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -71,8 +72,7 @@ label_7aeb1c:
     // 0x7aeb1c: 0x3c054000  lui         $a1, 0x4000 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)16384 << 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B4A00u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B4A00u, 0x7AEB18u, 0x7AEB20u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00, 0x7B4A00u, 0x7AEB20u)) {
         return;
     }
 label_7aeb20:

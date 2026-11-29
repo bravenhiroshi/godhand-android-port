@@ -43,7 +43,6 @@ void ADXB_CheckAu_0x341798(uint8_t* __restrict rdram, R5900Context* __restrict c
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x3417b0: 0xc0e942d  jal         func_3A50B4
     SET_GPR_U32(ctx, 31, 0x3417B8u);
-    ctx->pc = 0x3417B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3417B0u;
     // 0x3417b4: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -75,7 +74,6 @@ label_3417b8:
         }
     }
     // 0x3417cc: 0xc0e942d  jal         func_3A50B4
-    ctx->pc = 0x3417CCu;
     SET_GPR_U32(ctx, 31, 0x3417D4u);
     if (!runtime->callDirectStatic(rdram, ctx, &memcmp_0x3a50b4, 0x3a50b4u, 0x3417d4u)) {
         return;
@@ -86,7 +84,6 @@ label_3417d4:
     {
         const bool branch_taken_0x3417d4 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3417d4) {
-            ctx->pc = 0x3417D8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3417D4u;
             // 0x3417d8: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

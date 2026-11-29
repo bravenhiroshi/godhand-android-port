@@ -39,7 +39,6 @@ void cScenario_setCam_0x2c3ed8(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2c3ee8: 0xc0c738e  jal         func_31CE38
     SET_GPR_U32(ctx, 31, 0x2C3EF0u);
-    ctx->pc = 0x2C3EECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3EE8u;
     // 0x2c3eec: 0xa0202d  daddu       $a0, $a1, $zero (Delay Slot)
@@ -53,7 +52,6 @@ label_2c3ef0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c3ef4: 0xc0b0fc4  jal         func_2C3F10
     SET_GPR_U32(ctx, 31, 0x2C3EFCu);
-    ctx->pc = 0x2C3EF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3EF4u;
     // 0x2c3ef8: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)

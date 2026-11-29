@@ -387,7 +387,6 @@ label_26a504:
     {
         const bool branch_taken_0x26a524 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x26a524) {
-            ctx->pc = 0x26A528u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x26A524u;
             // 0x26a528: 0x46000847  neg.s       $f1, $f1 (Delay Slot)

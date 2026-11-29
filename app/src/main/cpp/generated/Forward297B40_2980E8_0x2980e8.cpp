@@ -39,7 +39,6 @@ void Forward297B40_2980E8_0x2980e8(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 27376));
     // 0x2980fc: 0xc0a5ed0  jal         func_297B40
     SET_GPR_U32(ctx, 31, 0x298104u);
-    ctx->pc = 0x298100u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2980FCu;
     // 0x298100: 0x24a58110  addiu       $a1, $a1, -0x7EF0 (Delay Slot)

@@ -67,7 +67,6 @@ void cEmManage_pickStandInEm_0x292af0(uint8_t* __restrict rdram, R5900Context* _
 label_292b18:
     // 0x292b18: 0xc0a3fb6  jal         func_28FED8
     SET_GPR_U32(ctx, 31, 0x292B20u);
-    ctx->pc = 0x292B1Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x292B18u;
     // 0x292b1c: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -420,7 +419,6 @@ label_292bec:
 label_292bf0:
     // 0x292bf0: 0xc0a3f96  jal         func_28FE58
     SET_GPR_U32(ctx, 31, 0x292BF8u);
-    ctx->pc = 0x292BF4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x292BF0u;
     // 0x292bf4: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -437,7 +435,6 @@ label_292bf8:
     {
         const bool branch_taken_0x292bfc = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x292bfc) {
-            ctx->pc = 0x292C00u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x292BFCu;
             // 0x292c00: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

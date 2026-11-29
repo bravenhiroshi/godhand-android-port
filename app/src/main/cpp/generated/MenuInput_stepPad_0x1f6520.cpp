@@ -41,7 +41,6 @@ void MenuInput_stepPad_0x1f6520(uint8_t* __restrict rdram, R5900Context* __restr
     // 0x1f6530: 0x3c033000  lui         $v1, 0x3000
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)12288 << 16));
     // 0x1f6534: 0xdca201a0  ld          $v0, 0x1A0($a1)
-    ctx->pc = 0x1f6534u;
     SET_GPR_U64(ctx, 2, FAST_READ64(0x747640u));
     // 0x1f6538: 0x431024  and         $v0, $v0, $v1
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 3));
@@ -229,7 +228,6 @@ label_1f65e8:
     }
     // 0x1f65fc: 0xc07daa0  jal         func_1F6A80
     SET_GPR_U32(ctx, 31, 0x1F6604u);
-    ctx->pc = 0x1F6600u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F65FCu;
     // 0x1f6600: 0xe0202d  daddu       $a0, $a3, $zero (Delay Slot)
@@ -257,7 +255,6 @@ label_1f661c:
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1f6620: 0xc0b2e28  jal         func_2CB8A0
     SET_GPR_U32(ctx, 31, 0x1F6628u);
-    ctx->pc = 0x1F6624u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6620u;
     // 0x1f6624: 0x502d  daddu       $t2, $zero, $zero (Delay Slot)
@@ -306,7 +303,6 @@ label_1f6630:
     }
     // 0x1f6644: 0xc07dabe  jal         func_1F6AF8
     SET_GPR_U32(ctx, 31, 0x1F664Cu);
-    ctx->pc = 0x1F6648u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6644u;
     // 0x1f6648: 0xe0202d  daddu       $a0, $a3, $zero (Delay Slot)
@@ -332,7 +328,6 @@ label_1f664c:
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1f6668: 0xc0b2e28  jal         func_2CB8A0
     SET_GPR_U32(ctx, 31, 0x1F6670u);
-    ctx->pc = 0x1F666Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6668u;
     // 0x1f666c: 0x502d  daddu       $t2, $zero, $zero (Delay Slot)

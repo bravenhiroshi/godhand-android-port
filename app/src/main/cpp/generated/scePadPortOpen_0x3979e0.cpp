@@ -85,7 +85,6 @@ void scePadPortOpen_0x3979e0(uint8_t* __restrict rdram, R5900Context* __restrict
     // 0x397a20: 0x3c020040  lui         $v0, 0x40
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)64 << 16));
     // 0x397a24: 0x8c4385cc  lw          $v1, -0x7A34($v0)
-    ctx->pc = 0x397a24u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3F85CCu));
     // 0x397a28: 0x10600040  beqz        $v1, . + 4 + (0x40 << 2)
     ctx->pc = 0x397A28u;
@@ -171,7 +170,6 @@ label_397a44:
     // 0x397a74: 0x3c020040  lui         $v0, 0x40
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)64 << 16));
     // 0x397a78: 0x8c4385cc  lw          $v1, -0x7A34($v0)
-    ctx->pc = 0x397a78u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3F85CCu));
     // 0x397a7c: 0x1060002b  beqz        $v1, . + 4 + (0x2B << 2)
     ctx->pc = 0x397A7Cu;
@@ -251,7 +249,6 @@ label_397ab0:
     WRITE8(ADD32(GPR_U32(ctx, 16), 103), (uint8_t)GPR_U32(ctx, 0));
     // 0x397acc: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x397AD4u);
-    ctx->pc = 0x397AD0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397ACCu;
     // 0x397ad0: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)

@@ -54,7 +54,6 @@ void sceMcGetSlotMax_0x7cd6f8(uint8_t* __restrict rdram, R5900Context* __restric
     ctx->pc = 0x7cd714u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 16));
     // 0x7cd718: 0x8e420024  lw          $v0, 0x24($s2)
-    ctx->pc = 0x7cd718u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7D19A4u));
     // 0x7cd71c: 0x14400003  bnez        $v0, . + 4 + (0x3 << 2)
     ctx->pc = 0x7CD71Cu;
@@ -97,7 +96,6 @@ label_7cd72c:
     // 0x7cd734: 0x8e0407b4  lw          $a0, 0x7B4($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1972)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3AFCF0u;
     if (!runtime->callDirectStatic(rdram, ctx, &PollSema_0x3afcf0, 0x3AFCF0u, 0x7CD738u)) {
         return;
     }
@@ -184,7 +182,6 @@ label_7cd778:
     // 0x7cd784: 0x8e0407b4  lw          $a0, 0x7B4($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1972)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3AFCC0u;
     if (!runtime->callDirectStatic(rdram, ctx, &SignalSema_0x3afcc0, 0x3AFCC0u, 0x7CD788u)) {
         return;
     }
@@ -213,7 +210,6 @@ label_7cd790:
     // 0x7cd794: 0x8e0407b4  lw          $a0, 0x7B4($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1972)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3AFCC0u;
     if (!runtime->callDirectStatic(rdram, ctx, &SignalSema_0x3afcc0, 0x3AFCC0u, 0x7CD798u)) {
         return;
     }

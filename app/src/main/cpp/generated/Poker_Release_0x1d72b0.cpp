@@ -32,7 +32,6 @@ void Poker_Release_0x1d72b0(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x1d72b4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1d72b8: 0xc077e50  jal         func_1DF940
-    ctx->pc = 0x1D72B8u;
     SET_GPR_U32(ctx, 31, 0x1D72C0u);
     if (!runtime->callDirectStatic(rdram, ctx, &Poker_releaseIds_0x1df940, 0x1df940u, 0x1d72c0u)) {
         return;

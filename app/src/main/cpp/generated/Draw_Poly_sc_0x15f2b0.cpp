@@ -39,7 +39,6 @@ void Draw_Poly_sc_0x15f2b0(uint8_t* __restrict rdram, R5900Context* __restrict c
     SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 0), 8));
     // 0x15f2c4: 0xc056e20  jal         func_15B880
     SET_GPR_U32(ctx, 31, 0x15F2CCu);
-    ctx->pc = 0x15F2C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15F2C4u;
     // 0x15f2c8: 0x24090002  addiu       $t1, $zero, 0x2 (Delay Slot)

@@ -104,7 +104,6 @@ label_1e3c44:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1148)));
     // 0x1e3c48: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E3C50u);
-    ctx->pc = 0x1E3C4Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E3C48u;
     // 0x1e3c4c: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -119,7 +118,6 @@ label_1e3c50:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1140)));
     // 0x1e3c54: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E3C5Cu);
-    ctx->pc = 0x1E3C58u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E3C54u;
     // 0x1e3c58: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -134,7 +132,6 @@ label_1e3c5c:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1144)));
     // 0x1e3c60: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E3C68u);
-    ctx->pc = 0x1E3C64u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E3C60u;
     // 0x1e3c64: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -165,7 +162,6 @@ label_1e3c70:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1072)));
     // 0x1e3c74: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E3C7Cu);
-    ctx->pc = 0x1E3C78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E3C74u;
     // 0x1e3c78: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -180,7 +176,6 @@ label_1e3c7c:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1148)));
     // 0x1e3c80: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E3C88u);
-    ctx->pc = 0x1E3C84u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E3C80u;
     // 0x1e3c84: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -195,7 +190,6 @@ label_1e3c88:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1140)));
     // 0x1e3c8c: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E3C94u);
-    ctx->pc = 0x1E3C90u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E3C8Cu;
     // 0x1e3c90: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -210,7 +204,6 @@ label_1e3c94:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1144)));
     // 0x1e3c98: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E3CA0u);
-    ctx->pc = 0x1E3C9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E3C98u;
     // 0x1e3c9c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

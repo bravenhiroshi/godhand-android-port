@@ -257,7 +257,6 @@ label_184b10:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
 label_184b2c:
     // 0x184b2c: 0xc0614ba  jal         func_1852E8
-    ctx->pc = 0x184B2Cu;
     SET_GPR_U32(ctx, 31, 0x184B34u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_001852E8_0x1852e8, 0x1852e8u, 0x184b34u)) {
         return;

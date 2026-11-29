@@ -117,7 +117,6 @@ label_1dbe5c:
     }
     // 0x1dbe74: 0xc07739a  jal         func_1DCE68
     SET_GPR_U32(ctx, 31, 0x1DBE7Cu);
-    ctx->pc = 0x1DBE78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DBE74u;
     // 0x1dbe78: 0x24c6ffff  addiu       $a2, $a2, -0x1 (Delay Slot)

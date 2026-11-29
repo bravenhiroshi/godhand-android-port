@@ -122,7 +122,6 @@ label_1fc240:
     {
         const bool branch_taken_0x1fc25c = (GPR_U64(ctx, 3) != GPR_U64(ctx, 8));
         if (branch_taken_0x1fc25c) {
-            ctx->pc = 0x1FC260u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1FC25Cu;
             // 0x1fc260: 0xc0102d  daddu       $v0, $a2, $zero (Delay Slot)

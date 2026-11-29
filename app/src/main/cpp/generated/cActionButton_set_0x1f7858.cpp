@@ -76,7 +76,6 @@ void cActionButton_set_0x1f7858(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1f7894: 0xc07dde6  jal         func_1F7798
     SET_GPR_U32(ctx, 31, 0x1F789Cu);
-    ctx->pc = 0x1F7898u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F7894u;
     // 0x1f7898: 0x140b02d  daddu       $s6, $t2, $zero (Delay Slot)

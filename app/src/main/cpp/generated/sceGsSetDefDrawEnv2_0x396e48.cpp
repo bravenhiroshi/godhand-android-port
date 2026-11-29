@@ -115,7 +115,6 @@ void sceGsSetDefDrawEnv2_0x396e48(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x396ecc: 0xc0e5a6a  jal         func_3969A8
     SET_GPR_U32(ctx, 31, 0x396ED4u);
-    ctx->pc = 0x396ED0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x396ECCu;
     // 0x396ed0: 0x220302d  daddu       $a2, $s1, $zero (Delay Slot)
@@ -161,7 +160,6 @@ label_396ef8:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x396f00: 0xc0e5a6a  jal         func_3969A8
     SET_GPR_U32(ctx, 31, 0x396F08u);
-    ctx->pc = 0x396F04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x396F00u;
     // 0x396f04: 0x220302d  daddu       $a2, $s1, $zero (Delay Slot)

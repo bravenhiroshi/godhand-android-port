@@ -49,7 +49,6 @@ void sceSifSendCmd_0x3b2688(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 11) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3b26b0: 0xc0ec954  jal         func_3B2550
     SET_GPR_U32(ctx, 31, 0x3B26B8u);
-    ctx->pc = 0x3B26B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B26B0u;
     // 0x3b26b4: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

@@ -41,7 +41,6 @@ void sceSifRemoveRpcQueue_0x3b3568(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x3b3578: 0xc0ed8e8  jal         func_3B63A0
     SET_GPR_U32(ctx, 31, 0x3B3580u);
-    ctx->pc = 0x3B357Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B3578u;
     // 0x3b357c: 0x80882d  daddu       $s1, $a0, $zero (Delay Slot)
@@ -56,7 +55,6 @@ label_3b3580:
     // 0x3b3584: 0x2463ff40  addiu       $v1, $v1, -0xC0
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294967104));
     // 0x3b3588: 0x8c700028  lw          $s0, 0x28($v1)
-    ctx->pc = 0x3b3588u;
     SET_GPR_S32(ctx, 16, (int32_t)FAST_READ32(0x77FF68u));
     // 0x3b358c: 0x16110004  bne         $s0, $s1, . + 4 + (0x4 << 2)
     ctx->pc = 0x3B358Cu;
@@ -157,7 +155,6 @@ label_3b35d4:
     WRITE32(ADD32(GPR_U32(ctx, 16), 20), GPR_U32(ctx, 2));
 label_3b35d8:
     // 0x3b35d8: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B35D8u;
     SET_GPR_U32(ctx, 31, 0x3B35E0u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b35e0u)) {
         return;

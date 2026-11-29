@@ -67,7 +67,6 @@ void SetStateDisabled_190068_0x190068(uint8_t* __restrict rdram, R5900Context* _
     }
     // 0x190094: 0xc07f59a  jal         func_1FD668
     SET_GPR_U32(ctx, 31, 0x19009Cu);
-    ctx->pc = 0x190098u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x190094u;
     // 0x190098: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -86,7 +85,6 @@ label_19009c:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294946384));
     // 0x1900a8: 0xc04cc6e  jal         func_1331B8
     SET_GPR_U32(ctx, 31, 0x1900B0u);
-    ctx->pc = 0x1900ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1900A8u;
     // 0x1900ac: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -98,7 +96,6 @@ label_19009c:
 label_1900b0:
     // 0x1900b0: 0xc071f82  jal         func_1C7E08
     SET_GPR_U32(ctx, 31, 0x1900B8u);
-    ctx->pc = 0x1900B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1900B0u;
     // 0x1900b4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

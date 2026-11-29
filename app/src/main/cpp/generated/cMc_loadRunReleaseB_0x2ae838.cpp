@@ -54,16 +54,13 @@ void cMc_loadRunReleaseB_0x2ae838(uint8_t* __restrict rdram, R5900Context* __res
     // 0x2ae858: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AE4A8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2AE4A8u, 0x2AE854u, 0x2AE85Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cMc_DllLoad_0x2ae4a8, 0x2AE4A8u, 0x2AE85Cu)) {
         return;
     }
 label_2ae85c:
     // 0x2ae85c: 0x3c110000  lui         $s1, 0x0
-    ctx->pc = 0x2ae85cu;
     /* runtime-relocated */ SET_GPR_S32(ctx, 17, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x2AE85Cu) & 0xFFFFu)) << 16));
     // 0x2ae860: 0x26310000  addiu       $s1, $s1, 0x0
-    ctx->pc = 0x2ae860u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), ((uint32_t)(int32_t)(int16_t)(FAST_READ32(0x2AE860u) & 0xFFFFu))));
     // 0x2ae864: 0xc000000  jal         func_000000
     ctx->pc = 0x2AE864u;
@@ -106,8 +103,7 @@ label_2ae874:
     // 0x2ae878: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AE5E8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2AE5E8u, 0x2AE874u, 0x2AE87Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cMc_DllRelease_0x2ae5e8, 0x2AE5E8u, 0x2AE87Cu)) {
         return;
     }
 label_2ae87c:

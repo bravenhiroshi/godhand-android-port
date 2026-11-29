@@ -55,11 +55,9 @@ void espSys_getEffT32Addr_0x3060b0(uint8_t* __restrict rdram, R5900Context* __re
     // 0x3060c8: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x3060cc: 0x8c442388  lw          $a0, 0x2388($v0)
-    ctx->pc = 0x3060ccu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2388u));
     // 0x3060d0: 0xc0ab372  jal         func_2ACDC8
     SET_GPR_U32(ctx, 31, 0x3060D8u);
-    ctx->pc = 0x3060D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3060D0u;
     // 0x3060d4: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -86,7 +84,6 @@ label_3060d8:
     }
 label_3060e0:
     // 0x3060e0: 0xc0c1636  jal         func_3058D8
-    ctx->pc = 0x3060E0u;
     SET_GPR_U32(ctx, 31, 0x3060E8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003058D8_0x3058d8, 0x3058d8u, 0x3060e8u)) {
         return;
@@ -97,7 +94,6 @@ label_3060e8:
     {
         const bool branch_taken_0x3060e8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x3060e8) {
-            ctx->pc = 0x3060ECu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3060E8u;
             // 0x3060ec: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

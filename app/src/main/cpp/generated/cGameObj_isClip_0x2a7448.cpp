@@ -71,7 +71,6 @@ void cGameObj_isClip_0x2a7448(uint8_t* __restrict rdram, R5900Context* __restric
         }
     }
     // 0x2a7470: 0xc052d1c  jal         func_14B470
-    ctx->pc = 0x2A7470u;
     SET_GPR_U32(ctx, 31, 0x2A7478u);
     if (!runtime->callDirectStatic(rdram, ctx, &IsTargetVisible_14B470_0x14b470, 0x14b470u, 0x2a7478u)) {
         return;

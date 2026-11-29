@@ -32,7 +32,6 @@ void ps2___start_cp_handler_0x321288(uint8_t* __restrict rdram, R5900Context* __
     ctx->pc = 0x32128cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x321290: 0xc0c80d8  jal         func_320360
-    ctx->pc = 0x321290u;
     SET_GPR_U32(ctx, 31, 0x321298u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___get_eh_info_0x320360, 0x320360u, 0x321298u)) {
         return;

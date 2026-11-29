@@ -48,7 +48,6 @@ void ForwardToAllNodes_14D700_0x14d700(uint8_t* __restrict rdram, R5900Context* 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x14d71c: 0xc052dbe  jal         func_14B6F8
     SET_GPR_U32(ctx, 31, 0x14D724u);
-    ctx->pc = 0x14D720u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14D71Cu;
     // 0x14d720: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -84,7 +83,6 @@ label_14d738:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x14d73c: 0xc055766  jal         func_155D98
     SET_GPR_U32(ctx, 31, 0x14D744u);
-    ctx->pc = 0x14D740u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14D73Cu;
     // 0x14d740: 0x220302d  daddu       $a2, $s1, $zero (Delay Slot)

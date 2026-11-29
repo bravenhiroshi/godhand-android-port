@@ -176,7 +176,6 @@ label_279b70:
 label_279ba0:
     // 0x279ba0: 0xc0c28ac  jal         func_30A2B0
     SET_GPR_U32(ctx, 31, 0x279BA8u);
-    ctx->pc = 0x279BA4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x279BA0u;
     // 0x279ba4: 0x80302d  daddu       $a2, $a0, $zero (Delay Slot)

@@ -51,7 +51,6 @@ void cSnd_SeFadeOut_0x2cbc20(uint8_t* __restrict rdram, R5900Context* __restrict
         }
     }
     // 0x2cbc38: 0xc0dd414  jal         func_375050
-    ctx->pc = 0x2CBC38u;
     SET_GPR_U32(ctx, 31, 0x2CBC40u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00375050_0x375050, 0x375050u, 0x2cbc40u)) {
         return;

@@ -50,7 +50,6 @@ void scePadSetActDirect_0x398128(uint8_t* __restrict rdram, R5900Context* __rest
     WRITE64(ADD32(GPR_U32(ctx, 29), 176), GPR_U64(ctx, 31));
     // 0x398148: 0xc0e5ef2  jal         func_397BC8
     SET_GPR_U32(ctx, 31, 0x398150u);
-    ctx->pc = 0x39814Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x398148u;
     // 0x39814c: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)
@@ -146,7 +145,6 @@ label_398190:
     WRITE32(ADD32(GPR_U32(ctx, 6), 8), GPR_U32(ctx, 2));
     // 0x3981c4: 0xc0e5e32  jal         func_3978C8
     SET_GPR_U32(ctx, 31, 0x3981CCu);
-    ctx->pc = 0x3981C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3981C4u;
     // 0x3981c8: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)

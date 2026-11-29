@@ -70,14 +70,12 @@ label_2c4098:
     // 0x2c40a0: 0x8c440020  lw          $a0, 0x20($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x2C409Cu, 0x2C40A4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x2C40A4u)) {
         return;
     }
 label_2c40a4:
     // 0x2c40a4: 0xc0b1010  jal         func_2C4040
     SET_GPR_U32(ctx, 31, 0x2C40ACu);
-    ctx->pc = 0x2C40A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C40A4u;
     // 0x2c40a8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

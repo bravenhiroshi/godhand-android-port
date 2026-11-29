@@ -31,7 +31,6 @@ void checkDevil__Fv_0x79a0f0(uint8_t* __restrict rdram, R5900Context* __restrict
     // 0x79a0f0: 0x3c020058  lui         $v0, 0x58
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)88 << 16));
     // 0x79a0f4: 0x8c4569f0  lw          $a1, 0x69F0($v0)
-    ctx->pc = 0x79a0f4u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x5869F0u));
     // 0x79a0f8: 0x10a00014  beqz        $a1, . + 4 + (0x14 << 2)
     ctx->pc = 0x79A0F8u;

@@ -71,7 +71,6 @@ void JukeBox_Release_0x1f5c48(uint8_t* __restrict rdram, R5900Context* __restric
 label_1f5c84:
     // 0x1f5c84: 0xc0aa81e  jal         func_2AA078
     SET_GPR_U32(ctx, 31, 0x1F5C8Cu);
-    ctx->pc = 0x1F5C88u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F5C84u;
     // 0x1f5c88: 0x26040030  addiu       $a0, $s0, 0x30 (Delay Slot)
@@ -84,7 +83,6 @@ label_1f5c8c:
     // 0x1f5c8c: 0x3c03003c  lui         $v1, 0x3C
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)60 << 16));
     // 0x1f5c90: 0x8c622388  lw          $v0, 0x2388($v1)
-    ctx->pc = 0x1f5c90u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2388u));
     // 0x1f5c94: 0xac4000f0  sw          $zero, 0xF0($v0)
     ctx->pc = 0x1f5c94u;
@@ -118,8 +116,7 @@ label_1f5c8c:
     // 0x1f5cac: 0x8ca4ffe0  lw          $a0, -0x20($a1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4294967264)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x1F5CA8u, 0x1F5CB0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cHeap_free_0x2a9680, 0x2A9680u, 0x1F5CB0u)) {
         return;
     }
 label_1f5cb0:

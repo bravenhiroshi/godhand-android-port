@@ -71,7 +71,6 @@ void CustomIDWork_setSlotMessNo_0x1ecfe8(uint8_t* __restrict rdram, R5900Context
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 1212));
     // 0x1ed020: 0xc0b5958  jal         func_2D6560
     SET_GPR_U32(ctx, 31, 0x1ED028u);
-    ctx->pc = 0x1ED024u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1ED020u;
     // 0x1ed024: 0x2442021  addu        $a0, $s2, $a0 (Delay Slot)
@@ -87,7 +86,6 @@ label_1ed028:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1ed030: 0xc0b5958  jal         func_2D6560
     SET_GPR_U32(ctx, 31, 0x1ED038u);
-    ctx->pc = 0x1ED034u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1ED030u;
     // 0x1ed034: 0x2502021  addu        $a0, $s2, $s0 (Delay Slot)

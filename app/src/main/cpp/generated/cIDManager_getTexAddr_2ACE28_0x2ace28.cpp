@@ -35,7 +35,6 @@ void cIDManager_getTexAddr_2ACE28_0x2ace28(uint8_t* __restrict rdram, R5900Conte
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2ace34: 0xc0ab372  jal         func_2ACDC8
     SET_GPR_U32(ctx, 31, 0x2ACE3Cu);
-    ctx->pc = 0x2ACE38u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2ACE34u;
     // 0x2ace38: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

@@ -42,7 +42,6 @@ void sceDmaSend_0x3973e8(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x3973fc: 0xc0e5c28  jal         func_3970A0
     SET_GPR_U32(ctx, 31, 0x397404u);
-    ctx->pc = 0x397400u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3973FCu;
     // 0x397400: 0xa0202d  daddu       $a0, $a1, $zero (Delay Slot)
@@ -56,7 +55,6 @@ label_397404:
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x397408: 0xc0e5c0a  jal         func_397028
     SET_GPR_U32(ctx, 31, 0x397410u);
-    ctx->pc = 0x39740Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397408u;
     // 0x39740c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

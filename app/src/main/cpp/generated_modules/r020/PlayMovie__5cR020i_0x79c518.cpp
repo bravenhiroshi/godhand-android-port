@@ -104,7 +104,6 @@ label_79c548:
     // 0x79c554: 0x248479d0  addiu       $a0, $a0, 0x79D0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 31184));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2B4BE8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cMovie_Start_0x2b4be8, 0x2B4BE8u, 0x79C558u)) {
         return;
     }
@@ -180,8 +179,7 @@ label_79c590:
     // 0x79c5a0: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2B4D68u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2B4D68u, 0x79C59Cu, 0x79C5A4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cMovie_Stop_0x2b4d68, 0x2B4D68u, 0x79C5A4u)) {
         return;
     }
 label_79c5a4:

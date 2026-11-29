@@ -53,7 +53,6 @@ void func_0020CAC8_0x20cac8(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x20cae0: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x20CAE8u);
-    ctx->pc = 0x20CAE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x20CAE0u;
     // 0x20cae4: 0xa0902d  daddu       $s2, $a1, $zero (Delay Slot)
@@ -135,8 +134,7 @@ label_20cae8:
 label_20cb18:
     // 0x20cb18: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x20CB20u);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x20CB18u, 0x20CB20u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x20CB20u)) {
         return;
     }
 label_20cb20:
@@ -161,7 +159,6 @@ label_20cb2c:
     // 0x20cb2c: 0x3c02005d  lui         $v0, 0x5D
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)93 << 16));
     // 0x20cb30: 0x9043b010  lbu         $v1, -0x4FF0($v0)
-    ctx->pc = 0x20cb30u;
     SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x5CB010u));
     // 0x20cb34: 0x1460006b  bnez        $v1, . + 4 + (0x6B << 2)
     ctx->pc = 0x20CB34u;
@@ -180,7 +177,6 @@ label_20cb2c:
     }
     // 0x20cb3c: 0xc04b1d2  jal         func_12C748
     SET_GPR_U32(ctx, 31, 0x20CB44u);
-    ctx->pc = 0x20CB40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x20CB3Cu;
     // 0x20cb40: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -207,7 +203,6 @@ label_20cb44:
     }
     // 0x20cb4c: 0xc09bc76  jal         func_26F1D8
     SET_GPR_U32(ctx, 31, 0x20CB54u);
-    ctx->pc = 0x20CB50u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x20CB4Cu;
     // 0x20cb50: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -437,7 +432,6 @@ label_20cb54:
     {
         const bool branch_taken_0x20cc14 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x20cc14) {
-            ctx->pc = 0x20CC18u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x20CC14u;
             // 0x20cc18: 0x3c040057  lui         $a0, 0x57 (Delay Slot)
@@ -469,7 +463,6 @@ label_20cb54:
 label_20cc2c:
     // 0x20cc2c: 0xc07e804  jal         func_1FA010
     SET_GPR_U32(ctx, 31, 0x20CC34u);
-    ctx->pc = 0x20CC30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x20CC2Cu;
     // 0x20cc30: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
@@ -526,8 +519,7 @@ label_20cc34:
 label_20cc5c:
     // 0x20cc5c: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x20CC64u);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x20CC5Cu, 0x20CC64u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x20CC64u)) {
         return;
     }
 label_20cc64:
@@ -551,8 +543,7 @@ label_20cc64:
 label_20cc70:
     // 0x20cc70: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x20CC78u);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x20CC70u, 0x20CC78u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x20CC78u)) {
         return;
     }
 label_20cc78:
@@ -574,8 +565,7 @@ label_20cc78:
 label_20cc80:
     // 0x20cc80: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x20CC88u);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x20CC80u, 0x20CC88u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x20CC88u)) {
         return;
     }
 label_20cc88:
@@ -599,8 +589,7 @@ label_20cc88:
 label_20cc94:
     // 0x20cc94: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x20CC9Cu);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x20CC94u, 0x20CC9Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x20CC9Cu)) {
         return;
     }
 label_20cc9c:

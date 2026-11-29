@@ -40,7 +40,6 @@ void ModeObj_update_0x2e2800(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2e280c: 0xc0befb4  jal         func_2FBED0
     SET_GPR_U32(ctx, 31, 0x2E2814u);
-    ctx->pc = 0x2E2810u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E280Cu;
     // 0x2e2810: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -120,7 +119,6 @@ label_2e2814:
 label_2e284c:
     // 0x2e284c: 0xc0b8b14  jal         func_2E2C50
     SET_GPR_U32(ctx, 31, 0x2E2854u);
-    ctx->pc = 0x2E2850u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E284Cu;
     // 0x2e2850: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -148,7 +146,6 @@ label_2e2854:
 label_2e285c:
     // 0x2e285c: 0xc0b8b50  jal         func_2E2D40
     SET_GPR_U32(ctx, 31, 0x2E2864u);
-    ctx->pc = 0x2E2860u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E285Cu;
     // 0x2e2860: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -176,7 +173,6 @@ label_2e2864:
 label_2e286c:
     // 0x2e286c: 0xc0b8b80  jal         func_2E2E00
     SET_GPR_U32(ctx, 31, 0x2E2874u);
-    ctx->pc = 0x2E2870u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E286Cu;
     // 0x2e2870: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -204,7 +200,6 @@ label_2e2874:
 label_2e287c:
     // 0x2e287c: 0xc0bef94  jal         func_2FBE50
     SET_GPR_U32(ctx, 31, 0x2E2884u);
-    ctx->pc = 0x2E2880u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E287Cu;
     // 0x2e2880: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -258,7 +253,6 @@ label_2e288c:
     {
         const bool branch_taken_0x2e28a0 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x2e28a0) {
-            ctx->pc = 0x2E28A4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2E28A0u;
             // 0x2e28a4: 0x2402001e  addiu       $v0, $zero, 0x1E (Delay Slot)

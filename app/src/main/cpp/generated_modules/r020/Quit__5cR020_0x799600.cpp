@@ -49,14 +49,12 @@ void Quit__5cR020_0x799600(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x79961c: 0x3c057fff  lui         $a1, 0x7FFF
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)32767 << 16));
     // 0x799620: 0x8d22fffc  lw          $v0, -0x4($t1)
-    ctx->pc = 0x799620u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A80u));
     // 0x799624: 0x34a5ffff  ori         $a1, $a1, 0xFFFF
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) | (uint64_t)(uint16_t)65535);
     // 0x799628: 0x3c06bfff  lui         $a2, 0xBFFF
     SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)49151 << 16));
     // 0x79962c: 0x8d077a84  lw          $a3, 0x7A84($t0)
-    ctx->pc = 0x79962cu;
     SET_GPR_S32(ctx, 7, (int32_t)FAST_READ32(0x747A84u));
     // 0x799630: 0x431024  and         $v0, $v0, $v1
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 3));
@@ -118,7 +116,6 @@ void Quit__5cR020_0x799600(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x799698: 0xad20fa2c  sw          $zero, -0x5D4($t1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 9), 4294965804), GPR_U32(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA078u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_release_0x2aa078, 0x2AA078u, 0x79969Cu)) {
         return;
     }
@@ -126,7 +123,6 @@ label_79969c:
     // 0x79969c: 0x3c03003c  lui         $v1, 0x3C
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)60 << 16));
     // 0x7996a0: 0x8c622388  lw          $v0, 0x2388($v1)
-    ctx->pc = 0x7996a0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2388u));
     // 0x7996a4: 0xac400010  sw          $zero, 0x10($v0)
     ctx->pc = 0x7996a4u;
@@ -160,8 +156,7 @@ label_79969c:
     // 0x7996bc: 0x8ca4ffe0  lw          $a0, -0x20($a1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4294967264)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x7996B8u, 0x7996C0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cHeap_free_0x2a9680, 0x2A9680u, 0x7996C0u)) {
         return;
     }
 label_7996c0:

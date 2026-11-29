@@ -36,7 +36,6 @@ void InitActorWithVtableAndTimer_1BE8B0_0x1be8b0(uint8_t* __restrict rdram, R590
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1be8bc: 0xc06dba4  jal         func_1B6E90
     SET_GPR_U32(ctx, 31, 0x1BE8C4u);
-    ctx->pc = 0x1BE8C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BE8BCu;
     // 0x1be8c0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

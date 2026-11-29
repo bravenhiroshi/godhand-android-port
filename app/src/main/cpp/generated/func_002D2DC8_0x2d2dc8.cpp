@@ -62,7 +62,6 @@ label_2d2df8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2d2dfc: 0xc0b4c80  jal         func_2D3200
     SET_GPR_U32(ctx, 31, 0x2D2E04u);
-    ctx->pc = 0x2D2E00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D2DFCu;
     // 0x2d2e00: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)

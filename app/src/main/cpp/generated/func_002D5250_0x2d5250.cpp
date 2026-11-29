@@ -32,7 +32,6 @@ void func_002D5250_0x2d5250(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2d5254: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x2d5258: 0x8c622f84  lw          $v0, 0x2F84($v1)
-    ctx->pc = 0x2d5258u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x2d525c: 0x3085ffff  andi        $a1, $a0, 0xFFFF
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 4) & (uint64_t)(uint16_t)65535);
@@ -49,7 +48,6 @@ void func_002D5250_0x2d5250(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x2d526c = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
         if (branch_taken_0x2d526c) {
-            ctx->pc = 0x2D5270u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2D526Cu;
             // 0x2d5270: 0x3c020075  lui         $v0, 0x75 (Delay Slot)
@@ -69,8 +67,7 @@ void func_002D5250_0x2d5250(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2d527c: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x2D5278u, 0x2D5280u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x2D5280u)) {
         return;
     }
 label_2d5280:
@@ -98,8 +95,7 @@ label_2d5288:
     // 0x2d528c: 0x8c442c04  lw          $a0, 0x2C04($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 11268)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x2D5288u, 0x2D5290u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x2D5290u)) {
         return;
     }
 label_2d5290:

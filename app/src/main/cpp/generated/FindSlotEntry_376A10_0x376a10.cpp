@@ -128,7 +128,6 @@ void FindSlotEntry_376A10_0x376a10(uint8_t* __restrict rdram, R5900Context* __re
 label_376a70:
     // 0x376a70: 0xc0ddab8  jal         func_376AE0
     SET_GPR_U32(ctx, 31, 0x376A78u);
-    ctx->pc = 0x376A74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x376A70u;
     // 0x376a74: 0x2405ffff  addiu       $a1, $zero, -0x1 (Delay Slot)

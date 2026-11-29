@@ -187,7 +187,6 @@ label_2893b4:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2893ec: 0xc04c784  jal         func_131E10
     SET_GPR_U32(ctx, 31, 0x2893F4u);
-    ctx->pc = 0x2893F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2893ECu;
     // 0x2893f0: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)

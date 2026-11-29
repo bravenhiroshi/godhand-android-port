@@ -59,7 +59,6 @@ void checkOverCut__21cEventSeqPlayerCommonP9cEventSeq_0x7b1e58(uint8_t* __restri
     ctx->pc = 0x7b1e7cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x7b1e80: 0x8c665288  lw          $a2, 0x5288($v1)
-    ctx->pc = 0x7b1e80u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x7B5288u));
     // 0x7b1e84: 0x92620003  lbu         $v0, 0x3($s3)
     ctx->pc = 0x7b1e84u;
@@ -170,8 +169,7 @@ label_7b1ec4:
     // 0x7b1edc: 0x240382d  daddu       $a3, $s2, $zero (Delay Slot)
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B0608u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B0608u, 0x7B1ED8u, 0x7B1EE0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugGetMotionLength__C12cEventMotionScUcUc_0x7b0608, 0x7B0608u, 0x7B1EE0u)) {
         return;
     }
 label_7b1ee0:
@@ -211,7 +209,6 @@ label_7b1eec:
     // 0x7b1efc: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C4D50u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_getStrFromObjId_0x2c4d50, 0x2C4D50u, 0x7B1F00u)) {
         return;
     }

@@ -41,7 +41,6 @@ void cCamera_getScreenPos_0x138470(uint8_t* __restrict rdram, R5900Context* __re
     WRITE128(ADD32(GPR_U32(ctx, 29), 0), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x138484: 0xc0c28ac  jal         func_30A2B0
     SET_GPR_U32(ctx, 31, 0x13848Cu);
-    ctx->pc = 0x138488u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x138484u;
     // 0x138488: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -56,10 +55,8 @@ label_13848c:
     // 0x138490: 0x3c05003c  lui         $a1, 0x3C
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)60 << 16));
     // 0x138494: 0x8c821180  lw          $v0, 0x1180($a0)
-    ctx->pc = 0x138494u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C1180u));
     // 0x138498: 0x8ca3118c  lw          $v1, 0x118C($a1)
-    ctx->pc = 0x138498u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C118Cu));
     // 0x13849c: 0xc7a4000c  lwc1        $f4, 0xC($sp)
     ctx->pc = 0x13849cu;

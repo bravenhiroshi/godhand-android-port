@@ -110,7 +110,6 @@ void func_003526D0_0x3526d0(uint8_t* __restrict rdram, R5900Context* __restrict 
     { uint32_t addr = ADD32(GPR_U32(ctx, 29), 24); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint32_t shift = offset << 3; uint64_t mask = 0xFFFFFFFFFFFFFFFFull << shift; uint64_t old_data = READ64(aligned_addr); uint64_t val = GPR_U64(ctx, 8); uint64_t new_data = (old_data & ~mask) | ((val << shift) & mask); WRITE64(aligned_addr, new_data); }
     // 0x352734: 0xc0d6c3a  jal         func_35B0E8
     SET_GPR_U32(ctx, 31, 0x35273Cu);
-    ctx->pc = 0x352738u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x352734u;
     // 0x352738: 0x27a60024  addiu       $a2, $sp, 0x24 (Delay Slot)
@@ -126,7 +125,6 @@ label_35273c:
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), 36));
     // 0x352744: 0xc0d6c3a  jal         func_35B0E8
     SET_GPR_U32(ctx, 31, 0x35274Cu);
-    ctx->pc = 0x352748u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x352744u;
     // 0x352748: 0x26040d9c  addiu       $a0, $s0, 0xD9C (Delay Slot)
@@ -140,7 +138,6 @@ label_35274c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x352750: 0xc0d6872  jal         func_35A1C8
     SET_GPR_U32(ctx, 31, 0x352758u);
-    ctx->pc = 0x352754u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x352750u;
     // 0x352754: 0x24050035  addiu       $a1, $zero, 0x35 (Delay Slot)

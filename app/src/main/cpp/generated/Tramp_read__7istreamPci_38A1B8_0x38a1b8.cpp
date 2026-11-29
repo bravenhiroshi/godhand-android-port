@@ -32,7 +32,6 @@ void Tramp_read__7istreamPci_38A1B8_0x38a1b8(uint8_t* __restrict rdram, R5900Con
     ctx->pc = 0x38a1bcu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38a1c0: 0xc0e1e24  jal         func_387890
-    ctx->pc = 0x38A1C0u;
     SET_GPR_U32(ctx, 31, 0x38A1C8u);
     if (!runtime->callDirectStatic(rdram, ctx, &read__7istreamPci_0x387890, 0x387890u, 0x38a1c8u)) {
         return;

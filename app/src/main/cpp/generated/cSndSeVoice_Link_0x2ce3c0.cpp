@@ -24,13 +24,11 @@ void cSndSeVoice_Link_0x2ce3c0(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x2ce3c4: 0x2463ee00  addiu       $v1, $v1, -0x1200
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294962688));
     // 0x2ce3c8: 0x8c62001c  lw          $v0, 0x1C($v1)
-    ctx->pc = 0x2ce3c8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x5FEE1Cu));
     // 0x2ce3cc: 0xac820004  sw          $v0, 0x4($a0)
     ctx->pc = 0x2ce3ccu;
     WRITE32(ADD32(GPR_U32(ctx, 4), 4), GPR_U32(ctx, 2));
     // 0x2ce3d0: 0x8c62001c  lw          $v0, 0x1C($v1)
-    ctx->pc = 0x2ce3d0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x5FEE1Cu));
     // 0x2ce3d4: 0x54400001  bnel        $v0, $zero, . + 4 + (0x1 << 2)
     ctx->pc = 0x2CE3D4u;

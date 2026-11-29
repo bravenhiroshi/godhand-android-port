@@ -31,7 +31,6 @@ void func_0079AFD8_0x79afd8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79afd8: 0x3c050075  lui         $a1, 0x75
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)117 << 16));
     // 0x79afdc: 0x8ca24c30  lw          $v0, 0x4C30($a1)
-    ctx->pc = 0x79afdcu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x754C30u));
     // 0x79afe0: 0x8c430008  lw          $v1, 0x8($v0)
     ctx->pc = 0x79afe0u;

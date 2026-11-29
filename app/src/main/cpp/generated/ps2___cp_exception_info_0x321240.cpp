@@ -32,7 +32,6 @@ void ps2___cp_exception_info_0x321240(uint8_t* __restrict rdram, R5900Context* _
     ctx->pc = 0x321244u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x321248: 0xc0c80d8  jal         func_320360
-    ctx->pc = 0x321248u;
     SET_GPR_U32(ctx, 31, 0x321250u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___get_eh_info_0x320360, 0x320360u, 0x321250u)) {
         return;

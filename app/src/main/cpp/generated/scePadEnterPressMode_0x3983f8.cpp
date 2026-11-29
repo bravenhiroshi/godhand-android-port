@@ -85,7 +85,6 @@ void scePadEnterPressMode_0x3983f8(uint8_t* __restrict rdram, R5900Context* __re
 label_398438:
     // 0x398438: 0xc0e60b2  jal         func_3982C8
     SET_GPR_U32(ctx, 31, 0x398440u);
-    ctx->pc = 0x39843Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x398438u;
     // 0x39843c: 0x24060fff  addiu       $a2, $zero, 0xFFF (Delay Slot)

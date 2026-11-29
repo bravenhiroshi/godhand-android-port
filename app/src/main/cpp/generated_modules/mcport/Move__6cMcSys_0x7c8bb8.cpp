@@ -69,7 +69,6 @@ void Move__6cMcSys_0x7c8bb8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x7c8be0: 0x26040020  addiu       $a0, $s0, 0x20 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 32));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AAA40u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_move_0x2aaa40, 0x2AAA40u, 0x7C8BE4u)) {
         return;
     }
@@ -106,7 +105,6 @@ label_7c8be8:
     // 0x7c8c00: 0x24846900  addiu       $a0, $a0, 0x6900 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 26880));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AE650u;
     if (!runtime->callDirectStatic(rdram, ctx, &cMc_Move_0x2ae650, 0x2AE650u, 0x7C8C04u)) {
         return;
     }

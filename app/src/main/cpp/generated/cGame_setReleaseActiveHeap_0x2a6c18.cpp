@@ -40,7 +40,6 @@ void cGame_setReleaseActiveHeap_0x2a6c18(uint8_t* __restrict rdram, R5900Context
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)88 << 16));
     // 0x2a6c2c: 0xc0a4230  jal         func_2908C0
     SET_GPR_U32(ctx, 31, 0x2A6C34u);
-    ctx->pc = 0x2A6C30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A6C2Cu;
     // 0x2a6c30: 0x248464f0  addiu       $a0, $a0, 0x64F0 (Delay Slot)

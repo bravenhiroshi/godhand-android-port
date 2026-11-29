@@ -91,7 +91,6 @@ label_30a688:
     // 0x30a690: 0x3e0302d  daddu       $a2, $ra, $zero
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 31) + (uint64_t)GPR_U64(ctx, 0));
     // 0x30a694: 0xc0c2974  jal         func_30A5D0
-    ctx->pc = 0x30A694u;
     SET_GPR_U32(ctx, 31, 0x30A69Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &_sceVu0ecossin_0x30a5d0, 0x30a5d0u, 0x30a69cu)) {
         return;

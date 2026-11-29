@@ -28,7 +28,6 @@ void PushGlobalD8478History_331C78_0x331c78(uint8_t* __restrict rdram, R5900Cont
     // 0x331c84: 0x24428478  addiu       $v0, $v0, -0x7B88
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294935672));
     // 0x331c88: 0x8c650000  lw          $a1, 0x0($v1)
-    ctx->pc = 0x331c88u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x3D847Cu));
     // 0x331c8c: 0xac450000  sw          $a1, 0x0($v0)
     ctx->pc = 0x331c8cu;

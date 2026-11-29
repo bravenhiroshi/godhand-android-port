@@ -38,7 +38,6 @@ void cSnd_IsEnemyAlive_0x2d0c10(uint8_t* __restrict rdram, R5900Context* __restr
     ctx->pc = 0x2d0c1cu;
     WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 18));
     // 0x2d0c20: 0x8c5169f0  lw          $s1, 0x69F0($v0)
-    ctx->pc = 0x2d0c20u;
     SET_GPR_S32(ctx, 17, (int32_t)FAST_READ32(0x5869F0u));
     // 0x2d0c24: 0xa0902d  daddu       $s2, $a1, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
@@ -160,7 +159,6 @@ label_2d0c74:
     }
     // 0x2d0c80: 0xc0a3ece  jal         func_28FB38
     SET_GPR_U32(ctx, 31, 0x2D0C88u);
-    ctx->pc = 0x2D0C84u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D0C80u;
     // 0x2d0c84: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

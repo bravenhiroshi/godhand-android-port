@@ -38,7 +38,6 @@ void func_00378CE0_0x378ce0(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x378cec: 0xc0de2b8  jal         func_378AE0
     SET_GPR_U32(ctx, 31, 0x378CF4u);
-    ctx->pc = 0x378CF0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x378CECu;
     // 0x378cf0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -50,7 +49,6 @@ void func_00378CE0_0x378ce0(uint8_t* __restrict rdram, R5900Context* __restrict 
 label_378cf4:
     // 0x378cf4: 0xc0dec38  jal         func_37B0E0
     SET_GPR_U32(ctx, 31, 0x378CFCu);
-    ctx->pc = 0x378CF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x378CF4u;
     // 0x378cf8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -62,7 +60,6 @@ label_378cf4:
 label_378cfc:
     // 0x378cfc: 0xc0de534  jal         func_3794D0
     SET_GPR_U32(ctx, 31, 0x378D04u);
-    ctx->pc = 0x378D00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x378CFCu;
     // 0x378d00: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

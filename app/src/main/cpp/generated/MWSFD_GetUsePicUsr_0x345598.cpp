@@ -32,7 +32,6 @@ void MWSFD_GetUsePicUsr_0x345598(uint8_t* __restrict rdram, R5900Context* __rest
     ctx->pc = 0x34559cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3455a0: 0xc0d14ac  jal         func_3452B0
-    ctx->pc = 0x3455A0u;
     SET_GPR_U32(ctx, 31, 0x3455A8u);
     if (!runtime->callDirectStatic(rdram, ctx, &GetD003EC7E0_3452B0_0x3452b0, 0x3452b0u, 0x3455a8u)) {
         return;

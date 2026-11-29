@@ -42,7 +42,6 @@ void BuildMsgNode_376588_0x376588(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x37659c: 0xc0df45c  jal         func_37D170
     SET_GPR_U32(ctx, 31, 0x3765A4u);
-    ctx->pc = 0x3765A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x37659Cu;
     // 0x3765a0: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)

@@ -69,7 +69,6 @@ void cIDBase_transTex_0x2aaef0(uint8_t* __restrict rdram, R5900Context* __restri
     ctx->pc = 0x2aaf1cu;
     SET_GPR_ZE32(ctx, 6, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 139)));
     // 0x2aaf20: 0x8c432384  lw          $v1, 0x2384($v0)
-    ctx->pc = 0x2aaf20u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C2384u));
     // 0x2aaf24: 0x9205008a  lbu         $a1, 0x8A($s0)
     ctx->pc = 0x2aaf24u;

@@ -50,7 +50,6 @@ void func_007992D0_0x7992d0(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x7992e4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x7992e8: 0xd8440000  lqc2        $vf4, 0x0($v0)
-    ctx->pc = 0x7992e8u;
     ctx->vu0_vf[4] = _mm_castsi128_ps(FAST_READ128(0x747B00u));
     // 0x7992ec: 0xfba40000  sqc2        $vf4, 0x0($sp)
     ctx->pc = 0x7992ecu;
@@ -88,14 +87,12 @@ label_799300:
     // 0x79930c: 0x8c440020  lw          $a0, 0x20($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x799308u, 0x799310u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x799310u)) {
         return;
     }
 label_799310:
     // 0x799310: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x799318u);
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x799318u)) {
         return;
     }
@@ -110,7 +107,6 @@ label_799318:
     // 0x799320: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F7EB0u;
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0MagnitudeSqXZ_0x1f7eb0, 0x1F7EB0u, 0x799324u)) {
         return;
     }
@@ -152,7 +148,6 @@ label_799324:
     // 0x799348: 0x2406ffff  addiu       $a2, $zero, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C3890u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_taskExec_2C3890_0x2c3890, 0x2C3890u, 0x79934Cu)) {
         return;
     }
@@ -168,7 +163,6 @@ label_79934c:
     // 0x799354: 0x8c640020  lw          $a0, 0x20($v1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5A48u;
     if (!runtime->callDirectStatic(rdram, ctx, &cTaskWork_exit_0x2d5a48, 0x2D5A48u, 0x799358u)) {
         return;
     }

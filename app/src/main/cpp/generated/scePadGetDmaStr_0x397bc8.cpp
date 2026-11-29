@@ -53,7 +53,6 @@ void scePadGetDmaStr_0x397bc8(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x397be8: 0xc0ed8e8  jal         func_3B63A0
     SET_GPR_U32(ctx, 31, 0x397BF0u);
-    ctx->pc = 0x397BECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397BE8u;
     // 0x397bec: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)
@@ -88,7 +87,6 @@ label_397bf0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x397c1c: 0xc0ec144  jal         func_3B0510
     SET_GPR_U32(ctx, 31, 0x397C24u);
-    ctx->pc = 0x397C20u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397C1Cu;
     // 0x397c20: 0x260500ff  addiu       $a1, $s0, 0xFF (Delay Slot)
@@ -306,7 +304,6 @@ label_397cf0:
         }
     }
     // 0x397cf8: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x397CF8u;
     SET_GPR_U32(ctx, 31, 0x397D00u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x397d00u)) {
         return;

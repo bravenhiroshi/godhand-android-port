@@ -43,7 +43,6 @@ void EnemyOwner_releaseChild_0x27bb30(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x27bb48: 0xc04d1fa  jal         func_1347E8
     SET_GPR_U32(ctx, 31, 0x27BB50u);
-    ctx->pc = 0x27BB4Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x27BB48u;
     // 0x27bb4c: 0x24842fc0  addiu       $a0, $a0, 0x2FC0 (Delay Slot)
@@ -72,7 +71,6 @@ label_27bb50:
         }
     }
     // 0x27bb5c: 0xc06de6c  jal         func_1B79B0
-    ctx->pc = 0x27BB5Cu;
     SET_GPR_U32(ctx, 31, 0x27BB64u);
     if (!runtime->callDirectStatic(rdram, ctx, &cOmBase_dieCommon_0x1b79b0, 0x1b79b0u, 0x27bb64u)) {
         return;

@@ -24,7 +24,6 @@ void func_001491D0_0x1491d0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x1491d4: 0x240600d0  addiu       $a2, $zero, 0xD0
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 208));
     // 0x1491d8: 0x906276b0  lbu         $v0, 0x76B0($v1)
-    ctx->pc = 0x1491d8u;
     SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x7476B0u));
     // 0x1491dc: 0xc4a10000  lwc1        $f1, 0x0($a1)
     ctx->pc = 0x1491dcu;

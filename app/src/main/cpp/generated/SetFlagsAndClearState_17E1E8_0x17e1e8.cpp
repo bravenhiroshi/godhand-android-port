@@ -36,7 +36,6 @@ void SetFlagsAndClearState_17E1E8_0x17e1e8(uint8_t* __restrict rdram, R5900Conte
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x17e1f4: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x17E1FCu);
-    ctx->pc = 0x17E1F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17E1F4u;
     // 0x17e1f8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

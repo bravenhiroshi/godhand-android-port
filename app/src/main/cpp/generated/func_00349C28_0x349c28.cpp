@@ -92,7 +92,6 @@ label_349c58:
     { uint32_t bits = GPR_U32(ctx, 5); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x349c5c: 0xc0e877c  jal         func_3A1DF0
     SET_GPR_U32(ctx, 31, 0x349C64u);
-    ctx->pc = 0x349C60u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x349C5Cu;
     // 0x349c60: 0x46806320  cvt.s.w     $f12, $f12 (Delay Slot)

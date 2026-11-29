@@ -73,8 +73,7 @@ void movePlay__C12cEventEffect_0x7ad0d0(uint8_t* __restrict rdram, R5900Context*
     // 0x7ad100: 0x24845280  addiu       $a0, $a0, 0x5280 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 21120));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B4A00u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B4A00u, 0x7AD0FCu, 0x7AD104u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00, 0x7B4A00u, 0x7AD104u)) {
         return;
     }
 label_7ad104:
@@ -125,8 +124,7 @@ label_7ad120:
     // 0x7ad128: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B2220u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B2220u, 0x7AD124u, 0x7AD12Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &isMotionFrame__C21cEventSeqPlayerCommonPC9cEventSeq_0x7b2220, 0x7B2220u, 0x7AD12Cu)) {
         return;
     }
 label_7ad12c:
@@ -190,8 +188,7 @@ label_7ad12c:
     // 0x7ad154: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B2258u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B2258u, 0x7AD150u, 0x7AD158u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &isFirstLoop__C21cEventSeqPlayerCommonPC9cEventSeq_0x7b2258, 0x7B2258u, 0x7AD158u)) {
         return;
     }
 label_7ad158:
@@ -220,8 +217,7 @@ label_7ad160:
     // 0x7ad168: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AD230u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AD230u, 0x7AD164u, 0x7AD16Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &movePlaySeqDel__C12cEventEffectPC15cEventSeqEffect_0x7ad230, 0x7AD230u, 0x7AD16Cu)) {
         return;
     }
 label_7ad16c:
@@ -283,7 +279,6 @@ label_7ad17c:
     // 0x7ad19c: 0x8c840010  lw          $a0, 0x10($a0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 16)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2FA158u;
     if (!runtime->callDirectStatic(rdram, ctx, &SetEventCutEffect_0x2fa158, 0x2FA158u, 0x7AD1A0u)) {
         return;
     }
@@ -319,8 +314,7 @@ label_7ad1b0:
     // 0x7ad1b8: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B2220u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B2220u, 0x7AD1B4u, 0x7AD1BCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &isMotionFrame__C21cEventSeqPlayerCommonPC9cEventSeq_0x7b2220, 0x7B2220u, 0x7AD1BCu)) {
         return;
     }
 label_7ad1bc:
@@ -384,8 +378,7 @@ label_7ad1bc:
     // 0x7ad1e4: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B2258u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B2258u, 0x7AD1E0u, 0x7AD1E8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &isFirstLoop__C21cEventSeqPlayerCommonPC9cEventSeq_0x7b2258, 0x7B2258u, 0x7AD1E8u)) {
         return;
     }
 label_7ad1e8:
@@ -414,8 +407,7 @@ label_7ad1f0:
     // 0x7ad1f8: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AD308u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AD308u, 0x7AD1F4u, 0x7AD1FCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &movePlaySeqSet__C12cEventEffectPC15cEventSeqEffect_0x7ad308, 0x7AD308u, 0x7AD1FCu)) {
         return;
     }
 label_7ad1fc:

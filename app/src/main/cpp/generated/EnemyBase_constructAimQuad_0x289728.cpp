@@ -36,7 +36,6 @@ void EnemyBase_constructAimQuad_0x289728(uint8_t* __restrict rdram, R5900Context
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x289734: 0xc0a3ac0  jal         func_28EB00
     SET_GPR_U32(ctx, 31, 0x28973Cu);
-    ctx->pc = 0x289738u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x289734u;
     // 0x289738: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

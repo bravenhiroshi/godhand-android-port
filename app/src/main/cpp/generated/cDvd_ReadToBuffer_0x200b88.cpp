@@ -97,7 +97,6 @@ void cDvd_ReadToBuffer_0x200b88(uint8_t* __restrict rdram, R5900Context* __restr
 label_200be4:
     // 0x200be4: 0xc0805ea  jal         func_2017A8
     SET_GPR_U32(ctx, 31, 0x200BECu);
-    ctx->pc = 0x200BE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x200BE4u;
     // 0x200be8: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -132,7 +131,6 @@ label_200bec:
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 16), 120));
     // 0x200c04: 0xc07fe70  jal         func_1FF9C0
     SET_GPR_U32(ctx, 31, 0x200C0Cu);
-    ctx->pc = 0x200C08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x200C04u;
     // 0x200c08: 0x2607000c  addiu       $a3, $s0, 0xC (Delay Slot)
@@ -206,7 +204,6 @@ label_200c30:
     }
     // 0x200c3c: 0xc0805e2  jal         func_201788
     SET_GPR_U32(ctx, 31, 0x200C44u);
-    ctx->pc = 0x200C40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x200C3Cu;
     // 0x200c40: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -285,7 +282,6 @@ label_200c6c:
     }
     // 0x200c78: 0xc0804a4  jal         func_201290
     SET_GPR_U32(ctx, 31, 0x200C80u);
-    ctx->pc = 0x200C7Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x200C78u;
     // 0x200c7c: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)

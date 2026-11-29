@@ -37,7 +37,6 @@ void BlackJack_ClearBlackJackCamera_0x1d4578(uint8_t* __restrict rdram, R5900Con
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1d4588: 0xc04e350  jal         func_138D40
     SET_GPR_U32(ctx, 31, 0x1D4590u);
-    ctx->pc = 0x1D458Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1D4588u;
     // 0x1d458c: 0x24843050  addiu       $a0, $a0, 0x3050 (Delay Slot)

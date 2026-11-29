@@ -31,7 +31,6 @@ void sceSifFreeSysMemory_0x3b59d8(uint8_t* __restrict rdram, R5900Context* __res
     // 0x3b59dc: 0x27bdffd0  addiu       $sp, $sp, -0x30
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967248));
     // 0x3b59e0: 0x8c62aef4  lw          $v0, -0x510C($v1)
-    ctx->pc = 0x3b59e0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3FAEF4u));
     // 0x3b59e4: 0x80282d  daddu       $a1, $a0, $zero
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));

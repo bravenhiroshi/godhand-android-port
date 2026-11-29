@@ -36,7 +36,6 @@ void Setup_Fields_2B0_2F56C0_0x2f56c0(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2f56cc: 0xc0bef32  jal         func_2FBCC8
     SET_GPR_U32(ctx, 31, 0x2F56D4u);
-    ctx->pc = 0x2F56D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2F56CCu;
     // 0x2f56d0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

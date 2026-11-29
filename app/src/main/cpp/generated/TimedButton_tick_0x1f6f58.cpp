@@ -71,7 +71,6 @@ void TimedButton_tick_0x1f6f58(uint8_t* __restrict rdram, R5900Context* __restri
         }
     }
     // 0x1f6f7c: 0xc07dc8a  jal         func_1F7228
-    ctx->pc = 0x1F6F7Cu;
     SET_GPR_U32(ctx, 31, 0x1F6F84u);
     if (!runtime->callDirectStatic(rdram, ctx, &cActionButtonEnt_reset_0x1f7228, 0x1f7228u, 0x1f6f84u)) {
         return;

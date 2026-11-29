@@ -275,7 +275,6 @@ label_2ac7c0:
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 16), 16));
     // 0x2ac820: 0xc0b8560  jal         func_2E1580
     SET_GPR_U32(ctx, 31, 0x2AC828u);
-    ctx->pc = 0x2AC824u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AC820u;
     // 0x2ac824: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

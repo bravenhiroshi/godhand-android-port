@@ -41,7 +41,6 @@ void IsSequenceFlagSet_3737C8_0x3737c8(uint8_t* __restrict rdram, R5900Context* 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3737dc: 0xc0dce94  jal         func_373A50
     SET_GPR_U32(ctx, 31, 0x3737E4u);
-    ctx->pc = 0x3737E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3737DCu;
     // 0x3737e0: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -56,7 +55,6 @@ label_3737e4:
     {
         const bool branch_taken_0x3737e4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x3737e4) {
-            ctx->pc = 0x3737E8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3737E4u;
             // 0x3737e8: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

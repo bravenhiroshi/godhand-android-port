@@ -159,7 +159,6 @@ label_24bdf0:
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[21], &bits, sizeof(bits)); }
     // 0x24be24: 0xc0b680e  jal         func_2DA038
     SET_GPR_U32(ctx, 31, 0x24BE2Cu);
-    ctx->pc = 0x24BE28u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x24BE24u;
     // 0x24be28: 0x4600a346  mov.s       $f13, $f20 (Delay Slot)
@@ -229,7 +228,6 @@ label_24be40:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x24be70: 0xc0b0ad6  jal         func_2C2B58
     SET_GPR_U32(ctx, 31, 0x24BE78u);
-    ctx->pc = 0x24BE74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x24BE70u;
     // 0x24be74: 0x27a70010  addiu       $a3, $sp, 0x10 (Delay Slot)

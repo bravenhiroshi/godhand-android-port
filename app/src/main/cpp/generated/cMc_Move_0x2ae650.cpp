@@ -108,7 +108,6 @@ label_2ae670:
         ctx->pc = 0x2AE674u;
         goto label_2ae674;
     }
-    ctx->pc = 0x2AE66Cu;
     SET_GPR_U32(ctx, 31, 0x2AE674u);
     if (!runtime->callDirectStatic(rdram, ctx, &cCamera_move_0x138600, 0x138600u, 0x2ae674u)) {
         return;
@@ -121,7 +120,6 @@ label_2ae678:
         ctx->pc = 0x2AE67Cu;
         goto label_2ae67c;
     }
-    ctx->pc = 0x2AE674u;
     SET_GPR_U32(ctx, 31, 0x2AE67Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &MoveEffect_0x30f228, 0x30f228u, 0x2ae67cu)) {
         return;
@@ -199,7 +197,6 @@ label_2ae6a4:
     // 0x2ae6a4: 0x12040015  beq         $s0, $a0, . + 4 + (0x15 << 2)
 label_2ae6a8:
     if (ctx->pc == 0x2AE6A8u) {
-        ctx->pc = 0x2AE6A8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2AE6A4u;
         // 0x2ae6a8: 0x40902d  daddu       $s2, $v0, $zero (Delay Slot)
@@ -314,7 +311,6 @@ label_2ae6e0:
     // 0x2ae6e0: 0x60f809  jalr        $v1
 label_2ae6e4:
     if (ctx->pc == 0x2AE6E4u) {
-        ctx->pc = 0x2AE6E4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2AE6E0u;
         // 0x2ae6e4: 0xa42021  addu        $a0, $a1, $a0 (Delay Slot)
@@ -399,7 +395,6 @@ label_2ae70c:
     // 0x2ae70c: 0x3e00008  jr          $ra
 label_2ae710:
     if (ctx->pc == 0x2AE710u) {
-        ctx->pc = 0x2AE710u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2AE70Cu;
         // 0x2ae710: 0x27bd0040  addiu       $sp, $sp, 0x40 (Delay Slot)

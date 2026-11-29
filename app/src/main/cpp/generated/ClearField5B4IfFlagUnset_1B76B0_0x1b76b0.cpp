@@ -24,7 +24,6 @@ void ClearField5B4IfFlagUnset_1B76B0_0x1b76b0(uint8_t* __restrict rdram, R5900Co
     // 0x1b76b4: 0x3c052000  lui         $a1, 0x2000
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)8192 << 16));
     // 0x1b76b8: 0x8c437a78  lw          $v1, 0x7A78($v0)
-    ctx->pc = 0x1b76b8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A78u));
     // 0x1b76bc: 0x651824  and         $v1, $v1, $a1
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 5));

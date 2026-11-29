@@ -205,7 +205,6 @@ label_3811f4:
     SET_GPR_S32(ctx, 5, (int16_t)READ16(ADD32(GPR_U32(ctx, 16), 4)));
     // 0x3811f8: 0xc0e01f8  jal         func_3807E0
     SET_GPR_U32(ctx, 31, 0x381200u);
-    ctx->pc = 0x3811FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3811F8u;
     // 0x3811fc: 0x100202d  daddu       $a0, $t0, $zero (Delay Slot)

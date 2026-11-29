@@ -40,7 +40,6 @@ void Forward15F2A8_133B28_0x133b28(uint8_t* __restrict rdram, R5900Context* __re
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 112)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x133b3c: 0xc057caa  jal         func_15F2A8
     SET_GPR_U32(ctx, 31, 0x133B44u);
-    ctx->pc = 0x133B40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x133B3Cu;
     // 0x133b40: 0x24840060  addiu       $a0, $a0, 0x60 (Delay Slot)

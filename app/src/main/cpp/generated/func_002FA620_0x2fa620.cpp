@@ -541,7 +541,6 @@ label_2fa904:
     ctx->pc = 0x2fa954u;
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 29), 0)));
     // 0x2fa958: 0x8c431180  lw          $v1, 0x1180($v0)
-    ctx->pc = 0x2fa958u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C1180u));
     // 0x2fa95c: 0x1a0402d  daddu       $t0, $t5, $zero
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 13) + (uint64_t)GPR_U64(ctx, 0));

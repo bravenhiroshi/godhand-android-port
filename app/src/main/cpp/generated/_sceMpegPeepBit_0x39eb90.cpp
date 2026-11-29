@@ -81,7 +81,6 @@ void _sceMpegPeepBit_0x39eb90(uint8_t* __restrict rdram, R5900Context* __restric
 label_39ebc0:
     // 0x39ebc0: 0xc0e7b2e  jal         func_39ECB8
     SET_GPR_U32(ctx, 31, 0x39EBC8u);
-    ctx->pc = 0x39EBC4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39EBC0u;
     // 0x39ebc4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

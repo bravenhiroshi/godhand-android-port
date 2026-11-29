@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -45,8 +46,7 @@ void isFirstLoop__C21cEventSeqPlayerCommonPC9cEventSeq_0x7b2258(uint8_t* __restr
     // 0x7b226c: 0x80a50005  lb          $a1, 0x5($a1) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int8_t)READ8(ADD32(GPR_U32(ctx, 5), 5)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B0590u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B0590u, 0x7B2268u, 0x7B2270u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getMotionLoopTimes__C12cEventMotionSc_0x7b0590, 0x7B0590u, 0x7B2270u)) {
         return;
     }
 label_7b2270:

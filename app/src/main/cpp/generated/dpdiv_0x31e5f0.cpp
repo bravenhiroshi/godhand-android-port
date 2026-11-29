@@ -47,7 +47,6 @@ void dpdiv_0x31e5f0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2
     WRITE64(ADD32(GPR_U32(ctx, 29), 96), GPR_U64(ctx, 31));
     // 0x31e608: 0xc0c77ea  jal         func_31DFA8
     SET_GPR_U32(ctx, 31, 0x31E610u);
-    ctx->pc = 0x31E60Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31E608u;
     // 0x31e60c: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
@@ -63,7 +62,6 @@ label_31e610:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 72));
     // 0x31e618: 0xc0c77ea  jal         func_31DFA8
     SET_GPR_U32(ctx, 31, 0x31E620u);
-    ctx->pc = 0x31E61Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31E618u;
     // 0x31e61c: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -344,7 +342,6 @@ label_31e6f4:
     {
         const bool branch_taken_0x31e6f4 = (GPR_U64(ctx, 6) != GPR_U64(ctx, 0));
         if (branch_taken_0x31e6f4) {
-            ctx->pc = 0x31E6F8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x31E6F4u;
             // 0x31e6f8: 0x2107a  dsrl        $v0, $v0, 1 (Delay Slot)
@@ -443,7 +440,6 @@ label_31e73c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
 label_31e740:
     // 0x31e740: 0xc0c779e  jal         func_31DE78
-    ctx->pc = 0x31E740u;
     SET_GPR_U32(ctx, 31, 0x31E748u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___pack_d_0x31de78, 0x31de78u, 0x31e748u)) {
         return;

@@ -20,10 +20,8 @@ void cEvent_clearCutEntry_0x297bf8(uint8_t* __restrict rdram, R5900Context* __re
 
 
     // 0x297bf8: 0x3c020000  lui         $v0, 0x0
-    ctx->pc = 0x297bf8u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x297BF8u) & 0xFFFFu)) << 16));
     // 0x297bfc: 0x24420000  addiu       $v0, $v0, 0x0
-    ctx->pc = 0x297bfcu;
     /* runtime-relocated */ SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), ((uint32_t)(int32_t)(int16_t)(FAST_READ32(0x297BFCu) & 0xFFFFu))));
     // 0x297c00: 0x8c430010  lw          $v1, 0x10($v0)
     ctx->pc = 0x297c00u;

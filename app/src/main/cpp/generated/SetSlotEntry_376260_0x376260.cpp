@@ -65,7 +65,6 @@ void SetSlotEntry_376260_0x376260(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_S32(ctx, 5, (int32_t)SLL32(GPR_U32(ctx, 3), 16));
     // 0x37628c: 0xc0ddab8  jal         func_376AE0
     SET_GPR_U32(ctx, 31, 0x376294u);
-    ctx->pc = 0x376290u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x37628Cu;
     // 0x376290: 0x52c03  sra         $a1, $a1, 16 (Delay Slot)

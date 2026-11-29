@@ -42,7 +42,6 @@ void cOmBase_setScrSollEnable_0x1b7680(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294946384));
     // 0x1b7698: 0xc04cc6e  jal         func_1331B8
     SET_GPR_U32(ctx, 31, 0x1B76A0u);
-    ctx->pc = 0x1B769Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B7698u;
     // 0x1b769c: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)

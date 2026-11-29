@@ -132,7 +132,6 @@ label_2fcb08:
 label_2fcb1c:
     // 0x2fcb1c: 0xc0be8d4  jal         func_2FA350
     SET_GPR_U32(ctx, 31, 0x2FCB24u);
-    ctx->pc = 0x2FCB20u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FCB1Cu;
     // 0x2fcb20: 0x26040250  addiu       $a0, $s0, 0x250 (Delay Slot)
@@ -217,7 +216,6 @@ label_2fcb44:
 label_2fcb68:
     // 0x2fcb68: 0xc0bef94  jal         func_2FBE50
     SET_GPR_U32(ctx, 31, 0x2FCB70u);
-    ctx->pc = 0x2FCB6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FCB68u;
     // 0x2fcb6c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

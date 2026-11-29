@@ -37,7 +37,6 @@ void func_0079BB68_0x79bb68(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x79bb70u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x79bb74: 0x8c43c800  lw          $v1, -0x3800($v0)
-    ctx->pc = 0x79bb74u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x79C800u));
     // 0x79bb78: 0x8c640000  lw          $a0, 0x0($v1)
     ctx->pc = 0x79bb78u;
@@ -59,7 +58,6 @@ void func_0079BB68_0x79bb68(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
     // 0x79bb84: 0xc06199c  jal         func_186670
     SET_GPR_U32(ctx, 31, 0x79BB8Cu);
-    ctx->pc = 0x186670u;
     if (!runtime->callDirectStatic(rdram, ctx, &cOl40_isDead_0x186670, 0x186670u, 0x79BB8Cu)) {
         return;
     }

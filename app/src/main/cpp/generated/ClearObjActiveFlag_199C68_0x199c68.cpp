@@ -67,7 +67,6 @@ void ClearObjActiveFlag_199C68_0x199c68(uint8_t* __restrict rdram, R5900Context*
     }
     // 0x199c94: 0xc07f59a  jal         func_1FD668
     SET_GPR_U32(ctx, 31, 0x199C9Cu);
-    ctx->pc = 0x199C98u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x199C94u;
     // 0x199c98: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -86,7 +85,6 @@ label_199c9c:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294946384));
     // 0x199ca8: 0xc04cc6e  jal         func_1331B8
     SET_GPR_U32(ctx, 31, 0x199CB0u);
-    ctx->pc = 0x199CACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x199CA8u;
     // 0x199cac: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -98,7 +96,6 @@ label_199c9c:
 label_199cb0:
     // 0x199cb0: 0xc071f82  jal         func_1C7E08
     SET_GPR_U32(ctx, 31, 0x199CB8u);
-    ctx->pc = 0x199CB4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x199CB0u;
     // 0x199cb4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

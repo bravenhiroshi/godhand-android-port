@@ -250,7 +250,6 @@ label_2d3d54:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     // 0x2d3d64: 0xc0d17d2  jal         func_345F48
     SET_GPR_U32(ctx, 31, 0x2D3D6Cu);
-    ctx->pc = 0x2D3D68u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D3D64u;
     // 0x2d3d68: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

@@ -55,7 +55,6 @@ void mwsfsfx_CnvFrmFmtTypeToSfx_0x346e70(uint8_t* __restrict rdram, R5900Context
     {
         const bool branch_taken_0x346e88 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 0));
         if (branch_taken_0x346e88) {
-            ctx->pc = 0x346E8Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x346E88u;
             // 0x346e8c: 0x24020003  addiu       $v0, $zero, 0x3 (Delay Slot)
@@ -107,7 +106,6 @@ label_346ea4:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)70 << 16));
     // 0x346eb0: 0xc0d22f8  jal         func_348BE0
     SET_GPR_U32(ctx, 31, 0x346EB8u);
-    ctx->pc = 0x346EB4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x346EB0u;
     // 0x346eb4: 0x248488b0  addiu       $a0, $a0, -0x7750 (Delay Slot)

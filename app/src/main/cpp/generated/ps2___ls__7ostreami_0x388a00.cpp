@@ -96,7 +96,6 @@ label_388a2c:
         }
     }
     // 0x388a38: 0xc0e249a  jal         func_389268
-    ctx->pc = 0x388A38u;
     SET_GPR_U32(ctx, 31, 0x388A40u);
     if (!runtime->callDirectStatic(rdram, ctx, &flush__7ostream_0x389268, 0x389268u, 0x388a40u)) {
         return;
@@ -150,7 +149,6 @@ label_388a44:
     {
         const bool branch_taken_0x388a64 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x388a64) {
-            ctx->pc = 0x388A68u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x388A64u;
             // 0x388a68: 0x5283c  dsll32      $a1, $a1, 0 (Delay Slot)
@@ -172,7 +170,6 @@ label_388a78:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x388a7c: 0xc0e2198  jal         func_388660
     SET_GPR_U32(ctx, 31, 0x388A84u);
-    ctx->pc = 0x388A80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x388A7Cu;
     // 0x388a80: 0x5283e  dsrl32      $a1, $a1, 0 (Delay Slot)

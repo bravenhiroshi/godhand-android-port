@@ -96,7 +96,6 @@ label_30a890:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x30a898: 0xc0c29ee  jal         func_30A7B8
     SET_GPR_U32(ctx, 31, 0x30A8A0u);
-    ctx->pc = 0x30A89Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30A898u;
     // 0x30a89c: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -113,7 +112,6 @@ label_30a8a0:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 17), 0)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x30a8a8: 0xc0c29c0  jal         func_30A700
     SET_GPR_U32(ctx, 31, 0x30A8B0u);
-    ctx->pc = 0x30A8ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30A8A8u;
     // 0x30a8ac: 0x80282d  daddu       $a1, $a0, $zero (Delay Slot)

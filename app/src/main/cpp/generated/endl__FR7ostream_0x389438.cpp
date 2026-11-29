@@ -56,7 +56,6 @@ void endl__FR7ostream_0x389438(uint8_t* __restrict rdram, R5900Context* __restri
 label_389458:
     // 0x389458: 0xc0e24b0  jal         func_3892C0
     SET_GPR_U32(ctx, 31, 0x389460u);
-    ctx->pc = 0x38945Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x389458u;
     // 0x38945c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

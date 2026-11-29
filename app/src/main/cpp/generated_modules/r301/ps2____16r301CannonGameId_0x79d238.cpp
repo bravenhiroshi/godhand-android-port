@@ -95,7 +95,6 @@ label_79d270:
     // 0x79d278: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5D80u;
     if (!runtime->callDirectStatic(rdram, ctx, &CustomIDWork__dtor_0x2d5d80, 0x2D5D80u, 0x79D27Cu)) {
         return;
     }
@@ -145,8 +144,7 @@ label_79d288:
     // 0x79d298: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7991D0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7991D0u, 0x79D294u, 0x79D29Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x7991d0, 0x7991D0u, 0x79D29Cu)) {
         return;
     }
 label_79d29c:

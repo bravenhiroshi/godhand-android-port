@@ -114,7 +114,6 @@ void Slot2_blinkMarkSet_0x1e6fe8(uint8_t* __restrict rdram, R5900Context* __rest
     ctx->pc = 0x1e704cu;
     { uint32_t addr = ADD32(GPR_U32(ctx, 8), 8); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint64_t mem = READ64(aligned_addr); uint32_t shift = offset << 3; uint64_t keepMask = (offset == 0) ? 0ull : (0xFFFFFFFFFFFFFFFFull << ((8u - offset) << 3)); SET_GPR_U64(ctx, 6, (GPR_U64(ctx, 6) & keepMask) | (mem >> shift)); }
     // 0x1e7050: 0x8d070010  lw          $a3, 0x10($t0)
-    ctx->pc = 0x1e7050u;
     SET_GPR_S32(ctx, 7, (int32_t)FAST_READ32(0x42BB00u));
     // 0x1e7054: 0xb3a40007  sdl         $a0, 0x7($sp)
     ctx->pc = 0x1e7054u;

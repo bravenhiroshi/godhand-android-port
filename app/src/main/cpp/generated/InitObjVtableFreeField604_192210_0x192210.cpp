@@ -71,7 +71,6 @@ void InitObjVtableFreeField604_192210_0x192210(uint8_t* __restrict rdram, R5900C
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
     // 0x192244: 0xc07f89e  jal         func_1FE278
     SET_GPR_U32(ctx, 31, 0x19224Cu);
-    ctx->pc = 0x192248u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x192244u;
     // 0x192248: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -89,7 +88,6 @@ label_192250:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x192254: 0xc06dbce  jal         func_1B6F38
     SET_GPR_U32(ctx, 31, 0x19225Cu);
-    ctx->pc = 0x192258u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x192254u;
     // 0x192258: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

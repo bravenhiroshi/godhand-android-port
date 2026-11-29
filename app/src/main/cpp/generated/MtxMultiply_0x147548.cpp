@@ -32,7 +32,6 @@ void MtxMultiply_0x147548(uint8_t* __restrict rdram, R5900Context* __restrict ct
     ctx->pc = 0x14754cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x147550: 0xc0c28b8  jal         func_30A2E0
-    ctx->pc = 0x147550u;
     SET_GPR_U32(ctx, 31, 0x147558u);
     if (!runtime->callDirectStatic(rdram, ctx, &sceVu0MulMatrix_0x30a2e0, 0x30a2e0u, 0x147558u)) {
         return;

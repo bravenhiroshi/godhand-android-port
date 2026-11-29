@@ -72,7 +72,6 @@ void cCollisionSolidManage_CreateUnit_0x1346f8(uint8_t* __restrict rdram, R5900C
         }
     }
     // 0x134728: 0xc04d1b2  jal         func_1346C8
-    ctx->pc = 0x134728u;
     SET_GPR_U32(ctx, 31, 0x134730u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_001346C8_0x1346c8, 0x1346c8u, 0x134730u)) {
         return;
@@ -159,7 +158,6 @@ label_134758:
 label_134770:
     // 0x134770: 0xc0c3d54  jal         func_30F550
     SET_GPR_U32(ctx, 31, 0x134778u);
-    ctx->pc = 0x134774u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x134770u;
     // 0x134774: 0x24040040  addiu       $a0, $zero, 0x40 (Delay Slot)
@@ -177,7 +175,6 @@ label_134778:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x134784: 0xc04d10c  jal         func_134430
     SET_GPR_U32(ctx, 31, 0x13478Cu);
-    ctx->pc = 0x134788u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x134784u;
     // 0x134788: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
@@ -205,7 +202,6 @@ label_13478c:
 label_134794:
     // 0x134794: 0xc0c3d54  jal         func_30F550
     SET_GPR_U32(ctx, 31, 0x13479Cu);
-    ctx->pc = 0x134798u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x134794u;
     // 0x134798: 0x24040040  addiu       $a0, $zero, 0x40 (Delay Slot)
@@ -223,7 +219,6 @@ label_13479c:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1347a8: 0xc04d10c  jal         func_134430
     SET_GPR_U32(ctx, 31, 0x1347B0u);
-    ctx->pc = 0x1347ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1347A8u;
     // 0x1347ac: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

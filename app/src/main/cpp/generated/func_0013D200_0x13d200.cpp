@@ -26,7 +26,6 @@ void func_0013D200_0x13d200(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x13d208: 0x244574a0  addiu       $a1, $v0, 0x74A0
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 2), 29856));
     // 0x13d20c: 0x94a205b0  lhu         $v0, 0x5B0($a1)
-    ctx->pc = 0x13d20cu;
     SET_GPR_ZE32(ctx, 2, (uint16_t)FAST_READ16(0x747A50u));
     // 0x13d210: 0x1043001b  beq         $v0, $v1, . + 4 + (0x1B << 2)
     ctx->pc = 0x13D210u;
@@ -156,7 +155,6 @@ label_13d254:
     {
         const bool branch_taken_0x13d268 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x13d268) {
-            ctx->pc = 0x13D26Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x13D268u;
             // 0x13d26c: 0x24030006  addiu       $v1, $zero, 0x6 (Delay Slot)

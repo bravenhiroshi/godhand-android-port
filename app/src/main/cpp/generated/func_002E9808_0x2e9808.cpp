@@ -140,7 +140,6 @@ label_2e9868:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
     // 0x2e9874: 0xc056c3c  jal         func_15B0F0
     SET_GPR_U32(ctx, 31, 0x2E987Cu);
-    ctx->pc = 0x2E9878u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E9874u;
     // 0x2e9878: 0x42100  sll         $a0, $a0, 4 (Delay Slot)

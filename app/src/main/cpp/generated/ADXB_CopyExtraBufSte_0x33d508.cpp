@@ -57,7 +57,6 @@ void ADXB_CopyExtraBufSte_0x33d508(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x33d538: 0xc0cf536  jal         func_33D4D8
     SET_GPR_U32(ctx, 31, 0x33D540u);
-    ctx->pc = 0x33D53Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x33D538u;
     // 0x33d53c: 0x260302d  daddu       $a2, $s3, $zero (Delay Slot)

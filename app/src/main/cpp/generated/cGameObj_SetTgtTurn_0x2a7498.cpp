@@ -33,7 +33,6 @@ void cGameObj_SetTgtTurn_0x2a7498(uint8_t* __restrict rdram, R5900Context* __res
     // 0x2a749c: 0x27bdffe0  addiu       $sp, $sp, -0x20
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
     // 0x2a74a0: 0xc44079fc  lwc1        $f0, 0x79FC($v0)
-    ctx->pc = 0x2a74a0u;
     { uint32_t bits = FAST_READ32(0x7479FCu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x2a74a4: 0x7fb00010  sq          $s0, 0x10($sp)
     ctx->pc = 0x2a74a4u;
@@ -72,7 +71,6 @@ label_2a74c0:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 260)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x2a74c4: 0xc07df52  jal         func_1F7D48
     SET_GPR_U32(ctx, 31, 0x2A74CCu);
-    ctx->pc = 0x2A74C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A74C4u;
     // 0x2a74c8: 0x46006300  add.s       $f12, $f12, $f0 (Delay Slot)

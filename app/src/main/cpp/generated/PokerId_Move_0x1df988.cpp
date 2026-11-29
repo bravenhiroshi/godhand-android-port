@@ -37,7 +37,6 @@ void PokerId_Move_0x1df988(uint8_t* __restrict rdram, R5900Context* __restrict c
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1df994: 0xc077468  jal         func_1DD1A0
     SET_GPR_U32(ctx, 31, 0x1DF99Cu);
-    ctx->pc = 0x1DF998u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DF994u;
     // 0x1df998: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -49,7 +48,6 @@ void PokerId_Move_0x1df988(uint8_t* __restrict rdram, R5900Context* __restrict c
 label_1df99c:
     // 0x1df99c: 0xc077b72  jal         func_1DEDC8
     SET_GPR_U32(ctx, 31, 0x1DF9A4u);
-    ctx->pc = 0x1DF9A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DF99Cu;
     // 0x1df9a0: 0x260425b0  addiu       $a0, $s0, 0x25B0 (Delay Slot)

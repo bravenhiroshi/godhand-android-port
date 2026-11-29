@@ -41,7 +41,6 @@ void ColiseumEmSelect_0x1f3580(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1f3594: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x1F359Cu);
-    ctx->pc = 0x1F3598u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F3594u;
     // 0x1f3598: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -56,7 +55,6 @@ label_1f359c:
     WRITE32(ADD32(GPR_U32(ctx, 16), 84), GPR_U32(ctx, 0));
     // 0x1f35a0: 0xc07d176  jal         func_1F45D8
     SET_GPR_U32(ctx, 31, 0x1F35A8u);
-    ctx->pc = 0x1F35A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F35A0u;
     // 0x1f35a4: 0x26040060  addiu       $a0, $s0, 0x60 (Delay Slot)

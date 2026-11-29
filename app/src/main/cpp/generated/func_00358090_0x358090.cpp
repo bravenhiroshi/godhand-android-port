@@ -103,7 +103,6 @@ label_3580c8:
     }
 label_3580d0:
     // 0x3580d0: 0xc0d6a2a  jal         func_35A8A8
-    ctx->pc = 0x3580D0u;
     SET_GPR_U32(ctx, 31, 0x3580D8u);
     if (!runtime->callDirectStatic(rdram, ctx, &SFTIM_IsStagnant_0x35a8a8, 0x35a8a8u, 0x3580d8u)) {
         return;

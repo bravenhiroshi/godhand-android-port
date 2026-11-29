@@ -51,7 +51,6 @@ void SetGlobalToggle_375700_0x375700(uint8_t* __restrict rdram, R5900Context* __
     }
     // 0x375714: 0xc0cae8c  jal         func_32BA30
     SET_GPR_U32(ctx, 31, 0x37571Cu);
-    ctx->pc = 0x375718u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x375714u;
     // 0x375718: 0x24040001  addiu       $a0, $zero, 0x1 (Delay Slot)
@@ -79,7 +78,6 @@ label_37571c:
 label_375724:
     // 0x375724: 0xc0cae8c  jal         func_32BA30
     SET_GPR_U32(ctx, 31, 0x37572Cu);
-    ctx->pc = 0x375728u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x375724u;
     // 0x375728: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)

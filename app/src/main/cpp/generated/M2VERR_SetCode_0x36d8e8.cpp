@@ -58,7 +58,6 @@ void M2VERR_SetCode_0x36d8e8(uint8_t* __restrict rdram, R5900Context* __restrict
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)63 << 16));
     // 0x36d908: 0xc0db64e  jal         func_36D938
     SET_GPR_U32(ctx, 31, 0x36D910u);
-    ctx->pc = 0x36D90Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x36D908u;
     // 0x36d90c: 0x24842048  addiu       $a0, $a0, 0x2048 (Delay Slot)
@@ -85,7 +84,6 @@ label_36d910:
     }
 label_36d918:
     // 0x36d918: 0xc0db64e  jal         func_36D938
-    ctx->pc = 0x36D918u;
     SET_GPR_U32(ctx, 31, 0x36D920u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0036D938_0x36d938, 0x36d938u, 0x36d920u)) {
         return;

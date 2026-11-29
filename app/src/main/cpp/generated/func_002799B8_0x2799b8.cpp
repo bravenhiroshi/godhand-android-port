@@ -58,7 +58,6 @@ void func_002799B8_0x2799b8(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x2799fcu;
     { float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 4), bits); }
     // 0x279a00: 0x8c466a7c  lw          $a2, 0x6A7C($v0)
-    ctx->pc = 0x279a00u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x586A7Cu));
     // 0x279a04: 0xafa00008  sw          $zero, 0x8($sp)
     ctx->pc = 0x279a04u;

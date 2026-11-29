@@ -43,7 +43,6 @@ void cEmWrap_setAlphaMode_0x296230(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x296244: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x29624Cu);
-    ctx->pc = 0x296248u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x296244u;
     // 0x296248: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -105,7 +104,6 @@ label_296264:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
     // 0x296270: 0xc09cf4a  jal         func_273D28
     SET_GPR_U32(ctx, 31, 0x296278u);
-    ctx->pc = 0x296274u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x296270u;
     // 0x296274: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

@@ -77,7 +77,6 @@ label_28fe90:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x28fe94: 0xc07fc8e  jal         func_1FF238
     SET_GPR_U32(ctx, 31, 0x28FE9Cu);
-    ctx->pc = 0x28FE98u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28FE94u;
     // 0x28fe98: 0x26730001  addiu       $s3, $s3, 0x1 (Delay Slot)

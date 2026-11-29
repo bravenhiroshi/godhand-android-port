@@ -59,7 +59,6 @@ void cCoreSave_dropLevelPoint_0x1fa1a0(uint8_t* __restrict rdram, R5900Context* 
         }
     }
     // 0x1fa1bc: 0xc07e99e  jal         func_1FA678
-    ctx->pc = 0x1FA1BCu;
     SET_GPR_U32(ctx, 31, 0x1FA1C4u);
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_getGameDifficulty_0x1fa678, 0x1fa678u, 0x1fa1c4u)) {
         return;
@@ -132,7 +131,6 @@ label_1fa1c4:
 label_1fa1fc:
     // 0x1fa1fc: 0xc07e804  jal         func_1FA010
     SET_GPR_U32(ctx, 31, 0x1FA204u);
-    ctx->pc = 0x1FA200u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA1FCu;
     // 0x1fa200: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -210,7 +208,6 @@ label_1fa238:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fa23c: 0xc07e852  jal         func_1FA148
     SET_GPR_U32(ctx, 31, 0x1FA244u);
-    ctx->pc = 0x1FA240u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA23Cu;
     // 0x1fa240: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -240,7 +237,6 @@ label_1fa24c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fa250: 0xc07e852  jal         func_1FA148
     SET_GPR_U32(ctx, 31, 0x1FA258u);
-    ctx->pc = 0x1FA254u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA250u;
     // 0x1fa254: 0x24050002  addiu       $a1, $zero, 0x2 (Delay Slot)
@@ -270,7 +266,6 @@ label_1fa260:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fa264: 0xc07e852  jal         func_1FA148
     SET_GPR_U32(ctx, 31, 0x1FA26Cu);
-    ctx->pc = 0x1FA268u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA264u;
     // 0x1fa268: 0x24050003  addiu       $a1, $zero, 0x3 (Delay Slot)

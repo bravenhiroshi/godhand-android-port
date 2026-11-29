@@ -69,7 +69,6 @@ void ps2___12PetitDevilId_0x799220(uint8_t* __restrict rdram, R5900Context* __re
     // 0x799250: 0x2413ffff  addiu       $s3, $zero, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 19, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9DC0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_0x2a9dc0, 0x2A9DC0u, 0x799254u)) {
         return;
     }
@@ -86,7 +85,6 @@ label_799258:
     // 0x799260: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5D60u;
     if (!runtime->callDirectStatic(rdram, ctx, &CustomIDWork_0x2d5d60, 0x2D5D60u, 0x799264u)) {
         return;
     }
@@ -120,7 +118,6 @@ label_799264:
     // 0x799278: 0x26500700  addiu       $s0, $s2, 0x700 (Delay Slot)
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 18), 1792));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9DC0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_0x2a9dc0, 0x2A9DC0u, 0x79927Cu)) {
         return;
     }
@@ -141,7 +138,6 @@ label_799288:
     // 0x799290: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5D60u;
     if (!runtime->callDirectStatic(rdram, ctx, &CustomIDWork_0x2d5d60, 0x2D5D60u, 0x799294u)) {
         return;
     }

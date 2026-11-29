@@ -116,7 +116,6 @@ label_2cfda4:
     // 0x2cfda8: 0x24030504  addiu       $v1, $zero, 0x504
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 1284));
     // 0x2cfdac: 0x94447a50  lhu         $a0, 0x7A50($v0)
-    ctx->pc = 0x2cfdacu;
     SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x747A50u));
     // 0x2cfdb0: 0x1083000e  beq         $a0, $v1, . + 4 + (0xE << 2)
     ctx->pc = 0x2CFDB0u;

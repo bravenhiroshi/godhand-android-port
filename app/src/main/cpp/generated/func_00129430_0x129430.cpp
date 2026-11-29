@@ -120,7 +120,6 @@ label_129458:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1294a0: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x1294A8u);
-    ctx->pc = 0x1294A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1294A0u;
     // 0x1294a4: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -134,7 +133,6 @@ label_1294a8:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 17), 4294941552));
     // 0x1294ac: 0xc07e8a0  jal         func_1FA280
     SET_GPR_U32(ctx, 31, 0x1294B4u);
-    ctx->pc = 0x1294B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1294ACu;
     // 0x1294b0: 0x24050064  addiu       $a1, $zero, 0x64 (Delay Slot)
@@ -175,7 +173,6 @@ label_1294b4:
 label_1294d4:
     // 0x1294d4: 0xc07e804  jal         func_1FA010
     SET_GPR_U32(ctx, 31, 0x1294DCu);
-    ctx->pc = 0x1294D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1294D4u;
     // 0x1294d8: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -215,7 +212,6 @@ label_1294f4:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294946816));
     // 0x1294fc: 0xc0aa65e  jal         func_2A9978
     SET_GPR_U32(ctx, 31, 0x129504u);
-    ctx->pc = 0x129500u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1294FCu;
     // 0x129500: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
@@ -286,7 +282,6 @@ label_129514:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x129548: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x129550u);
-    ctx->pc = 0x12954Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x129548u;
     // 0x12954c: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -301,7 +296,6 @@ label_129550:
 label_129554:
     // 0x129554: 0xc07e8a0  jal         func_1FA280
     SET_GPR_U32(ctx, 31, 0x12955Cu);
-    ctx->pc = 0x129558u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x129554u;
     // 0x129558: 0x24050032  addiu       $a1, $zero, 0x32 (Delay Slot)

@@ -129,7 +129,6 @@ label_2c4e10:
     // 0x2c4e10: 0x3e00008  jr          $ra
 label_2c4e14:
     if (ctx->pc == 0x2C4E14u) {
-        ctx->pc = 0x2C4E14u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2C4E10u;
         // 0x2c4e14: 0x27bd0020  addiu       $sp, $sp, 0x20 (Delay Slot)

@@ -64,7 +64,6 @@ void func_0031BB80_0x31bb80(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x31bbb0u;
     WRITE8(ADD32(GPR_U32(ctx, 17), 865), (uint8_t)GPR_U32(ctx, 0));
     // 0x31bbb4: 0x8c827a2c  lw          $v0, 0x7A2C($a0)
-    ctx->pc = 0x31bbb4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A2Cu));
     // 0x31bbb8: 0x431024  and         $v0, $v0, $v1
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 3));
@@ -106,7 +105,6 @@ label_31bbd0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x31bbd4: 0xc0c6f62  jal         func_31BD88
     SET_GPR_U32(ctx, 31, 0x31BBDCu);
-    ctx->pc = 0x31BBD8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31BBD4u;
     // 0x31bbd8: 0x3c130074  lui         $s3, 0x74 (Delay Slot)
@@ -164,7 +162,6 @@ label_31bbf8:
     {
         const bool branch_taken_0x31bc00 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x31bc00) {
-            ctx->pc = 0x31BC04u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x31BC00u;
             // 0x31bc04: 0x26520001  addiu       $s2, $s2, 0x1 (Delay Slot)
@@ -228,7 +225,6 @@ label_31bc1c:
     }
     // 0x31bc28: 0xc0c6f26  jal         func_31BC98
     SET_GPR_U32(ctx, 31, 0x31BC30u);
-    ctx->pc = 0x31BC2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31BC28u;
     // 0x31bc2c: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -261,7 +257,6 @@ label_31bc30:
 label_31bc40:
     // 0x31bc40: 0xc0c6f5e  jal         func_31BD78
     SET_GPR_U32(ctx, 31, 0x31BC48u);
-    ctx->pc = 0x31BC44u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31BC40u;
     // 0x31bc44: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -324,7 +319,6 @@ label_31bc5c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x31bc74: 0xc0e604a  jal         func_398128
     SET_GPR_U32(ctx, 31, 0x31BC7Cu);
-    ctx->pc = 0x31BC78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31BC74u;
     // 0x31bc78: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

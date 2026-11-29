@@ -35,7 +35,6 @@ void cDvd_FileExist_0x2011f8(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x201204: 0xc07fe9a  jal         func_1FFA68
     SET_GPR_U32(ctx, 31, 0x20120Cu);
-    ctx->pc = 0x201208u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201204u;
     // 0x201208: 0x24840d40  addiu       $a0, $a0, 0xD40 (Delay Slot)

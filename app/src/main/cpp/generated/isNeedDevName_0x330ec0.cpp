@@ -59,7 +59,6 @@ label_330ecc:
         ctx->pc = 0x330ED0u;
         goto label_330ed0;
     }
-    ctx->pc = 0x330EC8u;
     SET_GPR_U32(ctx, 31, 0x330ED0u);
     if (!runtime->callDirectStatic(rdram, ctx, &getDevice_0x330480, 0x330480u, 0x330ed0u)) {
         return;
@@ -103,7 +102,6 @@ label_330ee0:
     // 0x330ee0: 0x10400007  beqz        $v0, . + 4 + (0x7 << 2)
 label_330ee4:
     if (ctx->pc == 0x330EE4u) {
-        ctx->pc = 0x330EE4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x330EE0u;
         // 0x330ee4: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)
@@ -137,7 +135,6 @@ label_330ef0:
     // 0x330ef0: 0x40f809  jalr        $v0
 label_330ef4:
     if (ctx->pc == 0x330EF4u) {
-        ctx->pc = 0x330EF4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x330EF0u;
         // 0x330ef4: 0x382d  daddu       $a3, $zero, $zero (Delay Slot)
@@ -200,7 +197,6 @@ label_330f08:
     // 0x330f08: 0x3e00008  jr          $ra
 label_330f0c:
     if (ctx->pc == 0x330F0Cu) {
-        ctx->pc = 0x330F0Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x330F08u;
         // 0x330f0c: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)

@@ -71,7 +71,6 @@ void ps2___is_pointer__FPv_0x31f9d0(uint8_t* __restrict rdram, R5900Context* __r
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 7)));
     // 0x31fa08: 0xc0c7eba  jal         func_31FAE8
     SET_GPR_U32(ctx, 31, 0x31FA10u);
-    ctx->pc = 0x31FA0Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31FA08u;
     // 0x31fa0c: 0x24060001  addiu       $a2, $zero, 0x1 (Delay Slot)

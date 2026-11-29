@@ -40,7 +40,6 @@ void InitObjectVtable_2FBD98_0x2fbd98(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2fbdac: 0xc0ad708  jal         func_2B5C20
     SET_GPR_U32(ctx, 31, 0x2FBDB4u);
-    ctx->pc = 0x2FBDB0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FBDACu;
     // 0x2fbdb0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

@@ -32,7 +32,6 @@ void Forward2AAC28_13F070_0x13f070(uint8_t* __restrict rdram, R5900Context* __re
     ctx->pc = 0x13f074u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x13f078: 0xc0aab0a  jal         func_2AAC28
-    ctx->pc = 0x13F078u;
     SET_GPR_U32(ctx, 31, 0x13F080u);
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_trans_0x2aac28, 0x2aac28u, 0x13f080u)) {
         return;

@@ -89,7 +89,6 @@ void ArenaEm_stepSecondWave_0x1f1c50(uint8_t* __restrict rdram, R5900Context* __
 label_1f1c7c:
     // 0x1f1c7c: 0xc07be5e  jal         func_1EF978
     SET_GPR_U32(ctx, 31, 0x1F1C84u);
-    ctx->pc = 0x1F1C80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F1C7Cu;
     // 0x1f1c80: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -170,7 +169,6 @@ label_1f1cb8:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 27312));
     // 0x1f1cc0: 0xc0a54b4  jal         func_2952D0
     SET_GPR_U32(ctx, 31, 0x1F1CC8u);
-    ctx->pc = 0x1F1CC4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F1CC0u;
     // 0x1f1cc4: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -182,7 +180,6 @@ label_1f1cb8:
 label_1f1cc8:
     // 0x1f1cc8: 0xc0a573a  jal         func_295CE8
     SET_GPR_U32(ctx, 31, 0x1F1CD0u);
-    ctx->pc = 0x1F1CCCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F1CC8u;
     // 0x1f1ccc: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

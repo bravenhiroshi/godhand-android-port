@@ -34,14 +34,12 @@ void SFADXT_Init_0x349d38(uint8_t* __restrict rdram, R5900Context* __restrict ct
     ctx->pc = 0x349d3cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x349d40: 0xc0c9254  jal         func_324950
-    ctx->pc = 0x349D40u;
     SET_GPR_U32(ctx, 31, 0x349D48u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00324950_0x324950, 0x324950u, 0x349d48u)) {
         return;
     }
 label_349d48:
     // 0x349d48: 0xc0ee75a  jal         func_3B9D68
-    ctx->pc = 0x349D48u;
     SET_GPR_U32(ctx, 31, 0x349D50u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj0000_PostInc_D_003FC50C_3B9D68_0x3b9d68, 0x3b9d68u, 0x349d50u)) {
         return;
@@ -55,7 +53,6 @@ label_349d50:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 3472));
     // 0x349d5c: 0xc0d9b14  jal         func_366C50
     SET_GPR_U32(ctx, 31, 0x349D64u);
-    ctx->pc = 0x349D60u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x349D5Cu;
     // 0x349d60: 0x24060007  addiu       $a2, $zero, 0x7 (Delay Slot)

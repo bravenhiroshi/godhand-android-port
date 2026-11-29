@@ -48,7 +48,6 @@ void sftrn_BuildVideo_0x35bfe0(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x35bffc: 0xc0d7080  jal         func_35C200
     SET_GPR_U32(ctx, 31, 0x35C004u);
-    ctx->pc = 0x35C000u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35BFFCu;
     // 0x35c000: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -64,7 +63,6 @@ label_35c004:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     // 0x35c00c: 0xc0d7050  jal         func_35C140
     SET_GPR_U32(ctx, 31, 0x35C014u);
-    ctx->pc = 0x35C010u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35C00Cu;
     // 0x35c010: 0x24060003  addiu       $a2, $zero, 0x3 (Delay Slot)
@@ -97,7 +95,6 @@ label_35c014:
         }
     }
     // 0x35c028: 0xc0d7080  jal         func_35C200
-    ctx->pc = 0x35C028u;
     SET_GPR_U32(ctx, 31, 0x35C030u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0035C200_0x35c200, 0x35c200u, 0x35c030u)) {
         return;
@@ -109,7 +106,6 @@ label_35c030:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
     // 0x35c038: 0xc0d7050  jal         func_35C140
     SET_GPR_U32(ctx, 31, 0x35C040u);
-    ctx->pc = 0x35C03Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35C038u;
     // 0x35c03c: 0x24060005  addiu       $a2, $zero, 0x5 (Delay Slot)

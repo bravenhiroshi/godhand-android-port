@@ -196,7 +196,6 @@ label_1b011c:
     ctx->f[13] = FPU_ADD_S(ctx->f[13], ctx->f[0]);
     // 0x1b013c: 0xc06dc68  jal         func_1B71A0
     SET_GPR_U32(ctx, 31, 0x1B0144u);
-    ctx->pc = 0x1B0140u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B013Cu;
     // 0x1b0140: 0x46006b86  mov.s       $f14, $f13 (Delay Slot)

@@ -39,7 +39,6 @@ void cCoreSave_initEasyStart_0x1f9a98(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1f9aa8: 0xc07eb8a  jal         func_1FAE28
     SET_GPR_U32(ctx, 31, 0x1F9AB0u);
-    ctx->pc = 0x1F9AACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F9AA8u;
     // 0x1f9aac: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -53,7 +52,6 @@ label_1f9ab0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1f9ab4: 0xc07e852  jal         func_1FA148
     SET_GPR_U32(ctx, 31, 0x1F9ABCu);
-    ctx->pc = 0x1F9AB8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F9AB4u;
     // 0x1f9ab8: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

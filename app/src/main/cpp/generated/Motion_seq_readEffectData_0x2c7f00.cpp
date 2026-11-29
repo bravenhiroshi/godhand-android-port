@@ -53,7 +53,6 @@ void Motion_seq_readEffectData_0x2c7f00(uint8_t* __restrict rdram, R5900Context*
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c7f28: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2C7F30u);
-    ctx->pc = 0x2C7F2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C7F28u;
     // 0x2c7f2c: 0x2406000c  addiu       $a2, $zero, 0xC (Delay Slot)
@@ -84,7 +83,6 @@ label_2c7f30:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c7f40: 0xc0e9452  jal         func_3A5148
     SET_GPR_U32(ctx, 31, 0x2C7F48u);
-    ctx->pc = 0x2C7F44u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C7F40u;
     // 0x2c7f44: 0x2406000c  addiu       $a2, $zero, 0xC (Delay Slot)

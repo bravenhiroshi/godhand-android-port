@@ -60,7 +60,6 @@ void SearchFile__7cMcPortPCcb_0x7c3508(uint8_t* __restrict rdram, R5900Context* 
     // 0x7c3534: 0x24a50b58  addiu       $a1, $a1, 0xB58 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 2904));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A6C58u;
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A6C58_0x3a6c58, 0x3A6C58u, 0x7C3538u)) {
         return;
     }
@@ -80,8 +79,7 @@ label_7c3538:
     // 0x7c354c: 0x382d  daddu       $a3, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C34A0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C34A0u, 0x7C3548u, 0x7C3550u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &GetDir__7cMcPortPCciP14sceMcTblGetDirb_0x7c34a0, 0x7C34A0u, 0x7C3550u)) {
         return;
     }
 label_7c3550:

@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -74,8 +75,7 @@ void calcNextFrameSetNextCut__9cEventEnv_0x7ae168(uint8_t* __restrict rdram, R59
     // 0x7ae19c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AE490u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AE490u, 0x7AE198u, 0x7AE1A0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &setQuitFadeOut__9cEventEnvb_0x7ae490, 0x7AE490u, 0x7AE1A0u)) {
         return;
     }
 label_7ae1a0:

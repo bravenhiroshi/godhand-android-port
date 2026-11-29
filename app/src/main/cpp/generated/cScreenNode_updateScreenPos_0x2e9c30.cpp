@@ -38,7 +38,6 @@ void cScreenNode_updateScreenPos_0x2e9c30(uint8_t* __restrict rdram, R5900Contex
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x2e9c3c: 0xc0befb4  jal         func_2FBED0
     SET_GPR_U32(ctx, 31, 0x2E9C44u);
-    ctx->pc = 0x2E9C40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E9C3Cu;
     // 0x2e9c40: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -52,7 +51,6 @@ label_2e9c44:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2e9c48: 0xc0ad858  jal         func_2B6160
     SET_GPR_U32(ctx, 31, 0x2E9C50u);
-    ctx->pc = 0x2E9C4Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E9C48u;
     // 0x2e9c4c: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -67,11 +65,9 @@ label_2e9c50:
     // 0x2e9c54: 0x27a40010  addiu       $a0, $sp, 0x10
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
     // 0x2e9c58: 0x8c45aff0  lw          $a1, -0x5010($v0)
-    ctx->pc = 0x2e9c58u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x2e9c5c: 0xc04e11c  jal         func_138470
     SET_GPR_U32(ctx, 31, 0x2E9C64u);
-    ctx->pc = 0x2E9C60u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E9C5Cu;
     // 0x2e9c60: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)
@@ -125,7 +121,6 @@ label_2e9c94:
     ctx->pc = 0x2e9c98u;
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x2e9c9c: 0x8c421180  lw          $v0, 0x1180($v0)
-    ctx->pc = 0x2e9c9cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C1180u));
     // 0x2e9ca0: 0x44820000  mtc1        $v0, $f0
     { uint32_t bits = GPR_U32(ctx, 2); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }

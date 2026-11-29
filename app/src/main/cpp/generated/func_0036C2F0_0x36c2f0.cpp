@@ -47,7 +47,6 @@ void func_0036C2F0_0x36c2f0(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x36c304: 0xc0db020  jal         func_36C080
     SET_GPR_U32(ctx, 31, 0x36C30Cu);
-    ctx->pc = 0x36C308u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x36C304u;
     // 0x36c308: 0x882d  daddu       $s1, $zero, $zero (Delay Slot)
@@ -68,7 +67,6 @@ label_36c30c:
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
     // 0x36c31c: 0xc0db5ac  jal         func_36D6B0
     SET_GPR_U32(ctx, 31, 0x36C324u);
-    ctx->pc = 0x36C320u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x36C31Cu;
     // 0x36c320: 0x26040190  addiu       $a0, $s0, 0x190 (Delay Slot)
@@ -80,7 +78,6 @@ label_36c30c:
 label_36c324:
     // 0x36c324: 0xc0da7a0  jal         func_369E80
     SET_GPR_U32(ctx, 31, 0x36C32Cu);
-    ctx->pc = 0x36C328u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x36C324u;
     // 0x36c328: 0x26040250  addiu       $a0, $s0, 0x250 (Delay Slot)
@@ -92,7 +89,6 @@ label_36c324:
 label_36c32c:
     // 0x36c32c: 0xc0db05c  jal         func_36C170
     SET_GPR_U32(ctx, 31, 0x36C334u);
-    ctx->pc = 0x36C330u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x36C32Cu;
     // 0x36c330: 0x260401d0  addiu       $a0, $s0, 0x1D0 (Delay Slot)
@@ -144,7 +140,6 @@ label_36c360:
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x36c370: 0xc0da8e0  jal         func_36A380
     SET_GPR_U32(ctx, 31, 0x36C378u);
-    ctx->pc = 0x36C374u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x36C370u;
     // 0x36c374: 0x402d  daddu       $t0, $zero, $zero (Delay Slot)
@@ -180,7 +175,6 @@ label_36c378:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x36c38c: 0xc0da8ea  jal         func_36A3A8
     SET_GPR_U32(ctx, 31, 0x36C394u);
-    ctx->pc = 0x36C390u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x36C38Cu;
     // 0x36c390: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)

@@ -47,7 +47,6 @@ void cEm_constructWithRecords_0x18f110(uint8_t* __restrict rdram, R5900Context* 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x18f128: 0xc071f66  jal         func_1C7D98
     SET_GPR_U32(ctx, 31, 0x18F130u);
-    ctx->pc = 0x18F12Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18F128u;
     // 0x18f12c: 0x80882d  daddu       $s1, $a0, $zero (Delay Slot)
@@ -96,7 +95,6 @@ label_18f150:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x18f168: 0xc05bd90  jal         func_16F640
     SET_GPR_U32(ctx, 31, 0x18F170u);
-    ctx->pc = 0x18F16Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18F168u;
     // 0x18f16c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

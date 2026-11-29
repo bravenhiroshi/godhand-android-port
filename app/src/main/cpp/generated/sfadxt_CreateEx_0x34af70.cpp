@@ -39,7 +39,6 @@ void sfadxt_CreateEx_0x34af70(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x34af7c: 0xc0d628e  jal         func_358A38
     SET_GPR_U32(ctx, 31, 0x34AF84u);
-    ctx->pc = 0x34AF80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34AF7Cu;
     // 0x34af80: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -95,7 +94,6 @@ label_34afa0:
     }
 label_34afa8:
     // 0x34afa8: 0xc0d2bf8  jal         func_34AFE0
-    ctx->pc = 0x34AFA8u;
     SET_GPR_U32(ctx, 31, 0x34AFB0u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj0000_ReturnD_003EE2C0_34AFE0_0x34afe0, 0x34afe0u, 0x34afb0u)) {
         return;
@@ -123,7 +121,6 @@ label_34afb4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34afc0: 0xc0cabd0  jal         func_32AF40
     SET_GPR_U32(ctx, 31, 0x34AFC8u);
-    ctx->pc = 0x34AFC4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34AFC0u;
     // 0x34afc4: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

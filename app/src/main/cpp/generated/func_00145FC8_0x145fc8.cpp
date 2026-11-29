@@ -69,7 +69,6 @@ void func_00145FC8_0x145fc8(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x145ff8 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x145ff8) {
-            ctx->pc = 0x145FFCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x145FF8u;
             // 0x145ffc: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)
@@ -376,7 +375,6 @@ label_14611c:
     ctx->pc = 0x146130u;
     WRITE32(ADD32(GPR_U32(ctx, 3), 76), GPR_U32(ctx, 2));
     // 0x146134: 0xc481e884  lwc1        $f1, -0x177C($a0)
-    ctx->pc = 0x146134u;
     { uint32_t bits = FAST_READ32(0x41E884u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x146138: 0xc4a00338  lwc1        $f0, 0x338($a1)
     ctx->pc = 0x146138u;

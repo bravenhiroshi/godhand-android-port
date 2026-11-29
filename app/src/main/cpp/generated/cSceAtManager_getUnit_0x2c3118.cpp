@@ -78,7 +78,6 @@ void cSceAtManager_getUnit_0x2c3118(uint8_t* __restrict rdram, R5900Context* __r
 label_2c3144:
     // 0x2c3144: 0xc0b0c30  jal         func_2C30C0
     SET_GPR_U32(ctx, 31, 0x2C314Cu);
-    ctx->pc = 0x2C3148u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3144u;
     // 0x2c3148: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -124,7 +123,6 @@ label_2c3158:
 label_2c3160:
     // 0x2c3160: 0xc0b0c32  jal         func_2C30C8
     SET_GPR_U32(ctx, 31, 0x2C3168u);
-    ctx->pc = 0x2C3164u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3160u;
     // 0x2c3164: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

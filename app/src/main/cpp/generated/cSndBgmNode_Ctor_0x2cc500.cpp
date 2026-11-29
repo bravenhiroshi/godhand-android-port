@@ -37,7 +37,6 @@ void cSndBgmNode_Ctor_0x2cc500(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2cc50c: 0xc0dcb1a  jal         func_372C68
     SET_GPR_U32(ctx, 31, 0x2CC514u);
-    ctx->pc = 0x2CC510u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CC50Cu;
     // 0x2cc510: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

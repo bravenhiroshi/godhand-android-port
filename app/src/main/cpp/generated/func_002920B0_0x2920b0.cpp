@@ -47,7 +47,6 @@ void func_002920B0_0x2920b0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2920b4: 0x27bdff30  addiu       $sp, $sp, -0xD0
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967088));
     // 0x2920b8: 0x90437a51  lbu         $v1, 0x7A51($v0)
-    ctx->pc = 0x2920b8u;
     SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x747A51u));
     // 0x2920bc: 0x7fb30090  sq          $s3, 0x90($sp)
     ctx->pc = 0x2920bcu;
@@ -799,8 +798,7 @@ label_292388:
     }
     // 0x292390: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x292398u);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x292390u, 0x292398u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x292398u)) {
         return;
     }
     ctx->pc = 0x292398u;

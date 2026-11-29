@@ -39,7 +39,6 @@ void cSnd_BgmEvIsPlaying_0x2d1578(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294962688));
     // 0x2d158c: 0xc0b48ac  jal         func_2D22B0
     SET_GPR_U32(ctx, 31, 0x2D1594u);
-    ctx->pc = 0x2D1590u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D158Cu;
     // 0x2d1590: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

@@ -146,7 +146,6 @@ label_1b442c:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)88 << 16));
     // 0x1b4430: 0xc0a4bd4  jal         func_292F50
     SET_GPR_U32(ctx, 31, 0x1B4438u);
-    ctx->pc = 0x1B4434u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B4430u;
     // 0x1b4434: 0x248464f0  addiu       $a0, $a0, 0x64F0 (Delay Slot)
@@ -162,7 +161,6 @@ label_1b4438:
     ctx->pc = 0x1b443cu;
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 1584)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x1b4440: 0xc4427a14  lwc1        $f2, 0x7A14($v0)
-    ctx->pc = 0x1b4440u;
     { uint32_t bits = FAST_READ32(0x747A14u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
     // 0x1b4444: 0x46020002  mul.s       $f0, $f0, $f2
     ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[2]);

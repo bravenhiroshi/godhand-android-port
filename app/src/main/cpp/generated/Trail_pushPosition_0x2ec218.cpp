@@ -39,7 +39,6 @@ void Trail_pushPosition_0x2ec218(uint8_t* __restrict rdram, R5900Context* __rest
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x2ec224: 0xc0bb0c4  jal         func_2EC310
     SET_GPR_U32(ctx, 31, 0x2EC22Cu);
-    ctx->pc = 0x2EC228u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2EC224u;
     // 0x2ec228: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -59,7 +58,6 @@ label_2ec22c:
     {
         const bool branch_taken_0x2ec234 = (GPR_S64(ctx, 4) <= 0);
         if (branch_taken_0x2ec234) {
-            ctx->pc = 0x2EC238u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2EC234u;
             // 0x2ec238: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -136,7 +134,6 @@ label_2ec26c:
 label_2ec278:
     // 0x2ec278: 0xc0ad858  jal         func_2B6160
     SET_GPR_U32(ctx, 31, 0x2EC280u);
-    ctx->pc = 0x2EC27Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2EC278u;
     // 0x2ec27c: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

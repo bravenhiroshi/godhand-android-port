@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -42,7 +43,6 @@ void ps2___tf7cMcSave_0x7cf310(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x7cf320: 0x245158c8  addiu       $s1, $v0, 0x58C8
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 2), 22728));
     // 0x7cf324: 0x8c4358c8  lw          $v1, 0x58C8($v0)
-    ctx->pc = 0x7cf324u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x7D58C8u));
     // 0x7cf328: 0x40902d  daddu       $s2, $v0, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
@@ -67,7 +67,6 @@ void ps2___tf7cMcSave_0x7cf310(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x7cf338: 0x3c03007d  lui         $v1, 0x7D
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)125 << 16));
     // 0x7cf33c: 0x8c621480  lw          $v0, 0x1480($v1)
-    ctx->pc = 0x7cf33cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7D1480u));
     // 0x7cf340: 0x14400005  bnez        $v0, . + 4 + (0x5 << 2)
     ctx->pc = 0x7CF340u;
@@ -95,8 +94,7 @@ void ps2___tf7cMcSave_0x7cf310(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x7cf354: 0x24a50e40  addiu       $a1, $a1, 0xE40 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 3648));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C9850u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C9850u, 0x7CF350u, 0x7CF358u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___rtti_user_0x7c9850, 0x7C9850u, 0x7CF358u)) {
         return;
     }
 label_7cf358:
@@ -113,8 +111,7 @@ label_7cf358:
     // 0x7cf368: 0x200302d  daddu       $a2, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C9830u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C9830u, 0x7CF364u, 0x7CF36Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___rtti_si_0x7c9830, 0x7C9830u, 0x7CF36Cu)) {
         return;
     }
 label_7cf36c:

@@ -80,7 +80,6 @@ void sinf_0x3a19f8(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2R
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
     // 0x3a1a28: 0xc0e91ca  jal         func_3A4728
     SET_GPR_U32(ctx, 31, 0x3A1A30u);
-    ctx->pc = 0x3A1A2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A1A28u;
     // 0x3a1a2c: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)
@@ -139,7 +138,6 @@ label_3a1a38:
 label_3a1a54:
     // 0x3a1a54: 0xc0e8dda  jal         func_3A3768
     SET_GPR_U32(ctx, 31, 0x3A1A5Cu);
-    ctx->pc = 0x3A1A58u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A1A54u;
     // 0x3a1a58: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

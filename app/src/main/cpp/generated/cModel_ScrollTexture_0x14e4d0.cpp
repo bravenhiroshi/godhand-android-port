@@ -43,7 +43,6 @@ void cModel_ScrollTexture_0x14e4d0(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x14e4e4: 0xc052dbe  jal         func_14B6F8
     SET_GPR_U32(ctx, 31, 0x14E4ECu);
-    ctx->pc = 0x14E4E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14E4E4u;
     // 0x14e4e8: 0x46006506  mov.s       $f20, $f12 (Delay Slot)
@@ -77,7 +76,6 @@ label_14e4ec:
 label_14e500:
     // 0x14e500: 0xc052488  jal         func_149220
     SET_GPR_U32(ctx, 31, 0x14E508u);
-    ctx->pc = 0x14E504u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14E500u;
     // 0x14e504: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

@@ -54,7 +54,6 @@ void RoundFloat_0x157498(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     {
         const bool branch_taken_0x1574d4 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1574d4) {
-            ctx->pc = 0x1574D8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1574D4u;
             // 0x1574d8: 0x46041800  add.s       $f0, $f3, $f4 (Delay Slot)

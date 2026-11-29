@@ -43,7 +43,6 @@ void htci_is_bgn_host_0x334d10(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x334d28: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x334D30u);
-    ctx->pc = 0x334D2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x334D28u;
     // 0x334d2c: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

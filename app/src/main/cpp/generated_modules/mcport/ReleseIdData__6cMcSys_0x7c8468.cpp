@@ -65,7 +65,6 @@ void ReleseIdData__6cMcSys_0x7c8468(uint8_t* __restrict rdram, R5900Context* __r
     // 0x7c8488: 0x26040020  addiu       $a0, $s0, 0x20 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 32));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA078u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_release_0x2aa078, 0x2AA078u, 0x7C848Cu)) {
         return;
     }
@@ -75,7 +74,6 @@ label_7c848c:
     // 0x7c8490: 0x3c020075  lui         $v0, 0x75
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)117 << 16));
     // 0x7c8494: 0x8c642388  lw          $a0, 0x2388($v1)
-    ctx->pc = 0x7c8494u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2388u));
     // 0x7c8498: 0xac800058  sw          $zero, 0x58($a0)
     ctx->pc = 0x7c8498u;
@@ -108,8 +106,7 @@ label_7c848c:
     // 0x7c84b0: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x7C84ACu, 0x7C84B4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cHeap_free_0x2a9680, 0x2A9680u, 0x7C84B4u)) {
         return;
     }
 label_7c84b4:

@@ -68,7 +68,6 @@ void func_001E6ED8_0x1e6ed8(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x1e6f0cu;
     { uint32_t addr = ADD32(GPR_U32(ctx, 9), 8); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint64_t mem = READ64(aligned_addr); uint32_t shift = offset << 3; uint64_t keepMask = (offset == 0) ? 0ull : (0xFFFFFFFFFFFFFFFFull << ((8u - offset) << 3)); SET_GPR_U64(ctx, 7, (GPR_U64(ctx, 7) & keepMask) | (mem >> shift)); }
     // 0x1e6f10: 0x8d280010  lw          $t0, 0x10($t1)
-    ctx->pc = 0x1e6f10u;
     SET_GPR_S32(ctx, 8, (int32_t)FAST_READ32(0x42BB00u));
     // 0x1e6f14: 0xb3a40007  sdl         $a0, 0x7($sp)
     ctx->pc = 0x1e6f14u;
@@ -159,7 +158,6 @@ label_1e6f60:
     SET_GPR_U64(ctx, 5, ((uint64_t)GPR_U64(ctx, 5) < (uint64_t)(int64_t)(int32_t)1) ? 1 : 0);
     // 0x1e6f7c: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E6F84u);
-    ctx->pc = 0x1E6F80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E6F7Cu;
     // 0x1e6f80: 0x26520001  addiu       $s2, $s2, 0x1 (Delay Slot)

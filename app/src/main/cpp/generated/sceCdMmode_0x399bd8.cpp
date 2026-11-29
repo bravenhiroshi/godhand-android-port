@@ -116,17 +116,14 @@ label_399c1c:
     // 0x399c28: 0x3c020040  lui         $v0, 0x40
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)64 << 16));
     // 0x399c2c: 0x8c88a1ec  lw          $t0, -0x5E14($a0)
-    ctx->pc = 0x399c2cu;
     SET_GPR_S32(ctx, 8, (int32_t)FAST_READ32(0x3FA1ECu));
     // 0x399c30: 0x24509840  addiu       $s0, $v0, -0x67C0
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 2), 4294940736));
     // 0x399c34: 0x3c040040  lui         $a0, 0x40
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)64 << 16));
     // 0x399c38: 0x8ccaa1f0  lw          $t2, -0x5E10($a2)
-    ctx->pc = 0x399c38u;
     SET_GPR_S32(ctx, 10, (int32_t)FAST_READ32(0x3FA1F0u));
     // 0x399c3c: 0x8c65a1e8  lw          $a1, -0x5E18($v1)
-    ctx->pc = 0x399c3cu;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x3FA1E8u));
     // 0x399c40: 0x2484a1c0  addiu       $a0, $a0, -0x5E40
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294943168));

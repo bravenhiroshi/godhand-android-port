@@ -46,7 +46,6 @@ void DamageObj_disableDamage_0x1bff68(uint8_t* __restrict rdram, R5900Context* _
     {
         const bool branch_taken_0x1bff7c = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
         if (branch_taken_0x1bff7c) {
-            ctx->pc = 0x1BFF80u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1BFF7Cu;
             // 0x1bff80: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -58,7 +57,6 @@ void DamageObj_disableDamage_0x1bff68(uint8_t* __restrict rdram, R5900Context* _
     }
     // 0x1bff84: 0xc07f59a  jal         func_1FD668
     SET_GPR_U32(ctx, 31, 0x1BFF8Cu);
-    ctx->pc = 0x1BFF88u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BFF84u;
     // 0x1bff88: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -73,7 +71,6 @@ label_1bff8c:
 label_1bff90:
     // 0x1bff90: 0xc052dbe  jal         func_14B6F8
     SET_GPR_U32(ctx, 31, 0x1BFF98u);
-    ctx->pc = 0x1BFF94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BFF90u;
     // 0x1bff94: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

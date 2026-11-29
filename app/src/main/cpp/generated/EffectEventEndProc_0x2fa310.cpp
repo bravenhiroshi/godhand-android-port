@@ -39,7 +39,6 @@ void EffectEventEndProc_0x2fa310(uint8_t* __restrict rdram, R5900Context* __rest
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2fa31c: 0xc0bed30  jal         func_2FB4C0
     SET_GPR_U32(ctx, 31, 0x2FA324u);
-    ctx->pc = 0x2FA320u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FA31Cu;
     // 0x2fa320: 0x3c100074  lui         $s0, 0x74 (Delay Slot)
@@ -51,7 +50,6 @@ void EffectEventEndProc_0x2fa310(uint8_t* __restrict rdram, R5900Context* __rest
 label_2fa324:
     // 0x2fa324: 0xc0c0240  jal         func_300900
     SET_GPR_U32(ctx, 31, 0x2FA32Cu);
-    ctx->pc = 0x2FA328u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FA324u;
     // 0x2fa328: 0x261019a0  addiu       $s0, $s0, 0x19A0 (Delay Slot)
@@ -63,7 +61,6 @@ label_2fa324:
 label_2fa32c:
     // 0x2fa32c: 0xc0c16f8  jal         func_305BE0
     SET_GPR_U32(ctx, 31, 0x2FA334u);
-    ctx->pc = 0x2FA330u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FA32Cu;
     // 0x2fa330: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -75,7 +72,6 @@ label_2fa32c:
 label_2fa334:
     // 0x2fa334: 0xc0c1708  jal         func_305C20
     SET_GPR_U32(ctx, 31, 0x2FA33Cu);
-    ctx->pc = 0x2FA338u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FA334u;
     // 0x2fa338: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

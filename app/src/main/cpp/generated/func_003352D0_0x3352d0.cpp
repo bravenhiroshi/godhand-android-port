@@ -53,7 +53,6 @@ void func_003352D0_0x3352d0(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x3352f4u;
     { uint32_t addr = ADD32(GPR_U32(ctx, 7), 0); uint32_t aligned_addr = addr & ~3u; uint32_t offset = addr & 3u; uint32_t mem = READ32(aligned_addr); uint32_t shift = offset << 3; uint32_t keepMask = (offset == 0) ? 0u : (0xFFFFFFFFu << ((4u - offset) << 3)); uint32_t merged32 = (GPR_U32(ctx, 4) & keepMask) | (mem >> shift); uint64_t merged64 = (GPR_U64(ctx, 4) & 0xFFFFFFFF00000000ull) | (uint64_t)merged32; if (offset == 0) merged64 = (uint64_t)(int64_t)(int32_t)merged32; SET_GPR_U64(ctx, 4, merged64); }
     // 0x3352f8: 0x80e50004  lb          $a1, 0x4($a3)
-    ctx->pc = 0x3352f8u;
     SET_GPR_S32(ctx, 5, (int8_t)FAST_READ8(0x454BB4u));
     // 0x3352fc: 0xa8c40003  swl         $a0, 0x3($a2)
     ctx->pc = 0x3352fcu;
@@ -65,7 +64,6 @@ void func_003352D0_0x3352d0(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x335304u;
     do { uint8_t _value = static_cast<uint8_t>((uint8_t)GPR_U32(ctx, 5)); ps2TraceGuestWrite(rdram, 0x3DA4A4u, 1u, _value, 0u, "WRITE8", ctx); FAST_WRITE8(0x3DA4A4u, _value); } while (0);
     // 0x335308: 0x80e40005  lb          $a0, 0x5($a3)
-    ctx->pc = 0x335308u;
     SET_GPR_S32(ctx, 4, (int8_t)FAST_READ8(0x454BB5u));
     // 0x33530c: 0xa0c40005  sb          $a0, 0x5($a2)
     ctx->pc = 0x33530cu;

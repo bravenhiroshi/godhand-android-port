@@ -143,7 +143,6 @@ label_3b79e8:
     // 0x3b79e8: 0x10000005  b           . + 4 + (0x5 << 2)
 label_3b79ec:
     if (ctx->pc == 0x3B79ECu) {
-        ctx->pc = 0x3B79ECu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x3B79E8u;
         // 0x3b79ec: 0x24424048  addiu       $v0, $v0, 0x4048 (Delay Slot)
@@ -188,7 +187,6 @@ label_3b7a04:
     // 0x3b7a04: 0x1860000f  blez        $v1, . + 4 + (0xF << 2)
 label_3b7a08:
     if (ctx->pc == 0x3B7A08u) {
-        ctx->pc = 0x3B7A08u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x3B7A04u;
         // 0x3b7a08: 0x40802d  daddu       $s0, $v0, $zero (Delay Slot)
@@ -222,7 +220,6 @@ label_3b7a14:
     // 0x3b7a14: 0x50400009  beql        $v0, $zero, . + 4 + (0x9 << 2)
 label_3b7a18:
     if (ctx->pc == 0x3B7A18u) {
-        ctx->pc = 0x3B7A18u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x3B7A14u;
         // 0x3b7a18: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
@@ -235,7 +232,6 @@ label_3b7a18:
     {
         const bool branch_taken_0x3b7a14 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x3b7a14) {
-            ctx->pc = 0x3B7A18u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3B7A14u;
             // 0x3b7a18: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
@@ -299,7 +295,6 @@ label_3b7a3c:
     // 0x3b7a3c: 0x1620fff4  bnez        $s1, . + 4 + (-0xC << 2)
 label_3b7a40:
     if (ctx->pc == 0x3B7A40u) {
-        ctx->pc = 0x3B7A40u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x3B7A3Cu;
         // 0x3b7a40: 0x26100010  addiu       $s0, $s0, 0x10 (Delay Slot)
@@ -355,7 +350,6 @@ label_3b7a60:
     // 0x3b7a60: 0x3e00008  jr          $ra
 label_3b7a64:
     if (ctx->pc == 0x3B7A64u) {
-        ctx->pc = 0x3B7A64u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x3B7A60u;
         // 0x3b7a64: 0x27bd0050  addiu       $sp, $sp, 0x50 (Delay Slot)

@@ -41,7 +41,6 @@ void cHeatSys_UpdateHeatMax_0x2a9bf0(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)87 << 16));
     // 0x2a9c04: 0xc07eba8  jal         func_1FAEA0
     SET_GPR_U32(ctx, 31, 0x2A9C0Cu);
-    ctx->pc = 0x2A9C08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A9C04u;
     // 0x2a9c08: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
@@ -91,7 +90,6 @@ label_2a9c0c:
 label_2a9c3c:
     // 0x2a9c3c: 0xc0aa6d4  jal         func_2A9B50
     SET_GPR_U32(ctx, 31, 0x2A9C44u);
-    ctx->pc = 0x2A9C40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A9C3Cu;
     // 0x2a9c40: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

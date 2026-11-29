@@ -45,7 +45,6 @@ void cEma2_startHitCooldown_0x2894b8(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 80), GPR_U64(ctx, 31));
     // 0x2894cc: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x2894D4u);
-    ctx->pc = 0x2894D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2894CCu;
     // 0x2894d0: 0x80902d  daddu       $s2, $a0, $zero (Delay Slot)
@@ -84,7 +83,6 @@ label_2894d4:
     // 0x2894f0: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x2894f4: 0x8c627a2c  lw          $v0, 0x7A2C($v1)
-    ctx->pc = 0x2894f4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A2Cu));
     // 0x2894f8: 0x210fa  dsrl        $v0, $v0, 3
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) >> 3);
@@ -161,7 +159,6 @@ label_2894d4:
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 17), 8), bits); }
 label_289540:
     // 0x289540: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x289540u;
     SET_GPR_U32(ctx, 31, 0x289548u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x289548u)) {
         return;
@@ -257,7 +254,6 @@ label_289574:
     WRITE32(ADD32(GPR_U32(ctx, 29), 32), GPR_U32(ctx, 16));
     // 0x2895c0: 0xc04c784  jal         func_131E10
     SET_GPR_U32(ctx, 31, 0x2895C8u);
-    ctx->pc = 0x2895C4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2895C0u;
     // 0x2895c4: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)

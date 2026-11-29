@@ -37,7 +37,6 @@ void FreeEntrySlot_2B5BB8_0x2b5bb8(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2b5bc4: 0xc0ad3fa  jal         func_2B4FE8
     SET_GPR_U32(ctx, 31, 0x2B5BCCu);
-    ctx->pc = 0x2B5BC8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B5BC4u;
     // 0x2b5bc8: 0xc0282d  daddu       $a1, $a2, $zero (Delay Slot)
@@ -69,8 +68,7 @@ label_2b5bcc:
     }
     // 0x2b5bdc: 0xc0aa5a0  jal         func_2A9680
     SET_GPR_U32(ctx, 31, 0x2B5BE4u);
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x2B5BDCu, 0x2B5BE4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cHeap_free_0x2a9680, 0x2A9680u, 0x2B5BE4u)) {
         return;
     }
 label_2b5be4:

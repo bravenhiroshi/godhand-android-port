@@ -38,7 +38,6 @@ void cPlCamera_update_0x139fa8(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x139fb4: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x139FBCu);
-    ctx->pc = 0x139FB8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x139FB4u;
     // 0x139fb8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -64,7 +63,6 @@ label_139fbc:
     }
     // 0x139fcc: 0xc04e7fe  jal         func_139FF8
     SET_GPR_U32(ctx, 31, 0x139FD4u);
-    ctx->pc = 0x139FD0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x139FCCu;
     // 0x139fd0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -92,7 +90,6 @@ label_139fd4:
 label_139fdc:
     // 0x139fdc: 0xc04eb64  jal         func_13AD90
     SET_GPR_U32(ctx, 31, 0x139FE4u);
-    ctx->pc = 0x139FE0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x139FDCu;
     // 0x139fe0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

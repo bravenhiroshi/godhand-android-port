@@ -66,7 +66,6 @@ void ps2__IO_init_marker_0x38cfc0(uint8_t* __restrict rdram, R5900Context* __res
     }
     // 0x38cfec: 0xc0e30bc  jal         func_38C2F0
     SET_GPR_U32(ctx, 31, 0x38CFF4u);
-    ctx->pc = 0x38CFF0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38CFECu;
     // 0x38cff0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -26,7 +26,6 @@ void func_002F5588_0x2f5588(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2f5590: 0x24427b00  addiu       $v0, $v0, 0x7B00
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 31488));
     // 0x2f5594: 0xd8440000  lqc2        $vf4, 0x0($v0)
-    ctx->pc = 0x2f5594u;
     ctx->vu0_vf[4] = _mm_castsi128_ps(FAST_READ128(0x747B00u));
     // 0x2f5598: 0xfba40000  sqc2        $vf4, 0x0($sp)
     ctx->pc = 0x2f5598u;

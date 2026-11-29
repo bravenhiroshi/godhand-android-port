@@ -33,14 +33,12 @@ void ps2__InitSys_0x33f590(uint8_t* __restrict rdram, R5900Context* __restrict c
     ctx->pc = 0x33f594u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x33f598: 0xc0cf9aa  jal         func_33E6A8
-    ctx->pc = 0x33F598u;
     SET_GPR_U32(ctx, 31, 0x33F5A0u);
     if (!runtime->callDirectStatic(rdram, ctx, &NoOp_33E6A8_0x33e6a8, 0x33e6a8u, 0x33f5a0u)) {
         return;
     }
 label_33f5a0:
     // 0x33f5a0: 0xc0cfd6e  jal         func_33F5B8
-    ctx->pc = 0x33F5A0u;
     SET_GPR_U32(ctx, 31, 0x33F5A8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0033F5B8_0x33f5b8, 0x33f5b8u, 0x33f5a8u)) {
         return;

@@ -56,7 +56,6 @@ void InitSoundEntry_375B90_0x375b90(uint8_t* __restrict rdram, R5900Context* __r
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x375bc0: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x375BC8u);
-    ctx->pc = 0x375BC4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x375BC0u;
     // 0x375bc4: 0x24060030  addiu       $a2, $zero, 0x30 (Delay Slot)

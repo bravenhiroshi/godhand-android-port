@@ -32,7 +32,6 @@ void ps2___deregister_frame_info_0x3224f8(uint8_t* __restrict rdram, R5900Contex
     // 0x3224fc: 0x27bdffe0  addiu       $sp, $sp, -0x20
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
     // 0x322500: 0x8c435c18  lw          $v1, 0x5C18($v0)
-    ctx->pc = 0x322500u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x755C18u));
     // 0x322504: 0x24455c18  addiu       $a1, $v0, 0x5C18
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 2), 23576));

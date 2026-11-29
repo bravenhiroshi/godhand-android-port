@@ -73,7 +73,6 @@ void ForwardIfStateActive_147460_0x147460(uint8_t* __restrict rdram, R5900Contex
         }
     }
     // 0x14748c: 0xc0aab0a  jal         func_2AAC28
-    ctx->pc = 0x14748Cu;
     SET_GPR_U32(ctx, 31, 0x147494u);
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_trans_0x2aac28, 0x2aac28u, 0x147494u)) {
         return;

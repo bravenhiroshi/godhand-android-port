@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -85,8 +86,7 @@ label_7ad8c8:
     // 0x7ad8d0: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7ACF20u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7ACF20u, 0x7AD8CCu, 0x7AD8D4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getMainCutLength__C12cEventCamerai_0x7acf20, 0x7ACF20u, 0x7AD8D4u)) {
         return;
     }
 label_7ad8d4:

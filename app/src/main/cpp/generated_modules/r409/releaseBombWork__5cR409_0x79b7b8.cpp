@@ -75,7 +75,6 @@ label_79b7d8:
     }
     // 0x79b7ec: 0xc07f852  jal         func_1FE148
     SET_GPR_U32(ctx, 31, 0x79B7F4u);
-    ctx->pc = 0x1FE148u;
     if (!runtime->callDirectStatic(rdram, ctx, &cDamageManage_ReleaseDamageGive_0x1fe148, 0x1FE148u, 0x79B7F4u)) {
         return;
     }

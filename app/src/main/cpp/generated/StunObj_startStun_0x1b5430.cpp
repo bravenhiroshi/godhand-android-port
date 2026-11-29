@@ -55,7 +55,6 @@ void StunObj_startStun_0x1b5430(uint8_t* __restrict rdram, R5900Context* __restr
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1b5460: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x1B5468u);
-    ctx->pc = 0x1B5464u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B5460u;
     // 0x1b5464: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -77,7 +76,6 @@ label_1b5468:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1b547c: 0xc06dc68  jal         func_1B71A0
     SET_GPR_U32(ctx, 31, 0x1B5484u);
-    ctx->pc = 0x1B5480u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B547Cu;
     // 0x1b5480: 0x46006b86  mov.s       $f14, $f13 (Delay Slot)

@@ -80,7 +80,6 @@ void Panel_resetToStartPose_0x2b1830(uint8_t* __restrict rdram, R5900Context* __
 label_2b1874:
     // 0x2b1874: 0xc0ac624  jal         func_2B1890
     SET_GPR_U32(ctx, 31, 0x2B187Cu);
-    ctx->pc = 0x2B1878u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B1874u;
     // 0x2b1878: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

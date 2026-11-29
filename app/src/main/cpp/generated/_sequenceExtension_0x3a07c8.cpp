@@ -148,7 +148,6 @@ label_3a0854:
     WRITE32(ADD32(GPR_U32(ctx, 17), 332), GPR_U32(ctx, 2));
     // 0x3a0868: 0xc0e7aaa  jal         func_39EAA8
     SET_GPR_U32(ctx, 31, 0x3A0870u);
-    ctx->pc = 0x3A086Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A0868u;
     // 0x3a086c: 0x128502  srl         $s0, $s2, 20 (Delay Slot)

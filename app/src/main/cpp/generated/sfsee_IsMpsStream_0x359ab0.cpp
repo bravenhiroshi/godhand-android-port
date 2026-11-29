@@ -33,7 +33,6 @@ void sfsee_IsMpsStream_0x359ab0(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x359ab8: 0xc0d70e0  jal         func_35C380
     SET_GPR_U32(ctx, 31, 0x359AC0u);
-    ctx->pc = 0x359ABCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x359AB8u;
     // 0x359abc: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -45,8 +46,7 @@ void SetInfoGameLevel__6cMcSysiSc_0x7c9480(uint8_t* __restrict rdram, R5900Conte
     // 0x7c9494: 0x108603  sra         $s0, $s0, 24 (Delay Slot)
     SET_GPR_S32(ctx, 16, SRA32(GPR_S32(ctx, 16), 24));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C8F48u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8F48u, 0x7C9490u, 0x7C9498u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &GetInfoDataAddr__6cMcSysi_0x7c8f48, 0x7C8F48u, 0x7C9498u)) {
         return;
     }
 label_7c9498:

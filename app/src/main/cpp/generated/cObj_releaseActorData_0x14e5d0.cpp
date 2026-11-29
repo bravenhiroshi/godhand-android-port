@@ -84,7 +84,6 @@ void cObj_releaseActorData_0x14e5d0(uint8_t* __restrict rdram, R5900Context* __r
     SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x14e614: 0xc07fa6e  jal         func_1FE9B8
     SET_GPR_U32(ctx, 31, 0x14E61Cu);
-    ctx->pc = 0x14E618u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14E614u;
     // 0x14e618: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -116,7 +115,6 @@ label_14e61c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x14e62c: 0xc07fb5e  jal         func_1FED78
     SET_GPR_U32(ctx, 31, 0x14E634u);
-    ctx->pc = 0x14E630u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14E62Cu;
     // 0x14e630: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -149,7 +147,6 @@ label_14e63c:
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 2), 3360));
     // 0x14e644: 0xc07fa6e  jal         func_1FE9B8
     SET_GPR_U32(ctx, 31, 0x14E64Cu);
-    ctx->pc = 0x14E648u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14E644u;
     // 0x14e648: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -181,7 +178,6 @@ label_14e64c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x14e65c: 0xc07fb5e  jal         func_1FED78
     SET_GPR_U32(ctx, 31, 0x14E664u);
-    ctx->pc = 0x14E660u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14E65Cu;
     // 0x14e660: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -196,7 +192,6 @@ label_14e664:
 label_14e668:
     // 0x14e668: 0xc0525b0  jal         func_1496C0
     SET_GPR_U32(ctx, 31, 0x14E670u);
-    ctx->pc = 0x14E66Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14E668u;
     // 0x14e66c: 0x260282d  daddu       $a1, $s3, $zero (Delay Slot)

@@ -32,7 +32,6 @@ void Tramp__IO_file_sync_38EFE0_0x38efe0(uint8_t* __restrict rdram, R5900Context
     ctx->pc = 0x38efe4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38efe8: 0xc0e4b92  jal         func_392E48
-    ctx->pc = 0x38EFE8u;
     SET_GPR_U32(ctx, 31, 0x38EFF0u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2__IO_file_sync_0x392e48, 0x392e48u, 0x38eff0u)) {
         return;

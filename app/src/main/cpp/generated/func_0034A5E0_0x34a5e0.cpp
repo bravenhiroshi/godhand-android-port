@@ -156,7 +156,6 @@ label_34a644:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294939664));
     // 0x34a65c: 0xc0e942d  jal         func_3A50B4
     SET_GPR_U32(ctx, 31, 0x34A664u);
-    ctx->pc = 0x34A660u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34A65Cu;
     // 0x34a660: 0x24060012  addiu       $a2, $zero, 0x12 (Delay Slot)

@@ -41,7 +41,6 @@ void func_003351C0_0x3351c0(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x3351e0u;
     WRITE32(ADD32(GPR_U32(ctx, 3), 4), GPR_U32(ctx, 0));
     // 0x3351e4: 0x8ce20000  lw          $v0, 0x0($a3)
-    ctx->pc = 0x3351e4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3DA380u));
     // 0x3351e8: 0x10400005  beqz        $v0, . + 4 + (0x5 << 2)
     ctx->pc = 0x3351E8u;

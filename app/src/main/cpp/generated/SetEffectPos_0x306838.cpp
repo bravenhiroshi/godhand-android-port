@@ -160,7 +160,6 @@ label_3068d8:
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3068ec: 0xc0c194a  jal         func_306528
     SET_GPR_U32(ctx, 31, 0x3068F4u);
-    ctx->pc = 0x3068F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3068ECu;
     // 0x3068f0: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)

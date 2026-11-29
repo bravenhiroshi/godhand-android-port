@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -42,8 +43,7 @@ void initPlay__9cEventVib_0x7b23f8(uint8_t* __restrict rdram, R5900Context* __re
     // 0x7b2408: 0x24a54ef0  addiu       $a1, $a1, 0x4EF0 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 20208));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B2F58u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B2F58u, 0x7B2404u, 0x7B240Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &mappingSeq__t15cEventSeqPlayer1Z12cEventSeqVibPc_0x7b2f58, 0x7B2F58u, 0x7B240Cu)) {
         return;
     }
 label_7b240c:

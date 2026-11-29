@@ -62,7 +62,6 @@ void UpdateStateReady_1FF238_0x1ff238(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 28)));
     // 0x1ff25c: 0xc080426  jal         func_201098
     SET_GPR_U32(ctx, 31, 0x1FF264u);
-    ctx->pc = 0x1FF260u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FF25Cu;
     // 0x1ff260: 0x24843f20  addiu       $a0, $a0, 0x3F20 (Delay Slot)
@@ -171,7 +170,6 @@ label_1ff2a0:
     }
     // 0x1ff2ac: 0xc07fd50  jal         func_1FF540
     SET_GPR_U32(ctx, 31, 0x1FF2B4u);
-    ctx->pc = 0x1FF2B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FF2ACu;
     // 0x1ff2b0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

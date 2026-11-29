@@ -73,11 +73,9 @@ void cDoor_getJumpData_0x2004c8(uint8_t* __restrict rdram, R5900Context* __restr
     // 0x200510: 0x24a5c768  addiu       $a1, $a1, -0x3898
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294952808));
     // 0x200514: 0x8e6405ac  lw          $a0, 0x5AC($s3)
-    ctx->pc = 0x200514u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x747A4Cu));
     // 0x200518: 0xc0c733c  jal         func_31CCF0
     SET_GPR_U32(ctx, 31, 0x200520u);
-    ctx->pc = 0x20051Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x200518u;
     // 0x20051c: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)

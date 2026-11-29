@@ -46,8 +46,7 @@ void isEndQuitFadeOut__9cEventEnv_0x7ae548(uint8_t* __restrict rdram, R5900Conte
     // 0x7ae558: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AEC38u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AEC38u, 0x7AE554u, 0x7AE55Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugIsToolMode__C9cEventEnv_0x7aec38, 0x7AEC38u, 0x7AE55Cu)) {
         return;
     }
 label_7ae55c:
@@ -138,7 +137,6 @@ label_7ae594:
 label_7ae59c:
     // 0x7ae59c: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x7AE5A4u);
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x7AE5A4u)) {
         return;
     }
@@ -150,7 +148,6 @@ label_7ae5a4:
     // 0x7ae5a8: 0x40802d  daddu       $s0, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2DB6C0u;
     if (!runtime->callDirectStatic(rdram, ctx, &GetJacket_0x2db6c0, 0x2DB6C0u, 0x7AE5ACu)) {
         return;
     }

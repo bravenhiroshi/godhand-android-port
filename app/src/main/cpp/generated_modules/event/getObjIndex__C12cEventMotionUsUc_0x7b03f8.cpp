@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -61,8 +62,7 @@ void getObjIndex__C12cEventMotionUsUc_0x7b03f8(uint8_t* __restrict rdram, R5900C
     // 0x7b0418: 0x24844f80  addiu       $a0, $a0, 0x4F80 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 20352));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7A9668u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7A9668u, 0x7B0414u, 0x7B041Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getObjIndex__C11cEventActorUsUc_0x7a9668, 0x7A9668u, 0x7B041Cu)) {
         return;
     }
 label_7b041c:

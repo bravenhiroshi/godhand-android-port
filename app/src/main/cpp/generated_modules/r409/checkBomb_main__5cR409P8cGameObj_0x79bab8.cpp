@@ -87,7 +87,6 @@ void checkBomb_main__5cR409P8cGameObj_0x79bab8(uint8_t* __restrict rdram, R5900C
     // 0x79bae8: 0x2484c090  addiu       $a0, $a0, -0x3F70 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294951056));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A5678u;
     if (!runtime->callDirectStatic(rdram, ctx, &strcmp_0x3a5678, 0x3A5678u, 0x79BAECu)) {
         return;
     }
@@ -125,8 +124,7 @@ label_79baec:
     // 0x79bb0c: 0x460c0300  add.s       $f12, $f0, $f12 (Delay Slot)
     ctx->f[12] = FPU_ADD_S(ctx->f[0], ctx->f[12]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B820u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B820u, 0x79BB08u, 0x79BB10u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &setBomb__5cR409P8cGameObjf_0x79b820, 0x79B820u, 0x79BB10u)) {
         return;
     }
 label_79bb10:
@@ -157,8 +155,7 @@ label_79bb18:
     // 0x79bb24: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B820u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B820u, 0x79BB20u, 0x79BB28u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &setBomb__5cR409P8cGameObjf_0x79b820, 0x79B820u, 0x79BB28u)) {
         return;
     }
 label_79bb28:

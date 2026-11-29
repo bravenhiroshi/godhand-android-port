@@ -186,7 +186,6 @@ label_2bb92c:
     {
         const bool branch_taken_0x2bb938 = (GPR_U64(ctx, 22) == GPR_U64(ctx, 2));
         if (branch_taken_0x2bb938) {
-            ctx->pc = 0x2BB93Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2BB938u;
             // 0x2bb93c: 0x3c02003c  lui         $v0, 0x3C (Delay Slot)

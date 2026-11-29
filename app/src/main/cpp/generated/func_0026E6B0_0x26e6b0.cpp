@@ -43,7 +43,6 @@ void func_0026E6B0_0x26e6b0(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x26e6c4u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 17));
     // 0x26e6c8: 0x94447a50  lhu         $a0, 0x7A50($v0)
-    ctx->pc = 0x26e6c8u;
     SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x747A50u));
     // 0x26e6cc: 0x7fb20010  sq          $s2, 0x10($sp)
     ctx->pc = 0x26e6ccu;
@@ -138,7 +137,6 @@ void func_0026E6B0_0x26e6b0(uint8_t* __restrict rdram, R5900Context* __restrict 
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x26e720: 0xc0a4b72  jal         func_292DC8
     SET_GPR_U32(ctx, 31, 0x26E728u);
-    ctx->pc = 0x26E724u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x26E720u;
     // 0x26e724: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -167,7 +165,6 @@ label_26e728:
     }
     // 0x26e734: 0xc0a529a  jal         func_294A68
     SET_GPR_U32(ctx, 31, 0x26E73Cu);
-    ctx->pc = 0x26E738u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x26E734u;
     // 0x26e738: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

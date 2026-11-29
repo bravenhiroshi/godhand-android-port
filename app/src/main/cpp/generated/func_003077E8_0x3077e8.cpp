@@ -48,7 +48,6 @@ void func_003077E8_0x3077e8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x307808: 0x200282d  daddu       $a1, $s0, $zero
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x30780c: 0xc0c1e1e  jal         func_307878
-    ctx->pc = 0x30780Cu;
     SET_GPR_U32(ctx, 31, 0x307814u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00307878_0x307878, 0x307878u, 0x307814u)) {
         return;

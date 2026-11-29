@@ -38,7 +38,6 @@ void UpdateObjByIndexedOp_2FBE50_0x2fbe50(uint8_t* __restrict rdram, R5900Contex
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2fbe5c: 0xc0ad794  jal         func_2B5E50
     SET_GPR_U32(ctx, 31, 0x2FBE64u);
-    ctx->pc = 0x2FBE60u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FBE5Cu;
     // 0x2fbe60: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -52,7 +51,6 @@ label_2fbe64:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2fbe68: 0xc0ad73c  jal         func_2B5CF0
     SET_GPR_U32(ctx, 31, 0x2FBE70u);
-    ctx->pc = 0x2FBE6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FBE68u;
     // 0x2fbe6c: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)
@@ -64,7 +62,6 @@ label_2fbe64:
 label_2fbe70:
     // 0x2fbe70: 0xc0bec08  jal         func_2FB020
     SET_GPR_U32(ctx, 31, 0x2FBE78u);
-    ctx->pc = 0x2FBE74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FBE70u;
     // 0x2fbe74: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -75,7 +75,6 @@ void ps2___swrite_0x3a6de0(uint8_t* __restrict rdram, R5900Context* __restrict c
     SET_GPR_S32(ctx, 5, (int16_t)READ16(ADD32(GPR_U32(ctx, 16), 14)));
     // 0x3a6e18: 0xc0eb802  jal         func_3AE008
     SET_GPR_U32(ctx, 31, 0x3A6E20u);
-    ctx->pc = 0x3A6E1Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3A6E18u;
     // 0x3a6e1c: 0x24070002  addiu       $a3, $zero, 0x2 (Delay Slot)

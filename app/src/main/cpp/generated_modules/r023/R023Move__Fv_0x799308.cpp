@@ -47,7 +47,6 @@ void R023Move__Fv_0x799308(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x799320: 0x382d  daddu       $a3, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30E5C0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Set_bg_mode_0x30e5c0, 0x30E5C0u, 0x799324u)) {
         return;
     }
@@ -57,12 +56,10 @@ label_799324:
     // 0x799328: 0x3c068000  lui         $a2, 0x8000
     SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)32768 << 16));
     // 0x79932c: 0x8c827a78  lw          $v0, 0x7A78($a0)
-    ctx->pc = 0x79932cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A78u));
     // 0x799330: 0x24857a78  addiu       $a1, $a0, 0x7A78
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 4), 31352));
     // 0x799334: 0x8ca30008  lw          $v1, 0x8($a1)
-    ctx->pc = 0x799334u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A80u));
     // 0x799338: 0x34424000  ori         $v0, $v0, 0x4000
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)16384);

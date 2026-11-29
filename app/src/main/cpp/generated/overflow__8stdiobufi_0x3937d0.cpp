@@ -42,7 +42,6 @@ void overflow__8stdiobufi_0x3937d0(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x3937e4: 0xc0e3be8  jal         func_38EFA0
     SET_GPR_U32(ctx, 31, 0x3937ECu);
-    ctx->pc = 0x3937E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3937E4u;
     // 0x3937e8: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)

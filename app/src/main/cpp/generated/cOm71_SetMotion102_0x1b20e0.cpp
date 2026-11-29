@@ -49,7 +49,6 @@ void cOm71_SetMotion102_0x1b20e0(uint8_t* __restrict rdram, R5900Context* __rest
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 84)));
     // 0x1b2104: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x1B210Cu);
-    ctx->pc = 0x1B2108u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B2104u;
     // 0x1b2108: 0xa22821  addu        $a1, $a1, $v0 (Delay Slot)

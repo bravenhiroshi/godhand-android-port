@@ -131,7 +131,6 @@ label_149128:
     {
         const bool branch_taken_0x149134 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x149134) {
-            ctx->pc = 0x149138u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x149134u;
             // 0x149138: 0x46000306  mov.s       $f12, $f0 (Delay Slot)
@@ -151,7 +150,6 @@ label_14913c:
     {
         const bool branch_taken_0x149144 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x149144) {
-            ctx->pc = 0x149148u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x149144u;
             // 0x149148: 0x46000346  mov.s       $f13, $f0 (Delay Slot)
@@ -174,7 +172,6 @@ label_14914c:
     {
         const bool branch_taken_0x149158 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x149158) {
-            ctx->pc = 0x14915Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x149158u;
             // 0x14915c: 0x46000386  mov.s       $f14, $f0 (Delay Slot)
@@ -194,7 +191,6 @@ label_149160:
     {
         const bool branch_taken_0x149168 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x149168) {
-            ctx->pc = 0x14916Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x149168u;
             // 0x14916c: 0x460003c6  mov.s       $f15, $f0 (Delay Slot)
@@ -217,7 +213,6 @@ label_149170:
     {
         const bool branch_taken_0x14917c = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x14917c) {
-            ctx->pc = 0x149180u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x14917Cu;
             // 0x149180: 0x46000406  mov.s       $f16, $f0 (Delay Slot)
@@ -237,7 +232,6 @@ label_149184:
     {
         const bool branch_taken_0x14918c = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x14918c) {
-            ctx->pc = 0x149190u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x14918Cu;
             // 0x149190: 0x46000446  mov.s       $f17, $f0 (Delay Slot)
@@ -293,7 +287,6 @@ label_1491a0:
     }
 label_1491b0:
     // 0x1491b0: 0xc07e2a2  jal         func_1F8A88
-    ctx->pc = 0x1491B0u;
     SET_GPR_U32(ctx, 31, 0x1491B8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_001F8A88_0x1f8a88, 0x1f8a88u, 0x1491b8u)) {
         return;

@@ -24,7 +24,6 @@ void func_00360B18_0x360b18(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x360b1c: 0x2442ea78  addiu       $v0, $v0, -0x1588
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294961784));
     // 0x360b20: 0x8c430000  lw          $v1, 0x0($v0)
-    ctx->pc = 0x360b20u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3EEA78u));
     // 0x360b24: 0x18600005  blez        $v1, . + 4 + (0x5 << 2)
     ctx->pc = 0x360B24u;
@@ -44,7 +43,6 @@ void func_00360B18_0x360b18(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x360b2c: 0x3c02003f  lui         $v0, 0x3F
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)63 << 16));
     // 0x360b30: 0x8c46ea7c  lw          $a2, -0x1584($v0)
-    ctx->pc = 0x360b30u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x3EEA7Cu));
     // 0x360b34: 0x14c30004  bne         $a2, $v1, . + 4 + (0x4 << 2)
     ctx->pc = 0x360B34u;
@@ -123,7 +121,6 @@ label_360b48:
     // 0x360b74: 0x3c020076  lui         $v0, 0x76
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)118 << 16));
     // 0x360b78: 0xdce50000  ld          $a1, 0x0($a3)
-    ctx->pc = 0x360b78u;
     SET_GPR_U64(ctx, 5, FAST_READ64(0x766CA8u));
     // 0x360b7c: 0x24636cb8  addiu       $v1, $v1, 0x6CB8
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 27832));
@@ -220,7 +217,6 @@ label_360be0:
     ctx->pc = 0x360bf4u;
     SET_GPR_S32(ctx, 3, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 0)));
     // 0x360bf8: 0x8c450000  lw          $a1, 0x0($v0)
-    ctx->pc = 0x360bf8u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x766CC8u));
     // 0x360bfc: 0x3066ffff  andi        $a2, $v1, 0xFFFF
     SET_GPR_U64(ctx, 6, GPR_U64(ctx, 3) & (uint64_t)(uint16_t)65535);
@@ -228,7 +224,6 @@ label_360be0:
     ctx->pc = 0x360c00u;
     SET_GPR_U64(ctx, 4, READ64(ADD32(GPR_U32(ctx, 5), 0)));
     // 0x360c04: 0x8c430000  lw          $v1, 0x0($v0)
-    ctx->pc = 0x360c04u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x766CC8u));
     // 0x360c08: 0xc4282d  daddu       $a1, $a2, $a0
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 4));

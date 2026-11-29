@@ -46,7 +46,6 @@ void SFD_GetTime_0x35aa50(uint8_t* __restrict rdram, R5900Context* __restrict ct
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x35aa6c: 0xc0d37b2  jal         func_34DEC8
     SET_GPR_U32(ctx, 31, 0x35AA74u);
-    ctx->pc = 0x35AA70u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35AA6Cu;
     // 0x35aa70: 0xa0902d  daddu       $s2, $a1, $zero (Delay Slot)

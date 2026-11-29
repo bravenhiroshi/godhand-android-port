@@ -81,7 +81,6 @@ void func_001F7050_0x1f7050(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
 label_1f7080:
     // 0x1f7080: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x1F7080u;
     SET_GPR_U32(ctx, 31, 0x1F7088u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x1f7088u)) {
         return;
@@ -89,7 +88,6 @@ label_1f7080:
 label_1f7088:
     // 0x1f7088: 0xc04aeae  jal         func_12BAB8
     SET_GPR_U32(ctx, 31, 0x1F7090u);
-    ctx->pc = 0x1F708Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F7088u;
     // 0x1f708c: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
@@ -116,7 +114,6 @@ label_1f7090:
     }
 label_1f7098:
     // 0x1f7098: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x1F7098u;
     SET_GPR_U32(ctx, 31, 0x1F70A0u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x1f70a0u)) {
         return;
@@ -124,7 +121,6 @@ label_1f7098:
 label_1f70a0:
     // 0x1f70a0: 0xc04afd4  jal         func_12BF50
     SET_GPR_U32(ctx, 31, 0x1F70A8u);
-    ctx->pc = 0x1F70A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F70A0u;
     // 0x1f70a4: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)

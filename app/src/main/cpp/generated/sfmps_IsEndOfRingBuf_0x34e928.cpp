@@ -36,7 +36,6 @@ void sfmps_IsEndOfRingBuf_0x34e928(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x34e934: 0xc0d3a62  jal         func_34E988
     SET_GPR_U32(ctx, 31, 0x34E93Cu);
-    ctx->pc = 0x34E938u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34E934u;
     // 0x34e938: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)

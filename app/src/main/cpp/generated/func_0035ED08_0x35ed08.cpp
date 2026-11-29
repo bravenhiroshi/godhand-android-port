@@ -95,7 +95,6 @@ void func_0035ED08_0x35ed08(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x35ed40 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x35ed40) {
-            ctx->pc = 0x35ED44u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x35ED40u;
             // 0x35ed44: 0x802d  daddu       $s0, $zero, $zero (Delay Slot)
@@ -110,7 +109,6 @@ void func_0035ED08_0x35ed08(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x35ed48 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 16));
         if (branch_taken_0x35ed48) {
-            ctx->pc = 0x35ED4Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x35ED48u;
             // 0x35ed4c: 0x802d  daddu       $s0, $zero, $zero (Delay Slot)

@@ -54,7 +54,6 @@ void cSndMemHeap_OpenRoot_0x2cd668(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cd690: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2CD698u);
-    ctx->pc = 0x2CD694u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD690u;
     // 0x2cd694: 0x24060380  addiu       $a2, $zero, 0x380 (Delay Slot)
@@ -69,7 +68,6 @@ label_2cd698:
     WRITE32(ADD32(GPR_U32(ctx, 16), 900), GPR_U32(ctx, 17));
     // 0x2cd69c: 0xc0b35d0  jal         func_2CD740
     SET_GPR_U32(ctx, 31, 0x2CD6A4u);
-    ctx->pc = 0x2CD6A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD69Cu;
     // 0x2cd6a0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

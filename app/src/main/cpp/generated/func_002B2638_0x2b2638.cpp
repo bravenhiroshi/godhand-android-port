@@ -997,7 +997,6 @@ label_2b2850:
     }
 label_2b2860:
     // 0x2b2860: 0xc0aca8c  jal         func_2B2A30
-    ctx->pc = 0x2B2860u;
     SET_GPR_U32(ctx, 31, 0x2B2868u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B2A30_0x2b2a30, 0x2b2a30u, 0x2b2868u)) {
         return;
@@ -1020,7 +1019,6 @@ label_2b2868:
     }
 label_2b2870:
     // 0x2b2870: 0xc0aca96  jal         func_2B2A58
-    ctx->pc = 0x2B2870u;
     SET_GPR_U32(ctx, 31, 0x2B2878u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B2A58_0x2b2a58, 0x2b2a58u, 0x2b2878u)) {
         return;
@@ -1043,7 +1041,6 @@ label_2b2878:
     }
 label_2b2880:
     // 0x2b2880: 0xc0acaba  jal         func_2B2AE8
-    ctx->pc = 0x2B2880u;
     SET_GPR_U32(ctx, 31, 0x2B2888u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B2AE8_0x2b2ae8, 0x2b2ae8u, 0x2b2888u)) {
         return;
@@ -1066,7 +1063,6 @@ label_2b2888:
     }
 label_2b2890:
     // 0x2b2890: 0xc0acac2  jal         func_2B2B08
-    ctx->pc = 0x2B2890u;
     SET_GPR_U32(ctx, 31, 0x2B2898u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B2B08_0x2b2b08, 0x2b2b08u, 0x2b2898u)) {
         return;
@@ -1089,7 +1085,6 @@ label_2b2898:
     }
 label_2b28a0:
     // 0x2b28a0: 0xc0acade  jal         func_2B2B78
-    ctx->pc = 0x2B28A0u;
     SET_GPR_U32(ctx, 31, 0x2B28A8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B2B78_0x2b2b78, 0x2b2b78u, 0x2b28a8u)) {
         return;
@@ -1112,7 +1107,6 @@ label_2b28a8:
     }
 label_2b28b0:
     // 0x2b28b0: 0xc0acaea  jal         func_2B2BA8
-    ctx->pc = 0x2B28B0u;
     SET_GPR_U32(ctx, 31, 0x2B28B8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B2BA8_0x2b2ba8, 0x2b2ba8u, 0x2b28b8u)) {
         return;
@@ -1135,7 +1129,6 @@ label_2b28b8:
     }
 label_2b28c0:
     // 0x2b28c0: 0xc0acb42  jal         func_2B2D08
-    ctx->pc = 0x2B28C0u;
     SET_GPR_U32(ctx, 31, 0x2B28C8u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj2B28_SetField34_To1_ReturnZero_0x2b2d08, 0x2b2d08u, 0x2b28c8u)) {
         return;
@@ -1158,7 +1151,6 @@ label_2b28c8:
     }
 label_2b28d0:
     // 0x2b28d0: 0xc0acb46  jal         func_2B2D18
-    ctx->pc = 0x2B28D0u;
     SET_GPR_U32(ctx, 31, 0x2B28D8u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj2B28_SetField34_To2_ReturnZero_0x2b2d18, 0x2b2d18u, 0x2b28d8u)) {
         return;
@@ -1197,7 +1189,6 @@ label_2b28e0:
     }
 label_2b28e8:
     // 0x2b28e8: 0xc0acbce  jal         func_2B2F38
-    ctx->pc = 0x2B28E8u;
     SET_GPR_U32(ctx, 31, 0x2B28F0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B2F38_0x2b2f38, 0x2b2f38u, 0x2b28f0u)) {
         return;
@@ -1220,7 +1211,6 @@ label_2b28f0:
     }
 label_2b28f8:
     // 0x2b28f8: 0xc0acbda  jal         func_2B2F68
-    ctx->pc = 0x2B28F8u;
     SET_GPR_U32(ctx, 31, 0x2B2900u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj2B28_ReturnZero_F68_0x2b2f68, 0x2b2f68u, 0x2b2900u)) {
         return;
@@ -1243,7 +1233,6 @@ label_2b2900:
     }
 label_2b2908:
     // 0x2b2908: 0xc0acbdc  jal         func_2B2F70
-    ctx->pc = 0x2B2908u;
     SET_GPR_U32(ctx, 31, 0x2B2910u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj2B28_ReturnZero_F70_0x2b2f70, 0x2b2f70u, 0x2b2910u)) {
         return;
@@ -1266,7 +1255,6 @@ label_2b2910:
     }
 label_2b2918:
     // 0x2b2918: 0xc0acbde  jal         func_2B2F78
-    ctx->pc = 0x2B2918u;
     SET_GPR_U32(ctx, 31, 0x2B2920u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj2B28_ReturnZero_F78_0x2b2f78, 0x2b2f78u, 0x2b2920u)) {
         return;
@@ -1289,7 +1277,6 @@ label_2b2920:
     }
 label_2b2928:
     // 0x2b2928: 0xc0acaf6  jal         func_2B2BD8
-    ctx->pc = 0x2B2928u;
     SET_GPR_U32(ctx, 31, 0x2B2930u);
     if (!runtime->callDirectStatic(rdram, ctx, &CutCmd_resolveCuts_0x2b2bd8, 0x2b2bd8u, 0x2b2930u)) {
         return;
@@ -1312,7 +1299,6 @@ label_2b2930:
     }
 label_2b2938:
     // 0x2b2938: 0xc0acb26  jal         func_2B2C98
-    ctx->pc = 0x2B2938u;
     SET_GPR_U32(ctx, 31, 0x2B2940u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B2C98_0x2b2c98, 0x2b2c98u, 0x2b2940u)) {
         return;
@@ -1335,7 +1321,6 @@ label_2b2940:
     }
 label_2b2948:
     // 0x2b2948: 0xc0acbe0  jal         func_2B2F80
-    ctx->pc = 0x2B2948u;
     SET_GPR_U32(ctx, 31, 0x2B2950u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B2F80_0x2b2f80, 0x2b2f80u, 0x2b2950u)) {
         return;
@@ -1358,7 +1343,6 @@ label_2b2950:
     }
 label_2b2958:
     // 0x2b2958: 0xc0acbea  jal         func_2B2FA8
-    ctx->pc = 0x2B2958u;
     SET_GPR_U32(ctx, 31, 0x2B2960u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj2B28_ReturnZero_FA8_0x2b2fa8, 0x2b2fa8u, 0x2b2960u)) {
         return;
@@ -1381,7 +1365,6 @@ label_2b2960:
     }
 label_2b2968:
     // 0x2b2968: 0xc0acbec  jal         func_2B2FB0
-    ctx->pc = 0x2B2968u;
     SET_GPR_U32(ctx, 31, 0x2B2970u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B2FB0_0x2b2fb0, 0x2b2fb0u, 0x2b2970u)) {
         return;
@@ -1404,7 +1387,6 @@ label_2b2970:
     }
 label_2b2978:
     // 0x2b2978: 0xc0acbf4  jal         func_2B2FD0
-    ctx->pc = 0x2B2978u;
     SET_GPR_U32(ctx, 31, 0x2B2980u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj2B28_ReturnZero_FD0_0x2b2fd0, 0x2b2fd0u, 0x2b2980u)) {
         return;
@@ -1427,7 +1409,6 @@ label_2b2980:
     }
 label_2b2988:
     // 0x2b2988: 0xc0acbf6  jal         func_2B2FD8
-    ctx->pc = 0x2B2988u;
     SET_GPR_U32(ctx, 31, 0x2B2990u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj2B28_CopyU16_8C2_To38_ReturnZero_0x2b2fd8, 0x2b2fd8u, 0x2b2990u)) {
         return;
@@ -1450,7 +1431,6 @@ label_2b2990:
     }
 label_2b2998:
     // 0x2b2998: 0xc0acbfc  jal         func_2B2FF0
-    ctx->pc = 0x2B2998u;
     SET_GPR_U32(ctx, 31, 0x2B29A0u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj2B28_ReturnZero_FF0_0x2b2ff0, 0x2b2ff0u, 0x2b29a0u)) {
         return;
@@ -1473,7 +1453,6 @@ label_2b29a0:
     }
 label_2b29a8:
     // 0x2b29a8: 0xc0acbfe  jal         func_2B2FF8
-    ctx->pc = 0x2B29A8u;
     SET_GPR_U32(ctx, 31, 0x2B29B0u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj2B28_ReturnZero_FF8_0x2b2ff8, 0x2b2ff8u, 0x2b29b0u)) {
         return;
@@ -1496,7 +1475,6 @@ label_2b29b0:
     }
 label_2b29b8:
     // 0x2b29b8: 0xc0acc00  jal         func_2B3000
-    ctx->pc = 0x2B29B8u;
     SET_GPR_U32(ctx, 31, 0x2B29C0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B3000_0x2b3000, 0x2b3000u, 0x2b29c0u)) {
         return;
@@ -1519,7 +1497,6 @@ label_2b29c0:
     }
 label_2b29c8:
     // 0x2b29c8: 0xc0acc02  jal         func_2B3008
-    ctx->pc = 0x2B29C8u;
     SET_GPR_U32(ctx, 31, 0x2B29D0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B3008_0x2b3008, 0x2b3008u, 0x2b29d0u)) {
         return;
@@ -1542,7 +1519,6 @@ label_2b29d0:
     }
 label_2b29d8:
     // 0x2b29d8: 0xc0acc08  jal         func_2B3020
-    ctx->pc = 0x2B29D8u;
     SET_GPR_U32(ctx, 31, 0x2B29E0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B3020_0x2b3020, 0x2b3020u, 0x2b29e0u)) {
         return;
@@ -1565,7 +1541,6 @@ label_2b29e0:
     }
 label_2b29e8:
     // 0x2b29e8: 0xc0acb4a  jal         func_2B2D28
-    ctx->pc = 0x2B29E8u;
     SET_GPR_U32(ctx, 31, 0x2B29F0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B2D28_0x2b2d28, 0x2b2d28u, 0x2b29f0u)) {
         return;
@@ -1588,7 +1563,6 @@ label_2b29f0:
     }
 label_2b29f8:
     // 0x2b29f8: 0xc0acc0e  jal         func_2B3038
-    ctx->pc = 0x2B29F8u;
     SET_GPR_U32(ctx, 31, 0x2B2A00u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B3038_0x2b3038, 0x2b3038u, 0x2b2a00u)) {
         return;
@@ -1611,7 +1585,6 @@ label_2b2a00:
     }
 label_2b2a08:
     // 0x2b2a08: 0xc0acc14  jal         func_2B3050
-    ctx->pc = 0x2B2A08u;
     SET_GPR_U32(ctx, 31, 0x2B2A10u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002B3050_0x2b3050, 0x2b3050u, 0x2b2a10u)) {
         return;
@@ -1634,7 +1607,6 @@ label_2b2a10:
     }
 label_2b2a18:
     // 0x2b2a18: 0xc0acb62  jal         func_2B2D88
-    ctx->pc = 0x2B2A18u;
     SET_GPR_U32(ctx, 31, 0x2B2A20u);
     if (!runtime->callDirectStatic(rdram, ctx, &CutFrameCmd_resolveBefore_0x2b2d88, 0x2b2d88u, 0x2b2a20u)) {
         return;

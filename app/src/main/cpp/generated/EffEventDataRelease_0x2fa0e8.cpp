@@ -38,7 +38,6 @@ void EffEventDataRelease_0x2fa0e8(uint8_t* __restrict rdram, R5900Context* __res
     // 0x2fa0f8: 0x24040001  addiu       $a0, $zero, 0x1
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x2fa0fc: 0x9043041c  lbu         $v1, 0x41C($v0)
-    ctx->pc = 0x2fa0fcu;
     SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x741DBCu));
     // 0x2fa100: 0x14640006  bne         $v1, $a0, . + 4 + (0x6 << 2)
     ctx->pc = 0x2FA100u;
@@ -62,7 +61,6 @@ void EffEventDataRelease_0x2fa0e8(uint8_t* __restrict rdram, R5900Context* __res
     WRITE8(ADD32(GPR_U32(ctx, 2), 1052), (uint8_t)GPR_U32(ctx, 0));
     // 0x2fa110: 0xc0c15de  jal         func_305778
     SET_GPR_U32(ctx, 31, 0x2FA118u);
-    ctx->pc = 0x2FA114u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2FA110u;
     // 0x2fa114: 0x24050006  addiu       $a1, $zero, 0x6 (Delay Slot)

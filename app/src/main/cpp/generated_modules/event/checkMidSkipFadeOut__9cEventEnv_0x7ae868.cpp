@@ -98,7 +98,6 @@ void checkMidSkipFadeOut__9cEventEnv_0x7ae868(uint8_t* __restrict rdram, R5900Co
     // 0x7ae8b0: 0x2406000a  addiu       $a2, $zero, 0xA (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x307208u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_start_0x307208, 0x307208u, 0x7AE8B4u)) {
         return;
     }
@@ -115,8 +114,7 @@ label_7ae8b4:
     // 0x7ae8c0: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AE1C0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AE1C0u, 0x7AE8BCu, 0x7AE8C4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &skipToFrame__9cEventEnvii_0x7ae1c0, 0x7AE1C0u, 0x7AE8C4u)) {
         return;
     }
 label_7ae8c4:
@@ -131,8 +129,7 @@ label_7ae8c4:
     // 0x7ae8d0: 0x248458d0  addiu       $a0, $a0, 0x58D0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 22736));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B0380u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B0380u, 0x7AE8CCu, 0x7AE8D4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &deleteMessage__13cEventMessageUs_0x7b0380, 0x7B0380u, 0x7AE8D4u)) {
         return;
     }
 label_7ae8d4:

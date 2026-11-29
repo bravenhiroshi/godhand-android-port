@@ -78,7 +78,6 @@ void pl00_CannonGameMode_0x10bcc0(uint8_t* __restrict rdram, R5900Context* __res
     }
 label_10bcf0:
     // 0x10bcf0: 0xc04b106  jal         func_12C418
-    ctx->pc = 0x10BCF0u;
     SET_GPR_U32(ctx, 31, 0x10BCF8u);
     if (!runtime->callDirectStatic(rdram, ctx, &pl00_reset_0x12c418, 0x12c418u, 0x10bcf8u)) {
         return;

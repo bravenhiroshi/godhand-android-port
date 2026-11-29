@@ -47,7 +47,6 @@ void sfmps_AutoVchPlay_0x34eee0(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 40), GPR_U64(ctx, 31));
     // 0x34eefc: 0xc0d6872  jal         func_35A1C8
     SET_GPR_U32(ctx, 31, 0x34EF04u);
-    ctx->pc = 0x34EF00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34EEFCu;
     // 0x34ef00: 0x80902d  daddu       $s2, $a0, $zero (Delay Slot)
@@ -100,7 +99,6 @@ label_34ef04:
     {
         const bool branch_taken_0x34ef24 = (GPR_U64(ctx, 16) != GPR_U64(ctx, 2));
         if (branch_taken_0x34ef24) {
-            ctx->pc = 0x34EF28u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x34EF24u;
             // 0x34ef28: 0x220102d  daddu       $v0, $s1, $zero (Delay Slot)
@@ -116,7 +114,6 @@ label_34ef04:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34ef34: 0xc0d3e8a  jal         func_34FA28
     SET_GPR_U32(ctx, 31, 0x34EF3Cu);
-    ctx->pc = 0x34EF38u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34EF34u;
     // 0x34ef38: 0x27a60004  addiu       $a2, $sp, 0x4 (Delay Slot)

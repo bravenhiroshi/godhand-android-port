@@ -68,7 +68,6 @@ label_2cbe90:
     SET_GPR_S32(ctx, 5, SRA32(GPR_S32(ctx, 17), 16));
     // 0x2cbe94: 0xc0b3944  jal         func_2CE510
     SET_GPR_U32(ctx, 31, 0x2CBE9Cu);
-    ctx->pc = 0x2CBE98u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CBE94u;
     // 0x2cbe98: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)

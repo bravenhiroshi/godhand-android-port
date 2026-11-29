@@ -49,7 +49,6 @@ void cSeData_LoadNumbered_0x2cf6f8(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x2cf718: 0xc0b3f9a  jal         func_2CFE68
     SET_GPR_U32(ctx, 31, 0x2CF720u);
-    ctx->pc = 0x2CF71Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CF718u;
     // 0x2cf71c: 0xc0902d  daddu       $s2, $a2, $zero (Delay Slot)
@@ -65,7 +64,6 @@ label_2cf720:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cf728: 0xc0b3d80  jal         func_2CF600
     SET_GPR_U32(ctx, 31, 0x2CF730u);
-    ctx->pc = 0x2CF72Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CF728u;
     // 0x2cf72c: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)

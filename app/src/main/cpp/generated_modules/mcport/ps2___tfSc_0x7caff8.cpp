@@ -23,7 +23,6 @@ void ps2___tfSc_0x7caff8(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     // 0x7caff8: 0x3c04007d  lui         $a0, 0x7D
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)125 << 16));
     // 0x7caffc: 0x8c82fd20  lw          $v0, -0x2E0($a0)
-    ctx->pc = 0x7caffcu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7CFD20u));
     // 0x7cb000: 0x14400008  bnez        $v0, . + 4 + (0x8 << 2)
     ctx->pc = 0x7CB000u;

@@ -41,7 +41,6 @@ void Release__16r301CannonGameId_0x79d3f8(uint8_t* __restrict rdram, R5900Contex
     // 0x79d404: 0x24840010  addiu       $a0, $a0, 0x10 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA078u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_release_0x2aa078, 0x2AA078u, 0x79D408u)) {
         return;
     }
@@ -52,7 +51,6 @@ label_79d408:
     ctx->pc = 0x79d40cu;
     SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
     // 0x79d410: 0x8c622384  lw          $v0, 0x2384($v1)
-    ctx->pc = 0x79d410u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2384u));
     // 0x79d414: 0x8c440000  lw          $a0, 0x0($v0)
     ctx->pc = 0x79d414u;

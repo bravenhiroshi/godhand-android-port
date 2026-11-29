@@ -26,7 +26,6 @@ void func_002A4B20_0x2a4b20(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x2a4b24 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
         if (branch_taken_0x2a4b24) {
-            ctx->pc = 0x2A4B28u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2A4B24u;
             // 0x2a4b28: 0x31302  srl         $v0, $v1, 12 (Delay Slot)
@@ -41,7 +40,6 @@ void func_002A4B20_0x2a4b20(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2a4b30: 0x24040004  addiu       $a0, $zero, 0x4
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
     // 0x2a4b34: 0x8c437a0c  lw          $v1, 0x7A0C($v0)
-    ctx->pc = 0x2a4b34u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A0Cu));
     // 0x2a4b38: 0x24020008  addiu       $v0, $zero, 0x8
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 0), 8));

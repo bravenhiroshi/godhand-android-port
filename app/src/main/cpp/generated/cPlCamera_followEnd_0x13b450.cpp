@@ -39,7 +39,6 @@ void cPlCamera_followEnd_0x13b450(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 96), GPR_U64(ctx, 31));
     // 0x13b45c: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x13B464u);
-    ctx->pc = 0x13B460u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13B45Cu;
     // 0x13b460: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -110,7 +109,6 @@ label_13b494:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x13b4a4: 0xc051dca  jal         func_147728
     SET_GPR_U32(ctx, 31, 0x13B4ACu);
-    ctx->pc = 0x13B4A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13B4A4u;
     // 0x13b4a8: 0x24a50100  addiu       $a1, $a1, 0x100 (Delay Slot)

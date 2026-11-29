@@ -67,7 +67,6 @@ void InitSystemCallTableAddress_0x3b6500(uint8_t* __restrict rdram, R5900Context
     ctx->pc = 0x3b6530u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 96), GPR_U64(ctx, 22));
     // 0x3b6534: 0x8c44af08  lw          $a0, -0x50F8($v0)
-    ctx->pc = 0x3b6534u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3FAF08u));
     // 0x3b6538: 0xc0ed980  jal         func_3B6600
     SET_GPR_U32(ctx, 31, 0x3B6540u);
@@ -102,7 +101,6 @@ label_3b654c:
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)32776 << 16));
     // 0x3b6554: 0xc0ed93a  jal         func_3B64E8
     SET_GPR_U32(ctx, 31, 0x3B655Cu);
-    ctx->pc = 0x3B6558u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B6554u;
     // 0x3b6558: 0x26a664a8  addiu       $a2, $s5, 0x64A8 (Delay Slot)
@@ -120,7 +118,6 @@ label_3b655c:
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)32776 << 16));
     // 0x3b6568: 0xc0ed93a  jal         func_3B64E8
     SET_GPR_U32(ctx, 31, 0x3B6570u);
-    ctx->pc = 0x3B656Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B6568u;
     // 0x3b656c: 0x26866470  addiu       $a2, $s4, 0x6470 (Delay Slot)
@@ -173,7 +170,6 @@ label_3b6588:
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)32776 << 16));
     // 0x3b6594: 0xc0ed93a  jal         func_3B64E8
     SET_GPR_U32(ctx, 31, 0x3B659Cu);
-    ctx->pc = 0x3B6598u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B6594u;
     // 0x3b6598: 0x26a664a8  addiu       $a2, $s5, 0x64A8 (Delay Slot)
@@ -207,7 +203,6 @@ label_3b65a8:
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)32776 << 16));
     // 0x3b65b0: 0xc0ed93a  jal         func_3B64E8
     SET_GPR_U32(ctx, 31, 0x3B65B8u);
-    ctx->pc = 0x3B65B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B65B0u;
     // 0x3b65b4: 0x26866470  addiu       $a2, $s4, 0x6470 (Delay Slot)

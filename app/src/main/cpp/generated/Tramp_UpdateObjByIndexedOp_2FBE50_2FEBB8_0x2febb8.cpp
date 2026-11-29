@@ -32,7 +32,6 @@ void Tramp_UpdateObjByIndexedOp_2FBE50_2FEBB8_0x2febb8(uint8_t* __restrict rdram
     ctx->pc = 0x2febbcu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2febc0: 0xc0bef94  jal         func_2FBE50
-    ctx->pc = 0x2FEBC0u;
     SET_GPR_U32(ctx, 31, 0x2FEBC8u);
     if (!runtime->callDirectStatic(rdram, ctx, &UpdateObjByIndexedOp_2FBE50_0x2fbe50, 0x2fbe50u, 0x2febc8u)) {
         return;

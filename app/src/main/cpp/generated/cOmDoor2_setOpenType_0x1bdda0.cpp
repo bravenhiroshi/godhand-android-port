@@ -79,7 +79,6 @@ void cOmDoor2_setOpenType_0x1bdda0(uint8_t* __restrict rdram, R5900Context* __re
         }
     }
     // 0x1bddd0: 0xc06f73a  jal         func_1BDCE8
-    ctx->pc = 0x1BDDD0u;
     SET_GPR_U32(ctx, 31, 0x1BDDD8u);
     if (!runtime->callDirectStatic(rdram, ctx, &cOmDoor2_setCloseFix_0x1bdce8, 0x1bdce8u, 0x1bddd8u)) {
         return;
@@ -90,7 +89,6 @@ label_1bddd8:
     WRITE32(ADD32(GPR_U32(ctx, 16), 1912), GPR_U32(ctx, 17));
     // 0x1bdddc: 0xc06f712  jal         func_1BDC48
     SET_GPR_U32(ctx, 31, 0x1BDDE4u);
-    ctx->pc = 0x1BDDE0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BDDDCu;
     // 0x1bdde0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r501_functions.h"
 
 #include "ps2_syscalls.h"
@@ -52,8 +53,7 @@ void ps2___make_dp_0x79d778(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79d794: 0xffa70010  sd          $a3, 0x10($sp) (Delay Slot)
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 7));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79CB08u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79CB08u, 0x79D790u, 0x79D798u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___pack_d_0x79cb08, 0x79CB08u, 0x79D798u)) {
         return;
     }
 label_79d798:

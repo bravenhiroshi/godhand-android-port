@@ -93,8 +93,7 @@ void checkNotMotion__21cEventSeqPlayerCommonP9cEventSeq_0x7b1f30(uint8_t* __rest
     // 0x7b1f78: 0x92670004  lbu         $a3, 0x4($s3) (Delay Slot)
     SET_GPR_ZE32(ctx, 7, (uint8_t)READ8(ADD32(GPR_U32(ctx, 19), 4)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B0608u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B0608u, 0x7B1F74u, 0x7B1F7Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugGetMotionLength__C12cEventMotionScUcUc_0x7b0608, 0x7B0608u, 0x7B1F7Cu)) {
         return;
     }
 label_7b1f7c:
@@ -119,7 +118,6 @@ label_7b1f7c:
     ctx->pc = 0x7b1f88u;
     SET_GPR_ZE32(ctx, 18, (uint8_t)READ8(ADD32(GPR_U32(ctx, 19), 3)));
     // 0x7b1f8c: 0x8c565288  lw          $s6, 0x5288($v0)
-    ctx->pc = 0x7b1f8cu;
     SET_GPR_S32(ctx, 22, (int32_t)FAST_READ32(0x7B5288u));
     // 0x7b1f90: 0x96620000  lhu         $v0, 0x0($s3)
     ctx->pc = 0x7b1f90u;
@@ -169,8 +167,7 @@ label_7b1fb8:
     // 0x7b1fc4: 0x220382d  daddu       $a3, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B0608u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B0608u, 0x7B1FC0u, 0x7B1FC8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugGetMotionLength__C12cEventMotionScUcUc_0x7b0608, 0x7B0608u, 0x7B1FC8u)) {
         return;
     }
 label_7b1fc8:
@@ -297,8 +294,7 @@ label_7b2020:
     // 0x7b202c: 0x220382d  daddu       $a3, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B0608u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B0608u, 0x7B2028u, 0x7B2030u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugGetMotionLength__C12cEventMotionScUcUc_0x7b0608, 0x7B0608u, 0x7B2030u)) {
         return;
     }
 label_7b2030:
@@ -406,8 +402,7 @@ label_7b2080:
     // 0x7b208c: 0x220382d  daddu       $a3, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B0608u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B0608u, 0x7B2088u, 0x7B2090u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugGetMotionLength__C12cEventMotionScUcUc_0x7b0608, 0x7B0608u, 0x7B2090u)) {
         return;
     }
 label_7b2090:
@@ -531,8 +526,7 @@ label_7b20e8:
     // 0x7b20f4: 0x220382d  daddu       $a3, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B0608u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B0608u, 0x7B20F0u, 0x7B20F8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugGetMotionLength__C12cEventMotionScUcUc_0x7b0608, 0x7B0608u, 0x7B20F8u)) {
         return;
     }
 label_7b20f8:
@@ -639,7 +633,6 @@ label_7b2124:
     // 0x7b213c: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C4D50u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_getStrFromObjId_0x2c4d50, 0x2C4D50u, 0x7B2140u)) {
         return;
     }
@@ -666,7 +659,6 @@ label_7b2148:
     ctx->pc = 0x7b214cu;
     SET_GPR_ZE32(ctx, 6, (uint16_t)READ16(ADD32(GPR_U32(ctx, 19), 0)));
     // 0x7b2150: 0x8c642f84  lw          $a0, 0x2F84($v1)
-    ctx->pc = 0x7b2150u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x7b2154: 0xc0b1354  jal         func_2C4D50
     SET_GPR_U32(ctx, 31, 0x7B215Cu);
@@ -675,7 +667,6 @@ label_7b2148:
     // 0x7b2158: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C4D50u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_getStrFromObjId_0x2c4d50, 0x2C4D50u, 0x7B215Cu)) {
         return;
     }

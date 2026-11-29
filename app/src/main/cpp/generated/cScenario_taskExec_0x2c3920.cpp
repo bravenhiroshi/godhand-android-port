@@ -42,7 +42,6 @@ void cScenario_taskExec_0x2c3920(uint8_t* __restrict rdram, R5900Context* __rest
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2c3934: 0xc0b5560  jal         func_2D5580
     SET_GPR_U32(ctx, 31, 0x2C393Cu);
-    ctx->pc = 0x2C3938u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3934u;
     // 0x2c3938: 0x2624001c  addiu       $a0, $s1, 0x1C (Delay Slot)
@@ -58,7 +57,6 @@ label_2c393c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c3944: 0xc0b0e5a  jal         func_2C3968
     SET_GPR_U32(ctx, 31, 0x2C394Cu);
-    ctx->pc = 0x2C3948u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3944u;
     // 0x2c3948: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

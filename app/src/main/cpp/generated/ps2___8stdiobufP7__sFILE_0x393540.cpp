@@ -49,7 +49,6 @@ void ps2___8stdiobufP7__sFILE_0x393540(uint8_t* __restrict rdram, R5900Context* 
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x393558: 0xc0e984c  jal         func_3A6130
     SET_GPR_U32(ctx, 31, 0x393560u);
-    ctx->pc = 0x39355Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x393558u;
     // 0x39355c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -63,7 +62,6 @@ label_393560:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x393564: 0xc0e3b02  jal         func_38EC08
     SET_GPR_U32(ctx, 31, 0x39356Cu);
-    ctx->pc = 0x393568u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x393564u;
     // 0x393568: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)
@@ -89,7 +87,6 @@ label_39356c:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x393584: 0xc0e3bd8  jal         func_38EF60
     SET_GPR_U32(ctx, 31, 0x39358Cu);
-    ctx->pc = 0x393588u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x393584u;
     // 0x393588: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -116,7 +113,6 @@ label_39358c:
     }
 label_393594:
     // 0x393594: 0xc0c8386  jal         func_320E18
-    ctx->pc = 0x393594u;
     SET_GPR_U32(ctx, 31, 0x39359Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___throw_0x320e18, 0x320e18u, 0x39359cu)) {
         return;
@@ -141,7 +137,6 @@ label_39359c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3935a8: 0xc0e3b50  jal         func_38ED40
     SET_GPR_U32(ctx, 31, 0x3935B0u);
-    ctx->pc = 0x3935ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3935A8u;
     // 0x3935ac: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -164,7 +159,6 @@ label_3935b0:
         }
     }
     // 0x3935b8: 0xc0c8478  jal         func_3211E0
-    ctx->pc = 0x3935B8u;
     SET_GPR_U32(ctx, 31, 0x3935C0u);
     if (!runtime->callDirectStatic(rdram, ctx, &terminate_0x3211e0, 0x3211e0u, 0x3935c0u)) {
         return;

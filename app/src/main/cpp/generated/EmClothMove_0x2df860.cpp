@@ -142,7 +142,6 @@ void EmClothMove_0x2df860(uint8_t* __restrict rdram, R5900Context* __restrict ct
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 17), 260)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x2df8b0: 0xc051e62  jal         func_147988
     SET_GPR_U32(ctx, 31, 0x2DF8B8u);
-    ctx->pc = 0x2DF8B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DF8B0u;
     // 0x2df8b4: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -230,7 +229,6 @@ label_2df914:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2df918: 0xc041004  jal         func_104010
     SET_GPR_U32(ctx, 31, 0x2DF920u);
-    ctx->pc = 0x2DF91Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DF918u;
     // 0x2df91c: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)

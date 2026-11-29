@@ -71,7 +71,6 @@ void func_003A6A20_0x3a6a20(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x3a6a5cu;
     { float f = ctx->f[18]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 84), bits); }
     // 0x3a6a60: 0x8d84a62c  lw          $a0, -0x59D4($t4)
-    ctx->pc = 0x3a6a60u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3FA62Cu));
     // 0x3a6a64: 0x8c820008  lw          $v0, 0x8($a0)
     ctx->pc = 0x3a6a64u;
@@ -80,7 +79,6 @@ void func_003A6A20_0x3a6a20(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x3a6a68u;
     WRITE32(ADD32(GPR_U32(ctx, 2), 84), GPR_U32(ctx, 4));
     // 0x3a6a6c: 0x8d83a62c  lw          $v1, -0x59D4($t4)
-    ctx->pc = 0x3a6a6cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3FA62Cu));
     // 0x3a6a70: 0xc0ea762  jal         func_3A9D88
     SET_GPR_U32(ctx, 31, 0x3A6A78u);

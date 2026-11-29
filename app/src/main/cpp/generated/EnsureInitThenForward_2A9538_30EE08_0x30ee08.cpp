@@ -45,7 +45,6 @@ void EnsureInitThenForward_2A9538_30EE08_0x30ee08(uint8_t* __restrict rdram, R59
     // 0x30ee20: 0xa0882d  daddu       $s1, $a1, $zero
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     // 0x30ee24: 0x90433cfc  lbu         $v1, 0x3CFC($v0)
-    ctx->pc = 0x30ee24u;
     SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x3C3CFCu));
     // 0x30ee28: 0x80902d  daddu       $s2, $a0, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
@@ -66,7 +65,6 @@ void EnsureInitThenForward_2A9538_30EE08_0x30ee08(uint8_t* __restrict rdram, R59
     }
     // 0x30ee34: 0xc0c3b3e  jal         func_30ECF8
     SET_GPR_U32(ctx, 31, 0x30EE3Cu);
-    ctx->pc = 0x30EE38u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30EE34u;
     // 0x30ee38: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)
@@ -87,8 +85,7 @@ label_30ee3c:
     // 0x30ee48: 0x220302d  daddu       $a2, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9538u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9538u, 0x30EE44u, 0x30EE4Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cHeap_allocFirstFit_0x2a9538, 0x2A9538u, 0x30EE4Cu)) {
         return;
     }
 label_30ee4c:

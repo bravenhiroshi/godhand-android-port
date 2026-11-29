@@ -85,7 +85,6 @@ void func_0012B328_0x12b328(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x12b374: 0x44810000  mtc1        $at, $f0
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x12b378: 0x8c434c58  lw          $v1, 0x4C58($v0)
-    ctx->pc = 0x12b378u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x754C58u));
     // 0x12b37c: 0xc0b02d  daddu       $s6, $a2, $zero
     SET_GPR_U64(ctx, 22, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
@@ -211,7 +210,6 @@ label_12b3ec:
     }
     // 0x12b3f8: 0xc06de74  jal         func_1B79D0
     SET_GPR_U32(ctx, 31, 0x12B400u);
-    ctx->pc = 0x12B3FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12B3F8u;
     // 0x12b3fc: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

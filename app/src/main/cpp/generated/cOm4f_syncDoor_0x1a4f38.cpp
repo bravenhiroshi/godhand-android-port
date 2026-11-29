@@ -62,7 +62,6 @@ void cOm4f_syncDoor_0x1a4f38(uint8_t* __restrict rdram, R5900Context* __restrict
         }
     }
     // 0x1a4f54: 0xc0693c4  jal         func_1A4F10
-    ctx->pc = 0x1A4F54u;
     SET_GPR_U32(ctx, 31, 0x1A4F5Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &cOm4f_isOpen_0x1a4f10, 0x1a4f10u, 0x1a4f5cu)) {
         return;
@@ -135,7 +134,6 @@ label_1a4f80:
 label_1a4f90:
     // 0x1a4f90: 0xc0693c4  jal         func_1A4F10
     SET_GPR_U32(ctx, 31, 0x1A4F98u);
-    ctx->pc = 0x1A4F94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A4F90u;
     // 0x1a4f94: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

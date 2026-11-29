@@ -57,7 +57,6 @@ void ps2____8stdiobuf_0x3935d0(uint8_t* __restrict rdram, R5900Context* __restri
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 20)));
     // 0x3935fc: 0xc0e4aa0  jal         func_392A80
     SET_GPR_U32(ctx, 31, 0x393604u);
-    ctx->pc = 0x393600u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3935FCu;
     // 0x393600: 0xc53023  subu        $a2, $a2, $a1 (Delay Slot)
@@ -71,7 +70,6 @@ label_393604:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x393608: 0xc0e3b50  jal         func_38ED40
     SET_GPR_U32(ctx, 31, 0x393610u);
-    ctx->pc = 0x39360Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x393608u;
     // 0x39360c: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

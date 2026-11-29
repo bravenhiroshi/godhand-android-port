@@ -81,7 +81,6 @@ void IdDrawObj_transDual_0x1678b8(uint8_t* __restrict rdram, R5900Context* __res
     }
     // 0x1678e4: 0xc0aab0a  jal         func_2AAC28
     SET_GPR_U32(ctx, 31, 0x1678ECu);
-    ctx->pc = 0x1678E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1678E4u;
     // 0x1678e8: 0x260400c0  addiu       $a0, $s0, 0xC0 (Delay Slot)
@@ -93,7 +92,6 @@ void IdDrawObj_transDual_0x1678b8(uint8_t* __restrict rdram, R5900Context* __res
 label_1678ec:
     // 0x1678ec: 0xc0aab0a  jal         func_2AAC28
     SET_GPR_U32(ctx, 31, 0x1678F4u);
-    ctx->pc = 0x1678F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1678ECu;
     // 0x1678f0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -36,7 +36,6 @@ void cDoor_setDoorJump_0x1fff80(uint8_t* __restrict rdram, R5900Context* __restr
     // 0x1fff84: 0x27bdffd0  addiu       $sp, $sp, -0x30
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967248));
     // 0x1fff88: 0x8c437a84  lw          $v1, 0x7A84($v0)
-    ctx->pc = 0x1fff88u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A84u));
     // 0x1fff8c: 0x3c050200  lui         $a1, 0x200
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)512 << 16));
@@ -202,7 +201,6 @@ label_20000c:
 label_20002c:
     // 0x20002c: 0xc0c1c82  jal         func_307208
     SET_GPR_U32(ctx, 31, 0x200034u);
-    ctx->pc = 0x200030u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x20002Cu;
     // 0x200030: 0x240a001e  addiu       $t2, $zero, 0x1E (Delay Slot)
@@ -282,7 +280,6 @@ label_200060:
     // 0x200098: 0x24070020  addiu       $a3, $zero, 0x20
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 32));
     // 0x20009c: 0x8cc42f84  lw          $a0, 0x2F84($a2)
-    ctx->pc = 0x20009cu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x2000a0: 0x8c820048  lw          $v0, 0x48($a0)
     ctx->pc = 0x2000a0u;
@@ -311,7 +308,6 @@ label_200060:
         }
     }
     // 0x2000b8: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x2000B8u;
     SET_GPR_U32(ctx, 31, 0x2000C0u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x2000c0u)) {
         return;
@@ -321,7 +317,6 @@ label_2000c0:
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2000c4: 0xc04ab18  jal         func_12AC60
     SET_GPR_U32(ctx, 31, 0x2000CCu);
-    ctx->pc = 0x2000C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2000C4u;
     // 0x2000c8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -333,7 +328,6 @@ label_2000c0:
 label_2000cc:
     // 0x2000cc: 0xc04ae7c  jal         func_12B9F0
     SET_GPR_U32(ctx, 31, 0x2000D4u);
-    ctx->pc = 0x2000D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2000CCu;
     // 0x2000d0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

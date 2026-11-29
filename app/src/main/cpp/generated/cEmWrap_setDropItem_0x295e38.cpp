@@ -41,7 +41,6 @@ void cEmWrap_setDropItem_0x295e38(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x295e4c: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x295E54u);
-    ctx->pc = 0x295E50u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295E4Cu;
     // 0x295e50: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)

@@ -32,7 +32,6 @@ void sfadxt_IsEndDecinfo_0x34abd0(uint8_t* __restrict rdram, R5900Context* __res
     ctx->pc = 0x34abd4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x34abd8: 0xc0ca7e6  jal         func_329F98
-    ctx->pc = 0x34ABD8u;
     SET_GPR_U32(ctx, 31, 0x34ABE0u);
     if (!runtime->callDirectStatic(rdram, ctx, &GuardedCall_00329FD0_329F98_0x329f98, 0x329f98u, 0x34abe0u)) {
         return;

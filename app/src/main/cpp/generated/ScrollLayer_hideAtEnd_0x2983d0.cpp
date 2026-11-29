@@ -98,7 +98,6 @@ label_2983f0:
     }
     // 0x298408: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x298410u);
-    ctx->pc = 0x29840Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x298408u;
     // 0x29840c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -112,7 +111,6 @@ label_298410:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 31));
     // 0x298414: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x29841Cu);
-    ctx->pc = 0x298418u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x298414u;
     // 0x298418: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -165,7 +163,6 @@ label_298424:
     }
     // 0x298440: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x298448u);
-    ctx->pc = 0x298444u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x298440u;
     // 0x298444: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -179,7 +176,6 @@ label_298448:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 31));
     // 0x29844c: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x298454u);
-    ctx->pc = 0x298450u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x29844Cu;
     // 0x298450: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

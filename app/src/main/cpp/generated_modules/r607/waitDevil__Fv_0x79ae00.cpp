@@ -75,15 +75,13 @@ label_79ae1c:
     // 0x79ae28: 0x8c440020  lw          $a0, 0x20($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x79AE24u, 0x79AE2Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x79AE2Cu)) {
         return;
     }
 label_79ae2c:
     // 0x79ae2c: 0xc1e6b98  jal         func_79AE60
     SET_GPR_U32(ctx, 31, 0x79AE34u);
-    ctx->pc = 0x79AE60u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79AE60u, 0x79AE2Cu, 0x79AE34u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &checkDevil__Fv_0x79ae60, 0x79AE60u, 0x79AE34u)) {
         return;
     }
 label_79ae34:
@@ -107,7 +105,6 @@ label_79ae34:
     }
     // 0x79ae3c: 0xc0a47f0  jal         func_291FC0
     SET_GPR_U32(ctx, 31, 0x79AE44u);
-    ctx->pc = 0x291FC0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmManage_DarkWorldCk_0x291fc0, 0x291FC0u, 0x79AE44u)) {
         return;
     }

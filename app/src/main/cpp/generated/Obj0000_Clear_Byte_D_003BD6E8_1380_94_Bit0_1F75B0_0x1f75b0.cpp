@@ -22,7 +22,6 @@ void Obj0000_Clear_Byte_D_003BD6E8_1380_94_Bit0_1F75B0_0x1f75b0(uint8_t* __restr
     // 0x1f75b0: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x1f75b4: 0x8c43d6e8  lw          $v1, -0x2918($v0)
-    ctx->pc = 0x1f75b4u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3BD6E8u));
     // 0x1f75b8: 0x24631380  addiu       $v1, $v1, 0x1380
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4992));

@@ -43,7 +43,6 @@ void ForwardDispatchByMode_27F170_0x27f170(uint8_t* __restrict rdram, R5900Conte
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x27f188: 0xc04d1fa  jal         func_1347E8
     SET_GPR_U32(ctx, 31, 0x27F190u);
-    ctx->pc = 0x27F18Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x27F188u;
     // 0x27f18c: 0x24842fc0  addiu       $a0, $a0, 0x2FC0 (Delay Slot)
@@ -59,7 +58,6 @@ label_27f190:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x27f198: 0xc0c1880  jal         func_306200
     SET_GPR_U32(ctx, 31, 0x27F1A0u);
-    ctx->pc = 0x27F19Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x27F198u;
     // 0x27f19c: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)

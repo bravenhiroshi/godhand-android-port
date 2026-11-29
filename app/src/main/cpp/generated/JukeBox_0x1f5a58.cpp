@@ -41,7 +41,6 @@ void JukeBox_0x1f5a58(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     WRITE8(ADD32(GPR_U32(ctx, 16), 4), (uint8_t)GPR_U32(ctx, 0));
     // 0x1f5a6c: 0xc0aa770  jal         func_2A9DC0
     SET_GPR_U32(ctx, 31, 0x1F5A74u);
-    ctx->pc = 0x1F5A70u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F5A6Cu;
     // 0x1f5a70: 0x26040030  addiu       $a0, $s0, 0x30 (Delay Slot)

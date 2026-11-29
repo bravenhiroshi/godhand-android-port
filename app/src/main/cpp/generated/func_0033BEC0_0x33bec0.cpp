@@ -36,7 +36,6 @@ void func_0033BEC0_0x33bec0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x33becc: 0x24429944  addiu       $v0, $v0, -0x66BC
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294940996));
     // 0x33bed0: 0x8c430000  lw          $v1, 0x0($v0)
-    ctx->pc = 0x33bed0u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3E9944u));
     // 0x33bed4: 0x2463ffff  addiu       $v1, $v1, -0x1
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294967295));
@@ -44,7 +43,6 @@ void func_0033BEC0_0x33bec0(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x33bed8u;
     do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x3E9944u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x3E9944u, _value); } while (0);
     // 0x33bedc: 0x8c440000  lw          $a0, 0x0($v0)
-    ctx->pc = 0x33bedcu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3E9944u));
     // 0x33bee0: 0x1480000b  bnez        $a0, . + 4 + (0xB << 2)
     ctx->pc = 0x33BEE0u;
@@ -62,7 +60,6 @@ void func_0033BEC0_0x33bec0(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x33bee8: 0xc0cef76  jal         func_33BDD8
-    ctx->pc = 0x33BEE8u;
     SET_GPR_U32(ctx, 31, 0x33BEF0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0033BDD8_0x33bdd8, 0x33bdd8u, 0x33bef0u)) {
         return;

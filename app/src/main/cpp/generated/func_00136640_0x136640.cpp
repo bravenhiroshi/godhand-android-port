@@ -160,7 +160,6 @@ void func_00136640_0x136640(uint8_t* __restrict rdram, R5900Context* __restrict 
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[22], &bits, sizeof(bits)); }
     // 0x136700: 0xc0c28d2  jal         func_30A348
     SET_GPR_U32(ctx, 31, 0x136708u);
-    ctx->pc = 0x136704u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x136700u;
     // 0x136704: 0x40b82d  daddu       $s7, $v0, $zero (Delay Slot)
@@ -178,7 +177,6 @@ label_136708:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x136714: 0xc0c28d2  jal         func_30A348
     SET_GPR_U32(ctx, 31, 0x13671Cu);
-    ctx->pc = 0x136718u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x136714u;
     // 0x136718: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -194,7 +192,6 @@ label_13671c:
     ctx->f[20] = FPU_MOV_S(ctx->f[0]);
     // 0x136724: 0xc0c28d2  jal         func_30A348
     SET_GPR_U32(ctx, 31, 0x13672Cu);
-    ctx->pc = 0x136728u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x136724u;
     // 0x136728: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -370,7 +367,6 @@ label_1367d0:
     {
         const bool branch_taken_0x1367d8 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1367d8) {
-            ctx->pc = 0x1367DCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1367D8u;
             // 0x1367dc: 0x46000806  mov.s       $f0, $f1 (Delay Slot)
@@ -399,7 +395,6 @@ label_1367e0:
 label_1367e8:
     // 0x1367e8: 0xc0c28d2  jal         func_30A348
     SET_GPR_U32(ctx, 31, 0x1367F0u);
-    ctx->pc = 0x1367ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1367E8u;
     // 0x1367ec: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -487,7 +482,6 @@ label_13683c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x136840: 0xc0c28d2  jal         func_30A348
     SET_GPR_U32(ctx, 31, 0x136848u);
-    ctx->pc = 0x136844u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x136840u;
     // 0x136844: 0x2c0282d  daddu       $a1, $s6, $zero (Delay Slot)
@@ -737,7 +731,6 @@ label_13696c:
     {
         const bool branch_taken_0x13696c = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x13696c) {
-            ctx->pc = 0x136970u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x13696Cu;
             // 0x136970: 0x46000806  mov.s       $f0, $f1 (Delay Slot)

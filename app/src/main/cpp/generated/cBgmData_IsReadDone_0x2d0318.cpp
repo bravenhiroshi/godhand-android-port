@@ -51,7 +51,6 @@ void cBgmData_IsReadDone_0x2d0318(uint8_t* __restrict rdram, R5900Context* __res
     }
     // 0x2d032c: 0xc080426  jal         func_201098
     SET_GPR_U32(ctx, 31, 0x2D0334u);
-    ctx->pc = 0x2D0330u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D032Cu;
     // 0x2d0330: 0x24843f20  addiu       $a0, $a0, 0x3F20 (Delay Slot)

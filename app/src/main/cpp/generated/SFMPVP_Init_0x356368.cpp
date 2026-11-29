@@ -31,7 +31,6 @@ void SFMPVP_Init_0x356368(uint8_t* __restrict rdram, R5900Context* __restrict ct
     // 0x35636c: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x356370: 0x8c43e2f4  lw          $v1, -0x1D0C($v0)
-    ctx->pc = 0x356370u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3EE2F4u));
     // 0x356374: 0x1060000a  beqz        $v1, . + 4 + (0xA << 2)
     ctx->pc = 0x356374u;

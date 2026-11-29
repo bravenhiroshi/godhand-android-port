@@ -50,7 +50,6 @@ void ADXAMP_Destroy_0x33c038(uint8_t* __restrict rdram, R5900Context* __restrict
         }
     }
     // 0x33c04c: 0xc0cf99e  jal         func_33E678
-    ctx->pc = 0x33C04Cu;
     SET_GPR_U32(ctx, 31, 0x33C054u);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward33B658_33E678_0x33e678, 0x33e678u, 0x33c054u)) {
         return;
@@ -62,7 +61,6 @@ label_33c054:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x33c05c: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x33C064u);
-    ctx->pc = 0x33C060u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x33C05Cu;
     // 0x33c060: 0x24060030  addiu       $a2, $zero, 0x30 (Delay Slot)

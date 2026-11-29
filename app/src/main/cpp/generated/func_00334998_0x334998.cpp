@@ -140,7 +140,6 @@ label_3349e8:
         }
     }
     // 0x334a04: 0xc0cc55c  jal         func_331570
-    ctx->pc = 0x334A04u;
     SET_GPR_U32(ctx, 31, 0x334A0Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00331570_0x331570, 0x331570u, 0x334a0cu)) {
         return;
@@ -169,21 +168,18 @@ label_334a0c:
     // NOP
 label_334a20:
     // 0x334a20: 0xc0ccff6  jal         func_333FD8
-    ctx->pc = 0x334A20u;
     SET_GPR_U32(ctx, 31, 0x334A28u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00333FD8_0x333fd8, 0x333fd8u, 0x334a28u)) {
         return;
     }
 label_334a28:
     // 0x334a28: 0xc0cc6b6  jal         func_331AD8
-    ctx->pc = 0x334A28u;
     SET_GPR_U32(ctx, 31, 0x334A30u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00331AD8_0x331ad8, 0x331ad8u, 0x334a30u)) {
         return;
     }
 label_334a30:
     // 0x334a30: 0xc0cd06e  jal         func_3341B8
-    ctx->pc = 0x334A30u;
     SET_GPR_U32(ctx, 31, 0x334A38u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003341B8_0x3341b8, 0x3341b8u, 0x334a38u)) {
         return;
@@ -191,7 +187,6 @@ label_334a30:
 label_334a38:
     // 0x334a38: 0xc0cd2a4  jal         func_334A90
     SET_GPR_U32(ctx, 31, 0x334A40u);
-    ctx->pc = 0x334A3Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x334A38u;
     // 0x334a3c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -237,7 +232,6 @@ label_334a40:
     }
     // 0x334a5c: 0xc0c9832  jal         func_3260C8
     SET_GPR_U32(ctx, 31, 0x334A64u);
-    ctx->pc = 0x334A60u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x334A5Cu;
     // 0x334a60: 0x268449d8  addiu       $a0, $s4, 0x49D8 (Delay Slot)

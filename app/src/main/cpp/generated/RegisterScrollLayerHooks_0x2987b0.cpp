@@ -45,7 +45,6 @@ void RegisterScrollLayerHooks_0x2987b0(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 27376));
     // 0x2987cc: 0xc0a5ec8  jal         func_297B20
     SET_GPR_U32(ctx, 31, 0x2987D4u);
-    ctx->pc = 0x2987D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2987CCu;
     // 0x2987d0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -61,7 +60,6 @@ label_2987d4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2987dc: 0xc0a5ed0  jal         func_297B40
     SET_GPR_U32(ctx, 31, 0x2987E4u);
-    ctx->pc = 0x2987E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2987DCu;
     // 0x2987e0: 0x24a588a8  addiu       $a1, $a1, -0x7758 (Delay Slot)

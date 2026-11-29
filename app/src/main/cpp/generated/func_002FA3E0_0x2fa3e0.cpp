@@ -59,7 +59,6 @@ void func_002FA3E0_0x2fa3e0(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x2fa420 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2fa420) {
-            ctx->pc = 0x2FA424u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2FA420u;
             // 0x2fa424: 0x24a50001  addiu       $a1, $a1, 0x1 (Delay Slot)
@@ -75,10 +74,8 @@ label_2fa428:
     // 0x2fa42c: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x2fa430: 0xc4401dc0  lwc1        $f0, 0x1DC0($v0)
-    ctx->pc = 0x2fa430u;
     { uint32_t bits = FAST_READ32(0x741DC0u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x2fa434: 0xc4617a14  lwc1        $f1, 0x7A14($v1)
-    ctx->pc = 0x2fa434u;
     { uint32_t bits = FAST_READ32(0x747A14u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x2fa438: 0x46010002  mul.s       $f0, $f0, $f1
     ctx->f[0] = FPU_MUL_S(ctx->f[0], ctx->f[1]);

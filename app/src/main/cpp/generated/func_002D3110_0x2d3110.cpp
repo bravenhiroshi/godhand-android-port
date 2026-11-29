@@ -99,7 +99,6 @@ label_2d3148:
     if (GPR_U64(ctx, 2) == 0) SET_GPR_VEC(ctx, 16, GPR_VEC(ctx, 19));
     // 0x2d3160: 0xc0b4c84  jal         func_2D3210
     SET_GPR_U32(ctx, 31, 0x2D3168u);
-    ctx->pc = 0x2D3164u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D3160u;
     // 0x2d3164: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

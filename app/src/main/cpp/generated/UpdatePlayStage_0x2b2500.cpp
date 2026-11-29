@@ -83,7 +83,6 @@ void UpdatePlayStage_0x2b2500(uint8_t* __restrict rdram, R5900Context* __restric
 label_2b252c:
     // 0x2b252c: 0xc0ac960  jal         func_2B2580
     SET_GPR_U32(ctx, 31, 0x2B2534u);
-    ctx->pc = 0x2B2530u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B252Cu;
     // 0x2b2530: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -104,7 +103,6 @@ label_2b2534:
 label_2b2540:
     // 0x2b2540: 0xc0ac962  jal         func_2B2588
     SET_GPR_U32(ctx, 31, 0x2B2548u);
-    ctx->pc = 0x2B2544u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B2540u;
     // 0x2b2544: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -131,7 +129,6 @@ label_2b2548:
     }
     // 0x2b2550: 0xc0acba0  jal         func_2B2E80
     SET_GPR_U32(ctx, 31, 0x2B2558u);
-    ctx->pc = 0x2B2554u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B2550u;
     // 0x2b2554: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

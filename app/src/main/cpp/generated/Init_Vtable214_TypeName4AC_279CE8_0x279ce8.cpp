@@ -36,7 +36,6 @@ void Init_Vtable214_TypeName4AC_279CE8_0x279ce8(uint8_t* __restrict rdram, R5900
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x279cf4: 0xc0a3ac0  jal         func_28EB00
     SET_GPR_U32(ctx, 31, 0x279CFCu);
-    ctx->pc = 0x279CF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x279CF4u;
     // 0x279cf8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

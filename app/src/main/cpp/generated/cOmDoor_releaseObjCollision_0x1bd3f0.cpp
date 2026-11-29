@@ -58,7 +58,6 @@ void cOmDoor_releaseObjCollision_0x1bd3f0(uint8_t* __restrict rdram, R5900Contex
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)93 << 16));
     // 0x1bd410: 0xc04bb16  jal         func_12EC58
     SET_GPR_U32(ctx, 31, 0x1BD418u);
-    ctx->pc = 0x1BD414u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BD410u;
     // 0x1bd414: 0x2484ae50  addiu       $a0, $a0, -0x51B0 (Delay Slot)

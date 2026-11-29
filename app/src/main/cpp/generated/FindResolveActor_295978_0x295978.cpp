@@ -43,7 +43,6 @@ void FindResolveActor_295978_0x295978(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_ZE32(ctx, 5, (uint8_t)READ8(ADD32(GPR_U32(ctx, 16), 0)));
     // 0x295990: 0xc0a421a  jal         func_290868
     SET_GPR_U32(ctx, 31, 0x295998u);
-    ctx->pc = 0x295994u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295990u;
     // 0x295994: 0x248464f0  addiu       $a0, $a0, 0x64F0 (Delay Slot)

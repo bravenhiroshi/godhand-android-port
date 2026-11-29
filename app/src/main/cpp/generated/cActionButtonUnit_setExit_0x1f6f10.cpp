@@ -69,7 +69,6 @@ void cActionButtonUnit_setExit_0x1f6f10(uint8_t* __restrict rdram, R5900Context*
 label_1f6f40:
     // 0x1f6f40: 0xc07dc8a  jal         func_1F7228
     SET_GPR_U32(ctx, 31, 0x1F6F48u);
-    ctx->pc = 0x1F6F44u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6F40u;
     // 0x1f6f44: 0xc0202d  daddu       $a0, $a2, $zero (Delay Slot)

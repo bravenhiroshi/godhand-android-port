@@ -65,7 +65,6 @@ void BlendSetup_load_0x144fd8(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x145010: 0xc051428  jal         func_1450A0
     SET_GPR_U32(ctx, 31, 0x145018u);
-    ctx->pc = 0x145014u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x145010u;
     // 0x145014: 0x280302d  daddu       $a2, $s4, $zero (Delay Slot)
@@ -81,7 +80,6 @@ label_145018:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x145020: 0xc051440  jal         func_145100
     SET_GPR_U32(ctx, 31, 0x145028u);
-    ctx->pc = 0x145024u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x145020u;
     // 0x145024: 0x280302d  daddu       $a2, $s4, $zero (Delay Slot)
@@ -97,7 +95,6 @@ label_145028:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x145030: 0xc051468  jal         func_1451A0
     SET_GPR_U32(ctx, 31, 0x145038u);
-    ctx->pc = 0x145034u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x145030u;
     // 0x145034: 0x280302d  daddu       $a2, $s4, $zero (Delay Slot)
@@ -113,7 +110,6 @@ label_145038:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x145040: 0xc051458  jal         func_145160
     SET_GPR_U32(ctx, 31, 0x145048u);
-    ctx->pc = 0x145044u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x145040u;
     // 0x145044: 0x24a5d6f8  addiu       $a1, $a1, -0x2908 (Delay Slot)
@@ -185,7 +181,6 @@ label_145070:
     ctx->pc = 0x145074u;
     SET_GPR_VEC(ctx, 16, READ128(ADD32(GPR_U32(ctx, 29), 80)));
     // 0x145078: 0x9443d70c  lhu         $v1, -0x28F4($v0)
-    ctx->pc = 0x145078u;
     SET_GPR_ZE32(ctx, 3, (uint16_t)FAST_READ16(0x3BD70Cu));
     // 0x14507c: 0x7bb10040  lq          $s1, 0x40($sp)
     ctx->pc = 0x14507cu;

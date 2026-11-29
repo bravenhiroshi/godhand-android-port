@@ -87,7 +87,6 @@ void func_001B54E8_0x1b54e8(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->f[13] = FPU_MOV_S(ctx->f[12]);
     // 0x1b5528: 0xc06dc68  jal         func_1B71A0
     SET_GPR_U32(ctx, 31, 0x1B5530u);
-    ctx->pc = 0x1B552Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B5528u;
     // 0x1b552c: 0x46006386  mov.s       $f14, $f12 (Delay Slot)
@@ -133,7 +132,6 @@ label_1b5544:
     {
         const bool branch_taken_0x1b5554 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x1b5554) {
-            ctx->pc = 0x1B5558u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1B5554u;
             // 0x1b5558: 0x46000847  neg.s       $f1, $f1 (Delay Slot)

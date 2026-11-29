@@ -41,7 +41,6 @@ void BuildSoundEventCd0_375CD0_0x375cd0(uint8_t* __restrict rdram, R5900Context*
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x375ce4: 0xc0dda5e  jal         func_376978
     SET_GPR_U32(ctx, 31, 0x375CECu);
-    ctx->pc = 0x375CE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x375CE4u;
     // 0x375ce8: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)

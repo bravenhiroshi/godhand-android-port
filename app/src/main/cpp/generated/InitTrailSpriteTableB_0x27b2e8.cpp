@@ -109,7 +109,6 @@ void InitTrailSpriteTableB_0x27b2e8(uint8_t* __restrict rdram, R5900Context* __r
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[20], &bits, sizeof(bits)); }
     // 0x27b338: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x27B340u);
-    ctx->pc = 0x27B33Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x27B338u;
     // 0x27b33c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

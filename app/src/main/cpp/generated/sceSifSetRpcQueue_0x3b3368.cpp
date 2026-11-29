@@ -42,7 +42,6 @@ void sceSifSetRpcQueue_0x3b3368(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x3b337c: 0xc0ed8e8  jal         func_3B63A0
     SET_GPR_U32(ctx, 31, 0x3B3384u);
-    ctx->pc = 0x3B3380u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B337Cu;
     // 0x3b3380: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)
@@ -63,7 +62,6 @@ label_3b3384:
     ctx->pc = 0x3b3390u;
     WRITE32(ADD32(GPR_U32(ctx, 17), 4), GPR_U32(ctx, 0));
     // 0x3b3394: 0x8c620028  lw          $v0, 0x28($v1)
-    ctx->pc = 0x3b3394u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x77FF68u));
     // 0x3b3398: 0xae200008  sw          $zero, 0x8($s1)
     ctx->pc = 0x3b3398u;

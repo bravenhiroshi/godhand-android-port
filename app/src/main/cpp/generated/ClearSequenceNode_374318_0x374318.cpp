@@ -56,7 +56,6 @@ void ClearSequenceNode_374318_0x374318(uint8_t* __restrict rdram, R5900Context* 
         }
     }
     // 0x374334: 0xc0cb5bc  jal         func_32D6F0
-    ctx->pc = 0x374334u;
     SET_GPR_U32(ctx, 31, 0x37433Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0032D6F0_0x32d6f0, 0x32d6f0u, 0x37433cu)) {
         return;
@@ -69,7 +68,6 @@ label_37433c:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
     // 0x374344: 0xc0c724a  jal         func_31C928
     SET_GPR_U32(ctx, 31, 0x37434Cu);
-    ctx->pc = 0x374348u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x374344u;
     // 0x374348: 0x24a54210  addiu       $a1, $a1, 0x4210 (Delay Slot)

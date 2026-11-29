@@ -37,7 +37,6 @@ void func_0079B7F8_0x79b7f8(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x79b800u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x79b804: 0x8c43bd80  lw          $v1, -0x4280($v0)
-    ctx->pc = 0x79b804u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x79BD80u));
     // 0x79b808: 0x8c640000  lw          $a0, 0x0($v1)
     ctx->pc = 0x79b808u;
@@ -69,7 +68,6 @@ void func_0079B7F8_0x79b7f8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79b820: 0x240503d9  addiu       $a1, $zero, 0x3D9 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 985));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x295E38u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmWrap_setDropItem_0x295e38, 0x295E38u, 0x79B824u)) {
         return;
     }

@@ -24,7 +24,6 @@ void sfply_ChkCondDfl_0x3571f8(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x3571fc: 0x3c035a5a  lui         $v1, 0x5A5A
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)23130 << 16));
     // 0x357200: 0x8c4498e0  lw          $a0, -0x6720($v0)
-    ctx->pc = 0x357200u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x4598E0u));
     // 0x357204: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));

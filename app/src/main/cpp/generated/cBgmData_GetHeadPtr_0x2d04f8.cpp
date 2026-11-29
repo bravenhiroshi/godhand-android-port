@@ -36,7 +36,6 @@ void cBgmData_GetHeadPtr_0x2d04f8(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2d0504: 0xc0b3fda  jal         func_2CFF68
     SET_GPR_U32(ctx, 31, 0x2D050Cu);
-    ctx->pc = 0x2D0508u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D0504u;
     // 0x2d0508: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

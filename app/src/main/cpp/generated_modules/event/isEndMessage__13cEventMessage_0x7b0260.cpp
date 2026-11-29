@@ -65,7 +65,6 @@ void isEndMessage__13cEventMessage_0x7b0260(uint8_t* __restrict rdram, R5900Cont
     // 0x7b0280: 0x8c4423a4  lw          $a0, 0x23A4($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 9124)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AED10u;
     if (!runtime->callDirectStatic(rdram, ctx, &cMessage_searchWorkId_0x2aed10, 0x2AED10u, 0x7B0284u)) {
         return;
     }

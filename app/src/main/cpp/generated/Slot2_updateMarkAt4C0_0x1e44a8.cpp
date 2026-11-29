@@ -103,7 +103,6 @@ void Slot2_updateMarkAt4C0_0x1e44a8(uint8_t* __restrict rdram, R5900Context* __r
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 1152)));
     // 0x1e44f4: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E44FCu);
-    ctx->pc = 0x1E44F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E44F4u;
     // 0x1e44f8: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -134,7 +133,6 @@ label_1e4504:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 1152)));
     // 0x1e4508: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E4510u);
-    ctx->pc = 0x1E450Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E4508u;
     // 0x1e450c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

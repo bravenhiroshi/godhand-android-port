@@ -48,8 +48,7 @@ void R501Init__Fv_0x799220(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x799234: 0x3c10007a  lui         $s0, 0x7A (Delay Slot)
     SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)122 << 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799180u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799180u, 0x799230u, 0x799238u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_new_0x799180, 0x799180u, 0x799238u)) {
         return;
     }
 label_799238:
@@ -60,8 +59,7 @@ label_799238:
     // 0x79923c: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799290u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799290u, 0x799238u, 0x799240u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___5cR501_0x799290, 0x799290u, 0x799240u)) {
         return;
     }
 label_799240:
@@ -71,7 +69,6 @@ label_799240:
     ctx->pc = 0x799244u;
     WRITE32(ADD32(GPR_U32(ctx, 16), 2512), GPR_U32(ctx, 2));
     // 0x799248: 0x8c64d6e8  lw          $a0, -0x2918($v1)
-    ctx->pc = 0x799248u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3BD6E8u));
     // 0x79924c: 0xc04fccc  jal         func_13F330
     SET_GPR_U32(ctx, 31, 0x799254u);
@@ -80,7 +77,6 @@ label_799240:
     // 0x799250: 0x24841e90  addiu       $a0, $a0, 0x1E90 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 7824));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x13F330u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCockMiddleBoss_roomInit_0x13f330, 0x13F330u, 0x799254u)) {
         return;
     }

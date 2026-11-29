@@ -36,7 +36,6 @@ void cSaveManager_stageClear_0x2bf8c8(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2bf8d4: 0xc07e6c4  jal         func_1F9B10
     SET_GPR_U32(ctx, 31, 0x2BF8DCu);
-    ctx->pc = 0x2BF8D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BF8D4u;
     // 0x2bf8d8: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
@@ -50,7 +49,6 @@ label_2bf8dc:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)95 << 16));
     // 0x2bf8e0: 0xc0afae0  jal         func_2BEB80
     SET_GPR_U32(ctx, 31, 0x2BF8E8u);
-    ctx->pc = 0x2BF8E4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BF8E0u;
     // 0x2bf8e4: 0x24848658  addiu       $a0, $a0, -0x79A8 (Delay Slot)

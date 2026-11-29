@@ -57,7 +57,6 @@ void func_0033E818_0x33e818(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x33e834 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 9));
         if (branch_taken_0x33e834) {
-            ctx->pc = 0x33E838u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x33E834u;
             // 0x33e838: 0x24e70002  addiu       $a3, $a3, 0x2 (Delay Slot)
@@ -116,7 +115,6 @@ label_33e848:
     {
         const bool branch_taken_0x33e864 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 9));
         if (branch_taken_0x33e864) {
-            ctx->pc = 0x33E868u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x33E864u;
             // 0x33e868: 0x24e70002  addiu       $a3, $a3, 0x2 (Delay Slot)

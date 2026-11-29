@@ -69,7 +69,6 @@ void _sceMpegMbAddressIncrement_0x39e648(uint8_t* __restrict rdram, R5900Context
 label_39e680:
     // 0x39e680: 0xc0e7b2e  jal         func_39ECB8
     SET_GPR_U32(ctx, 31, 0x39E688u);
-    ctx->pc = 0x39E684u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39E680u;
     // 0x39e684: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -246,7 +245,6 @@ label_39e728:
     {
         const bool branch_taken_0x39e728 = (GPR_U64(ctx, 16) != GPR_U64(ctx, 2));
         if (branch_taken_0x39e728) {
-            ctx->pc = 0x39E72Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x39E728u;
             // 0x39e72c: 0x2509021  addu        $s2, $s2, $s0 (Delay Slot)
@@ -276,7 +274,6 @@ label_39e728:
 label_39e73c:
     // 0x39e73c: 0xc0e7ae4  jal         func_39EB90
     SET_GPR_U32(ctx, 31, 0x39E744u);
-    ctx->pc = 0x39E740u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39E73Cu;
     // 0x39e740: 0x2405000b  addiu       $a1, $zero, 0xB (Delay Slot)
@@ -325,7 +322,6 @@ label_39e744:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x39e760: 0xc0e7b3c  jal         func_39ECF0
     SET_GPR_U32(ctx, 31, 0x39E768u);
-    ctx->pc = 0x39E764u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39E760u;
     // 0x39e764: 0x2405000b  addiu       $a1, $zero, 0xB (Delay Slot)
@@ -358,7 +354,6 @@ label_39e774:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x39e778: 0xc0e70fa  jal         func_39C3E8
     SET_GPR_U32(ctx, 31, 0x39E780u);
-    ctx->pc = 0x39E77Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39E778u;
     // 0x39e77c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

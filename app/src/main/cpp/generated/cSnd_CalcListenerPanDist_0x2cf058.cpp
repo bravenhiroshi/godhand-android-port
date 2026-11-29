@@ -80,7 +80,6 @@ void cSnd_CalcListenerPanDist_0x2cf058(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cf09c: 0xc0c28ac  jal         func_30A2B0
     SET_GPR_U32(ctx, 31, 0x2CF0A4u);
-    ctx->pc = 0x2CF0A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CF09Cu;
     // 0x2cf0a0: 0x262500d0  addiu       $a1, $s1, 0xD0 (Delay Slot)
@@ -317,7 +316,6 @@ label_2cf198:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294962688));
     // 0x2cf1a8: 0xc07df92  jal         func_1F7E48
     SET_GPR_U32(ctx, 31, 0x2CF1B0u);
-    ctx->pc = 0x2CF1ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CF1A8u;
     // 0x2cf1ac: 0x248400c0  addiu       $a0, $a0, 0xC0 (Delay Slot)
@@ -344,7 +342,6 @@ label_2cf1b0:
     {
         const bool branch_taken_0x2cf1c8 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x2cf1c8) {
-            ctx->pc = 0x2CF1CCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2CF1C8u;
             // 0x2cf1cc: 0x46000806  mov.s       $f0, $f1 (Delay Slot)
@@ -368,7 +365,6 @@ label_2cf1d0:
     {
         const bool branch_taken_0x2cf1e0 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x2cf1e0) {
-            ctx->pc = 0x2CF1E4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2CF1E0u;
             // 0x2cf1e4: 0x46000806  mov.s       $f0, $f1 (Delay Slot)

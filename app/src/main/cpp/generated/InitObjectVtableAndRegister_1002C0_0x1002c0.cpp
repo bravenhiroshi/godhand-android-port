@@ -55,7 +55,6 @@ void InitObjectVtableAndRegister_1002C0_0x1002c0(uint8_t* __restrict rdram, R590
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1002ec: 0xc04d1fa  jal         func_1347E8
     SET_GPR_U32(ctx, 31, 0x1002F4u);
-    ctx->pc = 0x1002F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1002ECu;
     // 0x1002f0: 0x24842fc0  addiu       $a0, $a0, 0x2FC0 (Delay Slot)
@@ -69,7 +68,6 @@ label_1002f4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1002f8: 0xc0a9cf2  jal         func_2A73C8
     SET_GPR_U32(ctx, 31, 0x100300u);
-    ctx->pc = 0x1002FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1002F8u;
     // 0x1002fc: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

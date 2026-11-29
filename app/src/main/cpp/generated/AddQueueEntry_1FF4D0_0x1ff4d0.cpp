@@ -57,7 +57,6 @@ void AddQueueEntry_1FF4D0_0x1ff4d0(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)96 << 16));
     // 0x1ff4f0: 0xc0b2c9e  jal         func_2CB278
     SET_GPR_U32(ctx, 31, 0x1FF4F8u);
-    ctx->pc = 0x1FF4F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FF4F0u;
     // 0x1ff4f4: 0x2484ee00  addiu       $a0, $a0, -0x1200 (Delay Slot)

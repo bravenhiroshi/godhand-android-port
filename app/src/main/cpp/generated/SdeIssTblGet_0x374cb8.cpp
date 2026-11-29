@@ -182,7 +182,6 @@ void SdeIssTblGet_0x374cb8(uint8_t* __restrict rdram, R5900Context* __restrict c
     }
 label_374d7c:
     // 0x374d7c: 0xc0dd366  jal         func_374D98
-    ctx->pc = 0x374D7Cu;
     SET_GPR_U32(ctx, 31, 0x374D84u);
     if (!runtime->callDirectStatic(rdram, ctx, &InitSoundBlock_374D98_0x374d98, 0x374d98u, 0x374d84u)) {
         return;

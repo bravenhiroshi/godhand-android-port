@@ -39,7 +39,6 @@ void get_column__9streambuf_0x38b4a0(uint8_t* __restrict rdram, R5900Context* __
     {
         const bool branch_taken_0x38b4ac = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x38b4ac) {
-            ctx->pc = 0x38B4B0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x38B4ACu;
             // 0x38b4b0: 0x2402ffff  addiu       $v0, $zero, -0x1 (Delay Slot)
@@ -61,7 +60,6 @@ void get_column__9streambuf_0x38b4a0(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_S32(ctx, 6, (int32_t)SUB32(GPR_U32(ctx, 6), GPR_U32(ctx, 5)));
     // 0x38b4c4: 0xc0e3384  jal         func_38CE10
     SET_GPR_U32(ctx, 31, 0x38B4CCu);
-    ctx->pc = 0x38B4C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38B4C4u;
     // 0x38b4c8: 0x2484ffff  addiu       $a0, $a0, -0x1 (Delay Slot)

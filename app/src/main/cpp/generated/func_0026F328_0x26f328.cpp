@@ -253,7 +253,6 @@ label_26f3e4:
     WRITE32(ADD32(GPR_U32(ctx, 29), 32), GPR_U32(ctx, 16));
     // 0x26f41c: 0xc04c784  jal         func_131E10
     SET_GPR_U32(ctx, 31, 0x26F424u);
-    ctx->pc = 0x26F420u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x26F41Cu;
     // 0x26f420: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)

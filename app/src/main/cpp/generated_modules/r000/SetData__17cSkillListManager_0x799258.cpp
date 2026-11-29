@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r000_functions.h"
 
 #include "ps2_syscalls.h"
@@ -46,10 +47,8 @@ void SetData__17cSkillListManager_0x799258(uint8_t* __restrict rdram, R5900Conte
     // 0x79926c: 0x80802d  daddu       $s0, $a0, $zero
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x799270: 0x8cc40554  lw          $a0, 0x554($a2)
-    ctx->pc = 0x799270u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x7479F4u));
     // 0x799274: 0x8cc20594  lw          $v0, 0x594($a2)
-    ctx->pc = 0x799274u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A34u));
     // 0x799278: 0x8c830014  lw          $v1, 0x14($a0)
     ctx->pc = 0x799278u;
@@ -254,8 +253,7 @@ label_799330:
     // 0x799334: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799400u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799400u, 0x799330u, 0x799338u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &RenewList__17cSkillListManagerUc_0x799400, 0x799400u, 0x799338u)) {
         return;
     }
 label_799338:
@@ -266,8 +264,7 @@ label_799338:
     // 0x79933c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799DC8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799DC8u, 0x799338u, 0x799340u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &DataSort_SortNo__17cSkillListManager_0x799dc8, 0x799DC8u, 0x799340u)) {
         return;
     }
 label_799340:
@@ -294,8 +291,7 @@ label_799348:
     // 0x79934c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799210u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799210u, 0x799348u, 0x799350u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &AllRelease__17cSkillListManager_0x799210, 0x799210u, 0x799350u)) {
         return;
     }
 label_799350:

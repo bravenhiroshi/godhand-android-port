@@ -232,7 +232,6 @@ label_155784:
     WRITE64(ADD32(GPR_U32(ctx, 17), 0), GPR_U64(ctx, 2));
     // 0x1557b0: 0xc055600  jal         func_155800
     SET_GPR_U32(ctx, 31, 0x1557B8u);
-    ctx->pc = 0x1557B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1557B0u;
     // 0x1557b4: 0x1c0382d  daddu       $a3, $t6, $zero (Delay Slot)

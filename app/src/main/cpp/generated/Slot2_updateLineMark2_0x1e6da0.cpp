@@ -101,7 +101,6 @@ void Slot2_updateLineMark2_0x1e6da0(uint8_t* __restrict rdram, R5900Context* __r
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 968)));
     // 0x1e6de8: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E6DF0u);
-    ctx->pc = 0x1E6DECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E6DE8u;
     // 0x1e6dec: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -132,7 +131,6 @@ label_1e6df8:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 968)));
     // 0x1e6dfc: 0xc0b6cac  jal         func_2DB2B0
     SET_GPR_U32(ctx, 31, 0x1E6E04u);
-    ctx->pc = 0x1E6E00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E6DFCu;
     // 0x1e6e00: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

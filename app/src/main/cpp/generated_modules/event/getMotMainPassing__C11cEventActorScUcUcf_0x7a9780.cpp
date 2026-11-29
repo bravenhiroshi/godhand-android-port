@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -79,8 +80,7 @@ void getMotMainPassing__C11cEventActorScUcUcf_0x7a9780(uint8_t* __restrict rdram
     // 0x7a97c0: 0x442021  addu        $a0, $v0, $a0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 4)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AB6D8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AB6D8u, 0x7A97BCu, 0x7A97C4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getMotMainPassing__C15cEventActorWorkUcUcf_0x7ab6d8, 0x7AB6D8u, 0x7A97C4u)) {
         return;
     }
 label_7a97c4:

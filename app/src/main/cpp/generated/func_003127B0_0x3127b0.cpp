@@ -47,7 +47,6 @@ void func_003127B0_0x3127b0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x3127c8: 0x80902d  daddu       $s2, $a0, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3127cc: 0x8e663cf0  lw          $a2, 0x3CF0($s3)
-    ctx->pc = 0x3127ccu;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x3C3CF0u));
     // 0x3127d0: 0x7fb00060  sq          $s0, 0x60($sp)
     ctx->pc = 0x3127d0u;
@@ -62,7 +61,6 @@ void func_003127B0_0x3127b0(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x3127e0: 0xc0c3b82  jal         func_30EE08
     SET_GPR_U32(ctx, 31, 0x3127E8u);
-    ctx->pc = 0x3127E4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3127E0u;
     // 0x3127e4: 0x24050010  addiu       $a1, $zero, 0x10 (Delay Slot)
@@ -160,7 +158,6 @@ label_312818:
     SET_GPR_S32(ctx, 2, SRA32(GPR_S32(ctx, 2), 2));
     // 0x31284c: 0xc0c3b82  jal         func_30EE08
     SET_GPR_U32(ctx, 31, 0x312854u);
-    ctx->pc = 0x312850u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31284Cu;
     // 0x312850: 0x29880  sll         $s3, $v0, 2 (Delay Slot)
@@ -178,7 +175,6 @@ label_312854:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x312860: 0xc0e947d  jal         func_3A51F4
     SET_GPR_U32(ctx, 31, 0x312868u);
-    ctx->pc = 0x312864u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x312860u;
     // 0x312864: 0x260302d  daddu       $a2, $s3, $zero (Delay Slot)
@@ -214,8 +210,7 @@ label_312868:
     // 0x312878: 0x8ca4ffe0  lw          $a0, -0x20($a1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4294967264)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x312874u, 0x31287Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cHeap_free_0x2a9680, 0x2A9680u, 0x31287Cu)) {
         return;
     }
 label_31287c:

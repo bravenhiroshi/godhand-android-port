@@ -170,7 +170,6 @@ label_3301f0:
     }
 label_330220:
     // 0x330220: 0xc0cbf0e  jal         func_32FC38
-    ctx->pc = 0x330220u;
     SET_GPR_U32(ctx, 31, 0x330228u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0032FC38_0x32fc38, 0x32fc38u, 0x330228u)) {
         return;

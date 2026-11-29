@@ -146,7 +146,6 @@ void ExecYouWin__12PetitDevilId_0x799f28(uint8_t* __restrict rdram, R5900Context
     // 0x799fa4: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D68D8u;
     if (!runtime->callDirectStatic(rdram, ctx, &CustomIDWork_SetColorAnimNormal_2D68D8_0x2d68d8, 0x2D68D8u, 0x799FA8u)) {
         return;
     }
@@ -162,8 +161,7 @@ label_799fa8:
     // 0x799fb4: 0x24060001  addiu       $a2, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7996B0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7996B0u, 0x799FB0u, 0x799FB8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Disp__12PetitDevilIdQ212PetitDevilId4eId2b_0x7996b0, 0x7996B0u, 0x799FB8u)) {
         return;
     }
 label_799fb8:
@@ -267,7 +265,6 @@ label_799fc8:
     // 0x79a044: 0x24070003  addiu       $a3, $zero, 0x3 (Delay Slot)
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D6910u;
     if (!runtime->callDirectStatic(rdram, ctx, &CustomIDWork_SetColorAnimSin_0x2d6910, 0x2D6910u, 0x79A048u)) {
         return;
     }

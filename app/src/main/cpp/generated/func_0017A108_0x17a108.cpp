@@ -44,8 +44,7 @@ void func_0017A108_0x17a108(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x17a11c: 0x8e050650  lw          $a1, 0x650($s0) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1616)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1B7380u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x1B7380u, 0x17A118u, 0x17A120u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cOmBase_checkDamage_0x1b7380, 0x1B7380u, 0x17A120u)) {
         return;
     }
 label_17a120:

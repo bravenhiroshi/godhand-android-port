@@ -47,7 +47,6 @@ void cEmSetParam_loadSetFile_0x294b98(uint8_t* __restrict rdram, R5900Context* _
     ctx->pc = 0x294bb0u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x294bb4: 0x8e238658  lw          $v1, -0x79A8($s1)
-    ctx->pc = 0x294bb4u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5E8658u));
     // 0x294bb8: 0x3c128000  lui         $s2, 0x8000
     SET_GPR_S32(ctx, 18, (int32_t)((uint32_t)32768 << 16));
@@ -158,7 +157,6 @@ label_294bf4:
     }
     // 0x294c00: 0xc0afb72  jal         func_2BEDC8
     SET_GPR_U32(ctx, 31, 0x294C08u);
-    ctx->pc = 0x294C04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x294C00u;
     // 0x294c04: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -216,7 +214,6 @@ label_294c24:
 label_294c34:
     // 0x294c34: 0xc0a5580  jal         func_295600
     SET_GPR_U32(ctx, 31, 0x294C3Cu);
-    ctx->pc = 0x294C38u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x294C34u;
     // 0x294c38: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

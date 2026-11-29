@@ -76,7 +76,6 @@ void FindAndForwardEntry_3059A8_0x3059a8(uint8_t* __restrict rdram, R5900Context
 label_3059d0:
     // 0x3059d0: 0xc0c1636  jal         func_3058D8
     SET_GPR_U32(ctx, 31, 0x3059D8u);
-    ctx->pc = 0x3059D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3059D0u;
     // 0x3059d4: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -105,7 +104,6 @@ label_3059d8:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3059e4: 0xc0c14f0  jal         func_3053C0
     SET_GPR_U32(ctx, 31, 0x3059ECu);
-    ctx->pc = 0x3059E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3059E4u;
     // 0x3059e8: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -133,7 +131,6 @@ label_3059ec:
 label_3059f4:
     // 0x3059f4: 0xc0c1616  jal         func_305858
     SET_GPR_U32(ctx, 31, 0x3059FCu);
-    ctx->pc = 0x3059F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3059F4u;
     // 0x3059f8: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

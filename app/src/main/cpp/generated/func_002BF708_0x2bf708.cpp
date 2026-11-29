@@ -24,7 +24,6 @@ void func_002BF708_0x2bf708(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2bf70c: 0x3c098000  lui         $t1, 0x8000
     SET_GPR_S32(ctx, 9, (int32_t)((uint32_t)32768 << 16));
     // 0x2bf710: 0x8c627a80  lw          $v0, 0x7A80($v1)
-    ctx->pc = 0x2bf710u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A80u));
     // 0x2bf714: 0x3c0a4000  lui         $t2, 0x4000
     SET_GPR_S32(ctx, 10, (int32_t)((uint32_t)16384 << 16));
@@ -42,7 +41,6 @@ void func_002BF708_0x2bf708(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2bf72c: 0x3c0d0200  lui         $t5, 0x200
     SET_GPR_S32(ctx, 13, (int32_t)((uint32_t)512 << 16));
     // 0x2bf730: 0x8c627a80  lw          $v0, 0x7A80($v1)
-    ctx->pc = 0x2bf730u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A80u));
     // 0x2bf734: 0x3c060100  lui         $a2, 0x100
     SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)256 << 16));

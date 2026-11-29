@@ -63,7 +63,6 @@ void FindEntryValue_1FF9C0_0x1ff9c0(uint8_t* __restrict rdram, R5900Context* __r
 label_1ff9e4:
     // 0x1ff9e4: 0xc07fe9a  jal         func_1FFA68
     SET_GPR_U32(ctx, 31, 0x1FF9ECu);
-    ctx->pc = 0x1FF9E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FF9E4u;
     // 0x1ff9e8: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -107,7 +106,6 @@ label_1ff9ec:
     }
     // 0x1ffa00: 0xc07ff66  jal         func_1FFD98
     SET_GPR_U32(ctx, 31, 0x1FFA08u);
-    ctx->pc = 0x1FFA04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FFA00u;
     // 0x1ffa04: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

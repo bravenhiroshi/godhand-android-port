@@ -239,7 +239,6 @@ void cCamera_0x1380a8(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     WRITE128(ADD32(GPR_U32(ctx, 3), 0), _mm_castps_si128(ctx->vu0_vf[7]));
     // 0x1381f4: 0xc04e090  jal         func_138240
     SET_GPR_U32(ctx, 31, 0x1381FCu);
-    ctx->pc = 0x1381F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1381F4u;
     // 0x1381f8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

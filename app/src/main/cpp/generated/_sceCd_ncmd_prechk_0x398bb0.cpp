@@ -68,7 +68,6 @@ label_398bd0:
     ctx->pc = 0x398bd0u;
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4294936168)));
     // 0x398bd4: 0xc0ebf3c  jal         func_3AFCF0
-    ctx->pc = 0x398BD4u;
     SET_GPR_U32(ctx, 31, 0x398BDCu);
     if (!runtime->callDirectStatic(rdram, ctx, &PollSema_0x3afcf0, 0x3afcf0u, 0x398bdcu)) {
         return;
@@ -181,7 +180,6 @@ label_398c20:
     ctx->pc = 0x398c28u;
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4294936168)));
     // 0x398c2c: 0xc0ebf30  jal         func_3AFCC0
-    ctx->pc = 0x398C2Cu;
     SET_GPR_U32(ctx, 31, 0x398C34u);
     if (!runtime->callDirectStatic(rdram, ctx, &SignalSema_0x3afcc0, 0x3afcc0u, 0x398c34u)) {
         return;
@@ -316,7 +314,6 @@ label_398c94:
     // 0x398c9c: 0x3c020040  lui         $v0, 0x40
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)64 << 16));
     // 0x398ca0: 0x8c438650  lw          $v1, -0x79B0($v0)
-    ctx->pc = 0x398ca0u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3F8650u));
     // 0x398ca4: 0x18600005  blez        $v1, . + 4 + (0x5 << 2)
     ctx->pc = 0x398CA4u;

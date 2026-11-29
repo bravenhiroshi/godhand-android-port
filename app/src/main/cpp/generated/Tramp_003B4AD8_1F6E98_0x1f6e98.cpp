@@ -38,7 +38,6 @@ void Tramp_003B4AD8_1F6E98_0x1f6e98(uint8_t* __restrict rdram, R5900Context* __r
     // 0x1f6ea8: 0xa0802d  daddu       $s0, $a1, $zero
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1f6eac: 0x8c648280  lw          $a0, -0x7D80($v1)
-    ctx->pc = 0x1f6eacu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x568280u));
     // 0x1f6eb0: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x1f6eb0u;

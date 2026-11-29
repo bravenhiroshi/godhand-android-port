@@ -38,7 +38,6 @@ void sfmpv_IsPrepEnd_0x350988(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x350994: 0xc0d553a  jal         func_3554E8
     SET_GPR_U32(ctx, 31, 0x35099Cu);
-    ctx->pc = 0x350998u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x350994u;
     // 0x350998: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -64,7 +63,6 @@ label_35099c:
         }
     }
     // 0x3509a4: 0xc0d427a  jal         func_3509E8
-    ctx->pc = 0x3509A4u;
     SET_GPR_U32(ctx, 31, 0x3509ACu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003509E8_0x3509e8, 0x3509e8u, 0x3509acu)) {
         return;
@@ -86,7 +84,6 @@ label_3509ac:
         }
     }
     // 0x3509b4: 0xc0d4294  jal         func_350A50
-    ctx->pc = 0x3509B4u;
     SET_GPR_U32(ctx, 31, 0x3509BCu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00350A50_0x350a50, 0x350a50u, 0x3509bcu)) {
         return;
@@ -97,7 +94,6 @@ label_3509bc:
     {
         const bool branch_taken_0x3509bc = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x3509bc) {
-            ctx->pc = 0x3509C0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3509BCu;
             // 0x3509c0: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

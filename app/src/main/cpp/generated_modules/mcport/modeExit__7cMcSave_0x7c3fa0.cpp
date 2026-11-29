@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -33,7 +34,6 @@ void modeExit__7cMcSave_0x7c3fa0(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x7c3fa4: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x7c3fa8: 0x9042748c  lbu         $v0, 0x748C($v0)
-    ctx->pc = 0x7c3fa8u;
     SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x74748Cu));
     // 0x7c3fac: 0x10400005  beqz        $v0, . + 4 + (0x5 << 2)
     ctx->pc = 0x7C3FACu;
@@ -72,8 +72,7 @@ void modeExit__7cMcSave_0x7c3fa0(uint8_t* __restrict rdram, R5900Context* __rest
 label_7c3fc4:
     // 0x7c3fc4: 0xc1f22c8  jal         func_7C8B20
     SET_GPR_U32(ctx, 31, 0x7C3FCCu);
-    ctx->pc = 0x7C8B20u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8B20u, 0x7C3FC4u, 0x7C3FCCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &StopReset__6cMcSys_0x7c8b20, 0x7C8B20u, 0x7C3FCCu)) {
         return;
     }
 label_7c3fcc:
@@ -86,7 +85,6 @@ label_7c3fcc:
     // 0x7c3fd8: 0x3463ffff  ori         $v1, $v1, 0xFFFF
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)65535);
     // 0x7c3fdc: 0x8c820004  lw          $v0, 0x4($a0)
-    ctx->pc = 0x7c3fdcu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A88u));
     // 0x7c3fe0: 0x431024  and         $v0, $v0, $v1
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 3));

@@ -80,7 +80,6 @@ void setMidSkipFadeOut__9cEventEnv_0x7ae808(uint8_t* __restrict rdram, R5900Cont
     // 0x7ae848: 0x240a000f  addiu       $t2, $zero, 0xF (Delay Slot)
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 0), 15));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x307208u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_start_0x307208, 0x307208u, 0x7AE84Cu)) {
         return;
     }

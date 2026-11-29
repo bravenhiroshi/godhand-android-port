@@ -56,7 +56,6 @@ void cMessage_closeAll_0x2aecd0(uint8_t* __restrict rdram, R5900Context* __restr
 label_2aece8:
     // 0x2aece8: 0xc0ac900  jal         func_2B2400
     SET_GPR_U32(ctx, 31, 0x2AECF0u);
-    ctx->pc = 0x2AECECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AECE8u;
     // 0x2aecec: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

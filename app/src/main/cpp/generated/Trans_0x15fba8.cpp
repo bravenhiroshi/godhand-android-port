@@ -40,8 +40,7 @@ void Trans_0x15fba8(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x15fbb0: 0xc054e3c  jal         func_1538F0
     SET_GPR_U32(ctx, 31, 0x15FBB8u);
-    ctx->pc = 0x1538F0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x1538F0u, 0x15FBB0u, 0x15FBB8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Trans_Clipmatrix_set_0x1538f0, 0x1538F0u, 0x15FBB8u)) {
         return;
     }
 label_15fbb8:
@@ -60,7 +59,6 @@ label_15fbb8:
     }
 label_15fbc4:
     // 0x15fbc4: 0xc0c3d94  jal         func_30F650
-    ctx->pc = 0x15FBC4u;
     SET_GPR_U32(ctx, 31, 0x15FBCCu);
     if (!runtime->callDirectStatic(rdram, ctx, &ObjTrans_0x30f650, 0x30f650u, 0x15fbccu)) {
         return;
@@ -95,7 +93,6 @@ label_15fbd8:
     }
 label_15fbe4:
     // 0x15fbe4: 0xc0becc4  jal         func_2FB310
-    ctx->pc = 0x15FBE4u;
     SET_GPR_U32(ctx, 31, 0x15FBECu);
     if (!runtime->callDirectStatic(rdram, ctx, &TransEsp_0x2fb310, 0x2fb310u, 0x15fbecu)) {
         return;

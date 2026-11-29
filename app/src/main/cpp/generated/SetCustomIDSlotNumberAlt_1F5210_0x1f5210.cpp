@@ -72,7 +72,6 @@ void SetCustomIDSlotNumberAlt_1F5210_0x1f5210(uint8_t* __restrict rdram, R5900Co
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 8280));
     // 0x1f5248: 0xc0b5952  jal         func_2D6548
     SET_GPR_U32(ctx, 31, 0x1F5250u);
-    ctx->pc = 0x1F524Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F5248u;
     // 0x1f524c: 0x2242021  addu        $a0, $s1, $a0 (Delay Slot)
@@ -88,7 +87,6 @@ label_1f5250:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 16), 66));
     // 0x1f5258: 0xc07d1de  jal         func_1F4778
     SET_GPR_U32(ctx, 31, 0x1F5260u);
-    ctx->pc = 0x1F525Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F5258u;
     // 0x1f525c: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)

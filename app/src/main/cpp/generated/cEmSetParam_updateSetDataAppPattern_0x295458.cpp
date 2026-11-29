@@ -40,7 +40,6 @@ void cEmSetParam_updateSetDataAppPattern_0x295458(uint8_t* __restrict rdram, R59
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x29546c: 0xc0afbd8  jal         func_2BEF60
     SET_GPR_U32(ctx, 31, 0x295474u);
-    ctx->pc = 0x295470u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x29546Cu;
     // 0x295470: 0x30d000ff  andi        $s0, $a2, 0xFF (Delay Slot)

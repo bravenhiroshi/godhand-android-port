@@ -121,7 +121,6 @@ label_300a50:
     {
         const bool branch_taken_0x300a7c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x300a7c) {
-            ctx->pc = 0x300A80u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x300A7Cu;
             // 0x300a80: 0x26100001  addiu       $s0, $s0, 0x1 (Delay Slot)
@@ -143,7 +142,6 @@ label_300a50:
     {
         const bool branch_taken_0x300a90 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x300a90) {
-            ctx->pc = 0x300A94u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x300A90u;
             // 0x300a94: 0x26100001  addiu       $s0, $s0, 0x1 (Delay Slot)
@@ -159,7 +157,6 @@ label_300a50:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x300aa0: 0xc0c0e7a  jal         func_3039E8
     SET_GPR_U32(ctx, 31, 0x300AA8u);
-    ctx->pc = 0x300AA4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x300AA0u;
     // 0x300aa4: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)

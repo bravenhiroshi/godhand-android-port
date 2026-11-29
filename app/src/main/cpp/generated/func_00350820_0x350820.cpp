@@ -136,7 +136,6 @@ label_350858:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x350884: 0xc0da99a  jal         func_36A668
     SET_GPR_U32(ctx, 31, 0x35088Cu);
-    ctx->pc = 0x350888u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x350884u;
     // 0x350888: 0x27a60010  addiu       $a2, $sp, 0x10 (Delay Slot)

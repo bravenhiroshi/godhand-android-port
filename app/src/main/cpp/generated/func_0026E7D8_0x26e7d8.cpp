@@ -217,7 +217,6 @@ label_26e8b0:
     // NOP
 label_26e8c0:
     // 0x26e8c0: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x26E8C0u;
     SET_GPR_U32(ctx, 31, 0x26E8C8u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x26e8c8u)) {
         return;
@@ -228,7 +227,6 @@ label_26e8c8:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 240)));
     // 0x26e8cc: 0xc07dfac  jal         func_1F7EB0
     SET_GPR_U32(ctx, 31, 0x26E8D4u);
-    ctx->pc = 0x26E8D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x26E8CCu;
     // 0x26e8d0: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -247,7 +245,6 @@ label_26e8d4:
     {
         const bool branch_taken_0x26e8dc = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x26e8dc) {
-            ctx->pc = 0x26E8E0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x26E8DCu;
             // 0x26e8e0: 0x26310001  addiu       $s1, $s1, 0x1 (Delay Slot)
@@ -320,8 +317,7 @@ label_26e908:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[20], &bits, sizeof(bits)); }
     // 0x26e91c: 0xc0c7408  jal         func_31D020
     SET_GPR_U32(ctx, 31, 0x26E924u);
-    ctx->pc = 0x31D020u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D020u, 0x26E91Cu, 0x26E924u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand1_1_0x31d020, 0x31D020u, 0x26E924u)) {
         return;
     }
 label_26e924:
@@ -340,8 +336,7 @@ label_26e924:
     // 0x26e934: 0xe7a10020  swc1        $f1, 0x20($sp) (Delay Slot)
     { float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 32), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31D020u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D020u, 0x26E930u, 0x26E938u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand1_1_0x31d020, 0x31D020u, 0x26E938u)) {
         return;
     }
 label_26e938:

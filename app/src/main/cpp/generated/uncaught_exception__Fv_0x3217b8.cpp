@@ -32,7 +32,6 @@ void uncaught_exception__Fv_0x3217b8(uint8_t* __restrict rdram, R5900Context* __
     ctx->pc = 0x3217bcu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3217c0: 0xc0c80d8  jal         func_320360
-    ctx->pc = 0x3217C0u;
     SET_GPR_U32(ctx, 31, 0x3217C8u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___get_eh_info_0x320360, 0x320360u, 0x3217c8u)) {
         return;

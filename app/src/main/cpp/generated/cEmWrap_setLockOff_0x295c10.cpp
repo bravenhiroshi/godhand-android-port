@@ -43,7 +43,6 @@ void cEmWrap_setLockOff_0x295c10(uint8_t* __restrict rdram, R5900Context* __rest
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x295c24: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x295C2Cu);
-    ctx->pc = 0x295C28u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295C24u;
     // 0x295c28: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -105,7 +104,6 @@ label_295c44:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
     // 0x295c50: 0xc09d824  jal         func_276090
     SET_GPR_U32(ctx, 31, 0x295C58u);
-    ctx->pc = 0x295C54u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295C50u;
     // 0x295c54: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

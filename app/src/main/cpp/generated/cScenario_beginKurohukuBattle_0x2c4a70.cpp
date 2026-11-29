@@ -32,7 +32,6 @@ void cScenario_beginKurohukuBattle_0x2c4a70(uint8_t* __restrict rdram, R5900Cont
     // 0x2c4a74: 0x3c030057  lui         $v1, 0x57
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)87 << 16));
     // 0x2c4a78: 0x8c628240  lw          $v0, -0x7DC0($v1)
-    ctx->pc = 0x2c4a78u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x568240u));
     // 0x2c4a7c: 0x7fb00030  sq          $s0, 0x30($sp)
     ctx->pc = 0x2c4a7cu;
@@ -61,7 +60,6 @@ void cScenario_beginKurohukuBattle_0x2c4a70(uint8_t* __restrict rdram, R5900Cont
     // 0x2c4aa8: 0x4481a000  mtc1        $at, $f20
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[20], &bits, sizeof(bits)); }
     // 0x2c4aac: 0x8e042f84  lw          $a0, 0x2F84($s0)
-    ctx->pc = 0x2c4aacu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x2c4ab0: 0xac628240  sw          $v0, -0x7DC0($v1)
     ctx->pc = 0x2c4ab0u;
@@ -85,7 +83,6 @@ void cScenario_beginKurohukuBattle_0x2c4a70(uint8_t* __restrict rdram, R5900Cont
     ctx->pc = 0x2c4ac8u;
     WRITE16(ADD32(GPR_U32(ctx, 4), 22), (uint16_t)GPR_U32(ctx, 0));
     // 0x2c4acc: 0x8e022f84  lw          $v0, 0x2F84($s0)
-    ctx->pc = 0x2c4accu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x2c4ad0: 0x105d0007  beq         $v0, $sp, . + 4 + (0x7 << 2)
     ctx->pc = 0x2C4AD0u;
@@ -155,7 +152,6 @@ label_2c4b18:
     // 0x2c4b1c: 0x3c030800  lui         $v1, 0x800
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)2048 << 16));
     // 0x2c4b20: 0x8d227a24  lw          $v0, 0x7A24($t1)
-    ctx->pc = 0x2c4b20u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A24u));
     // 0x2c4b24: 0x27aa0010  addiu       $t2, $sp, 0x10
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 29), 16));

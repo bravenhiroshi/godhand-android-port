@@ -29,7 +29,6 @@ void displayOmLayer_0x2db478(uint8_t* __restrict rdram, R5900Context* __restrict
     // 0x2db478: 0x3c060075  lui         $a2, 0x75
     SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)117 << 16));
     // 0x2db47c: 0x8cc24c58  lw          $v0, 0x4C58($a2)
-    ctx->pc = 0x2db47cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x754C58u));
     // 0x2db480: 0x8c430008  lw          $v1, 0x8($v0)
     ctx->pc = 0x2db480u;
@@ -116,7 +115,6 @@ label_2db4c0:
     {
         const bool branch_taken_0x2db4d0 = (GPR_U64(ctx, 4) != GPR_U64(ctx, 2));
         if (branch_taken_0x2db4d0) {
-            ctx->pc = 0x2DB4D4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DB4D0u;
             // 0x2db4d4: 0x25080004  addiu       $t0, $t0, 0x4 (Delay Slot)

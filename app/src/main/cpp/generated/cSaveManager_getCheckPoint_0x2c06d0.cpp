@@ -49,7 +49,6 @@ void cSaveManager_getCheckPoint_0x2c06d0(uint8_t* __restrict rdram, R5900Context
     // 0x2c06e4: 0x40902d  daddu       $s2, $v0, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c06e8: 0x8c439b70  lw          $v1, -0x6490($v0)
-    ctx->pc = 0x2c06e8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x569B70u));
     // 0x2c06ec: 0xa0882d  daddu       $s1, $a1, $zero
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
@@ -221,7 +220,6 @@ label_2c072c:
     { uint32_t addr = ADD32(GPR_U32(ctx, 7), 24); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint32_t shift = offset << 3; uint64_t mask = 0xFFFFFFFFFFFFFFFFull << shift; uint64_t old_data = READ64(aligned_addr); uint64_t val = GPR_U64(ctx, 4); uint64_t new_data = (old_data & ~mask) | ((val << shift) & mask); WRITE64(aligned_addr, new_data); }
     // 0x2c07bc: 0xc0c710e  jal         func_31C438
     SET_GPR_U32(ctx, 31, 0x2C07C4u);
-    ctx->pc = 0x2C07C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C07BCu;
     // 0x2c07c0: 0x261074a0  addiu       $s0, $s0, 0x74A0 (Delay Slot)
@@ -232,7 +230,6 @@ label_2c072c:
     }
 label_2c07c4:
     // 0x2c07c4: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x2C07C4u;
     SET_GPR_U32(ctx, 31, 0x2C07CCu);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x2c07ccu)) {
         return;
@@ -330,7 +327,6 @@ label_2c0810:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)87 << 16));
     // 0x2c081c: 0xc07db3e  jal         func_1F6CF8
     SET_GPR_U32(ctx, 31, 0x2C0824u);
-    ctx->pc = 0x2C0820u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C081Cu;
     // 0x2c0820: 0x24848240  addiu       $a0, $a0, -0x7DC0 (Delay Slot)

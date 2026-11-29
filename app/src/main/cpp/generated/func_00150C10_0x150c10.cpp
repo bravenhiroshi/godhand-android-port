@@ -106,7 +106,6 @@ label_150c50:
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x150c5c: 0xc0c243e  jal         func_3090F8
     SET_GPR_U32(ctx, 31, 0x150C64u);
-    ctx->pc = 0x150C60u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x150C5Cu;
     // 0x150c60: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -189,7 +188,6 @@ label_150cb8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x150cc4: 0xc05435e  jal         func_150D78
     SET_GPR_U32(ctx, 31, 0x150CCCu);
-    ctx->pc = 0x150CC8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x150CC4u;
     // 0x150cc8: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)

@@ -29,7 +29,6 @@ void cEvent_getObjPtr_0x297c50(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x297c50: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x297c54: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x297c54u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x297C54u) & 0xFFFFu)) << 16));
     // 0x297c58: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x297c58u;
@@ -37,7 +36,6 @@ void cEvent_getObjPtr_0x297c50(uint8_t* __restrict rdram, R5900Context* __restri
     // 0x297c5c: 0x30a5ffff  andi        $a1, $a1, 0xFFFF
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) & (uint64_t)(uint16_t)65535);
     // 0x297c60: 0x24840000  addiu       $a0, $a0, 0x0
-    ctx->pc = 0x297c60u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), ((uint32_t)(int32_t)(int16_t)(FAST_READ32(0x297C60u) & 0xFFFFu))));
     // 0x297c64: 0xc000000  jal         func_000000
     ctx->pc = 0x297C64u;

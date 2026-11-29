@@ -128,7 +128,6 @@ void sceIpuRestartDMA_0x3bab50(uint8_t* __restrict rdram, R5900Context* __restri
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 24)));
     // 0x3babcc: 0xc0eea5e  jal         func_3BA978
     SET_GPR_U32(ctx, 31, 0x3BABD4u);
-    ctx->pc = 0x3BABD0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3BABCCu;
     // 0x3babd0: 0x34840100  ori         $a0, $a0, 0x100 (Delay Slot)

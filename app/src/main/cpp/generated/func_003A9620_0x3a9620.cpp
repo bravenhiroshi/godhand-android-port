@@ -122,7 +122,6 @@ label_3a9684:
     {
         const bool branch_taken_0x3a9684 = (GPR_U64(ctx, 4) != GPR_U64(ctx, 0));
         if (branch_taken_0x3a9684) {
-            ctx->pc = 0x3A9688u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A9684u;
             // 0x3a9688: 0x86001b  divu        $zero, $a0, $a2 (Delay Slot)

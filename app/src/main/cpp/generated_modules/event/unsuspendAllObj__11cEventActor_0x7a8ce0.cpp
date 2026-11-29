@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -45,8 +46,7 @@ void unsuspendAllObj__11cEventActor_0x7a8ce0(uint8_t* __restrict rdram, R5900Con
     // 0x7a8cf4: 0x24845280  addiu       $a0, $a0, 0x5280 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 21120));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B4A00u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B4A00u, 0x7A8CF0u, 0x7A8CF8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00, 0x7B4A00u, 0x7A8CF8u)) {
         return;
     }
 label_7a8cf8:
@@ -70,7 +70,6 @@ label_7a8cf8:
     // 0x7a8d04: 0x3c040075  lui         $a0, 0x75
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)117 << 16));
     // 0x7a8d08: 0x8c824c30  lw          $v0, 0x4C30($a0)
-    ctx->pc = 0x7a8d08u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x754C30u));
     // 0x7a8d0c: 0x8c430008  lw          $v1, 0x8($v0)
     ctx->pc = 0x7a8d0cu;

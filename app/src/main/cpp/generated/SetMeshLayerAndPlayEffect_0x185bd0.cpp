@@ -49,7 +49,6 @@ void SetMeshLayerAndPlayEffect_0x185bd0(uint8_t* __restrict rdram, R5900Context*
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x185bec: 0xc06dca0  jal         func_1B7280
     SET_GPR_U32(ctx, 31, 0x185BF4u);
-    ctx->pc = 0x185BF0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x185BECu;
     // 0x185bf0: 0x24050028  addiu       $a1, $zero, 0x28 (Delay Slot)
@@ -65,7 +64,6 @@ label_185bf4:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 41));
     // 0x185bfc: 0xc06dca0  jal         func_1B7280
     SET_GPR_U32(ctx, 31, 0x185C04u);
-    ctx->pc = 0x185C00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x185BFCu;
     // 0x185c00: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -97,7 +95,6 @@ label_185c04:
     {
         const bool branch_taken_0x185c10 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x185c10) {
-            ctx->pc = 0x185C14u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x185C10u;
             // 0x185c14: 0x24020004  addiu       $v0, $zero, 0x4 (Delay Slot)
@@ -194,7 +191,6 @@ label_185c44:
 label_185c4c:
     // 0x185c4c: 0xc06dca0  jal         func_1B7280
     SET_GPR_U32(ctx, 31, 0x185C54u);
-    ctx->pc = 0x185C50u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x185C4Cu;
     // 0x185c50: 0x24060001  addiu       $a2, $zero, 0x1 (Delay Slot)
@@ -238,7 +234,6 @@ label_185c5c:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x185c7c: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x185C84u);
-    ctx->pc = 0x185C80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x185C7Cu;
     // 0x185c80: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -262,7 +257,6 @@ label_185c84:
     SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     // 0x185c9c: 0xc0c194a  jal         func_306528
     SET_GPR_U32(ctx, 31, 0x185CA4u);
-    ctx->pc = 0x185CA0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x185C9Cu;
     // 0x185ca0: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)

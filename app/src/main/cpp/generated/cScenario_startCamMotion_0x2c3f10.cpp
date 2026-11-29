@@ -66,7 +66,6 @@ void cScenario_startCamMotion_0x2c3f10(uint8_t* __restrict rdram, R5900Context* 
     // 0x2c3f38: 0x3c030020  lui         $v1, 0x20
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)32 << 16));
     // 0x2c3f3c: 0x8cc27a78  lw          $v0, 0x7A78($a2)
-    ctx->pc = 0x2c3f3cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A78u));
     // 0x2c3f40: 0x3c100046  lui         $s0, 0x46
     SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)70 << 16));
@@ -85,7 +84,6 @@ void cScenario_startCamMotion_0x2c3f10(uint8_t* __restrict rdram, R5900Context* 
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[20], &bits, sizeof(bits)); }
     // 0x2c3f5c: 0xc04e36e  jal         func_138DB8
     SET_GPR_U32(ctx, 31, 0x2C3F64u);
-    ctx->pc = 0x2C3F60u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3F5Cu;
     // 0x2c3f60: 0x26100530  addiu       $s0, $s0, 0x530 (Delay Slot)
@@ -109,7 +107,6 @@ label_2c3f64:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c3f7c: 0xc04e42e  jal         func_1390B8
     SET_GPR_U32(ctx, 31, 0x2C3F84u);
-    ctx->pc = 0x2C3F80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3F7Cu;
     // 0x2c3f80: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -124,7 +121,6 @@ label_2c3f84:
     { float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 936), bits); }
     // 0x2c3f88: 0xc04e180  jal         func_138600
     SET_GPR_U32(ctx, 31, 0x2C3F90u);
-    ctx->pc = 0x2C3F8Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3F88u;
     // 0x2c3f8c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

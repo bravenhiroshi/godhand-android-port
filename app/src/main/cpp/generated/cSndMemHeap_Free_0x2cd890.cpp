@@ -62,7 +62,6 @@ void cSndMemHeap_Free_0x2cd890(uint8_t* __restrict rdram, R5900Context* __restri
         }
     }
     // 0x2cd8a8: 0xc0b363e  jal         func_2CD8F8
-    ctx->pc = 0x2CD8A8u;
     SET_GPR_U32(ctx, 31, 0x2CD8B0u);
     if (!runtime->callDirectStatic(rdram, ctx, &cSndMemHeap_FindBlk_0x2cd8f8, 0x2cd8f8u, 0x2cd8b0u)) {
         return;

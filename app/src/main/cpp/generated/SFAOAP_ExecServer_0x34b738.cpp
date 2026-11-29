@@ -38,7 +38,6 @@ void SFAOAP_ExecServer_0x34b738(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x34b748: 0xc0d6872  jal         func_35A1C8
     SET_GPR_U32(ctx, 31, 0x34B750u);
-    ctx->pc = 0x34B74Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34B748u;
     // 0x34b74c: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

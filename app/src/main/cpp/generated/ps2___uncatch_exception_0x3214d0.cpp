@@ -33,7 +33,6 @@ void ps2___uncatch_exception_0x3214d0(uint8_t* __restrict rdram, R5900Context* _
     ctx->pc = 0x3214d4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3214d8: 0xc0c80d8  jal         func_320360
-    ctx->pc = 0x3214D8u;
     SET_GPR_U32(ctx, 31, 0x3214E0u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___get_eh_info_0x320360, 0x320360u, 0x3214e0u)) {
         return;
@@ -58,7 +57,6 @@ label_3214e0:
         }
     }
     // 0x3214ec: 0xc0c8478  jal         func_3211E0
-    ctx->pc = 0x3214ECu;
     SET_GPR_U32(ctx, 31, 0x3214F4u);
     if (!runtime->callDirectStatic(rdram, ctx, &terminate_0x3211e0, 0x3211e0u, 0x3214f4u)) {
         return;

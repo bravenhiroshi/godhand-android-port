@@ -53,7 +53,6 @@ void cCoreSave_clearBlock180_0x1f9fc0(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1f9fd8: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x1F9FE0u);
-    ctx->pc = 0x1F9FDCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F9FD8u;
     // 0x1f9fdc: 0x24060030  addiu       $a2, $zero, 0x30 (Delay Slot)

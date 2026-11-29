@@ -98,7 +98,6 @@ label_321e40:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     // 0x321e44: 0xc0c874e  jal         func_321D38
     SET_GPR_U32(ctx, 31, 0x321E4Cu);
-    ctx->pc = 0x321E48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x321E44u;
     // 0x321e48: 0x26100004  addiu       $s0, $s0, 0x4 (Delay Slot)
@@ -168,7 +167,6 @@ label_321e70:
     WRITE32(ADD32(GPR_U32(ctx, 19), 16), GPR_U32(ctx, 20));
     // 0x321e74: 0xc0e9f1c  jal         func_3A7C70
     SET_GPR_U32(ctx, 31, 0x321E7Cu);
-    ctx->pc = 0x321E78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x321E74u;
     // 0x321e78: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -183,7 +181,6 @@ label_321e7c:
     WRITE32(ADD32(GPR_U32(ctx, 29), 0), GPR_U32(ctx, 2));
     // 0x321e80: 0xc0e9f1c  jal         func_3A7C70
     SET_GPR_U32(ctx, 31, 0x321E88u);
-    ctx->pc = 0x321E84u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x321E80u;
     // 0x321e84: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -261,7 +258,6 @@ label_321ec8:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x321ed0: 0xc0c8760  jal         func_321D80
     SET_GPR_U32(ctx, 31, 0x321ED8u);
-    ctx->pc = 0x321ED4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x321ED0u;
     // 0x321ed4: 0x220382d  daddu       $a3, $s1, $zero (Delay Slot)
@@ -319,7 +315,6 @@ label_321ef0:
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
     // 0x321efc: 0xc0c8760  jal         func_321D80
     SET_GPR_U32(ctx, 31, 0x321F04u);
-    ctx->pc = 0x321F00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x321EFCu;
     // 0x321f00: 0x27a70014  addiu       $a3, $sp, 0x14 (Delay Slot)
@@ -334,7 +329,6 @@ label_321f04:
 label_321f08:
     // 0x321f08: 0xc0c86b4  jal         func_321AD0
     SET_GPR_U32(ctx, 31, 0x321F10u);
-    ctx->pc = 0x321F0Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x321F08u;
     // 0x321f0c: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

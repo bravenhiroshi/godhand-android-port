@@ -147,7 +147,6 @@ label_2d90ec:
     ctx->pc = 0x2d9120u;
     WRITE32(ADD32(GPR_U32(ctx, 6), 120), GPR_U32(ctx, 2));
     // 0x2d9124: 0x8c627a84  lw          $v0, 0x7A84($v1)
-    ctx->pc = 0x2d9124u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A84u));
     // 0x2d9128: 0x441024  and         $v0, $v0, $a0
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 4));

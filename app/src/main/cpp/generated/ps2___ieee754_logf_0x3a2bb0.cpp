@@ -250,7 +250,6 @@ label_3a2c48:
     {
         const bool branch_taken_0x3a2cb0 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x3a2cb0) {
-            ctx->pc = 0x3A2CB4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A2CB0u;
             // 0x3a2cb4: 0x460c6082  mul.s       $f2, $f12, $f12 (Delay Slot)

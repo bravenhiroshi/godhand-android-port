@@ -53,7 +53,6 @@ void func_00307388_0x307388(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x3073a8: 0x2404000e  addiu       $a0, $zero, 0xE
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 14));
     // 0x3073ac: 0xc0c1dfa  jal         func_3077E8
-    ctx->pc = 0x3073ACu;
     SET_GPR_U32(ctx, 31, 0x3073B4u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003077E8_0x3077e8, 0x3077e8u, 0x3073b4u)) {
         return;
@@ -450,7 +449,6 @@ label_307580:
     // 0x307584: 0x40202d  daddu       $a0, $v0, $zero
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x307588: 0xc0c1e10  jal         func_307840
-    ctx->pc = 0x307588u;
     SET_GPR_U32(ctx, 31, 0x307590u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00307840_0x307840, 0x307840u, 0x307590u)) {
         return;
@@ -590,7 +588,6 @@ label_3075e8:
     // 0x307648: 0x40202d  daddu       $a0, $v0, $zero
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x30764c: 0xc0c774c  jal         func_31DD30
-    ctx->pc = 0x30764Cu;
     SET_GPR_U32(ctx, 31, 0x307654u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___floatdisf_0x31dd30, 0x31dd30u, 0x307654u)) {
         return;
@@ -643,8 +640,7 @@ label_307654:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3076a4: 0xc05724a  jal         func_15C928
     SET_GPR_U32(ctx, 31, 0x3076ACu);
-    ctx->pc = 0x15C928u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x15C928u, 0x3076A4u, 0x3076ACu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_0015C928_0x15c928, 0x15C928u, 0x3076ACu)) {
         return;
     }
 label_3076ac:

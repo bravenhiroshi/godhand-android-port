@@ -49,7 +49,6 @@ void sceGsSwapDBuffDc_0x396440(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x396460: 0xc0e5a3a  jal         func_3968E8
     SET_GPR_U32(ctx, 31, 0x396468u);
-    ctx->pc = 0x396464u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x396460u;
     // 0x396464: 0x512021  addu        $a0, $v0, $s1 (Delay Slot)
@@ -70,7 +69,6 @@ label_396468:
     }
     // 0x396470: 0xc0e5b58  jal         func_396D60
     SET_GPR_U32(ctx, 31, 0x396478u);
-    ctx->pc = 0x396474u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x396470u;
     // 0x396474: 0x262401c0  addiu       $a0, $s1, 0x1C0 (Delay Slot)
@@ -98,7 +96,6 @@ label_396478:
 label_396480:
     // 0x396480: 0xc0e5b58  jal         func_396D60
     SET_GPR_U32(ctx, 31, 0x396488u);
-    ctx->pc = 0x396484u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x396480u;
     // 0x396484: 0x26240050  addiu       $a0, $s1, 0x50 (Delay Slot)

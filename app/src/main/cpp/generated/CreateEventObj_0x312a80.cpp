@@ -37,7 +37,6 @@ void CreateEventObj_0x312a80(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x312a8c: 0xc0c4aac  jal         func_312AB0
     SET_GPR_U32(ctx, 31, 0x312A94u);
-    ctx->pc = 0x312A90u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x312A8Cu;
     // 0x312a90: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -51,7 +50,6 @@ label_312a94:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x312a98: 0xc0c3ec8  jal         func_30FB20
     SET_GPR_U32(ctx, 31, 0x312AA0u);
-    ctx->pc = 0x312A9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x312A98u;
     // 0x312a9c: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)

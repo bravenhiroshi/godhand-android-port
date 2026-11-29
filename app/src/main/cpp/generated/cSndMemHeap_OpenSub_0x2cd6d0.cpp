@@ -55,7 +55,6 @@ void cSndMemHeap_OpenSub_0x2cd6d0(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 896));
     // 0x2cd6f8: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2CD700u);
-    ctx->pc = 0x2CD6FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD6F8u;
     // 0x2cd6fc: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -70,7 +69,6 @@ label_2cd700:
     WRITE32(ADD32(GPR_U32(ctx, 16), 900), GPR_U32(ctx, 18));
     // 0x2cd704: 0xc0b35d0  jal         func_2CD740
     SET_GPR_U32(ctx, 31, 0x2CD70Cu);
-    ctx->pc = 0x2CD708u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD704u;
     // 0x2cd708: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -87,7 +85,6 @@ label_2cd70c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cd714: 0xc0b35f2  jal         func_2CD7C8
     SET_GPR_U32(ctx, 31, 0x2CD71Cu);
-    ctx->pc = 0x2CD718u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD714u;
     // 0x2cd718: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)

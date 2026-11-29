@@ -38,7 +38,6 @@ void ClearActorList_2C32C0_0x2c32c0(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2c32d0: 0xc0b55aa  jal         func_2D56A8
     SET_GPR_U32(ctx, 31, 0x2C32D8u);
-    ctx->pc = 0x2C32D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C32D0u;
     // 0x2c32d4: 0x2604001c  addiu       $a0, $s0, 0x1C (Delay Slot)

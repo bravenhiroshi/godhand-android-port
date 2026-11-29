@@ -189,7 +189,6 @@ label_3b25f0:
     // 0x3b25f0: 0x3c020078  lui         $v0, 0x78
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)120 << 16));
     // 0x3b25f4: 0x8c44e520  lw          $a0, -0x1AE0($v0)
-    ctx->pc = 0x3b25f4u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x77E520u));
     // 0x3b25f8: 0x3a51821  addu        $v1, $sp, $a1
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 29), GPR_U32(ctx, 5)));

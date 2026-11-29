@@ -60,7 +60,6 @@ void cIDManager_setIDData_0x2accf8(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2acd2c: 0xc0c733c  jal         func_31CCF0
     SET_GPR_U32(ctx, 31, 0x2ACD34u);
-    ctx->pc = 0x2ACD30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2ACD2Cu;
     // 0x2acd30: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -83,7 +82,6 @@ label_2acd34:
     WRITE32(ADD32(GPR_U32(ctx, 3), 0), GPR_U32(ctx, 2));
     // 0x2acd48: 0xc0c733c  jal         func_31CCF0
     SET_GPR_U32(ctx, 31, 0x2ACD50u);
-    ctx->pc = 0x2ACD4Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2ACD48u;
     // 0x2acd4c: 0x24060001  addiu       $a2, $zero, 0x1 (Delay Slot)

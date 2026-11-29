@@ -121,7 +121,6 @@ label_31c508:
     // 0x31c508: 0x1064001f  beq         $v1, $a0, . + 4 + (0x1F << 2)
 label_31c50c:
     if (ctx->pc == 0x31C50Cu) {
-        ctx->pc = 0x31C50Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x31C508u;
         // 0x31c50c: 0x40982d  daddu       $s3, $v0, $zero (Delay Slot)
@@ -159,7 +158,6 @@ label_31c51c:
     // 0x31c51c: 0x1440000d  bnez        $v0, . + 4 + (0xD << 2)
 label_31c520:
     if (ctx->pc == 0x31C520u) {
-        ctx->pc = 0x31C520u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x31C51Cu;
         // 0x31c520: 0x24040100  addiu       $a0, $zero, 0x100 (Delay Slot)
@@ -202,7 +200,6 @@ label_31c538:
     // 0x31c538: 0xc0b56a8  jal         func_2D5AA0
 label_31c53c:
     if (ctx->pc == 0x31C53Cu) {
-        ctx->pc = 0x31C53Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x31C538u;
         // 0x31c53c: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -217,8 +214,7 @@ label_31c53c:
     // 0x31c53c: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x31C538u, 0x31C540u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x31C540u)) {
         return;
     }
 label_31c540:
@@ -267,7 +263,6 @@ label_31c554:
     // 0x31c554: 0xc0c3ea6  jal         func_30FA98
 label_31c558:
     if (ctx->pc == 0x31C558u) {
-        ctx->pc = 0x31C558u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x31C554u;
         // 0x31c558: 0x3405ffff  ori         $a1, $zero, 0xFFFF (Delay Slot)
@@ -277,7 +272,6 @@ label_31c558:
         goto label_31c55c;
     }
     SET_GPR_U32(ctx, 31, 0x31C55Cu);
-    ctx->pc = 0x31C558u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31C554u;
     // 0x31c558: 0x3405ffff  ori         $a1, $zero, 0xFFFF (Delay Slot)
@@ -309,7 +303,6 @@ label_31c570:
     // 0x31c570: 0x60f809  jalr        $v1
 label_31c574:
     if (ctx->pc == 0x31C574u) {
-        ctx->pc = 0x31C574u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x31C570u;
         // 0x31c574: 0x442021  addu        $a0, $v0, $a0 (Delay Slot)
@@ -341,7 +334,6 @@ label_31c57c:
         ctx->pc = 0x31C580u;
         goto label_31c580;
     }
-    ctx->pc = 0x31C578u;
     SET_GPR_U32(ctx, 31, 0x31C580u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0031C5C0_0x31c5c0, 0x31c5c0u, 0x31c580u)) {
         return;
@@ -379,7 +371,6 @@ label_31c588:
     // 0x31c588: 0xc0c3d54  jal         func_30F550
 label_31c58c:
     if (ctx->pc == 0x31C58Cu) {
-        ctx->pc = 0x31C58Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x31C588u;
         // 0x31c58c: 0x24041690  addiu       $a0, $zero, 0x1690 (Delay Slot)
@@ -389,7 +380,6 @@ label_31c58c:
         goto label_31c590;
     }
     SET_GPR_U32(ctx, 31, 0x31C590u);
-    ctx->pc = 0x31C58Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31C588u;
     // 0x31c58c: 0x24041690  addiu       $a0, $zero, 0x1690 (Delay Slot)
@@ -403,7 +393,6 @@ label_31c590:
     // 0x31c590: 0xc041f90  jal         func_107E40
 label_31c594:
     if (ctx->pc == 0x31C594u) {
-        ctx->pc = 0x31C594u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x31C590u;
         // 0x31c594: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
@@ -413,7 +402,6 @@ label_31c594:
         goto label_31c598;
     }
     SET_GPR_U32(ctx, 31, 0x31C598u);
-    ctx->pc = 0x31C594u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31C590u;
     // 0x31c594: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
@@ -450,7 +438,6 @@ label_31c5b0:
     // 0x31c5b0: 0x3e00008  jr          $ra
 label_31c5b4:
     if (ctx->pc == 0x31C5B4u) {
-        ctx->pc = 0x31C5B4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x31C5B0u;
         // 0x31c5b4: 0x27bd0050  addiu       $sp, $sp, 0x50 (Delay Slot)

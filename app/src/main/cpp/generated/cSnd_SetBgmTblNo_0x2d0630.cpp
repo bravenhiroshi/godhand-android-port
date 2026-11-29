@@ -34,7 +34,6 @@ void cSnd_SetBgmTblNo_0x2d0630(uint8_t* __restrict rdram, R5900Context* __restri
     ctx->pc = 0x2d0638u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2d063c: 0xc0b4196  jal         func_2D0658
-    ctx->pc = 0x2D063Cu;
     SET_GPR_U32(ctx, 31, 0x2D0644u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002D0658_0x2d0658, 0x2d0658u, 0x2d0644u)) {
         return;

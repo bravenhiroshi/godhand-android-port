@@ -47,7 +47,6 @@ void cSceAtManager_delUnitData_0x2c2fd8(uint8_t* __restrict rdram, R5900Context*
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c2fe8: 0xc0b0c16  jal         func_2C3058
     SET_GPR_U32(ctx, 31, 0x2C2FF0u);
-    ctx->pc = 0x2C2FECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2FE8u;
     // 0x2c2fec: 0x2485005c  addiu       $a1, $a0, 0x5C (Delay Slot)

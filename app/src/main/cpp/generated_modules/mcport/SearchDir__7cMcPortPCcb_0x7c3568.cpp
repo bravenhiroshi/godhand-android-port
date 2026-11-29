@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -76,8 +77,7 @@ label_7c3588:
 label_7c3594:
     // 0x7c3594: 0xc1f0d28  jal         func_7C34A0
     SET_GPR_U32(ctx, 31, 0x7C359Cu);
-    ctx->pc = 0x7C34A0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C34A0u, 0x7C3594u, 0x7C359Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &GetDir__7cMcPortPCciP14sceMcTblGetDirb_0x7c34a0, 0x7C34A0u, 0x7C359Cu)) {
         return;
     }
 label_7c359c:

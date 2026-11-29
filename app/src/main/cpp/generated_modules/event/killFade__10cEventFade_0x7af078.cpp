@@ -66,7 +66,6 @@ void killFade__10cEventFade_0x7af078(uint8_t* __restrict rdram, R5900Context* __
     // 0x7af09c: 0x24847470  addiu       $a0, $a0, 0x7470 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 29808));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3076E0u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_kill_0x3076e0, 0x3076E0u, 0x7AF0A0u)) {
         return;
     }

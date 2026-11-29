@@ -41,7 +41,6 @@ void SFUO_ExecServer_0x35cf80(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x35cf90: 0xc0d73f2  jal         func_35CFC8
     SET_GPR_U32(ctx, 31, 0x35CF98u);
-    ctx->pc = 0x35CF94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35CF90u;
     // 0x35cf94: 0x80882d  daddu       $s1, $a0, $zero (Delay Slot)
@@ -53,7 +52,6 @@ void SFUO_ExecServer_0x35cf80(uint8_t* __restrict rdram, R5900Context* __restric
 label_35cf98:
     // 0x35cf98: 0xc0d7436  jal         func_35D0D8
     SET_GPR_U32(ctx, 31, 0x35CFA0u);
-    ctx->pc = 0x35CF9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35CF98u;
     // 0x35cf9c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -67,7 +65,6 @@ label_35cfa0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x35cfa4: 0xc0d7414  jal         func_35D050
     SET_GPR_U32(ctx, 31, 0x35CFACu);
-    ctx->pc = 0x35CFA8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35CFA4u;
     // 0x35cfa8: 0x40802d  daddu       $s0, $v0, $zero (Delay Slot)

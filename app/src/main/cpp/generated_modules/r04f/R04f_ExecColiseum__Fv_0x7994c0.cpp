@@ -37,7 +37,6 @@ void R04f_ExecColiseum__Fv_0x7994c0(uint8_t* __restrict rdram, R5900Context* __r
     // 0x7994c4: 0x3c02007a  lui         $v0, 0x7A
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)122 << 16));
     // 0x7994c8: 0x8c449800  lw          $a0, -0x6800($v0)
-    ctx->pc = 0x7994c8u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x799800u));
     // 0x7994cc: 0x7fb10010  sq          $s1, 0x10($sp)
     ctx->pc = 0x7994ccu;
@@ -57,7 +56,6 @@ void R04f_ExecColiseum__Fv_0x7994c0(uint8_t* __restrict rdram, R5900Context* __r
     // 0x7994e0: 0x3c10003c  lui         $s0, 0x3C (Delay Slot)
     SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)60 << 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1EEA38u;
     if (!runtime->callDirectStatic(rdram, ctx, &ColiseumBattle_Initialize_0x1eea38, 0x1EEA38u, 0x7994E4u)) {
         return;
     }
@@ -83,7 +81,6 @@ label_7994e4:
     // 0x799504: 0x240a0001  addiu       $t2, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x307208u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_start_0x307208, 0x307208u, 0x799508u)) {
         return;
     }
@@ -96,7 +93,6 @@ label_799508:
     // 0x79950c: 0x8e249800  lw          $a0, -0x6800($s1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 4294940672)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1EEC98u;
     if (!runtime->callDirectStatic(rdram, ctx, &ColiseumBattle_Main_0x1eec98, 0x1EEC98u, 0x799510u)) {
         return;
     }
@@ -114,8 +110,7 @@ label_799510:
     // 0x79951c: 0x8c440020  lw          $a0, 0x20($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x799518u, 0x799520u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x799520u)) {
         return;
     }
 label_799520:

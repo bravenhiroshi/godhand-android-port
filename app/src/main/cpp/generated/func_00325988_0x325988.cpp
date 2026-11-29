@@ -60,7 +60,6 @@ void func_00325988_0x325988(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x3259b0u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 56), GPR_U64(ctx, 31));
     // 0x3259b4: 0xdc620000  ld          $v0, 0x0($v1)
-    ctx->pc = 0x3259b4u;
     SET_GPR_U64(ctx, 2, FAST_READ64(0x3C8180u));
     // 0x3259b8: 0x14400015  bnez        $v0, . + 4 + (0x15 << 2)
     ctx->pc = 0x3259B8u;

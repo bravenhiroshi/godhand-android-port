@@ -66,7 +66,6 @@ void ps2____3ios_0x38b6e8(uint8_t* __restrict rdram, R5900Context* __restrict ct
         }
     }
     // 0x38b714: 0xc0c3d72  jal         func_30F5C8
-    ctx->pc = 0x38B714u;
     SET_GPR_U32(ctx, 31, 0x38B71Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_vec_delete_0x30f5c8, 0x30f5c8u, 0x38b71cu)) {
         return;
@@ -91,7 +90,6 @@ label_38b71c:
     }
     // 0x38b728: 0xc0c3d68  jal         func_30F5A0
     SET_GPR_U32(ctx, 31, 0x38B730u);
-    ctx->pc = 0x38B72Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38B728u;
     // 0x38b72c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

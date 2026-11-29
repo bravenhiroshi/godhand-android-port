@@ -71,7 +71,6 @@ label_2a9c78:
     { float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 4), bits); }
 label_2a9c7c:
     // 0x2a9c7c: 0xc0aa6d4  jal         func_2A9B50
-    ctx->pc = 0x2A9C7Cu;
     SET_GPR_U32(ctx, 31, 0x2A9C84u);
     if (!runtime->callDirectStatic(rdram, ctx, &cHeatSys_UpdateHeatLv_0x2a9b50, 0x2a9b50u, 0x2a9c84u)) {
         return;

@@ -43,7 +43,6 @@ void LatchDmaModeAndQueueTransfers_0x3462d8(uint8_t* __restrict rdram, R5900Cont
     ctx->pc = 0x3462e4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x3462e8: 0xc0d18fe  jal         func_3463F8
-    ctx->pc = 0x3462E8u;
     SET_GPR_U32(ctx, 31, 0x3462F0u);
     if (!runtime->callDirectStatic(rdram, ctx, &GetD003EE078_3463F8_0x3463f8, 0x3463f8u, 0x3462f0u)) {
         return;
@@ -89,7 +88,6 @@ label_3462f0:
         }
     }
     // 0x346310: 0xc0d191e  jal         func_346478
-    ctx->pc = 0x346310u;
     SET_GPR_U32(ctx, 31, 0x346318u);
     if (!runtime->callDirectStatic(rdram, ctx, &mwrsc_WaitSprDmaEnd_0x346478, 0x346478u, 0x346318u)) {
         return;
@@ -103,7 +101,6 @@ label_346318:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 16384));
     // 0x346324: 0xc0d1926  jal         func_346498
     SET_GPR_U32(ctx, 31, 0x34632Cu);
-    ctx->pc = 0x346328u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x346324u;
     // 0x346328: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)
@@ -115,7 +112,6 @@ label_346318:
 label_34632c:
     // 0x34632c: 0xc0d1998  jal         func_346660
     SET_GPR_U32(ctx, 31, 0x346334u);
-    ctx->pc = 0x346330u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34632Cu;
     // 0x346330: 0x24040008  addiu       $a0, $zero, 0x8 (Delay Slot)
@@ -133,7 +129,6 @@ label_346334:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 16384));
     // 0x346340: 0xc0d195e  jal         func_346578
     SET_GPR_U32(ctx, 31, 0x346348u);
-    ctx->pc = 0x346344u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x346340u;
     // 0x346344: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -145,7 +140,6 @@ label_346334:
 label_346348:
     // 0x346348: 0xc0d1998  jal         func_346660
     SET_GPR_U32(ctx, 31, 0x346350u);
-    ctx->pc = 0x34634Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x346348u;
     // 0x34634c: 0x24040009  addiu       $a0, $zero, 0x9 (Delay Slot)

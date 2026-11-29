@@ -59,7 +59,6 @@ label_2cd4c4:
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x2cd4c8: 0xc0dcd78  jal         func_3735E0
     SET_GPR_U32(ctx, 31, 0x2CD4D0u);
-    ctx->pc = 0x2CD4CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD4C8u;
     // 0x2cd4cc: 0x2405ffff  addiu       $a1, $zero, -0x1 (Delay Slot)

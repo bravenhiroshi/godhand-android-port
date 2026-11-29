@@ -32,7 +32,6 @@ void iGetTimerSystemTime_0x3b7130(uint8_t* __restrict rdram, R5900Context* __res
     ctx->pc = 0x3b7140u;
     SET_GPR_S32(ctx, 8, (int32_t)runtime->Load32(rdram, ctx, 0x10001010u));
     // 0x3b7144: 0xdc8abe90  ld          $t2, -0x4170($a0)
-    ctx->pc = 0x3b7144u;
     SET_GPR_U64(ctx, 10, FAST_READ64(0x3FBE90u));
     // 0x3b7148: 0x31090800  andi        $t1, $t0, 0x800
     SET_GPR_U64(ctx, 9, GPR_U64(ctx, 8) & (uint64_t)(uint16_t)2048);

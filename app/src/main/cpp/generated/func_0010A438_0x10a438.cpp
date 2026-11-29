@@ -1557,7 +1557,6 @@ label_10aa30:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
 label_10aa40:
     // 0x10aa40: 0xc07f5ec  jal         func_1FD7B0
-    ctx->pc = 0x10AA40u;
     SET_GPR_U32(ctx, 31, 0x10AA48u);
     if (!runtime->callDirectStatic(rdram, ctx, &cDamageUnit_SetDamageCollRadius_0x1fd7b0, 0x1fd7b0u, 0x10aa48u)) {
         return;
@@ -2847,7 +2846,6 @@ label_10af70:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
 label_10af80:
     // 0x10af80: 0xc07f5ec  jal         func_1FD7B0
-    ctx->pc = 0x10AF80u;
     SET_GPR_U32(ctx, 31, 0x10AF88u);
     if (!runtime->callDirectStatic(rdram, ctx, &cDamageUnit_SetDamageCollRadius_0x1fd7b0, 0x1fd7b0u, 0x10af88u)) {
         return;

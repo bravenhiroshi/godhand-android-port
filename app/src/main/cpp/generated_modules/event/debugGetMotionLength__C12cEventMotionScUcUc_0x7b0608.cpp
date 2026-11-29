@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -64,8 +65,7 @@ void debugGetMotionLength__C12cEventMotionScUcUc_0x7b0608(uint8_t* __restrict rd
     // 0x7b062c: 0x24844f80  addiu       $a0, $a0, 0x4F80 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 20352));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7A9A20u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7A9A20u, 0x7B0628u, 0x7B0630u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugGetMotionLength__C11cEventActorScUcUc_0x7a9a20, 0x7A9A20u, 0x7B0630u)) {
         return;
     }
 label_7b0630:
@@ -96,8 +96,7 @@ label_7b0638:
     // 0x7b0644: 0x24845248  addiu       $a0, $a0, 0x5248 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 21064));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7ACEE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7ACEE0u, 0x7B0640u, 0x7B0648u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getCutLength__C12cEventCamerai_0x7acee0, 0x7ACEE0u, 0x7B0648u)) {
         return;
     }
 label_7b0648:

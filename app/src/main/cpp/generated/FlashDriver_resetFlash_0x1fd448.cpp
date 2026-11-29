@@ -89,7 +89,6 @@ void FlashDriver_resetFlash_0x1fd448(uint8_t* __restrict rdram, R5900Context* __
     ctx->pc = 0x1fd4bcu;
     WRITE32(ADD32(GPR_U32(ctx, 8), 8), GPR_U32(ctx, 0));
     // 0x1fd4c0: 0x8c627a78  lw          $v0, 0x7A78($v1)
-    ctx->pc = 0x1fd4c0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A78u));
     // 0x1fd4c4: 0x4400015  bltz        $v0, . + 4 + (0x15 << 2)
     ctx->pc = 0x1FD4C4u;

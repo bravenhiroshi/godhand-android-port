@@ -23,7 +23,6 @@ void ps2___tfi_0x7cad20(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     // 0x7cad20: 0x3c04007d  lui         $a0, 0x7D
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)125 << 16));
     // 0x7cad24: 0x8c82fcb8  lw          $v0, -0x348($a0)
-    ctx->pc = 0x7cad24u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7CFCB8u));
     // 0x7cad28: 0x14400008  bnez        $v0, . + 4 + (0x8 << 2)
     ctx->pc = 0x7CAD28u;

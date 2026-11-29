@@ -91,7 +91,6 @@ void func_002464E0_0x2464e0(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x246520 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x246520) {
-            ctx->pc = 0x246524u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x246520u;
             // 0x246524: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)
@@ -196,7 +195,6 @@ label_246550:
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), GPR_U32(ctx, 2)));
     // 0x246568: 0xc09d91a  jal         func_276468
     SET_GPR_U32(ctx, 31, 0x246570u);
-    ctx->pc = 0x24656Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x246568u;
     // 0x24656c: 0x2228821  addu        $s1, $s1, $v0 (Delay Slot)
@@ -232,7 +230,6 @@ label_246570:
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
     // 0x24659c: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x2465A4u);
-    ctx->pc = 0x2465A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x24659Cu;
     // 0x2465a0: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)
@@ -334,7 +331,6 @@ label_2465f4:
     WRITE8(ADD32(GPR_U32(ctx, 18), 6244), (uint8_t)GPR_U32(ctx, 0));
     // 0x2465f8: 0xc09d91a  jal         func_276468
     SET_GPR_U32(ctx, 31, 0x246600u);
-    ctx->pc = 0x2465FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2465F8u;
     // 0x2465fc: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -367,7 +363,6 @@ label_246600:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 3)));
     // 0x246624: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x24662Cu);
-    ctx->pc = 0x246628u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x246624u;
     // 0x246628: 0xc33021  addu        $a2, $a2, $v1 (Delay Slot)
@@ -454,7 +449,6 @@ label_246660:
     }
     // 0x246674: 0xc09c176  jal         func_2705D8
     SET_GPR_U32(ctx, 31, 0x24667Cu);
-    ctx->pc = 0x246678u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x246674u;
     // 0x246678: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)

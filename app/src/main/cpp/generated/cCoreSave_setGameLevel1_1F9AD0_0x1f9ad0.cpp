@@ -33,7 +33,6 @@ void cCoreSave_setGameLevel1_1F9AD0_0x1f9ad0(uint8_t* __restrict rdram, R5900Con
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1f9ad8: 0xc07e852  jal         func_1FA148
     SET_GPR_U32(ctx, 31, 0x1F9AE0u);
-    ctx->pc = 0x1F9ADCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F9AD8u;
     // 0x1f9adc: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

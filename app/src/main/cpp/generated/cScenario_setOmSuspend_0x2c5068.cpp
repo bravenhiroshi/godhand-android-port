@@ -29,7 +29,6 @@ void cScenario_setOmSuspend_0x2c5068(uint8_t* __restrict rdram, R5900Context* __
     // 0x2c5068: 0x3c040075  lui         $a0, 0x75
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)117 << 16));
     // 0x2c506c: 0x8c834c58  lw          $v1, 0x4C58($a0)
-    ctx->pc = 0x2c506cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x754C58u));
     // 0x2c5070: 0x8c620008  lw          $v0, 0x8($v1)
     ctx->pc = 0x2c5070u;
@@ -135,7 +134,6 @@ label_2c50b0:
     {
         const bool branch_taken_0x2c50d0 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x2c50d0) {
-            ctx->pc = 0x2C50D4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2C50D0u;
             // 0x2c50d4: 0x24e70004  addiu       $a3, $a3, 0x4 (Delay Slot)

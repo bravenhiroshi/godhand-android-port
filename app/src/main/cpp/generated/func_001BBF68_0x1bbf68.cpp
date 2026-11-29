@@ -42,7 +42,6 @@ void func_001BBF68_0x1bbf68(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x1bbf7c: 0xc06dca0  jal         func_1B7280
     SET_GPR_U32(ctx, 31, 0x1BBF84u);
-    ctx->pc = 0x1BBF80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BBF7Cu;
     // 0x1bbf80: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -58,7 +57,6 @@ label_1bbf84:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1bbf8c: 0xc06dca0  jal         func_1B7280
     SET_GPR_U32(ctx, 31, 0x1BBF94u);
-    ctx->pc = 0x1BBF90u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BBF8Cu;
     // 0x1bbf90: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)

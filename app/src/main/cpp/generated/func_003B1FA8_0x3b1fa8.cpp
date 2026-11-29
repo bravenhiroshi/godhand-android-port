@@ -90,7 +90,6 @@ label_3b1fe0:
     SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) | (uint64_t)(uint16_t)65535);
     // 0x3b1ffc: 0xc0ec434  jal         func_3B10D0
     SET_GPR_U32(ctx, 31, 0x3B2004u);
-    ctx->pc = 0x3B2000u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B1FFCu;
     // 0x3b2000: 0x27a80088  addiu       $t0, $sp, 0x88 (Delay Slot)
@@ -116,7 +115,6 @@ label_3b2004:
         }
     }
     // 0x3b200c: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B200Cu;
     SET_GPR_U32(ctx, 31, 0x3B2014u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b2014u)) {
         return;

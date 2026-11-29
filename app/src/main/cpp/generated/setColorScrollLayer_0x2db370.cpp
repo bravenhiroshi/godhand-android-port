@@ -29,7 +29,6 @@ void setColorScrollLayer_0x2db370(uint8_t* __restrict rdram, R5900Context* __res
     // 0x2db370: 0x3c060075  lui         $a2, 0x75
     SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)117 << 16));
     // 0x2db374: 0x8cc34c38  lw          $v1, 0x4C38($a2)
-    ctx->pc = 0x2db374u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x754C38u));
     // 0x2db378: 0x8c620008  lw          $v0, 0x8($v1)
     ctx->pc = 0x2db378u;

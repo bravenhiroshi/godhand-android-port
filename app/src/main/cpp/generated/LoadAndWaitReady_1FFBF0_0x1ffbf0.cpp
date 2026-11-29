@@ -50,7 +50,6 @@ void LoadAndWaitReady_1FFBF0_0x1ffbf0(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1ffc10: 0xc0c8abe  jal         func_322AF8
     SET_GPR_U32(ctx, 31, 0x1FFC18u);
-    ctx->pc = 0x1FFC14u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FFC10u;
     // 0x1ffc14: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -109,7 +108,6 @@ label_1ffc30:
 label_1ffc38:
     // 0x1ffc38: 0xc0c8c00  jal         func_323000
     SET_GPR_U32(ctx, 31, 0x1FFC40u);
-    ctx->pc = 0x1FFC3Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FFC38u;
     // 0x1ffc3c: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)

@@ -85,7 +85,6 @@ void StateToPlayer__9EnemyShipRQ29EnemyShip4Ship_0x79f728(uint8_t* __restrict rd
     // 0x79f774: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F7E28u;
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0LengthSq_0x1f7e28, 0x1F7E28u, 0x79F778u)) {
         return;
     }
@@ -118,7 +117,6 @@ label_79f778:
     // 0x79f790: 0x46000306  mov.s       $f12, $f0 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[0]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A2440u;
     if (!runtime->callDirectStatic(rdram, ctx, &sqrtf_0x3a2440, 0x3A2440u, 0x79F794u)) {
         return;
     }
@@ -218,8 +216,7 @@ label_79f7f8:
     // 0x79f804: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79D860u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79D860u, 0x79F800u, 0x79F808u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &magnitude__C4cVec_0x79d860, 0x79D860u, 0x79F808u)) {
         return;
     }
 label_79f808:

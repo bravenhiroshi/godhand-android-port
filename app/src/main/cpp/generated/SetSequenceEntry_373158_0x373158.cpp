@@ -138,7 +138,6 @@ void SetSequenceEntry_373158_0x373158(uint8_t* __restrict rdram, R5900Context* _
 label_3731e0:
     // 0x3731e0: 0xc0dcec8  jal         func_373B20
     SET_GPR_U32(ctx, 31, 0x3731E8u);
-    ctx->pc = 0x3731E4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3731E0u;
     // 0x3731e4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -268,7 +267,6 @@ label_37324c:
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 112)));
     // 0x373258: 0xc0dcf64  jal         func_373D90
     SET_GPR_U32(ctx, 31, 0x373260u);
-    ctx->pc = 0x37325Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x373258u;
     // 0x37325c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -303,7 +301,6 @@ label_373264:
     }
     // 0x373274: 0xc0dccf2  jal         func_3733C8
     SET_GPR_U32(ctx, 31, 0x37327Cu);
-    ctx->pc = 0x373278u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x373274u;
     // 0x373278: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

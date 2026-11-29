@@ -56,7 +56,6 @@ void FreeSequenceNode_373D48_0x373d48(uint8_t* __restrict rdram, R5900Context* _
         }
     }
     // 0x373d64: 0xc0ca630  jal         func_3298C0
-    ctx->pc = 0x373D64u;
     SET_GPR_U32(ctx, 31, 0x373D6Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003298C0_0x3298c0, 0x3298c0u, 0x373d6cu)) {
         return;
@@ -69,7 +68,6 @@ label_373d6c:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
     // 0x373d74: 0xc0c724a  jal         func_31C928
     SET_GPR_U32(ctx, 31, 0x373D7Cu);
-    ctx->pc = 0x373D78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x373D74u;
     // 0x373d78: 0x24a54210  addiu       $a1, $a1, 0x4210 (Delay Slot)

@@ -46,7 +46,6 @@ void SJMEM_Create_0x338bd8(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x338bf4: 0x202d  daddu       $a0, $zero, $zero
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x338bf8: 0x8c620000  lw          $v0, 0x0($v1)
-    ctx->pc = 0x338bf8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3E3AD4u));
     // 0x338bfc: 0x1040000b  beqz        $v0, . + 4 + (0xB << 2)
     ctx->pc = 0x338BFCu;
@@ -97,7 +96,6 @@ label_338c08:
     {
         const bool branch_taken_0x338c24 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x338c24) {
-            ctx->pc = 0x338C28u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x338C24u;
             // 0x338c28: 0x24840001  addiu       $a0, $a0, 0x1 (Delay Slot)

@@ -42,7 +42,6 @@ void func_007A8550_0x7a8550(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x7a8558u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 16));
     // 0x7a855c: 0x8c435280  lw          $v1, 0x5280($v0)
-    ctx->pc = 0x7a855cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x7B5280u));
     // 0x7a8560: 0x3410ffff  ori         $s0, $zero, 0xFFFF
     SET_GPR_U64(ctx, 16, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)65535);

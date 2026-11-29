@@ -49,7 +49,6 @@ void htCiSeek_0x334738(uint8_t* __restrict rdram, R5900Context* __restrict ctx, 
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)69 << 16));
     // 0x33474c: 0xc0cd002  jal         func_334008
     SET_GPR_U32(ctx, 31, 0x334754u);
-    ctx->pc = 0x334750u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x33474Cu;
     // 0x334750: 0x24a54960  addiu       $a1, $a1, 0x4960 (Delay Slot)

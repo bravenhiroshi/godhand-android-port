@@ -48,7 +48,6 @@ void MtxMulRotVec_0x147b60(uint8_t* __restrict rdram, R5900Context* __restrict c
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x147b80: 0xc051dca  jal         func_147728
     SET_GPR_U32(ctx, 31, 0x147B88u);
-    ctx->pc = 0x147B84u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147B80u;
     // 0x147b84: 0x30e600ff  andi        $a2, $a3, 0xFF (Delay Slot)
@@ -64,7 +63,6 @@ label_147b88:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x147b90: 0xc051d52  jal         func_147548
     SET_GPR_U32(ctx, 31, 0x147B98u);
-    ctx->pc = 0x147B94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147B90u;
     // 0x147b94: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)

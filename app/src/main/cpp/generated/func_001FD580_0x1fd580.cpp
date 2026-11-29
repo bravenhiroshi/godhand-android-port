@@ -153,7 +153,6 @@ label_1fd5d8:
     WRITE32(ADD32(GPR_U32(ctx, 3), 32), GPR_U32(ctx, 2));
 label_1fd5e8:
     // 0x1fd5e8: 0xc07f1fe  jal         func_1FC7F8
-    ctx->pc = 0x1FD5E8u;
     SET_GPR_U32(ctx, 31, 0x1FD5F0u);
     if (!runtime->callDirectStatic(rdram, ctx, &ClearFields_20_24_28_30_1FC7F8_0x1fc7f8, 0x1fc7f8u, 0x1fd5f0u)) {
         return;

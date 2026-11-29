@@ -72,7 +72,6 @@ void ResetActorState_1BBF00_0x1bbf00(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1bbf34: 0xc07f89e  jal         func_1FE278
     SET_GPR_U32(ctx, 31, 0x1BBF3Cu);
-    ctx->pc = 0x1BBF38u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BBF34u;
     // 0x1bbf38: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -88,7 +87,6 @@ label_1bbf3c:
 label_1bbf40:
     // 0x1bbf40: 0xc06f4fc  jal         func_1BD3F0
     SET_GPR_U32(ctx, 31, 0x1BBF48u);
-    ctx->pc = 0x1BBF44u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BBF40u;
     // 0x1bbf44: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -102,7 +100,6 @@ label_1bbf48:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1bbf4c: 0xc06dbce  jal         func_1B6F38
     SET_GPR_U32(ctx, 31, 0x1BBF54u);
-    ctx->pc = 0x1BBF50u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BBF4Cu;
     // 0x1bbf50: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

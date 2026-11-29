@@ -63,10 +63,8 @@ void func_00137E70_0x137e70(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x137ea0: 0x2443d880  addiu       $v1, $v0, -0x2780
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 2), 4294957184));
     // 0x137ea4: 0xc440d880  lwc1        $f0, -0x2780($v0)
-    ctx->pc = 0x137ea4u;
     { uint32_t bits = FAST_READ32(0x3BD880u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x137ea8: 0xc4610004  lwc1        $f1, 0x4($v1)
-    ctx->pc = 0x137ea8u;
     { uint32_t bits = FAST_READ32(0x3BD884u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x137eac: 0x27a40010  addiu       $a0, $sp, 0x10
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
@@ -94,7 +92,6 @@ label_137ec0:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x137ec8: 0xc0c2a1c  jal         func_30A870
     SET_GPR_U32(ctx, 31, 0x137ED0u);
-    ctx->pc = 0x137ECCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x137EC8u;
     // 0x137ecc: 0x80282d  daddu       $a1, $a0, $zero (Delay Slot)
@@ -110,7 +107,6 @@ label_137ed0:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
     // 0x137ed8: 0xc0c28ac  jal         func_30A2B0
     SET_GPR_U32(ctx, 31, 0x137EE0u);
-    ctx->pc = 0x137EDCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x137ED8u;
     // 0x137edc: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)
@@ -124,7 +120,6 @@ label_137ee0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x137ee4: 0xc0c28d2  jal         func_30A348
     SET_GPR_U32(ctx, 31, 0x137EECu);
-    ctx->pc = 0x137EE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x137EE4u;
     // 0x137ee8: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
@@ -136,7 +131,6 @@ label_137ee0:
 label_137eec:
     // 0x137eec: 0xc07e050  jal         func_1F8140
     SET_GPR_U32(ctx, 31, 0x137EF4u);
-    ctx->pc = 0x137EF0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x137EECu;
     // 0x137ef0: 0x46000306  mov.s       $f12, $f0 (Delay Slot)

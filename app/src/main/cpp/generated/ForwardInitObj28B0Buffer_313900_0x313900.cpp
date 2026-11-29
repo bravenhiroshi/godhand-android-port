@@ -33,7 +33,6 @@ void ForwardInitObj28B0Buffer_313900_0x313900(uint8_t* __restrict rdram, R5900Co
     // 0x313904: 0x27bdffe0  addiu       $sp, $sp, -0x20
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
     // 0x313908: 0x8c437a34  lw          $v1, 0x7A34($v0)
-    ctx->pc = 0x313908u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A34u));
     // 0x31390c: 0x3c040010  lui         $a0, 0x10
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16 << 16));
@@ -65,7 +64,6 @@ void ForwardInitObj28B0Buffer_313900_0x313900(uint8_t* __restrict rdram, R5900Co
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 6), 16928));
     // 0x31392c: 0xc0c3b82  jal         func_30EE08
     SET_GPR_U32(ctx, 31, 0x313934u);
-    ctx->pc = 0x313930u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31392Cu;
     // 0x313930: 0x24050010  addiu       $a1, $zero, 0x10 (Delay Slot)
@@ -96,7 +94,6 @@ label_313934:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x313944: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x31394Cu);
-    ctx->pc = 0x313948u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x313944u;
     // 0x313948: 0x24061660  addiu       $a2, $zero, 0x1660 (Delay Slot)
@@ -108,7 +105,6 @@ label_313934:
 label_31394c:
     // 0x31394c: 0xc0a2c3c  jal         func_28B0F0
     SET_GPR_U32(ctx, 31, 0x313954u);
-    ctx->pc = 0x313950u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31394Cu;
     // 0x313950: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

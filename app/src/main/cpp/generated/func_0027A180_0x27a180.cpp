@@ -60,7 +60,6 @@ void func_0027A180_0x27a180(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 6)));
     // 0x27a1b0: 0xc0525ce  jal         func_149738
     SET_GPR_U32(ctx, 31, 0x27A1B8u);
-    ctx->pc = 0x27A1B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x27A1B0u;
     // 0x27a1b4: 0x463021  addu        $a2, $v0, $a2 (Delay Slot)
@@ -205,7 +204,6 @@ label_27a228:
     // 0x27a22c: 0x248300e0  addiu       $v1, $a0, 0xE0
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 4), 224));
     // 0x27a230: 0xc441d880  lwc1        $f1, -0x2780($v0)
-    ctx->pc = 0x27a230u;
     { uint32_t bits = FAST_READ32(0x3BD880u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x27a234: 0x40282d  daddu       $a1, $v0, $zero
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
@@ -215,13 +213,11 @@ label_27a228:
     ctx->pc = 0x27a23cu;
     { float f = ctx->f[1]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 224), bits); }
     // 0x27a240: 0xc4400004  lwc1        $f0, 0x4($v0)
-    ctx->pc = 0x27a240u;
     { uint32_t bits = FAST_READ32(0x3BD884u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x27a244: 0xe4600004  swc1        $f0, 0x4($v1)
     ctx->pc = 0x27a244u;
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 4), bits); }
     // 0x27a248: 0xc4410008  lwc1        $f1, 0x8($v0)
-    ctx->pc = 0x27a248u;
     { uint32_t bits = FAST_READ32(0x3BD888u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x27a24c: 0xe4610008  swc1        $f1, 0x8($v1)
     ctx->pc = 0x27a24cu;
@@ -292,7 +288,6 @@ label_27a26c:
 label_27a28c:
     // 0x27a28c: 0xc0527ae  jal         func_149EB8
     SET_GPR_U32(ctx, 31, 0x27A294u);
-    ctx->pc = 0x27A290u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x27A28Cu;
     // 0x27a290: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -304,7 +299,6 @@ label_27a28c:
 label_27a294:
     // 0x27a294: 0xc09e980  jal         func_27A600
     SET_GPR_U32(ctx, 31, 0x27A29Cu);
-    ctx->pc = 0x27A298u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x27A294u;
     // 0x27a298: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

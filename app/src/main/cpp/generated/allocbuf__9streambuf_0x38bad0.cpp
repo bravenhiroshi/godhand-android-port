@@ -50,7 +50,6 @@ void allocbuf__9streambuf_0x38bad0(uint8_t* __restrict rdram, R5900Context* __re
         }
     }
     // 0x38bae4: 0xc0e2ce2  jal         func_38B388
-    ctx->pc = 0x38BAE4u;
     SET_GPR_U32(ctx, 31, 0x38BAECu);
     if (!runtime->callDirectStatic(rdram, ctx, &doallocbuf__9streambuf_0x38b388, 0x38b388u, 0x38baecu)) {
         return;

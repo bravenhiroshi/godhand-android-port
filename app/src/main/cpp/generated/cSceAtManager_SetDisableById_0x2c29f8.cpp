@@ -57,7 +57,6 @@ void cSceAtManager_SetDisableById_0x2c29f8(uint8_t* __restrict rdram, R5900Conte
     }
     // 0x2c2a14: 0xc0b0c46  jal         func_2C3118
     SET_GPR_U32(ctx, 31, 0x2C2A1Cu);
-    ctx->pc = 0x2C2A18u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2A14u;
     // 0x2c2a18: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -84,7 +83,6 @@ label_2c2a1c:
     }
     // 0x2c2a24: 0xc0b0a68  jal         func_2C29A0
     SET_GPR_U32(ctx, 31, 0x2C2A2Cu);
-    ctx->pc = 0x2C2A28u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2A24u;
     // 0x2c2a28: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)

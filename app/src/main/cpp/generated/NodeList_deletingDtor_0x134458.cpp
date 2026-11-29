@@ -42,7 +42,6 @@ void NodeList_deletingDtor_0x134458(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x13446c: 0xc04d128  jal         func_1344A0
     SET_GPR_U32(ctx, 31, 0x134474u);
-    ctx->pc = 0x134470u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13446Cu;
     // 0x134470: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)
@@ -71,7 +70,6 @@ label_134474:
     }
     // 0x134480: 0xc0c3d68  jal         func_30F5A0
     SET_GPR_U32(ctx, 31, 0x134488u);
-    ctx->pc = 0x134484u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x134480u;
     // 0x134484: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

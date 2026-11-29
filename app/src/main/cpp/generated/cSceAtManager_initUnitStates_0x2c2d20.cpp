@@ -45,7 +45,6 @@ void cSceAtManager_initUnitStates_0x2c2d20(uint8_t* __restrict rdram, R5900Conte
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x2c2d30: 0xc0b0c30  jal         func_2C30C0
     SET_GPR_U32(ctx, 31, 0x2C2D38u);
-    ctx->pc = 0x2C2D34u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2D30u;
     // 0x2c2d34: 0x80882d  daddu       $s1, $a0, $zero (Delay Slot)
@@ -182,7 +181,6 @@ label_2c2d68:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294951480));
     // 0x2c2dac: 0xc0e9b16  jal         func_3A6C58
     SET_GPR_U32(ctx, 31, 0x2C2DB4u);
-    ctx->pc = 0x2C2DB0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2DACu;
     // 0x2c2db0: 0x24c6ffff  addiu       $a2, $a2, -0x1 (Delay Slot)
@@ -194,7 +192,6 @@ label_2c2d68:
 label_2c2db4:
     // 0x2c2db4: 0xc0c738e  jal         func_31CE38
     SET_GPR_U32(ctx, 31, 0x2C2DBCu);
-    ctx->pc = 0x2C2DB8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2DB4u;
     // 0x2c2db8: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -373,7 +370,6 @@ label_2c2e2c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c2e30: 0xc0b0bae  jal         func_2C2EB8
     SET_GPR_U32(ctx, 31, 0x2C2E38u);
-    ctx->pc = 0x2C2E34u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2E30u;
     // 0x2c2e34: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -472,7 +468,6 @@ label_2c2e7c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c2e80: 0xc0b0bbe  jal         func_2C2EF8
     SET_GPR_U32(ctx, 31, 0x2C2E88u);
-    ctx->pc = 0x2C2E84u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2E80u;
     // 0x2c2e84: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -487,7 +482,6 @@ label_2c2e88:
 label_2c2e8c:
     // 0x2c2e8c: 0xc0b0c32  jal         func_2C30C8
     SET_GPR_U32(ctx, 31, 0x2C2E94u);
-    ctx->pc = 0x2C2E90u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C2E8Cu;
     // 0x2c2e90: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

@@ -32,7 +32,6 @@ void Tramp__IO_default_doallocate_38B368_0x38b368(uint8_t* __restrict rdram, R59
     ctx->pc = 0x38b36cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38b370: 0xc0e32fc  jal         func_38CBF0
-    ctx->pc = 0x38B370u;
     SET_GPR_U32(ctx, 31, 0x38B378u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2__IO_default_doallocate_0x38cbf0, 0x38cbf0u, 0x38b378u)) {
         return;

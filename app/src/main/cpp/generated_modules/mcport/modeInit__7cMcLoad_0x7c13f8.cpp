@@ -60,7 +60,6 @@ void modeInit__7cMcLoad_0x7c13f8(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x7c1428: 0x240a000a  addiu       $t2, $zero, 0xA (Delay Slot)
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x307208u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_start_0x307208, 0x307208u, 0x7C142Cu)) {
         return;
     }

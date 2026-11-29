@@ -93,7 +93,6 @@ void func_0033E6B8_0x33e6b8(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x33e710: 0xc0e8910  jal         func_3A2440
-    ctx->pc = 0x33E710u;
     SET_GPR_U32(ctx, 31, 0x33E718u);
     if (!runtime->callDirectStatic(rdram, ctx, &sqrtf_0x3a2440, 0x3a2440u, 0x33e718u)) {
         return;
@@ -125,7 +124,6 @@ label_33e71c:
     // 0x33e744: 0x46016303  div.s       $f12, $f12, $f1
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[12], ctx->f[1]);
     // 0x33e748: 0xc0e863c  jal         func_3A18F0
-    ctx->pc = 0x33E748u;
     SET_GPR_U32(ctx, 31, 0x33E750u);
     if (!runtime->callDirectStatic(rdram, ctx, &cosf_0x3a18f0, 0x3a18f0u, 0x33e750u)) {
         return;
@@ -153,7 +151,6 @@ label_33e750:
         }
     }
     // 0x33e764: 0xc0e8910  jal         func_3A2440
-    ctx->pc = 0x33E764u;
     SET_GPR_U32(ctx, 31, 0x33E76Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &sqrtf_0x3a2440, 0x3a2440u, 0x33e76cu)) {
         return;
@@ -187,7 +184,6 @@ label_33e770:
     {
         const bool branch_taken_0x33e798 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x33e798) {
-            ctx->pc = 0x33E79Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x33E798u;
             // 0x33e79c: 0x4600a801  sub.s       $f0, $f21, $f0 (Delay Slot)
@@ -198,7 +194,6 @@ label_33e770:
         }
     }
     // 0x33e7a0: 0xc0e8910  jal         func_3A2440
-    ctx->pc = 0x33E7A0u;
     SET_GPR_U32(ctx, 31, 0x33E7A8u);
     if (!runtime->callDirectStatic(rdram, ctx, &sqrtf_0x3a2440, 0x3a2440u, 0x33e7a8u)) {
         return;

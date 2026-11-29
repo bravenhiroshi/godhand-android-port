@@ -40,7 +40,6 @@ void func_0030F5F0_0x30f5f0(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x30f5fc: 0xc0c4a2c  jal         func_3128B0
     SET_GPR_U32(ctx, 31, 0x30F604u);
-    ctx->pc = 0x30F600u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30F5FCu;
     // 0x30f600: 0x24844c30  addiu       $a0, $a0, 0x4C30 (Delay Slot)
@@ -54,7 +53,6 @@ label_30f604:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)117 << 16));
     // 0x30f608: 0xc0c4a2c  jal         func_3128B0
     SET_GPR_U32(ctx, 31, 0x30F610u);
-    ctx->pc = 0x30F60Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30F608u;
     // 0x30f60c: 0x24844c38  addiu       $a0, $a0, 0x4C38 (Delay Slot)
@@ -68,7 +66,6 @@ label_30f610:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)117 << 16));
     // 0x30f614: 0xc0c4a2c  jal         func_3128B0
     SET_GPR_U32(ctx, 31, 0x30F61Cu);
-    ctx->pc = 0x30F618u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30F614u;
     // 0x30f618: 0x24844c50  addiu       $a0, $a0, 0x4C50 (Delay Slot)
@@ -82,7 +79,6 @@ label_30f61c:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)117 << 16));
     // 0x30f620: 0xc0c4a2c  jal         func_3128B0
     SET_GPR_U32(ctx, 31, 0x30F628u);
-    ctx->pc = 0x30F624u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30F620u;
     // 0x30f624: 0x24844c58  addiu       $a0, $a0, 0x4C58 (Delay Slot)
@@ -96,7 +92,6 @@ label_30f628:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)117 << 16));
     // 0x30f62c: 0xc0aa54a  jal         func_2A9528
     SET_GPR_U32(ctx, 31, 0x30F634u);
-    ctx->pc = 0x30F630u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30F62Cu;
     // 0x30f630: 0x24844c20  addiu       $a0, $a0, 0x4C20 (Delay Slot)
@@ -110,7 +105,6 @@ label_30f634:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)117 << 16));
     // 0x30f638: 0xc0aa54a  jal         func_2A9528
     SET_GPR_U32(ctx, 31, 0x30F640u);
-    ctx->pc = 0x30F63Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30F638u;
     // 0x30f63c: 0x24844c10  addiu       $a0, $a0, 0x4C10 (Delay Slot)

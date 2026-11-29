@@ -139,7 +139,6 @@ void ChkLine_0x131e10(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     WRITE128(ADD32(GPR_U32(ctx, 29), 48), _mm_castps_si128(ctx->vu0_vf[4]));
     // 0x131e98: 0xc07df7e  jal         func_1F7DF8
     SET_GPR_U32(ctx, 31, 0x131EA0u);
-    ctx->pc = 0x131E9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x131E98u;
     // 0x131e9c: 0x27a40030  addiu       $a0, $sp, 0x30 (Delay Slot)
@@ -218,7 +217,6 @@ label_131ec0:
     WRITE128(ADD32(GPR_U32(ctx, 29), 112), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x131ef8: 0xc04078a  jal         func_101E28
     SET_GPR_U32(ctx, 31, 0x131F00u);
-    ctx->pc = 0x131EFCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x131EF8u;
     // 0x131efc: 0x2c0202d  daddu       $a0, $s6, $zero (Delay Slot)
@@ -625,7 +623,6 @@ label_1320ec:
     {
         const bool branch_taken_0x1320ec = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x1320ec) {
-            ctx->pc = 0x1320F0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1320ECu;
             // 0x1320f0: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
@@ -650,7 +647,6 @@ label_1320ec:
     {
         const bool branch_taken_0x132108 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x132108) {
-            ctx->pc = 0x13210Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x132108u;
             // 0x13210c: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -681,7 +677,6 @@ label_1320ec:
     {
         const bool branch_taken_0x132130 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x132130) {
-            ctx->pc = 0x132134u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x132130u;
             // 0x132134: 0x46000d06  mov.s       $f20, $f1 (Delay Slot)

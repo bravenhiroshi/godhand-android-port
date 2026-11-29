@@ -116,7 +116,6 @@ void func_0026A838_0x26a838(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x26a8b4 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x26a8b4) {
-            ctx->pc = 0x26A8B8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x26A8B4u;
             // 0x26a8b8: 0x46001546  mov.s       $f21, $f2 (Delay Slot)
@@ -129,8 +128,7 @@ void func_0026A838_0x26a838(uint8_t* __restrict rdram, R5900Context* __restrict 
 label_26a8bc:
     // 0x26a8bc: 0xc0c7408  jal         func_31D020
     SET_GPR_U32(ctx, 31, 0x26A8C4u);
-    ctx->pc = 0x31D020u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D020u, 0x26A8BCu, 0x26A8C4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand1_1_0x31d020, 0x31D020u, 0x26A8C4u)) {
         return;
     }
 label_26a8c4:
@@ -141,8 +139,7 @@ label_26a8c4:
     // 0x26a8c8: 0x46140502  mul.s       $f20, $f0, $f20 (Delay Slot)
     ctx->f[20] = FPU_MUL_S(ctx->f[0], ctx->f[20]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31D020u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D020u, 0x26A8C4u, 0x26A8CCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand1_1_0x31d020, 0x31D020u, 0x26A8CCu)) {
         return;
     }
 label_26a8cc:
@@ -194,7 +191,6 @@ label_26a908:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x26a914: 0xc06c5d8  jal         func_1B1760
     SET_GPR_U32(ctx, 31, 0x26A91Cu);
-    ctx->pc = 0x26A918u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x26A914u;
     // 0x26a918: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)

@@ -43,10 +43,8 @@ void func_0026A200_0x26a200(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x26a214u;
     { uint32_t addr = ADD32(GPR_U32(ctx, 8), 0); uint32_t aligned_addr = addr & ~3u; uint32_t offset = addr & 3u; uint32_t mem = READ32(aligned_addr); uint32_t shift = offset << 3; uint32_t keepMask = (offset == 0) ? 0u : (0xFFFFFFFFu << ((4u - offset) << 3)); uint32_t merged32 = (GPR_U32(ctx, 5) & keepMask) | (mem >> shift); uint64_t merged64 = (GPR_U64(ctx, 5) & 0xFFFFFFFF00000000ull) | (uint64_t)merged32; if (offset == 0) merged64 = (uint64_t)(int64_t)(int32_t)merged32; SET_GPR_U64(ctx, 5, merged64); }
     // 0x26a218: 0x81060004  lb          $a2, 0x4($t0)
-    ctx->pc = 0x26a218u;
     SET_GPR_S32(ctx, 6, (int8_t)FAST_READ8(0x4452DCu));
     // 0x26a21c: 0x81070005  lb          $a3, 0x5($t0)
-    ctx->pc = 0x26a21cu;
     SET_GPR_S32(ctx, 7, (int8_t)FAST_READ8(0x4452DDu));
     // 0x26a220: 0xaba50003  swl         $a1, 0x3($sp)
     ctx->pc = 0x26a220u;
@@ -61,7 +59,6 @@ void func_0026A200_0x26a200(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x26a22cu;
     WRITE8(ADD32(GPR_U32(ctx, 29), 5), (uint8_t)GPR_U32(ctx, 7));
     // 0x26a230: 0x81050006  lb          $a1, 0x6($t0)
-    ctx->pc = 0x26a230u;
     SET_GPR_S32(ctx, 5, (int8_t)FAST_READ8(0x4452DEu));
     // 0x26a234: 0xa3a50006  sb          $a1, 0x6($sp)
     ctx->pc = 0x26a234u;
@@ -197,7 +194,6 @@ label_26a2b0:
     {
         const bool branch_taken_0x26a2b0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
         if (branch_taken_0x26a2b0) {
-            ctx->pc = 0x26A2B4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x26A2B0u;
             // 0x26a2b4: 0x24e70001  addiu       $a3, $a3, 0x1 (Delay Slot)

@@ -73,10 +73,8 @@ void cOmBase_startCutTask_0x1bf7d8(uint8_t* __restrict rdram, R5900Context* __re
     // 0x1bf824: 0x3c11003c  lui         $s1, 0x3C
     SET_GPR_S32(ctx, 17, (int32_t)((uint32_t)60 << 16));
     // 0x1bf828: 0x8ca27a78  lw          $v0, 0x7A78($a1)
-    ctx->pc = 0x1bf828u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A78u));
     // 0x1bf82c: 0x8c830008  lw          $v1, 0x8($a0)
-    ctx->pc = 0x1bf82cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A80u));
     // 0x1bf830: 0x481025  or          $v0, $v0, $t0
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | GPR_U64(ctx, 8));
@@ -124,7 +122,6 @@ label_1bf864:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1bf874: 0xc0b0e48  jal         func_2C3920
     SET_GPR_U32(ctx, 31, 0x1BF87Cu);
-    ctx->pc = 0x1BF878u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BF874u;
     // 0x1bf878: 0x24070001  addiu       $a3, $zero, 0x1 (Delay Slot)

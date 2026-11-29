@@ -39,7 +39,6 @@ void func_00160E78_0x160e78(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x160e88u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x160e8c: 0x8c620008  lw          $v0, 0x8($v1)
-    ctx->pc = 0x160e8cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A34u));
     // 0x160e90: 0x30420800  andi        $v0, $v0, 0x800
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)2048);
@@ -186,7 +185,6 @@ label_160ef0:
     // 0x160ef4: 0x3c044000  lui         $a0, 0x4000
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16384 << 16));
     // 0x160ef8: 0x8c437a88  lw          $v1, 0x7A88($v0)
-    ctx->pc = 0x160ef8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A88u));
     // 0x160efc: 0x641824  and         $v1, $v1, $a0
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 4));

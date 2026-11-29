@@ -38,7 +38,6 @@ void cOm53_start_0x1a7820(uint8_t* __restrict rdram, R5900Context* __restrict ct
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1a782c: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x1A7834u);
-    ctx->pc = 0x1A7830u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A782Cu;
     // 0x1a7830: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -73,7 +72,6 @@ label_1a784c:
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x1a7850: 0xc06a03e  jal         func_1A80F8
     SET_GPR_U32(ctx, 31, 0x1A7858u);
-    ctx->pc = 0x1A7854u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A7850u;
     // 0x1a7854: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

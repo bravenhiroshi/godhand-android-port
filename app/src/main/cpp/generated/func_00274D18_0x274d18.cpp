@@ -148,7 +148,6 @@ label_274d60:
     ctx->pc = 0x274d7cu;
     WRITE128(ADD32(GPR_U32(ctx, 29), 32), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x274d80: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x274D80u;
     SET_GPR_U32(ctx, 31, 0x274D88u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x274d88u)) {
         return;
@@ -265,7 +264,6 @@ label_274db4:
     // 0x274e1c: 0x460d0344  c1          0xD0344
     ctx->f[13] = ps2FpuSqrt(ctx->fcr31, ctx->f[13]);
     // 0x274e20: 0xc07e060  jal         func_1F8180
-    ctx->pc = 0x274E20u;
     SET_GPR_U32(ctx, 31, 0x274E28u);
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Atan2_0x1f8180, 0x1f8180u, 0x274e28u)) {
         return;
@@ -316,7 +314,6 @@ label_274e48:
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[13], &bits, sizeof(bits)); }
 label_274e60:
     // 0x274e60: 0xc0b687e  jal         func_2DA1F8
-    ctx->pc = 0x274E60u;
     SET_GPR_U32(ctx, 31, 0x274E68u);
     if (!runtime->callDirectStatic(rdram, ctx, &Turn_dest_dir_0x2da1f8, 0x2da1f8u, 0x274e68u)) {
         return;

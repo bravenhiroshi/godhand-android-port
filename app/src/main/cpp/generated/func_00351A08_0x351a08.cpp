@@ -92,7 +92,6 @@ label_351a48:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x351a4c: 0xc0d33ce  jal         func_34CF38
     SET_GPR_U32(ctx, 31, 0x351A54u);
-    ctx->pc = 0x351A50u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x351A4Cu;
     // 0x351a50: 0x27a60004  addiu       $a2, $sp, 0x4 (Delay Slot)
@@ -155,7 +154,6 @@ label_351a6c:
     WRITE32(ADD32(GPR_U32(ctx, 17), 496), GPR_U32(ctx, 2));
     // 0x351a80: 0xc0db248  jal         func_36C920
     SET_GPR_U32(ctx, 31, 0x351A88u);
-    ctx->pc = 0x351A84u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x351A80u;
     // 0x351a84: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)

@@ -48,10 +48,8 @@ void func_0031A538_0x31a538(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x31a554: 0x80882d  daddu       $s1, $a0, $zero
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x31a558: 0x8c430584  lw          $v1, 0x584($v0)
-    ctx->pc = 0x31a558u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A24u));
     // 0x31a55c: 0x8c440210  lw          $a0, 0x210($v0)
-    ctx->pc = 0x31a55cu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x7476B0u));
     // 0x31a560: 0x651824  and         $v1, $v1, $a1
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 5));
@@ -72,7 +70,6 @@ void func_0031A538_0x31a538(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
     // 0x31a56c: 0xc0ebfd4  jal         func_3AFF50
     SET_GPR_U32(ctx, 31, 0x31A574u);
-    ctx->pc = 0x31A570u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31A56Cu;
     // 0x31a570: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)
@@ -100,7 +97,6 @@ label_31a574:
 label_31a57c:
     // 0x31a57c: 0xc0ebfc8  jal         func_3AFF20
     SET_GPR_U32(ctx, 31, 0x31A584u);
-    ctx->pc = 0x31A580u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31A57Cu;
     // 0x31a580: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)
@@ -115,7 +111,6 @@ label_31a584:
 label_31a588:
     // 0x31a588: 0xc0e543e  jal         func_3950F8
     SET_GPR_U32(ctx, 31, 0x31A590u);
-    ctx->pc = 0x31A58Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31A588u;
     // 0x31a58c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

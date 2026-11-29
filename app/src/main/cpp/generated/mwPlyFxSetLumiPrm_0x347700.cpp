@@ -46,7 +46,6 @@ void mwPlyFxSetLumiPrm_0x347700(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x34771c: 0xc0d1b12  jal         func_346C48
     SET_GPR_U32(ctx, 31, 0x347724u);
-    ctx->pc = 0x347720u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34771Cu;
     // 0x347720: 0xc0902d  daddu       $s2, $a2, $zero (Delay Slot)

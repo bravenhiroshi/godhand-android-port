@@ -75,8 +75,7 @@ void cOmShake_updateHeight_0x1ac908(uint8_t* __restrict rdram, R5900Context* __r
     }
     // 0x1ac934: 0xc0c7408  jal         func_31D020
     SET_GPR_U32(ctx, 31, 0x1AC93Cu);
-    ctx->pc = 0x31D020u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D020u, 0x1AC934u, 0x1AC93Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand1_1_0x31d020, 0x31D020u, 0x1AC93Cu)) {
         return;
     }
 label_1ac93c:

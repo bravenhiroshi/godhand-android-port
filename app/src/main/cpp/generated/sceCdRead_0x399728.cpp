@@ -48,7 +48,6 @@ void sceCdRead_0x399728(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     ctx->pc = 0x399738u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 80), GPR_U64(ctx, 20));
     // 0x39973c: 0x8ea28678  lw          $v0, -0x7988($s5)
-    ctx->pc = 0x39973cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3F8678u));
     // 0x399740: 0xc0a02d  daddu       $s4, $a2, $zero
     SET_GPR_U64(ctx, 20, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));

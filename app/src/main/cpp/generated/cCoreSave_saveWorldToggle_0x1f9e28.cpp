@@ -55,7 +55,6 @@ void cCoreSave_saveWorldToggle_0x1f9e28(uint8_t* __restrict rdram, R5900Context*
         }
     }
     // 0x1f9e44: 0xc0dd5bc  jal         func_3756F0
-    ctx->pc = 0x1F9E44u;
     SET_GPR_U32(ctx, 31, 0x1F9E4Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj0000_Get_D_0076A7A4_3756F0_0x3756f0, 0x3756f0u, 0x1f9e4cu)) {
         return;

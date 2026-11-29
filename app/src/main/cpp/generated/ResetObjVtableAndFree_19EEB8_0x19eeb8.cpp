@@ -71,7 +71,6 @@ void ResetObjVtableAndFree_19EEB8_0x19eeb8(uint8_t* __restrict rdram, R5900Conte
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
     // 0x19eeec: 0xc07f89e  jal         func_1FE278
     SET_GPR_U32(ctx, 31, 0x19EEF4u);
-    ctx->pc = 0x19EEF0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19EEECu;
     // 0x19eef0: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -89,7 +88,6 @@ label_19eef8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x19eefc: 0xc070a08  jal         func_1C2820
     SET_GPR_U32(ctx, 31, 0x19EF04u);
-    ctx->pc = 0x19EF00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19EEFCu;
     // 0x19ef00: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

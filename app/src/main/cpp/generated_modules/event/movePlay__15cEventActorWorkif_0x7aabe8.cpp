@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -71,8 +72,7 @@ void movePlay__15cEventActorWorkif_0x7aabe8(uint8_t* __restrict rdram, R5900Cont
     }
     // 0x7aac10: 0xc1eab28  jal         func_7AACA0
     SET_GPR_U32(ctx, 31, 0x7AAC18u);
-    ctx->pc = 0x7AACA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AACA0u, 0x7AAC10u, 0x7AAC18u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &movePlaySetMotionParam__15cEventActorWorkif_0x7aaca0, 0x7AACA0u, 0x7AAC18u)) {
         return;
     }
 label_7aac18:
@@ -87,8 +87,7 @@ label_7aac18:
     // 0x7aac24: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AAE50u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AAE50u, 0x7AAC20u, 0x7AAC28u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &movePlaySetColorParam__15cEventActorWorkif_0x7aae50, 0x7AAE50u, 0x7AAC28u)) {
         return;
     }
 label_7aac28:
@@ -132,8 +131,7 @@ label_7aac28:
     // 0x7aac4c: 0xa04002f6  sb          $zero, 0x2F6($v0) (Delay Slot)
     WRITE8(ADD32(GPR_U32(ctx, 2), 758), (uint8_t)GPR_U32(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AAFB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AAFB8u, 0x7AAC48u, 0x7AAC50u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &movePlayMotion__15cEventActorWork_0x7aafb8, 0x7AAFB8u, 0x7AAC50u)) {
         return;
     }
 label_7aac50:
@@ -144,8 +142,7 @@ label_7aac50:
     // 0x7aac54: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AB2D8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AB2D8u, 0x7AAC50u, 0x7AAC58u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &movePlayColor__15cEventActorWork_0x7ab2d8, 0x7AB2D8u, 0x7AAC58u)) {
         return;
     }
 label_7aac58:
@@ -164,8 +161,7 @@ label_7aac58:
     // 0x7aac68: 0x24845280  addiu       $a0, $a0, 0x5280 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 21120));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AEB88u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AEB88u, 0x7AAC64u, 0x7AAC6Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &callExtraPlayMoveObj__9cEventEnvP4cObjUc_0x7aeb88, 0x7AEB88u, 0x7AAC6Cu)) {
         return;
     }
 label_7aac6c:
@@ -192,8 +188,7 @@ label_7aac74:
     // 0x7aac78: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AB640u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AB640u, 0x7AAC74u, 0x7AAC7Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &movePlaySuspend__15cEventActorWork_0x7ab640, 0x7AB640u, 0x7AAC7Cu)) {
         return;
     }
 label_7aac7c:

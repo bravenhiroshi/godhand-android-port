@@ -49,7 +49,6 @@ void FileLoader_readWholeFile_0x2be458(uint8_t* __restrict rdram, R5900Context* 
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x2be474: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x2BE47Cu);
-    ctx->pc = 0x2BE478u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BE474u;
     // 0x2be478: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -86,7 +85,6 @@ label_2be494:
     // 0x2be498: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x2be49c: 0x8c463cf0  lw          $a2, 0x3CF0($v0)
-    ctx->pc = 0x2be49cu;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x3C3CF0u));
     // 0x2be4a0: 0x24050040  addiu       $a1, $zero, 0x40
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 64));
@@ -96,7 +94,6 @@ label_2be494:
     SET_GPR_S32(ctx, 16, (int32_t)SRL32(GPR_U32(ctx, 16), 11));
     // 0x2be4ac: 0xc0c3b82  jal         func_30EE08
     SET_GPR_U32(ctx, 31, 0x2BE4B4u);
-    ctx->pc = 0x2BE4B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BE4ACu;
     // 0x2be4b0: 0x1022c0  sll         $a0, $s0, 11 (Delay Slot)

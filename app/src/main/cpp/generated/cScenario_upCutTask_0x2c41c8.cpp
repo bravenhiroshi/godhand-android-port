@@ -51,7 +51,6 @@ void cScenario_upCutTask_0x2c41c8(uint8_t* __restrict rdram, R5900Context* __res
     ctx->pc = 0x2c41e0u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2c41e4: 0x8c442f84  lw          $a0, 0x2F84($v0)
-    ctx->pc = 0x2c41e4u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x2c41e8: 0x8c8500dc  lw          $a1, 0xDC($a0)
     ctx->pc = 0x2c41e8u;
@@ -73,7 +72,6 @@ void cScenario_upCutTask_0x2c41c8(uint8_t* __restrict rdram, R5900Context* __res
     }
     // 0x2c41f4: 0xc0b0fc4  jal         func_2C3F10
     SET_GPR_U32(ctx, 31, 0x2C41FCu);
-    ctx->pc = 0x2C41F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C41F4u;
     // 0x2c41f8: 0x24110001  addiu       $s1, $zero, 0x1 (Delay Slot)
@@ -110,7 +108,6 @@ label_2c41fc:
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x2c4214: 0xc0b10b8  jal         func_2C42E0
     SET_GPR_U32(ctx, 31, 0x2C421Cu);
-    ctx->pc = 0x2C4218u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C4214u;
     // 0x2c4218: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)
@@ -234,7 +231,6 @@ label_2c424c:
         }
     }
     // 0x2c426c: 0xc0b10f6  jal         func_2C43D8
-    ctx->pc = 0x2C426Cu;
     SET_GPR_U32(ctx, 31, 0x2C4274u);
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_waitMess_0x2c43d8, 0x2c43d8u, 0x2c4274u)) {
         return;
@@ -276,7 +272,6 @@ label_2c427c:
         }
     }
     // 0x2c4298: 0xc0b101e  jal         func_2C4078
-    ctx->pc = 0x2C4298u;
     SET_GPR_U32(ctx, 31, 0x2C42A0u);
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_waitCam_0x2c4078, 0x2c4078u, 0x2c42a0u)) {
         return;

@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -55,8 +56,7 @@ void setCutSyncMot__9cEventEnvi6eObjIdUc_0x7aea60(uint8_t* __restrict rdram, R59
     // 0x7aea84: 0xc0282d  daddu       $a1, $a2, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AE9F8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AE9F8u, 0x7AEA80u, 0x7AEA88u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &replaceObjId__9cEventEnv6eObjId_0x7ae9f8, 0x7AE9F8u, 0x7AEA88u)) {
         return;
     }
 label_7aea88:

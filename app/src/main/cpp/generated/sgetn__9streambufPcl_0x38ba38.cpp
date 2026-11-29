@@ -36,7 +36,6 @@ void sgetn__9streambufPcl_0x38ba38(uint8_t* __restrict rdram, R5900Context* __re
     ctx->pc = 0x38ba44u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38ba48: 0xc0e327a  jal         func_38C9E8
-    ctx->pc = 0x38BA48u;
     SET_GPR_U32(ctx, 31, 0x38BA50u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2__IO_sgetn_0x38c9e8, 0x38c9e8u, 0x38ba50u)) {
         return;

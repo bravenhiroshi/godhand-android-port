@@ -46,7 +46,6 @@ void BuildMatrixAndForward_147BB0_0x147bb0(uint8_t* __restrict rdram, R5900Conte
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
     // 0x147bcc: 0xc051e2a  jal         func_1478A8
     SET_GPR_U32(ctx, 31, 0x147BD4u);
-    ctx->pc = 0x147BD0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147BCCu;
     // 0x147bd0: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -62,7 +61,6 @@ label_147bd4:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x147bdc: 0xc051d52  jal         func_147548
     SET_GPR_U32(ctx, 31, 0x147BE4u);
-    ctx->pc = 0x147BE0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x147BDCu;
     // 0x147be0: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)

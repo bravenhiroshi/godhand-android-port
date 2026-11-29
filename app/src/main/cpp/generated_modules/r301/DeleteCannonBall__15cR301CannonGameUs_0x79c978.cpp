@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r301_functions.h"
 
 #include "ps2_syscalls.h"
@@ -65,8 +66,7 @@ void DeleteCannonBall__15cR301CannonGameUs_0x79c978(uint8_t* __restrict rdram, R
     // 0x79c9a0: 0x642021  addu        $a0, $v1, $a0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 3), GPR_U32(ctx, 4)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B2A0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B2A0u, 0x79C99Cu, 0x79C9A4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Delete__15cR301CannonBall_0x79b2a0, 0x79B2A0u, 0x79C9A4u)) {
         return;
     }
 label_79c9a4:

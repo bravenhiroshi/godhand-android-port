@@ -42,7 +42,6 @@ void _sceMpegFlushBuf_0x39ec20(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x39ec34: 0xc0e7b2e  jal         func_39ECB8
     SET_GPR_U32(ctx, 31, 0x39EC3Cu);
-    ctx->pc = 0x39EC38u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39EC34u;
     // 0x39ec38: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)
@@ -139,7 +138,6 @@ label_39ec80:
 label_39ec84:
     // 0x39ec84: 0xc0e7a4a  jal         func_39E928
     SET_GPR_U32(ctx, 31, 0x39EC8Cu);
-    ctx->pc = 0x39EC88u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39EC84u;
     // 0x39ec88: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

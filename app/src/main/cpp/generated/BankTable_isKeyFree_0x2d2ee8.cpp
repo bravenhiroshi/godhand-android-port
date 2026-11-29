@@ -66,7 +66,6 @@ void BankTable_isKeyFree_0x2d2ee8(uint8_t* __restrict rdram, R5900Context* __res
     {
         const bool branch_taken_0x2d2f0c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x2d2f0c) {
-            ctx->pc = 0x2D2F10u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2D2F0Cu;
             // 0x2d2f10: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
@@ -117,7 +116,6 @@ label_2d2f28:
 label_2d2f30:
     // 0x2d2f30: 0xc0b4c84  jal         func_2D3210
     SET_GPR_U32(ctx, 31, 0x2D2F38u);
-    ctx->pc = 0x2D2F34u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D2F30u;
     // 0x2d2f34: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

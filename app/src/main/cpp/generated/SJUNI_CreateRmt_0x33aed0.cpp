@@ -61,7 +61,6 @@ void SJUNI_CreateRmt_0x33aed0(uint8_t* __restrict rdram, R5900Context* __restric
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 34));
     // 0x33af08: 0xc0cc99c  jal         func_332670
     SET_GPR_U32(ctx, 31, 0x33AF10u);
-    ctx->pc = 0x33AF0Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x33AF08u;
     // 0x33af0c: 0x24080001  addiu       $t0, $zero, 0x1 (Delay Slot)

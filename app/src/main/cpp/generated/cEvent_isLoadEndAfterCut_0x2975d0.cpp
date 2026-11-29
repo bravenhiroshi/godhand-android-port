@@ -38,7 +38,6 @@ void cEvent_isLoadEndAfterCut_0x2975d0(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 12)));
     // 0x2975e0: 0xc080426  jal         func_201098
     SET_GPR_U32(ctx, 31, 0x2975E8u);
-    ctx->pc = 0x2975E4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2975E0u;
     // 0x2975e4: 0x24443f20  addiu       $a0, $v0, 0x3F20 (Delay Slot)

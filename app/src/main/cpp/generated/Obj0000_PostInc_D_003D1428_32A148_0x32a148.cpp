@@ -24,7 +24,6 @@ void Obj0000_PostInc_D_003D1428_32A148_0x32a148(uint8_t* __restrict rdram, R5900
     // 0x32a14c: 0x24631428  addiu       $v1, $v1, 0x1428
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 5160));
     // 0x32a150: 0x8c620000  lw          $v0, 0x0($v1)
-    ctx->pc = 0x32a150u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3D1428u));
     // 0x32a154: 0x24420001  addiu       $v0, $v0, 0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 1));

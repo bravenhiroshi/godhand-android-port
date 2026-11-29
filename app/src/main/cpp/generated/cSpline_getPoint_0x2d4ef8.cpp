@@ -94,7 +94,6 @@ label_2d4f40:
     ctx->f[12] = FPU_MOV_S(ctx->f[20]);
     // 0x2d4f44: 0xc0c2ae8  jal         func_30ABA0
     SET_GPR_U32(ctx, 31, 0x2D4F4Cu);
-    ctx->pc = 0x2D4F48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D4F44u;
     // 0x2d4f48: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -110,7 +109,6 @@ label_2d4f4c:
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 17), 32));
     // 0x2d4f54: 0xc0c2928  jal         func_30A4A0
     SET_GPR_U32(ctx, 31, 0x2D4F5Cu);
-    ctx->pc = 0x2D4F58u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D4F54u;
     // 0x2d4f58: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -126,7 +124,6 @@ label_2d4f5c:
     ctx->f[12] = FPU_MOV_S(ctx->f[20]);
     // 0x2d4f64: 0xc0c2ae8  jal         func_30ABA0
     SET_GPR_U32(ctx, 31, 0x2D4F6Cu);
-    ctx->pc = 0x2D4F68u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D4F64u;
     // 0x2d4f68: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -142,7 +139,6 @@ label_2d4f6c:
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 17), 16));
     // 0x2d4f74: 0xc0c2928  jal         func_30A4A0
     SET_GPR_U32(ctx, 31, 0x2D4F7Cu);
-    ctx->pc = 0x2D4F78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D4F74u;
     // 0x2d4f78: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -158,7 +154,6 @@ label_2d4f7c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2d4f84: 0xc0c2ae8  jal         func_30ABA0
     SET_GPR_U32(ctx, 31, 0x2D4F8Cu);
-    ctx->pc = 0x2D4F88u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D4F84u;
     // 0x2d4f88: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -174,7 +169,6 @@ label_2d4f8c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2d4f94: 0xc0c2928  jal         func_30A4A0
     SET_GPR_U32(ctx, 31, 0x2D4F9Cu);
-    ctx->pc = 0x2D4F98u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D4F94u;
     // 0x2d4f98: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)

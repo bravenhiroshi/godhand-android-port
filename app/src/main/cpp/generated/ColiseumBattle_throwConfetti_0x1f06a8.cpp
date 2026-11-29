@@ -76,7 +76,6 @@ void ColiseumBattle_throwConfetti_0x1f06a8(uint8_t* __restrict rdram, R5900Conte
 label_1f06f0:
     // 0x1f06f0: 0xc0c7414  jal         func_31D050
     SET_GPR_U32(ctx, 31, 0x1F06F8u);
-    ctx->pc = 0x1F06F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F06F0u;
     // 0x1f06f4: 0x4600ab46  mov.s       $f13, $f21 (Delay Slot)
@@ -94,7 +93,6 @@ label_1f06f8:
     ctx->f[12] = FPU_MOV_S(ctx->f[22]);
     // 0x1f0704: 0xc0c7414  jal         func_31D050
     SET_GPR_U32(ctx, 31, 0x1F070Cu);
-    ctx->pc = 0x1F0708u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F0704u;
     // 0x1f0708: 0x4600ab46  mov.s       $f13, $f21 (Delay Slot)
@@ -145,7 +143,6 @@ label_1f0738:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 896));
     // 0x1f0744: 0xc07c126  jal         func_1F0498
     SET_GPR_U32(ctx, 31, 0x1F074Cu);
-    ctx->pc = 0x1F0748u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F0744u;
     // 0x1f0748: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)

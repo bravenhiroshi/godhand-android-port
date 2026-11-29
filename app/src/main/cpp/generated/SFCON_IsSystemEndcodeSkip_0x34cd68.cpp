@@ -39,7 +39,6 @@ void SFCON_IsSystemEndcodeSkip_0x34cd68(uint8_t* __restrict rdram, R5900Context*
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x34cd78: 0xc0d6872  jal         func_35A1C8
     SET_GPR_U32(ctx, 31, 0x34CD80u);
-    ctx->pc = 0x34CD7Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34CD78u;
     // 0x34cd7c: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -67,7 +66,6 @@ label_34cd80:
         }
     }
     // 0x34cd8c: 0xc0d6872  jal         func_35A1C8
-    ctx->pc = 0x34CD8Cu;
     SET_GPR_U32(ctx, 31, 0x34CD94u);
     if (!runtime->callDirectStatic(rdram, ctx, &GetArrayElemA0C_35A1C8_0x35a1c8, 0x35a1c8u, 0x34cd94u)) {
         return;

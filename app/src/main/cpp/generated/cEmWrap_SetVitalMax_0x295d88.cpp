@@ -41,7 +41,6 @@ void cEmWrap_SetVitalMax_0x295d88(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x295d9c: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x295DA4u);
-    ctx->pc = 0x295DA0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295D9Cu;
     // 0x295da0: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)

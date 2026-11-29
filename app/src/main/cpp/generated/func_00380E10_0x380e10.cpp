@@ -54,7 +54,6 @@ label_380e28:
     {
         const bool branch_taken_0x380e2c = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
         if (branch_taken_0x380e2c) {
-            ctx->pc = 0x380E30u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x380E2Cu;
             // 0x380e30: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
@@ -65,7 +64,6 @@ label_380e28:
         }
     }
     // 0x380e34: 0xc0ca7aa  jal         func_329EA8
-    ctx->pc = 0x380E34u;
     SET_GPR_U32(ctx, 31, 0x380E3Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00329EA8_0x329ea8, 0x329ea8u, 0x380e3cu)) {
         return;

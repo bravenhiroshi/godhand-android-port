@@ -47,7 +47,6 @@ void SetColorRgba_1FFE60_0x1ffe60(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_U64(ctx, 7, GPR_U64(ctx, 7) & (uint64_t)(uint16_t)255);
     // 0x1ffe80: 0xc080132  jal         func_2004C8
     SET_GPR_U32(ctx, 31, 0x1FFE88u);
-    ctx->pc = 0x1FFE84u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FFE80u;
     // 0x1ffe84: 0x402d  daddu       $t0, $zero, $zero (Delay Slot)
@@ -76,7 +75,6 @@ label_1ffe88:
     }
     // 0x1ffe94: 0xc07ffe0  jal         func_1FFF80
     SET_GPR_U32(ctx, 31, 0x1FFE9Cu);
-    ctx->pc = 0x1FFE98u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FFE94u;
     // 0x1ffe98: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

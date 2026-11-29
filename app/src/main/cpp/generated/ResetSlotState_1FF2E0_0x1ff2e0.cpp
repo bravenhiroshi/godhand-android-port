@@ -56,7 +56,6 @@ void ResetSlotState_1FF2E0_0x1ff2e0(uint8_t* __restrict rdram, R5900Context* __r
 label_1ff2f8:
     // 0x1ff2f8: 0xc07fc2c  jal         func_1FF0B0
     SET_GPR_U32(ctx, 31, 0x1FF300u);
-    ctx->pc = 0x1FF2FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FF2F8u;
     // 0x1ff2fc: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -86,7 +85,6 @@ label_1ff300:
     }
     // 0x1ff30c: 0xc07fd6e  jal         func_1FF5B8
     SET_GPR_U32(ctx, 31, 0x1FF314u);
-    ctx->pc = 0x1FF310u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FF30Cu;
     // 0x1ff310: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

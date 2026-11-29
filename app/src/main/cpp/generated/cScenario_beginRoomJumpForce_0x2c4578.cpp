@@ -41,7 +41,6 @@ void cScenario_beginRoomJumpForce_0x2c4578(uint8_t* __restrict rdram, R5900Conte
     SET_GPR_U64(ctx, 7, GPR_U64(ctx, 7) & (uint64_t)(uint16_t)255);
     // 0x2c4590: 0xc07ffcc  jal         func_1FFF30
     SET_GPR_U32(ctx, 31, 0x2C4598u);
-    ctx->pc = 0x2C4594u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C4590u;
     // 0x2c4594: 0x312900ff  andi        $t1, $t1, 0xFF (Delay Slot)

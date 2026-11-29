@@ -36,7 +36,6 @@ void cModel_setMeshDisplay_0x14a338(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x14a344: 0xc052dcc  jal         func_14B730
     SET_GPR_U32(ctx, 31, 0x14A34Cu);
-    ctx->pc = 0x14A348u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14A344u;
     // 0x14a348: 0xc0802d  daddu       $s0, $a2, $zero (Delay Slot)

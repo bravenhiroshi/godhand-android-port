@@ -71,7 +71,6 @@ void cGameObjSortEnt_partialSort_0x2a8d30(uint8_t* __restrict rdram, R5900Contex
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2a8d70: 0xc0aa2e4  jal         func_2A8B90
     SET_GPR_U32(ctx, 31, 0x2A8D78u);
-    ctx->pc = 0x2A8D74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A8D70u;
     // 0x2a8d74: 0x260802d  daddu       $s0, $s3, $zero (Delay Slot)
@@ -198,7 +197,6 @@ label_2a8da8:
     SET_GPR_U64(ctx, 7, GPR_U64(ctx, 7) << (32 + 0));
     // 0x2a8df8: 0xc0aa2aa  jal         func_2A8AA8
     SET_GPR_U32(ctx, 31, 0x2A8E00u);
-    ctx->pc = 0x2A8DFCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A8DF8u;
     // 0x2a8dfc: 0xe23825  or          $a3, $a3, $v0 (Delay Slot)
@@ -237,7 +235,6 @@ label_2a8e10:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2a8e18: 0xc0aa312  jal         func_2A8C48
     SET_GPR_U32(ctx, 31, 0x2A8E20u);
-    ctx->pc = 0x2A8E1Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A8E18u;
     // 0x2a8e1c: 0x280302d  daddu       $a2, $s4, $zero (Delay Slot)

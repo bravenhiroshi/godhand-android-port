@@ -97,7 +97,6 @@ void UpdateSlotState_3767B0_0x3767b0(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3767ec: 0xc0ddab8  jal         func_376AE0
     SET_GPR_U32(ctx, 31, 0x3767F4u);
-    ctx->pc = 0x3767F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3767ECu;
     // 0x3767f0: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -125,7 +124,6 @@ label_3767f4:
 label_3767fc:
     // 0x3767fc: 0xc0de01c  jal         func_378070
     SET_GPR_U32(ctx, 31, 0x376804u);
-    ctx->pc = 0x376800u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3767FCu;
     // 0x376800: 0x26040018  addiu       $a0, $s0, 0x18 (Delay Slot)

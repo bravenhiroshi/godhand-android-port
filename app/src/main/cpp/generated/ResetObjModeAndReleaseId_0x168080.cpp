@@ -38,7 +38,6 @@ void ResetObjModeAndReleaseId_0x168080(uint8_t* __restrict rdram, R5900Context* 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x16808c: 0xc05857c  jal         func_1615F0
     SET_GPR_U32(ctx, 31, 0x168094u);
-    ctx->pc = 0x168090u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x16808Cu;
     // 0x168090: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -71,7 +70,6 @@ label_168094:
 label_1680a4:
     // 0x1680a4: 0xc0aa81e  jal         func_2AA078
     SET_GPR_U32(ctx, 31, 0x1680ACu);
-    ctx->pc = 0x1680A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1680A4u;
     // 0x1680a8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -86,7 +84,6 @@ label_1680ac:
     // 0x1680b0: 0x200202d  daddu       $a0, $s0, $zero
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1680b4: 0x8c622384  lw          $v0, 0x2384($v1)
-    ctx->pc = 0x1680b4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2384u));
     // 0x1680b8: 0x8c450000  lw          $a1, 0x0($v0)
     ctx->pc = 0x1680b8u;

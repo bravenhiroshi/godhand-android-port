@@ -60,8 +60,7 @@ void initPlay__14cEventScrLight_0x7b0ba0(uint8_t* __restrict rdram, R5900Context
     // 0x7b0bc4: 0x3c110060  lui         $s1, 0x60 (Delay Slot)
     SET_GPR_S32(ctx, 17, (int32_t)((uint32_t)96 << 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B37F0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B37F0u, 0x7B0BC0u, 0x7B0BC8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &mappingSeq__t15cEventSeqPlayer1Z17cEventSeqScrLightPc_0x7b37f0, 0x7B37F0u, 0x7B0BC8u)) {
         return;
     }
 label_7b0bc8:
@@ -84,7 +83,6 @@ label_7b0bc8:
     // 0x7b0be0: 0xae430018  sw          $v1, 0x18($s2) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 18), 24), GPR_U32(ctx, 3));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D8DE0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cWorldLight_Gaibu_set_off_0x2d8de0, 0x2D8DE0u, 0x7B0BE4u)) {
         return;
     }
@@ -98,7 +96,6 @@ label_7b0be4:
     // 0x7b0bec: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D8408u;
     if (!runtime->callDirectStatic(rdram, ctx, &cWorldLight_Light_curent_set_0x2d8408, 0x2D8408u, 0x7B0BF0u)) {
         return;
     }
@@ -127,7 +124,6 @@ label_7b0bf0:
     // 0x7b0c10: 0xac600008  sw          $zero, 0x8($v1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 3), 8), GPR_U32(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A52F0u;
     if (!runtime->callDirectStatic(rdram, ctx, &memset_0x3a52f0, 0x3A52F0u, 0x7B0C14u)) {
         return;
     }
@@ -844,7 +840,6 @@ label_7b0f44:
     // 0x7b0f48: 0x3c037fff  lui         $v1, 0x7FFF
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)32767 << 16));
     // 0x7b0f4c: 0x8c449b70  lw          $a0, -0x6490($v0)
-    ctx->pc = 0x7b0f4cu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x569B70u));
     // 0x7b0f50: 0x3463ffff  ori         $v1, $v1, 0xFFFF
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)65535);

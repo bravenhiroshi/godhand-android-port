@@ -188,7 +188,6 @@ label_79a0d4:
     // 0x79a0f8: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F7E28u;
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0LengthSq_0x1f7e28, 0x1F7E28u, 0x79A0FCu)) {
         return;
     }
@@ -221,7 +220,6 @@ label_79a0fc:
     // 0x79a114: 0x46000306  mov.s       $f12, $f0 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[0]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A2440u;
     if (!runtime->callDirectStatic(rdram, ctx, &sqrtf_0x3a2440, 0x3A2440u, 0x79A118u)) {
         return;
     }
@@ -264,7 +262,6 @@ label_79a120:
     // 0x79a14c: 0xe7b5000c  swc1        $f21, 0xC($sp) (Delay Slot)
     { float f = ctx->f[21]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 12), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x147728u;
     if (!runtime->callDirectStatic(rdram, ctx, &MtxInitRotVec_0x147728, 0x147728u, 0x79A150u)) {
         return;
     }
@@ -305,8 +302,7 @@ label_79a150:
     // 0x79a180: 0x2e0202d  daddu       $a0, $s7, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 23) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79A598u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79A598u, 0x79A17Cu, 0x79A184u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &magnitude__C4cVec_0x79a598, 0x79A598u, 0x79A184u)) {
         return;
     }
 label_79a184:
@@ -380,7 +376,6 @@ label_79a1c8:
     // 0x79a1dc: 0x2c0282d  daddu       $a1, $s6, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 22) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30A348u;
     if (!runtime->callDirectStatic(rdram, ctx, &sceVu0InnerProduct_0x30a348, 0x30A348u, 0x79A1E0u)) {
         return;
     }
@@ -393,7 +388,6 @@ label_79a1e0:
     // 0x79a1e4: 0xe6000084  swc1        $f0, 0x84($s0) (Delay Slot)
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 132), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x79A1E8u)) {
         return;
     }
@@ -507,7 +501,6 @@ label_79a238:
     // 0x79a258: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F7E28u;
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0LengthSq_0x1f7e28, 0x1F7E28u, 0x79A25Cu)) {
         return;
     }
@@ -540,7 +533,6 @@ label_79a25c:
     // 0x79a274: 0x46000306  mov.s       $f12, $f0 (Delay Slot)
     ctx->f[12] = FPU_MOV_S(ctx->f[0]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A2440u;
     if (!runtime->callDirectStatic(rdram, ctx, &sqrtf_0x3a2440, 0x3A2440u, 0x79A278u)) {
         return;
     }
@@ -592,7 +584,6 @@ label_79a280:
     // 0x79a2b4: 0xe675000c  swc1        $f21, 0xC($s3) (Delay Slot)
     { float f = ctx->f[21]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 19), 12), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x147728u;
     if (!runtime->callDirectStatic(rdram, ctx, &MtxInitRotVec_0x147728, 0x147728u, 0x79A2B8u)) {
         return;
     }
@@ -629,8 +620,7 @@ label_79a2b8:
     // 0x79a2e0: 0x280202d  daddu       $a0, $s4, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 20) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79A598u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79A598u, 0x79A2DCu, 0x79A2E4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &magnitude__C4cVec_0x79a598, 0x79A598u, 0x79A2E4u)) {
         return;
     }
 label_79a2e4:
@@ -702,7 +692,6 @@ label_79a328:
     // 0x79a338: 0x2c0282d  daddu       $a1, $s6, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 22) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30A348u;
     if (!runtime->callDirectStatic(rdram, ctx, &sceVu0InnerProduct_0x30a348, 0x30A348u, 0x79A33Cu)) {
         return;
     }

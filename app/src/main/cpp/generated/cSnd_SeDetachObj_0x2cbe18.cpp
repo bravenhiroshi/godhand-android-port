@@ -61,7 +61,6 @@ void cSnd_SeDetachObj_0x2cbe18(uint8_t* __restrict rdram, R5900Context* __restri
 label_2cbe38:
     // 0x2cbe38: 0xc0b3922  jal         func_2CE488
     SET_GPR_U32(ctx, 31, 0x2CBE40u);
-    ctx->pc = 0x2CBE3Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CBE38u;
     // 0x2cbe3c: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

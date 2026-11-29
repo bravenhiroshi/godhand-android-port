@@ -50,7 +50,6 @@ void func_003B9BF0_0x3b9bf0(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 17, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 192)));
     // 0x3b9c08: 0xc0eea00  jal         func_3BA800
     SET_GPR_U32(ctx, 31, 0x3B9C10u);
-    ctx->pc = 0x3B9C0Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B9C08u;
     // 0x3b9c0c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -97,7 +96,6 @@ label_3b9c20:
     {
         const bool branch_taken_0x3b9c28 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x3b9c28) {
-            ctx->pc = 0x3B9C2Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3B9C28u;
             // 0x3b9c2c: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)
@@ -112,7 +110,6 @@ label_3b9c20:
     WRITE32(ADD32(GPR_U32(ctx, 16), 136), GPR_U32(ctx, 0));
     // 0x3b9c34: 0xc0ee800  jal         func_3BA000
     SET_GPR_U32(ctx, 31, 0x3B9C3Cu);
-    ctx->pc = 0x3B9C38u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B9C34u;
     // 0x3b9c38: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -157,7 +154,6 @@ label_3b9c48:
     }
     // 0x3b9c50: 0xc0ee832  jal         func_3BA0C8
     SET_GPR_U32(ctx, 31, 0x3B9C58u);
-    ctx->pc = 0x3B9C54u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B9C50u;
     // 0x3b9c54: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -173,7 +169,6 @@ label_3b9c58:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3b9c60: 0xc0eea0c  jal         func_3BA830
     SET_GPR_U32(ctx, 31, 0x3B9C68u);
-    ctx->pc = 0x3B9C64u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B9C60u;
     // 0x3b9c64: 0x27a60004  addiu       $a2, $sp, 0x4 (Delay Slot)
@@ -243,7 +238,6 @@ label_3b9ca0:
         }
     }
     // 0x3b9cac: 0xc0ee816  jal         func_3BA058
-    ctx->pc = 0x3B9CACu;
     SET_GPR_U32(ctx, 31, 0x3B9CB4u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003BA058_0x3ba058, 0x3ba058u, 0x3b9cb4u)) {
         return;

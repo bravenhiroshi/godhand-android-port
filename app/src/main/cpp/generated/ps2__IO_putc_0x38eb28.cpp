@@ -58,7 +58,6 @@ void ps2__IO_putc_0x38eb28(uint8_t* __restrict rdram, R5900Context* __restrict c
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     // 0x38eb48: 0xc0e30fc  jal         func_38C3F0
     SET_GPR_U32(ctx, 31, 0x38EB50u);
-    ctx->pc = 0x38EB4Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38EB48u;
     // 0x38eb4c: 0x30c500ff  andi        $a1, $a2, 0xFF (Delay Slot)

@@ -29,7 +29,6 @@ void cScrArray_SearchScroll_0x2c5420(uint8_t* __restrict rdram, R5900Context* __
     // 0x2c5420: 0x3c020075  lui         $v0, 0x75
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)117 << 16));
     // 0x2c5424: 0x8c434c38  lw          $v1, 0x4C38($v0)
-    ctx->pc = 0x2c5424u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x754C38u));
     // 0x2c5428: 0x8c660008  lw          $a2, 0x8($v1)
     ctx->pc = 0x2c5428u;

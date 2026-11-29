@@ -65,7 +65,6 @@ void PokerId__Trans_0x1df9b8(uint8_t* __restrict rdram, R5900Context* __restrict
 label_1df9e0:
     // 0x1df9e0: 0xc07747e  jal         func_1DD1F8
     SET_GPR_U32(ctx, 31, 0x1DF9E8u);
-    ctx->pc = 0x1DF9E4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DF9E0u;
     // 0x1df9e4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -197,7 +196,6 @@ label_1dfa10:
     ctx->pc = 0x1dfa94u;
     { float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 12), bits); }
     // 0x1dfa98: 0x8c442388  lw          $a0, 0x2388($v0)
-    ctx->pc = 0x1dfa98u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2388u));
     // 0x1dfa9c: 0xc7a000c0  lwc1        $f0, 0xC0($sp)
     ctx->pc = 0x1dfa9cu;
@@ -322,7 +320,6 @@ label_1dfab8:
     // 0x1dfb44: 0x44810000  mtc1        $at, $f0
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[0], &bits, sizeof(bits)); }
     // 0x1dfb48: 0x8c4811b0  lw          $t0, 0x11B0($v0)
-    ctx->pc = 0x1dfb48u;
     SET_GPR_S32(ctx, 8, (int32_t)FAST_READ32(0x3C11B0u));
     // 0x1dfb4c: 0xafa30000  sw          $v1, 0x0($sp)
     ctx->pc = 0x1dfb4cu;

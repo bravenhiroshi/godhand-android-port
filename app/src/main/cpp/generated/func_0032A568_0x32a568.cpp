@@ -47,7 +47,6 @@ void func_0032A568_0x32a568(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)69 << 16));
     // 0x32a578: 0xc0cfc4c  jal         func_33F130
     SET_GPR_U32(ctx, 31, 0x32A580u);
-    ctx->pc = 0x32A57Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32A578u;
     // 0x32a57c: 0x24842108  addiu       $a0, $a0, 0x2108 (Delay Slot)
@@ -83,7 +82,6 @@ label_32a588:
     {
         const bool branch_taken_0x32a590 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x32a590) {
-            ctx->pc = 0x32A594u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x32A590u;
             // 0x32a594: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

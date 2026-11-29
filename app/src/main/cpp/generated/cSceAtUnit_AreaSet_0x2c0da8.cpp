@@ -39,7 +39,6 @@ void cSceAtUnit_AreaSet_0x2c0da8(uint8_t* __restrict rdram, R5900Context* __rest
     ctx->f[13] = FPU_MOV_S(ctx->f[12]);
     // 0x2c0dbc: 0xc07e22a  jal         func_1F88A8
     SET_GPR_U32(ctx, 31, 0x2C0DC4u);
-    ctx->pc = 0x2C0DC0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C0DBCu;
     // 0x2c0dc0: 0x30c600ff  andi        $a2, $a2, 0xFF (Delay Slot)

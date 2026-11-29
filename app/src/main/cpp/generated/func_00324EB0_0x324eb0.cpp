@@ -40,14 +40,12 @@ void func_00324EB0_0x324eb0(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x324ec0u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x324ec4: 0xdc430000  ld          $v1, 0x0($v0)
-    ctx->pc = 0x324ec4u;
     SET_GPR_U64(ctx, 3, FAST_READ64(0x3C8158u));
     // 0x324ec8: 0x54600008  bnel        $v1, $zero, . + 4 + (0x8 << 2)
     ctx->pc = 0x324EC8u;
     {
         const bool branch_taken_0x324ec8 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 0));
         if (branch_taken_0x324ec8) {
-            ctx->pc = 0x324ECCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x324EC8u;
             // 0x324ecc: 0x3c02003d  lui         $v0, 0x3D (Delay Slot)
@@ -63,7 +61,6 @@ void func_00324EB0_0x324eb0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // NOP
 label_324ed8:
     // 0x324ed8: 0xc0c93a6  jal         func_324E98
-    ctx->pc = 0x324ED8u;
     SET_GPR_U32(ctx, 31, 0x324EE0u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj0000_Increment_D_003C8100_324E98_0x324e98, 0x324e98u, 0x324ee0u)) {
         return;

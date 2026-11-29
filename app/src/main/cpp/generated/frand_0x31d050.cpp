@@ -52,8 +52,7 @@ void frand_0x31d050(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2
     // 0x31d074: 0x4600ad42  mul.s       $f21, $f21, $f0 (Delay Slot)
     ctx->f[21] = FPU_MUL_S(ctx->f[21], ctx->f[0]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31D020u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D020u, 0x31D070u, 0x31D078u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand1_1_0x31d020, 0x31D020u, 0x31D078u)) {
         return;
     }
 label_31d078:

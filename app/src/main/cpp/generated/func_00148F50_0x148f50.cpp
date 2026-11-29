@@ -137,7 +137,6 @@ label_148fc8:
     {
         const bool branch_taken_0x148fe0 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x148fe0) {
-            ctx->pc = 0x148FE4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x148FE0u;
             // 0x148fe4: 0x46000306  mov.s       $f12, $f0 (Delay Slot)
@@ -157,7 +156,6 @@ label_148fe8:
     {
         const bool branch_taken_0x148ff0 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x148ff0) {
-            ctx->pc = 0x148FF4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x148FF0u;
             // 0x148ff4: 0x46000346  mov.s       $f13, $f0 (Delay Slot)
@@ -186,7 +184,6 @@ label_148ff8:
     {
         const bool branch_taken_0x149010 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x149010) {
-            ctx->pc = 0x149014u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x149010u;
             // 0x149014: 0x46000386  mov.s       $f14, $f0 (Delay Slot)
@@ -206,7 +203,6 @@ label_149018:
     {
         const bool branch_taken_0x149020 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x149020) {
-            ctx->pc = 0x149024u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x149020u;
             // 0x149024: 0x460003c6  mov.s       $f15, $f0 (Delay Slot)
@@ -235,7 +231,6 @@ label_149028:
     {
         const bool branch_taken_0x149040 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x149040) {
-            ctx->pc = 0x149044u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x149040u;
             // 0x149044: 0x46000046  mov.s       $f1, $f0 (Delay Slot)
@@ -255,7 +250,6 @@ label_149048:
     {
         const bool branch_taken_0x149050 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x149050) {
-            ctx->pc = 0x149054u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x149050u;
             // 0x149054: 0x46000446  mov.s       $f17, $f0 (Delay Slot)
@@ -329,7 +323,6 @@ label_149074:
     // 0x149094: 0x46100c03  div.s       $f16, $f1, $f16
     ctx->f[16] = ps2FpuDivide(ctx->fcr31, ctx->f[1], ctx->f[16]);
     // 0x149098: 0xc07e2a2  jal         func_1F8A88
-    ctx->pc = 0x149098u;
     SET_GPR_U32(ctx, 31, 0x1490A0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_001F8A88_0x1f8a88, 0x1f8a88u, 0x1490a0u)) {
         return;

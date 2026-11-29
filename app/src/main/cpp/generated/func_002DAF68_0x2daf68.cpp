@@ -79,7 +79,6 @@ void func_002DAF68_0x2daf68(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x2dafc4 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x2dafc4) {
-            ctx->pc = 0x2DAFC8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2DAFC4u;
             // 0x2dafc8: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

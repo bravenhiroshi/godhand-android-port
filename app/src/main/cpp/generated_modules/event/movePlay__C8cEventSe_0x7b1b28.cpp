@@ -74,8 +74,7 @@ void movePlay__C8cEventSe_0x7b1b28(uint8_t* __restrict rdram, R5900Context* __re
     // 0x7b1b60: 0x3c14007b  lui         $s4, 0x7B (Delay Slot)
     SET_GPR_S32(ctx, 20, (int32_t)((uint32_t)123 << 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B4A00u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B4A00u, 0x7B1B5Cu, 0x7B1B64u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00, 0x7B4A00u, 0x7B1B64u)) {
         return;
     }
 label_7b1b64:
@@ -126,8 +125,7 @@ label_7b1b80:
     // 0x7b1b88: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B2220u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B2220u, 0x7B1B84u, 0x7B1B8Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &isMotionFrame__C21cEventSeqPlayerCommonPC9cEventSeq_0x7b2220, 0x7B2220u, 0x7B1B8Cu)) {
         return;
     }
 label_7b1b8c:
@@ -153,8 +151,7 @@ label_7b1b8c:
     // 0x7b1b98: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B1C20u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B1C20u, 0x7B1B94u, 0x7B1B9Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &movePlaySeq__C8cEventSePC11cEventSeqSe_0x7b1c20, 0x7B1C20u, 0x7B1B9Cu)) {
         return;
     }
 label_7b1b9c:
@@ -210,8 +207,7 @@ label_7b1bb0:
     // 0x7b1bc4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AE9A8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AE9A8u, 0x7B1BC0u, 0x7B1BC8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &isStreamShotable__C9cEventEnv_0x7ae9a8, 0x7AE9A8u, 0x7B1BC8u)) {
         return;
     }
 label_7b1bc8:
@@ -268,7 +264,6 @@ label_7b1bc8:
     // 0x7b1bf8: 0x2484ee00  addiu       $a0, $a0, -0x1200 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294962688));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D1A30u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSnd_BgmEvCutSet_0x2d1a30, 0x2D1A30u, 0x7B1BFCu)) {
         return;
     }

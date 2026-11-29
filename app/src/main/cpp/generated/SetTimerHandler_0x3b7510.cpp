@@ -56,7 +56,6 @@ void SetTimerHandler_0x3b7510(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 80), GPR_U64(ctx, 31));
     // 0x3b7538: 0xc0ed8e8  jal         func_3B63A0
     SET_GPR_U32(ctx, 31, 0x3B7540u);
-    ctx->pc = 0x3B753Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B7538u;
     // 0x3b753c: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -76,7 +75,6 @@ label_3b7540:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3b7550: 0xc0edd00  jal         func_3B7400
     SET_GPR_U32(ctx, 31, 0x3B7558u);
-    ctx->pc = 0x3B7554u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B7550u;
     // 0x3b7554: 0x260382d  daddu       $a3, $s3, $zero (Delay Slot)
@@ -102,7 +100,6 @@ label_3b7558:
         }
     }
     // 0x3b7560: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B7560u;
     SET_GPR_U32(ctx, 31, 0x3B7568u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b7568u)) {
         return;

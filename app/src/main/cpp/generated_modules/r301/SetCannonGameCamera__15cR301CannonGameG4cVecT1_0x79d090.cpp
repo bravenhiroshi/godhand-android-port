@@ -65,7 +65,6 @@ void SetCannonGameCamera__15cR301CannonGameG4cVecT1_0x79d090(uint8_t* __restrict
     // 0x79d0c4: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x138EB8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCamManager_setSubScrCamera_0x138eb8, 0x138EB8u, 0x79D0C8u)) {
         return;
     }

@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -61,8 +62,7 @@ void End__6cMcSys_0x7c7300(uint8_t* __restrict rdram, R5900Context* __restrict c
 label_7c7320:
     // 0x7c7320: 0xc1f211a  jal         func_7C8468
     SET_GPR_U32(ctx, 31, 0x7C7328u);
-    ctx->pc = 0x7C8468u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8468u, 0x7C7320u, 0x7C7328u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ReleseIdData__6cMcSys_0x7c8468, 0x7C8468u, 0x7C7328u)) {
         return;
     }
 label_7c7328:
@@ -71,7 +71,6 @@ label_7c7328:
     // 0x7c732c: 0x2403bfff  addiu       $v1, $zero, -0x4001
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294950911));
     // 0x7c7330: 0x8c827a24  lw          $v0, 0x7A24($a0)
-    ctx->pc = 0x7c7330u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A24u));
     // 0x7c7334: 0xdfbf0000  ld          $ra, 0x0($sp)
     ctx->pc = 0x7c7334u;

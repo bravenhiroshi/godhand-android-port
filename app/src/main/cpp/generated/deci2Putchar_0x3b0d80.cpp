@@ -37,7 +37,6 @@ void deci2Putchar_0x3b0d80(uint8_t* __restrict rdram, R5900Context* __restrict c
     ctx->pc = 0x3b0d8cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 16));
     // 0x3b0d90: 0x8e25ae4c  lw          $a1, -0x51B4($s1)
-    ctx->pc = 0x3b0d90u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x3FAE4Cu));
     // 0x3b0d94: 0x80802d  daddu       $s0, $a0, $zero
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));

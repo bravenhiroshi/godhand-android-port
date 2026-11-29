@@ -44,7 +44,6 @@ void GoldPanel_update_0x1632e8(uint8_t* __restrict rdram, R5900Context* __restri
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)87 << 16));
     // 0x1632fc: 0xc07e9c4  jal         func_1FA710
     SET_GPR_U32(ctx, 31, 0x163304u);
-    ctx->pc = 0x163300u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1632FCu;
     // 0x163300: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
@@ -150,7 +149,6 @@ label_16334c:
 label_16335c:
     // 0x16335c: 0xc058ce8  jal         func_1633A0
     SET_GPR_U32(ctx, 31, 0x163364u);
-    ctx->pc = 0x163360u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x16335Cu;
     // 0x163360: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -172,7 +170,6 @@ label_163364:
 label_16336c:
     // 0x16336c: 0xc058d38  jal         func_1634E0
     SET_GPR_U32(ctx, 31, 0x163374u);
-    ctx->pc = 0x163370u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x16336Cu;
     // 0x163370: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -194,7 +191,6 @@ label_163374:
 label_16337c:
     // 0x16337c: 0xc058fc0  jal         func_163F00
     SET_GPR_U32(ctx, 31, 0x163384u);
-    ctx->pc = 0x163380u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x16337Cu;
     // 0x163380: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -206,7 +202,6 @@ label_16337c:
 label_163384:
     // 0x163384: 0xc0aaa90  jal         func_2AAA40
     SET_GPR_U32(ctx, 31, 0x16338Cu);
-    ctx->pc = 0x163388u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x163384u;
     // 0x163388: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -38,8 +38,7 @@ void func_002BE6E8_0x2be6e8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2be6f4: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x394D58u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x394D58u, 0x2BE6F0u, 0x2BE6F8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_00394D58_0x394d58, 0x394D58u, 0x2BE6F8u)) {
         return;
     }
 label_2be6f8:

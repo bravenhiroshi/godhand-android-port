@@ -39,7 +39,6 @@ void UpdateChildAndFreeSoundHandle_0x384c60(uint8_t* __restrict rdram, R5900Cont
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x384c70: 0xc0e0d0e  jal         func_383438
     SET_GPR_U32(ctx, 31, 0x384C78u);
-    ctx->pc = 0x384C74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x384C70u;
     // 0x384c74: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -68,7 +67,6 @@ label_384c78:
         }
     }
     // 0x384c84: 0xc0c7240  jal         func_31C900
-    ctx->pc = 0x384C84u;
     SET_GPR_U32(ctx, 31, 0x384C8Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0031C900_0x31c900, 0x31c900u, 0x384c8cu)) {
         return;

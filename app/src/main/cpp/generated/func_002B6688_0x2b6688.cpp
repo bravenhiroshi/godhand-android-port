@@ -213,7 +213,6 @@ label_2b66f0:
     // 0x2b66f4: 0x3403ffff  ori         $v1, $zero, 0xFFFF
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)65535);
     // 0x2b66f8: 0x8ca2b378  lw          $v0, -0x4C88($a1)
-    ctx->pc = 0x2b66f8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x44B378u));
     // 0x2b66fc: 0x10430008  beq         $v0, $v1, . + 4 + (0x8 << 2)
     ctx->pc = 0x2B66FCu;
@@ -275,7 +274,6 @@ label_2b6720:
     // 0x2b6724: 0x3403ffff  ori         $v1, $zero, 0xFFFF
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)65535);
     // 0x2b6728: 0x8ca2b410  lw          $v0, -0x4BF0($a1)
-    ctx->pc = 0x2b6728u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x44B410u));
     // 0x2b672c: 0x10430008  beq         $v0, $v1, . + 4 + (0x8 << 2)
     ctx->pc = 0x2B672Cu;

@@ -36,7 +36,6 @@ void cEma6_construct_0x28b0f0(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x28b0fc: 0xc0a3ac0  jal         func_28EB00
     SET_GPR_U32(ctx, 31, 0x28B104u);
-    ctx->pc = 0x28B100u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28B0FCu;
     // 0x28b100: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

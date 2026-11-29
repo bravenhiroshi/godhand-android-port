@@ -170,7 +170,6 @@ label_3850ec:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3850f4: 0xc0e02ba  jal         func_380AE8
     SET_GPR_U32(ctx, 31, 0x3850FCu);
-    ctx->pc = 0x3850F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3850F4u;
     // 0x3850f8: 0x220302d  daddu       $a2, $s1, $zero (Delay Slot)

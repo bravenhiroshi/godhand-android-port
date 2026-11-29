@@ -40,7 +40,6 @@ void find_fde_0x321f48(uint8_t* __restrict rdram, R5900Context* __restrict ctx, 
     ctx->pc = 0x321f54u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 17));
     // 0x321f58: 0x8c505c18  lw          $s0, 0x5C18($v0)
-    ctx->pc = 0x321f58u;
     SET_GPR_S32(ctx, 16, (int32_t)FAST_READ32(0x755C18u));
     // 0x321f5c: 0x80882d  daddu       $s1, $a0, $zero
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
@@ -85,7 +84,6 @@ label_321f68:
     }
     // 0x321f7c: 0xc0c8782  jal         func_321E08
     SET_GPR_U32(ctx, 31, 0x321F84u);
-    ctx->pc = 0x321F80u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x321F7Cu;
     // 0x321f80: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

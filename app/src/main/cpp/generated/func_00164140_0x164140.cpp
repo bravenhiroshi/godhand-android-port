@@ -58,7 +58,6 @@ void func_00164140_0x164140(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x164158 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x164158) {
-            ctx->pc = 0x16415Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x164158u;
             // 0x16415c: 0x28620004  slti        $v0, $v1, 0x4 (Delay Slot)
@@ -119,7 +118,6 @@ label_164170:
     }
 label_164180:
     // 0x164180: 0xc05906e  jal         func_1641B8
-    ctx->pc = 0x164180u;
     SET_GPR_U32(ctx, 31, 0x164188u);
     if (!runtime->callDirectStatic(rdram, ctx, &ModeObj_pollInputBits_0x1641b8, 0x1641b8u, 0x164188u)) {
         return;
@@ -142,7 +140,6 @@ label_164188:
     }
 label_164190:
     // 0x164190: 0xc05908e  jal         func_164238
-    ctx->pc = 0x164190u;
     SET_GPR_U32(ctx, 31, 0x164198u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00164238_0x164238, 0x164238u, 0x164198u)) {
         return;
@@ -165,7 +162,6 @@ label_164198:
     }
 label_1641a0:
     // 0x1641a0: 0xc0590fe  jal         func_1643F8
-    ctx->pc = 0x1641A0u;
     SET_GPR_U32(ctx, 31, 0x1641A8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_001643F8_0x1643f8, 0x1643f8u, 0x1641a8u)) {
         return;

@@ -177,7 +177,6 @@ label_2eaa78:
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 4), 700), bits); }
 label_2eaa90:
     // 0x2eaa90: 0xc0befb4  jal         func_2FBED0
-    ctx->pc = 0x2EAA90u;
     SET_GPR_U32(ctx, 31, 0x2EAA98u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002FBED0_0x2fbed0, 0x2fbed0u, 0x2eaa98u)) {
         return;

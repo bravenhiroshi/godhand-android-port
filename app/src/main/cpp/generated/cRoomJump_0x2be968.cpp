@@ -22,7 +22,6 @@ void cRoomJump_0x2be968(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     // 0x2be968: 0x3c020074  lui         $v0, 0x74
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)116 << 16));
     // 0x2be96c: 0x8c437a44  lw          $v1, 0x7A44($v0)
-    ctx->pc = 0x2be96cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A44u));
     // 0x2be970: 0x80102d  daddu       $v0, $a0, $zero
     SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));

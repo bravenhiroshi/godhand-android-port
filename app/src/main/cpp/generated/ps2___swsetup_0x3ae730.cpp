@@ -58,7 +58,6 @@ void ps2___swsetup_0x3ae730(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x3ae74c: 0x3c020040  lui         $v0, 0x40
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)64 << 16));
     // 0x3ae750: 0x8c43a62c  lw          $v1, -0x59D4($v0)
-    ctx->pc = 0x3ae750u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3FA62Cu));
     // 0x3ae754: 0xae030054  sw          $v1, 0x54($s0)
     ctx->pc = 0x3ae754u;
@@ -88,7 +87,6 @@ label_3ae760:
         }
     }
     // 0x3ae76c: 0xc0e987c  jal         func_3A61F0
-    ctx->pc = 0x3AE76Cu;
     SET_GPR_U32(ctx, 31, 0x3AE774u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A61F0_0x3a61f0, 0x3a61f0u, 0x3ae774u)) {
         return;
@@ -205,7 +203,6 @@ label_3ae7c0:
     }
     // 0x3ae7c8: 0xc0e9a54  jal         func_3A6950
     SET_GPR_U32(ctx, 31, 0x3AE7D0u);
-    ctx->pc = 0x3AE7CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3AE7C8u;
     // 0x3ae7cc: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

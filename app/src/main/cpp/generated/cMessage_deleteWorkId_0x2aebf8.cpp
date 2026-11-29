@@ -39,7 +39,6 @@ void cMessage_deleteWorkId_0x2aebf8(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2aec08: 0xc0abb44  jal         func_2AED10
     SET_GPR_U32(ctx, 31, 0x2AEC10u);
-    ctx->pc = 0x2AEC0Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AEC08u;
     // 0x2aec0c: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -66,7 +65,6 @@ label_2aec10:
     }
     // 0x2aec18: 0xc0abbc4  jal         func_2AEF10
     SET_GPR_U32(ctx, 31, 0x2AEC20u);
-    ctx->pc = 0x2AEC1Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AEC18u;
     // 0x2aec1c: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)

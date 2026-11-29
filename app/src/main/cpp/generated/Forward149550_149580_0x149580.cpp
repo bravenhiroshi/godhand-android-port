@@ -35,7 +35,6 @@ void Forward149550_149580_0x149580(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x14958c: 0xc052554  jal         func_149550
     SET_GPR_U32(ctx, 31, 0x149594u);
-    ctx->pc = 0x149590u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14958Cu;
     // 0x149590: 0x3405ffff  ori         $a1, $zero, 0xFFFF (Delay Slot)

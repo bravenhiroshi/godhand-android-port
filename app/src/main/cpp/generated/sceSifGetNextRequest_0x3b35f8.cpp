@@ -40,7 +40,6 @@ void sceSifGetNextRequest_0x3b35f8(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x3b3608: 0xc0ed8e8  jal         func_3B63A0
     SET_GPR_U32(ctx, 31, 0x3B3610u);
-    ctx->pc = 0x3B360Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B3608u;
     // 0x3b360c: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -94,7 +93,6 @@ label_3b3624:
     WRITE32(ADD32(GPR_U32(ctx, 16), 12), GPR_U32(ctx, 3));
 label_3b3630:
     // 0x3b3630: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B3630u;
     SET_GPR_U32(ctx, 31, 0x3B3638u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b3638u)) {
         return;

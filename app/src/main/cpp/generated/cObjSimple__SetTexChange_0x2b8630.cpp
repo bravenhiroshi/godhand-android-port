@@ -69,7 +69,6 @@ void cObjSimple__SetTexChange_0x2b8630(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294948008));
     // 0x2b865c: 0xc0c733c  jal         func_31CCF0
     SET_GPR_U32(ctx, 31, 0x2B8664u);
-    ctx->pc = 0x2B8660u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B865Cu;
     // 0x2b8660: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -129,7 +128,6 @@ label_2b8684:
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 1236)));
     // 0x2b8690: 0xc0c733c  jal         func_31CCF0
     SET_GPR_U32(ctx, 31, 0x2B8698u);
-    ctx->pc = 0x2B8694u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B8690u;
     // 0x2b8694: 0x24a5b4a8  addiu       $a1, $a1, -0x4B58 (Delay Slot)
@@ -168,7 +166,6 @@ label_2b8698:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294948016));
 label_2b86b4:
     // 0x2b86b4: 0xc0c733c  jal         func_31CCF0
-    ctx->pc = 0x2B86B4u;
     SET_GPR_U32(ctx, 31, 0x2B86BCu);
     if (!runtime->callDirectStatic(rdram, ctx, &SearchData_0x31ccf0, 0x31ccf0u, 0x2b86bcu)) {
         return;

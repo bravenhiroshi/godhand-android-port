@@ -36,7 +36,6 @@ void ps2__IO_file_setbuf_0x392a30(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x392a3c: 0xc0e32ca  jal         func_38CB28
     SET_GPR_U32(ctx, 31, 0x392A44u);
-    ctx->pc = 0x392A40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x392A3Cu;
     // 0x392a40: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

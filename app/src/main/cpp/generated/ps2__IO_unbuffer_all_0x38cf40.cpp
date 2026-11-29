@@ -146,7 +146,6 @@ label_38cf7c:
     // 0x38cf7c: 0x40f809  jalr        $v0
 label_38cf80:
     if (ctx->pc == 0x38CF80u) {
-        ctx->pc = 0x38CF80u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38CF7Cu;
         // 0x38cf80: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -216,7 +215,6 @@ label_38cf98:
     // 0x38cf98: 0x3e00008  jr          $ra
 label_38cf9c:
     if (ctx->pc == 0x38CF9Cu) {
-        ctx->pc = 0x38CF9Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x38CF98u;
         // 0x38cf9c: 0x27bd0020  addiu       $sp, $sp, 0x20 (Delay Slot)

@@ -47,7 +47,6 @@ void func_002F3F30_0x2f3f30(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2f3f4c: 0x3c04005d  lui         $a0, 0x5D
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)93 << 16));
     // 0x2f3f50: 0x8c83aff0  lw          $v1, -0x5010($a0)
-    ctx->pc = 0x2f3f50u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x2f3f54: 0x80882d  daddu       $s1, $a0, $zero
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
@@ -64,7 +63,6 @@ void func_002F3F30_0x2f3f30(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x2f3f64u;
     SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 272)));
     // 0x2f3f68: 0x8c83aff0  lw          $v1, -0x5010($a0)
-    ctx->pc = 0x2f3f68u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x2f3f6c: 0xc4400140  lwc1        $f0, 0x140($v0)
     ctx->pc = 0x2f3f6cu;
@@ -76,7 +74,6 @@ void func_002F3F30_0x2f3f30(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x2f3f74u;
     SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 272)));
     // 0x2f3f78: 0x8c83aff0  lw          $v1, -0x5010($a0)
-    ctx->pc = 0x2f3f78u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x2f3f7c: 0xc4400144  lwc1        $f0, 0x144($v0)
     ctx->pc = 0x2f3f7cu;
@@ -88,7 +85,6 @@ void func_002F3F30_0x2f3f30(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x2f3f84u;
     SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 272)));
     // 0x2f3f88: 0x8c83aff0  lw          $v1, -0x5010($a0)
-    ctx->pc = 0x2f3f88u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x2f3f8c: 0xc4400148  lwc1        $f0, 0x148($v0)
     ctx->pc = 0x2f3f8cu;
@@ -100,7 +96,6 @@ void func_002F3F30_0x2f3f30(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x2f3f94u;
     SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 272)));
     // 0x2f3f98: 0x8c83aff0  lw          $v1, -0x5010($a0)
-    ctx->pc = 0x2f3f98u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x2f3f9c: 0xc440014c  lwc1        $f0, 0x14C($v0)
     ctx->pc = 0x2f3f9cu;
@@ -112,7 +107,6 @@ void func_002F3F30_0x2f3f30(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x2f3fa4u;
     SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 272)));
     // 0x2f3fa8: 0x8c83aff0  lw          $v1, -0x5010($a0)
-    ctx->pc = 0x2f3fa8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x2f3fac: 0xc4400150  lwc1        $f0, 0x150($v0)
     ctx->pc = 0x2f3facu;
@@ -124,7 +118,6 @@ void func_002F3F30_0x2f3f30(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x2f3fb4u;
     SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 272)));
     // 0x2f3fb8: 0x8c83aff0  lw          $v1, -0x5010($a0)
-    ctx->pc = 0x2f3fb8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x2f3fbc: 0xc4400154  lwc1        $f0, 0x154($v0)
     ctx->pc = 0x2f3fbcu;
@@ -136,7 +129,6 @@ void func_002F3F30_0x2f3f30(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x2f3fc4u;
     SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 272)));
     // 0x2f3fc8: 0x8c83aff0  lw          $v1, -0x5010($a0)
-    ctx->pc = 0x2f3fc8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x2f3fcc: 0xc4400158  lwc1        $f0, 0x158($v0)
     ctx->pc = 0x2f3fccu;
@@ -240,7 +232,6 @@ label_2f4024:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 4294963288));
 label_2f4040:
     // 0x2f4040: 0xc0b67da  jal         func_2D9F68
-    ctx->pc = 0x2F4040u;
     SET_GPR_U32(ctx, 31, 0x2F4048u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002D9F68_0x2d9f68, 0x2d9f68u, 0x2f4048u)) {
         return;
@@ -264,7 +255,6 @@ label_2f4048:
 label_2f4050:
     // 0x2f4050: 0xc0bcf9a  jal         func_2F3E68
     SET_GPR_U32(ctx, 31, 0x2F4058u);
-    ctx->pc = 0x2F4054u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2F4050u;
     // 0x2f4054: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

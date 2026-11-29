@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r505_functions.h"
 
 #include "ps2_syscalls.h"
@@ -80,8 +81,7 @@ void dpmul_0x79b668(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2
     // 0x79b6a0: 0xffb10080  sd          $s1, 0x80($sp) (Delay Slot)
     WRITE64(ADD32(GPR_U32(ctx, 29), 128), GPR_U64(ctx, 17));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B2C8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B2C8u, 0x79B69Cu, 0x79B6A4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___unpack_d_0x79b2c8, 0x79B2C8u, 0x79B6A4u)) {
         return;
     }
 label_79b6a4:
@@ -96,8 +96,7 @@ label_79b6a4:
     // 0x79b6b0: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B2C8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B2C8u, 0x79B6ACu, 0x79B6B4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___unpack_d_0x79b2c8, 0x79B2C8u, 0x79B6B4u)) {
         return;
     }
 label_79b6b4:
@@ -353,8 +352,7 @@ label_79b758:
     // 0x79b77c: 0x2a0202d  daddu       $a0, $s5, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 21) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79BE90u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79BE90u, 0x79B778u, 0x79B780u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___muldi3_0x79be90, 0x79BE90u, 0x79B780u)) {
         return;
     }
 label_79b780:
@@ -369,8 +367,7 @@ label_79b780:
     // 0x79b78c: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79BE90u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79BE90u, 0x79B788u, 0x79B790u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___muldi3_0x79be90, 0x79BE90u, 0x79B790u)) {
         return;
     }
 label_79b790:
@@ -385,8 +382,7 @@ label_79b790:
     // 0x79b79c: 0x260282d  daddu       $a1, $s3, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79BE90u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79BE90u, 0x79B798u, 0x79B7A0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___muldi3_0x79be90, 0x79BE90u, 0x79B7A0u)) {
         return;
     }
 label_79b7a0:
@@ -401,8 +397,7 @@ label_79b7a0:
     // 0x79b7ac: 0x260282d  daddu       $a1, $s3, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79BE90u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79BE90u, 0x79B7A8u, 0x79B7B0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___muldi3_0x79be90, 0x79BE90u, 0x79B7B0u)) {
         return;
     }
 label_79b7b0:
@@ -673,8 +668,7 @@ label_79b8d0:
 label_79b8dc:
     // 0x79b8dc: 0xc1e6c66  jal         func_79B198
     SET_GPR_U32(ctx, 31, 0x79B8E4u);
-    ctx->pc = 0x79B198u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B198u, 0x79B8DCu, 0x79B8E4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___pack_d_0x79b198, 0x79B198u, 0x79B8E4u)) {
         return;
     }
 label_79b8e4:

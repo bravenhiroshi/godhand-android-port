@@ -36,7 +36,6 @@ void func_00799538_0x799538(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79953c: 0x3c02005f  lui         $v0, 0x5F
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)95 << 16));
     // 0x799540: 0x8c458658  lw          $a1, -0x79A8($v0)
-    ctx->pc = 0x799540u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x5E8658u));
     // 0x799544: 0x3c044000  lui         $a0, 0x4000
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16384 << 16));
@@ -82,7 +81,6 @@ void func_00799538_0x799538(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x799574: 0x24050006  addiu       $a1, $zero, 0x6 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x296370u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEvent_playStartWait_0x296370, 0x296370u, 0x799578u)) {
         return;
     }
@@ -112,7 +110,6 @@ label_79957c:
     // 0x79959c: 0x24090001  addiu       $t1, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 9, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2C4548u;
     if (!runtime->callDirectStatic(rdram, ctx, &cScenario_beginRoomJump_2C4548_0x2c4548, 0x2C4548u, 0x7995A0u)) {
         return;
     }
@@ -128,7 +125,6 @@ label_7995a0:
     // 0x7995a8: 0x8c440020  lw          $a0, 0x20($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5A48u;
     if (!runtime->callDirectStatic(rdram, ctx, &cTaskWork_exit_0x2d5a48, 0x2D5A48u, 0x7995ACu)) {
         return;
     }

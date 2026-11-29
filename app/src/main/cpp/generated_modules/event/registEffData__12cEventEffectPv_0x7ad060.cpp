@@ -41,7 +41,6 @@ void registEffData__12cEventEffectPv_0x7ad060(uint8_t* __restrict rdram, R5900Co
     // 0x7ad06c: 0xa0202d  daddu       $a0, $a1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2FA0B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &EffEventDataRegist_0x2fa0b0, 0x2FA0B0u, 0x7AD070u)) {
         return;
     }

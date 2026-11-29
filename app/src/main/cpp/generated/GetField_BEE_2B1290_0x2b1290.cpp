@@ -22,7 +22,6 @@ void GetField_BEE_2B1290_0x2b1290(uint8_t* __restrict rdram, R5900Context* __res
     // 0x2b1290: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x2b1294: 0x8c4323a4  lw          $v1, 0x23A4($v0)
-    ctx->pc = 0x2b1294u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C23A4u));
     // 0x2b1298: 0x3e00008  jr          $ra
     ctx->pc = 0x2B1298u;

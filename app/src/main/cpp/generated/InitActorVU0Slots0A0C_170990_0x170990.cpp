@@ -60,7 +60,6 @@ void InitActorVU0Slots0A0C_170990_0x170990(uint8_t* __restrict rdram, R5900Conte
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1709c8: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x1709D0u);
-    ctx->pc = 0x1709CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1709C8u;
     // 0x1709cc: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -86,7 +85,6 @@ label_1709d0:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1709ec: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x1709F4u);
-    ctx->pc = 0x1709F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1709ECu;
     // 0x1709f0: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)

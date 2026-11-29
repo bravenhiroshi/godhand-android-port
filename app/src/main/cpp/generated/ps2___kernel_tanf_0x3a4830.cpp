@@ -100,7 +100,6 @@ void ps2___kernel_tanf_0x3a4830(uint8_t* __restrict rdram, R5900Context* __restr
         }
     }
     // 0x3a4880: 0xc0e8676  jal         func_3A19D8
-    ctx->pc = 0x3A4880u;
     SET_GPR_U32(ctx, 31, 0x3A4888u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A19D8_0x3a19d8, 0x3a19d8u, 0x3a4888u)) {
         return;
@@ -197,7 +196,6 @@ label_3a48d8:
     {
         const bool branch_taken_0x3a48e0 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x3a48e0) {
-            ctx->pc = 0x3A48E4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A48E0u;
             // 0x3a48e4: 0x460c6382  mul.s       $f14, $f12, $f12 (Delay Slot)
@@ -249,55 +247,44 @@ label_3a4924:
     // 0x3a4928: 0x2462eff0  addiu       $v0, $v1, -0x1010
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 3), 4294963184));
     // 0x3a492c: 0xc469eff0  lwc1        $f9, -0x1010($v1)
-    ctx->pc = 0x3a492cu;
     { uint32_t bits = FAST_READ32(0x45EFF0u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[9] = f; }
     // 0x3a4930: 0xc4440030  lwc1        $f4, 0x30($v0)
-    ctx->pc = 0x3a4930u;
     { uint32_t bits = FAST_READ32(0x45F020u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
     // 0x3a4934: 0x3c033f2c  lui         $v1, 0x3F2C
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)16172 << 16));
     // 0x3a4938: 0x460e72c2  mul.s       $f11, $f14, $f14
     ctx->f[11] = FPU_MUL_S(ctx->f[14], ctx->f[14]);
     // 0x3a493c: 0xc445002c  lwc1        $f5, 0x2C($v0)
-    ctx->pc = 0x3a493cu;
     { uint32_t bits = FAST_READ32(0x45F01Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
     // 0x3a4940: 0xc4460028  lwc1        $f6, 0x28($v0)
-    ctx->pc = 0x3a4940u;
     { uint32_t bits = FAST_READ32(0x45F018u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[6] = f; }
     // 0x3a4944: 0x460c73c2  mul.s       $f15, $f14, $f12
     ctx->f[15] = FPU_MUL_S(ctx->f[14], ctx->f[12]);
     // 0x3a4948: 0xc4420024  lwc1        $f2, 0x24($v0)
-    ctx->pc = 0x3a4948u;
     { uint32_t bits = FAST_READ32(0x45F014u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
     // 0x3a494c: 0x3463a13f  ori         $v1, $v1, 0xA13F
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)41279);
     // 0x3a4950: 0x46045902  mul.s       $f4, $f11, $f4
     ctx->f[4] = FPU_MUL_S(ctx->f[11], ctx->f[4]);
     // 0x3a4954: 0xc4430020  lwc1        $f3, 0x20($v0)
-    ctx->pc = 0x3a4954u;
     { uint32_t bits = FAST_READ32(0x45F010u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[3] = f; }
     // 0x3a4958: 0x46055942  mul.s       $f5, $f11, $f5
     ctx->f[5] = FPU_MUL_S(ctx->f[11], ctx->f[5]);
     // 0x3a495c: 0xc440001c  lwc1        $f0, 0x1C($v0)
-    ctx->pc = 0x3a495cu;
     { uint32_t bits = FAST_READ32(0x45F00Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x3a4960: 0xc4470018  lwc1        $f7, 0x18($v0)
-    ctx->pc = 0x3a4960u;
     { uint32_t bits = FAST_READ32(0x45F008u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[7] = f; }
     // 0x3a4964: 0x460f4a42  mul.s       $f9, $f9, $f15
     ctx->f[9] = FPU_MUL_S(ctx->f[9], ctx->f[15]);
     // 0x3a4968: 0x46043180  add.s       $f6, $f6, $f4
     ctx->f[6] = FPU_ADD_S(ctx->f[6], ctx->f[4]);
     // 0x3a496c: 0xc4410014  lwc1        $f1, 0x14($v0)
-    ctx->pc = 0x3a496cu;
     { uint32_t bits = FAST_READ32(0x45F004u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[1] = f; }
     // 0x3a4970: 0x46051080  add.s       $f2, $f2, $f5
     ctx->f[2] = FPU_ADD_S(ctx->f[2], ctx->f[5]);
     // 0x3a4974: 0xc4440010  lwc1        $f4, 0x10($v0)
-    ctx->pc = 0x3a4974u;
     { uint32_t bits = FAST_READ32(0x45F000u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
     // 0x3a4978: 0xc445000c  lwc1        $f5, 0xC($v0)
-    ctx->pc = 0x3a4978u;
     { uint32_t bits = FAST_READ32(0x45EFFCu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[5] = f; }
     // 0x3a497c: 0x65182a  slt         $v1, $v1, $a1
     SET_GPR_U64(ctx, 3, ((int64_t)GPR_S64(ctx, 3) < (int64_t)GPR_S64(ctx, 5)) ? 1 : 0);

@@ -38,7 +38,6 @@ void ColiseumBattle_CountLiveEnemies_0x1ef8b8(uint8_t* __restrict rdram, R5900Co
     ctx->pc = 0x1ef8c4u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 18));
     // 0x1ef8c8: 0x8c5169f0  lw          $s1, 0x69F0($v0)
-    ctx->pc = 0x1ef8c8u;
     SET_GPR_S32(ctx, 17, (int32_t)FAST_READ32(0x5869F0u));
     // 0x1ef8cc: 0x902d  daddu       $s2, $zero, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
@@ -165,7 +164,6 @@ label_1ef924:
     }
     // 0x1ef930: 0xc0a3ece  jal         func_28FB38
     SET_GPR_U32(ctx, 31, 0x1EF938u);
-    ctx->pc = 0x1EF934u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EF930u;
     // 0x1ef934: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

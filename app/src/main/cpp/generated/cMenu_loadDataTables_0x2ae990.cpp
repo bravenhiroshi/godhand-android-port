@@ -59,11 +59,9 @@ void cMenu_loadDataTables_0x2ae990(uint8_t* __restrict rdram, R5900Context* __re
     // 0x2ae9c0: 0x3c12003c  lui         $s2, 0x3C
     SET_GPR_S32(ctx, 18, (int32_t)((uint32_t)60 << 16));
     // 0x2ae9c4: 0x8e240558  lw          $a0, 0x558($s1)
-    ctx->pc = 0x2ae9c4u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x7479F8u));
     // 0x2ae9c8: 0xc0c733c  jal         func_31CCF0
     SET_GPR_U32(ctx, 31, 0x2AE9D0u);
-    ctx->pc = 0x2AE9CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AE9C8u;
     // 0x2ae9cc: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

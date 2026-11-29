@@ -64,7 +64,6 @@ void mfCiSeek_0x336700(uint8_t* __restrict rdram, R5900Context* __restrict ctx, 
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)69 << 16));
     // 0x336728: 0xc0cd8cc  jal         func_336330
     SET_GPR_U32(ctx, 31, 0x336730u);
-    ctx->pc = 0x33672Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x336728u;
     // 0x33672c: 0x24a55110  addiu       $a1, $a1, 0x5110 (Delay Slot)
@@ -91,7 +90,6 @@ label_336730:
     }
 label_336738:
     // 0x336738: 0xc0cd8ba  jal         func_3362E8
-    ctx->pc = 0x336738u;
     SET_GPR_U32(ctx, 31, 0x336740u);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward33B658_3362E8_0x3362e8, 0x3362e8u, 0x336740u)) {
         return;

@@ -117,7 +117,6 @@ label_36bf04:
     // 0x36bf04: 0x80da7c8  j           func_369F20
 label_36bf08:
     if (ctx->pc == 0x36BF08u) {
-        ctx->pc = 0x36BF08u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x36BF04u;
         // 0x36bf08: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)
@@ -228,7 +227,6 @@ label_36bf44:
     // 0x36bf44: 0x3e00008  jr          $ra
 label_36bf48:
     if (ctx->pc == 0x36BF48u) {
-        ctx->pc = 0x36BF48u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x36BF44u;
         // 0x36bf48: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)

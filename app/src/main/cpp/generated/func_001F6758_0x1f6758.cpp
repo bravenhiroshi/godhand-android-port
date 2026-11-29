@@ -118,7 +118,6 @@ label_1f67a8:
     }
     // 0x1f67c0: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x1F67C8u);
-    ctx->pc = 0x1F67C4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F67C0u;
     // 0x1f67c4: 0x26450010  addiu       $a1, $s2, 0x10 (Delay Slot)
@@ -211,7 +210,6 @@ label_1f6800:
 label_1f6828:
     // 0x1f6828: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x1F6830u);
-    ctx->pc = 0x1F682Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6828u;
     // 0x1f682c: 0x26450010  addiu       $a1, $s2, 0x10 (Delay Slot)
@@ -287,7 +285,6 @@ label_1f6858:
     }
     // 0x1f6874: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x1F687Cu);
-    ctx->pc = 0x1F6878u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6874u;
     // 0x1f6878: 0x2645001c  addiu       $a1, $s2, 0x1C (Delay Slot)
@@ -318,7 +315,6 @@ label_1f687c:
 label_1f6888:
     // 0x1f6888: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x1F6890u);
-    ctx->pc = 0x1F688Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6888u;
     // 0x1f688c: 0x2645001c  addiu       $a1, $s2, 0x1C (Delay Slot)
@@ -395,7 +391,6 @@ label_1f6898:
     }
     // 0x1f68cc: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x1F68D4u);
-    ctx->pc = 0x1F68D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F68CCu;
     // 0x1f68d0: 0x24050008  addiu       $a1, $zero, 0x8 (Delay Slot)
@@ -492,7 +487,6 @@ label_1f6914:
 label_1f6940:
     // 0x1f6940: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x1F6948u);
-    ctx->pc = 0x1F6944u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6940u;
     // 0x1f6944: 0x24050008  addiu       $a1, $zero, 0x8 (Delay Slot)
@@ -595,7 +589,6 @@ label_1f6988:
 label_1f69c0:
     // 0x1f69c0: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x1F69C8u);
-    ctx->pc = 0x1F69C4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F69C0u;
     // 0x1f69c4: 0x24050008  addiu       $a1, $zero, 0x8 (Delay Slot)

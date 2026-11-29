@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -42,8 +43,7 @@ void ps2__GLOBAL__D_D__GodHand_prog_cMcSave_cppogdaaa_0x7c7248(uint8_t* __restri
     // 0x7c7258: 0x3405ffff  ori         $a1, $zero, 0xFFFF (Delay Slot)
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)65535);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C71C0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C71C0u, 0x7C7254u, 0x7C725Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_007C71C0_0x7c71c0, 0x7C71C0u, 0x7C725Cu)) {
         return;
     }
 label_7c725c:

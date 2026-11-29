@@ -36,7 +36,6 @@ void cEmSetParam_rewriteDataSet_0x294b60(uint8_t* __restrict rdram, R5900Context
     // 0x294b6c: 0x3c037fff  lui         $v1, 0x7FFF
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)32767 << 16));
     // 0x294b70: 0x8c468658  lw          $a2, -0x79A8($v0)
-    ctx->pc = 0x294b70u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x5E8658u));
     // 0x294b74: 0x3463ffff  ori         $v1, $v1, 0xFFFF
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | (uint64_t)(uint16_t)65535);

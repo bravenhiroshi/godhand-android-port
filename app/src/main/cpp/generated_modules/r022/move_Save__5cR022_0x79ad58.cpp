@@ -42,7 +42,6 @@ void move_Save__5cR022_0x79ad58(uint8_t* __restrict rdram, R5900Context* __restr
     ctx->pc = 0x79ad68u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x79ad6c: 0x8c620008  lw          $v0, 0x8($v1)
-    ctx->pc = 0x79ad6cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A34u));
     // 0x79ad70: 0x30420800  andi        $v0, $v0, 0x800
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & (uint64_t)(uint16_t)2048);
@@ -193,7 +192,6 @@ label_79adc8:
     // 0x79add4: 0x8c442648  lw          $a0, 0x2648($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 9800)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2BF1A0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSaveLoad_openSave_0x2bf1a0, 0x2BF1A0u, 0x79ADD8u)) {
         return;
     }
@@ -212,7 +210,6 @@ label_79ade4:
     // 0x79ade8: 0x3c044000  lui         $a0, 0x4000
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16384 << 16));
     // 0x79adec: 0x8c437a88  lw          $v1, 0x7A88($v0)
-    ctx->pc = 0x79adecu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A88u));
     // 0x79adf0: 0x641824  and         $v1, $v1, $a0
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 4));

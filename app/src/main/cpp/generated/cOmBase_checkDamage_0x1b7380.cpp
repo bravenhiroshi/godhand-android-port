@@ -104,7 +104,6 @@ void cOmBase_checkDamage_0x1b7380(uint8_t* __restrict rdram, R5900Context* __res
     }
     // 0x1b73c8: 0xc06dd5a  jal         func_1B7568
     SET_GPR_U32(ctx, 31, 0x1B73D0u);
-    ctx->pc = 0x1B73CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B73C8u;
     // 0x1b73cc: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -165,7 +164,6 @@ label_1b73d0:
     {
         const bool branch_taken_0x1b73fc = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x1b73fc) {
-            ctx->pc = 0x1B7400u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1B73FCu;
             // 0x1b7400: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -182,7 +180,6 @@ label_1b7408:
     // 0x1b7408: 0x3c02005d  lui         $v0, 0x5D
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)93 << 16));
     // 0x1b740c: 0x9044b010  lbu         $a0, -0x4FF0($v0)
-    ctx->pc = 0x1b740cu;
     SET_GPR_ZE32(ctx, 4, (uint8_t)FAST_READ8(0x5CB010u));
     // 0x1b7410: 0x101040  sll         $v0, $s0, 1
     SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 16), 1));
@@ -256,7 +253,6 @@ label_1b743c:
     WRITE128(ADD32(GPR_U32(ctx, 29), 32), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x1b745c: 0xc04078a  jal         func_101E28
     SET_GPR_U32(ctx, 31, 0x1B7464u);
-    ctx->pc = 0x1B7460u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B745Cu;
     // 0x1b7460: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

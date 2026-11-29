@@ -23,7 +23,6 @@ void ps2___main_0x7994b8(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     // 0x7994b8: 0x3c03007a  lui         $v1, 0x7A
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)122 << 16));
     // 0x7994bc: 0x8c629684  lw          $v0, -0x697C($v1)
-    ctx->pc = 0x7994bcu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x799684u));
     // 0x7994c0: 0x14400003  bnez        $v0, . + 4 + (0x3 << 2)
     ctx->pc = 0x7994C0u;

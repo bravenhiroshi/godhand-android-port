@@ -37,7 +37,6 @@ void sftim_HnVbIn_0x35a6a8(uint8_t* __restrict rdram, R5900Context* __restrict c
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x35a6b4: 0xc0d69be  jal         func_35A6F8
     SET_GPR_U32(ctx, 31, 0x35A6BCu);
-    ctx->pc = 0x35A6B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35A6B4u;
     // 0x35a6b8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -51,7 +50,6 @@ label_35a6bc:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x35a6c0: 0xc0d6872  jal         func_35A1C8
     SET_GPR_U32(ctx, 31, 0x35A6C8u);
-    ctx->pc = 0x35A6C4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35A6C0u;
     // 0x35a6c4: 0x24050047  addiu       $a1, $zero, 0x47 (Delay Slot)

@@ -53,7 +53,6 @@ void PosObj_forwardSpan_0x2b0420(uint8_t* __restrict rdram, R5900Context* __rest
     SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 108)));
     // 0x2b0444: 0xc0ac4a4  jal         func_2B1290
     SET_GPR_U32(ctx, 31, 0x2B044Cu);
-    ctx->pc = 0x2B0448u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B0444u;
     // 0x2b0448: 0x2228823  subu        $s1, $s1, $v0 (Delay Slot)
@@ -77,7 +76,6 @@ label_2b044c:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 140)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[13] = f; }
     // 0x2b0460: 0xc0abfb4  jal         func_2AFED0
     SET_GPR_U32(ctx, 31, 0x2B0468u);
-    ctx->pc = 0x2B0464u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B0460u;
     // 0x2b0464: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)

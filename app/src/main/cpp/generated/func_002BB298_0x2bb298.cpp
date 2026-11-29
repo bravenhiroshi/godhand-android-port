@@ -65,7 +65,6 @@ void func_002BB298_0x2bb298(uint8_t* __restrict rdram, R5900Context* __restrict 
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 2), 8), bits); }
 label_2bb2c0:
     // 0x2bb2c0: 0xc0aecb6  jal         func_2BB2D8
-    ctx->pc = 0x2BB2C0u;
     SET_GPR_U32(ctx, 31, 0x2BB2C8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002BB2D8_0x2bb2d8, 0x2bb2d8u, 0x2bb2c8u)) {
         return;

@@ -33,14 +33,12 @@ void SFADXT_Finish_0x349d78(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x349d7cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x349d80: 0xc0ee760  jal         func_3B9D80
-    ctx->pc = 0x349D80u;
     SET_GPR_U32(ctx, 31, 0x349D88u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj0000_PreDec_D_003FC50C_3B9D80_0x3b9d80, 0x3b9d80u, 0x349d88u)) {
         return;
     }
 label_349d88:
     // 0x349d88: 0xc0c92b2  jal         func_324AC8
-    ctx->pc = 0x349D88u;
     SET_GPR_U32(ctx, 31, 0x349D90u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00324AC8_0x324ac8, 0x324ac8u, 0x349d90u)) {
         return;

@@ -104,7 +104,6 @@ void FxObj_updateStateEffect_0x12bb38(uint8_t* __restrict rdram, R5900Context* _
     ctx->f[14] = FPU_MOV_S(ctx->f[12]);
     // 0x12bb9c: 0xc0c1a40  jal         func_306900
     SET_GPR_U32(ctx, 31, 0x12BBA4u);
-    ctx->pc = 0x12BBA0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12BB9Cu;
     // 0x12bba0: 0x24080004  addiu       $t0, $zero, 0x4 (Delay Slot)
@@ -158,7 +157,6 @@ label_12bbac:
     WRITE32(ADD32(GPR_U32(ctx, 7), 5620), GPR_U32(ctx, 2));
     // 0x12bbc8: 0xc0c1880  jal         func_306200
     SET_GPR_U32(ctx, 31, 0x12BBD0u);
-    ctx->pc = 0x12BBCCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12BBC8u;
     // 0x12bbcc: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)

@@ -59,7 +59,6 @@ void func_0034CE80_0x34ce80(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 56), GPR_U64(ctx, 31));
     // 0x34ceb0: 0xc0d37da  jal         func_34DF68
     SET_GPR_U32(ctx, 31, 0x34CEB8u);
-    ctx->pc = 0x34CEB4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34CEB0u;
     // 0x34ceb4: 0xc0902d  daddu       $s2, $a2, $zero (Delay Slot)
@@ -131,7 +130,6 @@ label_34ceb8:
     WRITE32(ADD32(GPR_U32(ctx, 16), 500), GPR_U32(ctx, 3));
 label_34cf0c:
     // 0x34cf0c: 0xc0d37e0  jal         func_34DF80
-    ctx->pc = 0x34CF0Cu;
     SET_GPR_U32(ctx, 31, 0x34CF14u);
     if (!runtime->callDirectStatic(rdram, ctx, &Thunk_func_0033B670_0x34df80, 0x34df80u, 0x34cf14u)) {
         return;

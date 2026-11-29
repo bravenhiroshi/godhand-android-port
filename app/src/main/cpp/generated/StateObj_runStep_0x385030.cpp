@@ -76,7 +76,6 @@ void StateObj_runStep_0x385030(uint8_t* __restrict rdram, R5900Context* __restri
     }
 label_385054:
     // 0x385054: 0xc0e141e  jal         func_385078
-    ctx->pc = 0x385054u;
     SET_GPR_U32(ctx, 31, 0x38505Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00385078_0x385078, 0x385078u, 0x38505cu)) {
         return;
@@ -99,7 +98,6 @@ label_38505c:
     }
 label_385064:
     // 0x385064: 0xc0e144e  jal         func_385138
-    ctx->pc = 0x385064u;
     SET_GPR_U32(ctx, 31, 0x38506Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00385138_0x385138, 0x385138u, 0x38506cu)) {
         return;

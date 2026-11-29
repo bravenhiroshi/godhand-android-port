@@ -83,7 +83,6 @@ label_12c034:
     // 0x12c034: 0x3c02005d  lui         $v0, 0x5D
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)93 << 16));
     // 0x12c038: 0x9043b010  lbu         $v1, -0x4FF0($v0)
-    ctx->pc = 0x12c038u;
     SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x5CB010u));
     // 0x12c03c: 0x14600021  bnez        $v1, . + 4 + (0x21 << 2)
     ctx->pc = 0x12C03Cu;
@@ -108,7 +107,6 @@ label_12c034:
     {
         const bool branch_taken_0x12c048 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x12c048) {
-            ctx->pc = 0x12C04Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x12C048u;
             // 0x12c04c: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -226,7 +224,6 @@ label_12c098:
     {
         const bool branch_taken_0x12c098 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x12c098) {
-            ctx->pc = 0x12C09Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x12C098u;
             // 0x12c09c: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -246,7 +243,6 @@ label_12c098:
 label_12c0ac:
     // 0x12c0ac: 0xc07ee0c  jal         func_1FB830
     SET_GPR_U32(ctx, 31, 0x12C0B4u);
-    ctx->pc = 0x12C0B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12C0ACu;
     // 0x12c0b0: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)

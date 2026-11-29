@@ -317,7 +317,6 @@ label_1cf800:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 2), 260)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x1cf804: 0xc051e62  jal         func_147988
     SET_GPR_U32(ctx, 31, 0x1CF80Cu);
-    ctx->pc = 0x1CF808u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1CF804u;
     // 0x1cf808: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

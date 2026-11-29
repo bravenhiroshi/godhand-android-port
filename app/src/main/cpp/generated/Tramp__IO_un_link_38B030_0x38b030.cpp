@@ -32,7 +32,6 @@ void Tramp__IO_un_link_38B030_0x38b030(uint8_t* __restrict rdram, R5900Context* 
     ctx->pc = 0x38b034u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38b038: 0xc0e306a  jal         func_38C1A8
-    ctx->pc = 0x38B038u;
     SET_GPR_U32(ctx, 31, 0x38B040u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2__IO_un_link_0x38c1a8, 0x38c1a8u, 0x38b040u)) {
         return;

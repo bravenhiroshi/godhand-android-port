@@ -42,7 +42,6 @@ void ForwardCheckedRequest_2BED60_0x2bed60(uint8_t* __restrict rdram, R5900Conte
     // 0x2bed74: 0x80882d  daddu       $s1, $a0, $zero
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2bed78: 0x90437a51  lbu         $v1, 0x7A51($v0)
-    ctx->pc = 0x2bed78u;
     SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x747A51u));
     // 0x2bed7c: 0xc0902d  daddu       $s2, $a2, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
@@ -82,7 +81,6 @@ label_2bed98:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2bed9c: 0xc0afb42  jal         func_2BED08
     SET_GPR_U32(ctx, 31, 0x2BEDA4u);
-    ctx->pc = 0x2BEDA0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BED9Cu;
     // 0x2beda0: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

@@ -40,7 +40,6 @@ void func_003AF7B8_0x3af7b8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x3af7c8: 0x2812  mflo        $a1
     SET_GPR_U64(ctx, 5, ctx->lo);
     // 0x3af7cc: 0xc0eb0be  jal         func_3AC2F8
-    ctx->pc = 0x3AF7CCu;
     SET_GPR_U32(ctx, 31, 0x3AF7D4u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003AC2F8_0x3ac2f8, 0x3ac2f8u, 0x3af7d4u)) {
         return;
@@ -201,7 +200,6 @@ label_3af854:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3af858: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x3AF860u);
-    ctx->pc = 0x3AF85Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3AF858u;
     // 0x3af85c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

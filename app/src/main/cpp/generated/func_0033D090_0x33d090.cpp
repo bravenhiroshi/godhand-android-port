@@ -75,7 +75,6 @@ void func_0033D090_0x33d090(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x33d0c8 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x33d0c8) {
-            ctx->pc = 0x33D0CCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x33D0C8u;
             // 0x33d0cc: 0x2cc20008  sltiu       $v0, $a2, 0x8 (Delay Slot)
@@ -93,7 +92,6 @@ void func_0033D090_0x33d090(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 26872));
     // 0x33d0dc: 0xc0e9b16  jal         func_3A6C58
     SET_GPR_U32(ctx, 31, 0x33D0E4u);
-    ctx->pc = 0x33D0E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x33D0DCu;
     // 0x33d0e0: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -113,7 +111,6 @@ label_33d0e4:
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x33d0f4: 0xc0cf152  jal         func_33C548
     SET_GPR_U32(ctx, 31, 0x33D0FCu);
-    ctx->pc = 0x33D0F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x33D0F4u;
     // 0x33d0f8: 0x240402d  daddu       $t0, $s2, $zero (Delay Slot)
@@ -197,7 +194,6 @@ label_33d108:
     // 0x33d12c: 0x3c04003f  lui         $a0, 0x3F
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)63 << 16));
     // 0x33d130: 0x94439d54  lhu         $v1, -0x62AC($v0)
-    ctx->pc = 0x33d130u;
     SET_GPR_ZE32(ctx, 3, (uint16_t)FAST_READ16(0x3E9D54u));
     // 0x33d134: 0x3c05003f  lui         $a1, 0x3F
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)63 << 16));
@@ -205,13 +201,11 @@ label_33d108:
     ctx->pc = 0x33d138u;
     WRITE16(ADD32(GPR_U32(ctx, 11), 160), (uint16_t)GPR_U32(ctx, 3));
     // 0x33d13c: 0x94829d56  lhu         $v0, -0x62AA($a0)
-    ctx->pc = 0x33d13cu;
     SET_GPR_ZE32(ctx, 2, (uint16_t)FAST_READ16(0x3E9D56u));
     // 0x33d140: 0xa56200a2  sh          $v0, 0xA2($t3)
     ctx->pc = 0x33d140u;
     WRITE16(ADD32(GPR_U32(ctx, 11), 162), (uint16_t)GPR_U32(ctx, 2));
     // 0x33d144: 0x94a39d58  lhu         $v1, -0x62A8($a1)
-    ctx->pc = 0x33d144u;
     SET_GPR_ZE32(ctx, 3, (uint16_t)FAST_READ16(0x3E9D58u));
     // 0x33d148: 0xa56300a4  sh          $v1, 0xA4($t3)
     ctx->pc = 0x33d148u;

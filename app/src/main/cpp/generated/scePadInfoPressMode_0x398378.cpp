@@ -70,7 +70,6 @@ void scePadInfoPressMode_0x398378(uint8_t* __restrict rdram, R5900Context* __res
     }
     // 0x3983b0: 0xc0e5ef2  jal         func_397BC8
     SET_GPR_U32(ctx, 31, 0x3983B8u);
-    ctx->pc = 0x3983B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3983B0u;
     // 0x3983b4: 0x3a0302d  daddu       $a2, $sp, $zero (Delay Slot)

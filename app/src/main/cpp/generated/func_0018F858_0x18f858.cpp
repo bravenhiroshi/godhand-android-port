@@ -322,7 +322,6 @@ label_18f898:
     // 0x18f898: 0x10400071  beqz        $v0, . + 4 + (0x71 << 2)
 label_18f89c:
     if (ctx->pc == 0x18F89Cu) {
-        ctx->pc = 0x18F89Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18F898u;
         // 0x18f89c: 0x3c020042  lui         $v0, 0x42 (Delay Slot)
@@ -402,7 +401,6 @@ label_18f8c8:
     // 0x18f8c8: 0x40f809  jalr        $v0
 label_18f8cc:
     if (ctx->pc == 0x18F8CCu) {
-        ctx->pc = 0x18F8CCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18F8C8u;
         // 0x18f8cc: 0x2242021  addu        $a0, $s1, $a0 (Delay Slot)
@@ -489,7 +487,6 @@ label_18f908:
     // 0x18f908: 0xc0c1a0e  jal         func_306838
 label_18f90c:
     if (ctx->pc == 0x18F90Cu) {
-        ctx->pc = 0x18F90Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18F908u;
         // 0x18f90c: 0x2408ffff  addiu       $t0, $zero, -0x1 (Delay Slot)
@@ -499,7 +496,6 @@ label_18f90c:
         goto label_18f910;
     }
     SET_GPR_U32(ctx, 31, 0x18F910u);
-    ctx->pc = 0x18F90Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18F908u;
     // 0x18f90c: 0x2408ffff  addiu       $t0, $zero, -0x1 (Delay Slot)
@@ -537,7 +533,6 @@ label_18f930:
     // 0x18f930: 0xc0b2e92  jal         func_2CBA48
 label_18f934:
     if (ctx->pc == 0x18F934u) {
-        ctx->pc = 0x18F934u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18F930u;
         // 0x18f934: 0x402d  daddu       $t0, $zero, $zero (Delay Slot)
@@ -547,7 +542,6 @@ label_18f934:
         goto label_18f938;
     }
     SET_GPR_U32(ctx, 31, 0x18F938u);
-    ctx->pc = 0x18F934u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18F930u;
     // 0x18f934: 0x402d  daddu       $t0, $zero, $zero (Delay Slot)
@@ -561,7 +555,6 @@ label_18f938:
     // 0x18f938: 0xc063f98  jal         func_18FE60
 label_18f93c:
     if (ctx->pc == 0x18F93Cu) {
-        ctx->pc = 0x18F93Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18F938u;
         // 0x18f93c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -571,7 +564,6 @@ label_18f93c:
         goto label_18f940;
     }
     SET_GPR_U32(ctx, 31, 0x18F940u);
-    ctx->pc = 0x18F93Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18F938u;
     // 0x18f93c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -588,7 +580,6 @@ label_18f944:
     // 0x18f944: 0x10800003  beqz        $a0, . + 4 + (0x3 << 2)
 label_18f948:
     if (ctx->pc == 0x18F948u) {
-        ctx->pc = 0x18F948u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18F944u;
         // 0x18f948: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -616,7 +607,6 @@ label_18f94c:
     // 0x18f94c: 0xc07f5c6  jal         func_1FD718
 label_18f950:
     if (ctx->pc == 0x18F950u) {
-        ctx->pc = 0x18F950u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18F94Cu;
         // 0x18f950: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)
@@ -626,7 +616,6 @@ label_18f950:
         goto label_18f954;
     }
     SET_GPR_U32(ctx, 31, 0x18F954u);
-    ctx->pc = 0x18F950u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18F94Cu;
     // 0x18f950: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)
@@ -640,7 +629,6 @@ label_18f954:
     // 0x18f954: 0xc06de42  jal         func_1B7908
 label_18f958:
     if (ctx->pc == 0x18F958u) {
-        ctx->pc = 0x18F958u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18F954u;
         // 0x18f958: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -650,7 +638,6 @@ label_18f958:
         goto label_18f95c;
     }
     SET_GPR_U32(ctx, 31, 0x18F95Cu);
-    ctx->pc = 0x18F958u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18F954u;
     // 0x18f958: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -1078,7 +1065,6 @@ label_18fa68:
     // 0x18fa68: 0x10560052  beq         $v0, $s6, . + 4 + (0x52 << 2)
 label_18fa6c:
     if (ctx->pc == 0x18FA6Cu) {
-        ctx->pc = 0x18FA6Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FA68u;
         // 0x18fa6c: 0x27be0020  addiu       $fp, $sp, 0x20 (Delay Slot)
@@ -1130,7 +1116,6 @@ label_18fa90:
     // 0x18fa90: 0xc05ce40  jal         func_173900
 label_18fa94:
     if (ctx->pc == 0x18FA94u) {
-        ctx->pc = 0x18FA94u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FA90u;
         // 0x18fa94: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -1140,7 +1125,6 @@ label_18fa94:
         goto label_18fa98;
     }
     SET_GPR_U32(ctx, 31, 0x18FA98u);
-    ctx->pc = 0x18FA94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18FA90u;
     // 0x18fa94: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -1157,7 +1141,6 @@ label_18fa9c:
     // 0x18fa9c: 0x5443003b  bnel        $v0, $v1, . + 4 + (0x3B << 2)
 label_18faa0:
     if (ctx->pc == 0x18FAA0u) {
-        ctx->pc = 0x18FAA0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FA9Cu;
         // 0x18faa0: 0x26d60001  addiu       $s6, $s6, 0x1 (Delay Slot)
@@ -1170,7 +1153,6 @@ label_18faa0:
     {
         const bool branch_taken_0x18fa9c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 3));
         if (branch_taken_0x18fa9c) {
-            ctx->pc = 0x18FAA0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x18FA9Cu;
             // 0x18faa0: 0x26d60001  addiu       $s6, $s6, 0x1 (Delay Slot)
@@ -1188,7 +1170,6 @@ label_18faa8:
     // 0x18faa8: 0xc0a4bd4  jal         func_292F50
 label_18faac:
     if (ctx->pc == 0x18FAACu) {
-        ctx->pc = 0x18FAACu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FAA8u;
         // 0x18faac: 0x244464f0  addiu       $a0, $v0, 0x64F0 (Delay Slot)
@@ -1198,7 +1179,6 @@ label_18faac:
         goto label_18fab0;
     }
     SET_GPR_U32(ctx, 31, 0x18FAB0u);
-    ctx->pc = 0x18FAACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18FAA8u;
     // 0x18faac: 0x244464f0  addiu       $a0, $v0, 0x64F0 (Delay Slot)
@@ -1310,7 +1290,6 @@ label_18fb1c:
     // 0x18fb1c: 0xc07df68  jal         func_1F7DA0
 label_18fb20:
     if (ctx->pc == 0x18FB20u) {
-        ctx->pc = 0x18FB20u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FB1Cu;
         // 0x18fb20: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -1320,7 +1299,6 @@ label_18fb20:
         goto label_18fb24;
     }
     SET_GPR_U32(ctx, 31, 0x18FB24u);
-    ctx->pc = 0x18FB20u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18FB1Cu;
     // 0x18fb20: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -1340,7 +1318,6 @@ label_18fb2c:
     // 0x18fb2c: 0xc051dca  jal         func_147728
 label_18fb30:
     if (ctx->pc == 0x18FB30u) {
-        ctx->pc = 0x18FB30u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FB2Cu;
         // 0x18fb30: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -1350,7 +1327,6 @@ label_18fb30:
         goto label_18fb34;
     }
     SET_GPR_U32(ctx, 31, 0x18FB34u);
-    ctx->pc = 0x18FB30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18FB2Cu;
     // 0x18fb30: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -1367,7 +1343,6 @@ label_18fb38:
     // 0x18fb38: 0xc051f10  jal         func_147C40
 label_18fb3c:
     if (ctx->pc == 0x18FB3Cu) {
-        ctx->pc = 0x18FB3Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FB38u;
         // 0x18fb3c: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -1377,7 +1352,6 @@ label_18fb3c:
         goto label_18fb40;
     }
     SET_GPR_U32(ctx, 31, 0x18FB40u);
-    ctx->pc = 0x18FB3Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18FB38u;
     // 0x18fb3c: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -1397,7 +1371,6 @@ label_18fb48:
     // 0x18fb48: 0xc051efe  jal         func_147BF8
 label_18fb4c:
     if (ctx->pc == 0x18FB4Cu) {
-        ctx->pc = 0x18FB4Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FB48u;
         // 0x18fb4c: 0x80282d  daddu       $a1, $a0, $zero (Delay Slot)
@@ -1407,7 +1380,6 @@ label_18fb4c:
         goto label_18fb50;
     }
     SET_GPR_U32(ctx, 31, 0x18FB50u);
-    ctx->pc = 0x18FB4Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18FB48u;
     // 0x18fb4c: 0x80282d  daddu       $a1, $a0, $zero (Delay Slot)
@@ -1424,7 +1396,6 @@ label_18fb54:
     // 0x18fb54: 0xc051d4a  jal         func_147528
 label_18fb58:
     if (ctx->pc == 0x18FB58u) {
-        ctx->pc = 0x18FB58u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FB54u;
         // 0x18fb58: 0x27a50030  addiu       $a1, $sp, 0x30 (Delay Slot)
@@ -1434,7 +1405,6 @@ label_18fb58:
         goto label_18fb5c;
     }
     SET_GPR_U32(ctx, 31, 0x18FB5Cu);
-    ctx->pc = 0x18FB58u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18FB54u;
     // 0x18fb58: 0x27a50030  addiu       $a1, $sp, 0x30 (Delay Slot)
@@ -1499,7 +1469,6 @@ label_18fb80:
     // 0x18fb80: 0xc05bd90  jal         func_16F640
 label_18fb84:
     if (ctx->pc == 0x18FB84u) {
-        ctx->pc = 0x18FB84u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FB80u;
         // 0x18fb84: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -1509,7 +1478,6 @@ label_18fb84:
         goto label_18fb88;
     }
     SET_GPR_U32(ctx, 31, 0x18FB88u);
-    ctx->pc = 0x18FB84u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18FB80u;
     // 0x18fb84: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -1541,7 +1509,6 @@ label_18fba0:
     // 0x18fba0: 0x10400004  beqz        $v0, . + 4 + (0x4 << 2)
 label_18fba4:
     if (ctx->pc == 0x18FBA4u) {
-        ctx->pc = 0x18FBA4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FBA0u;
         // 0x18fba4: 0x26520060  addiu       $s2, $s2, 0x60 (Delay Slot)
@@ -1638,7 +1605,6 @@ label_18fbe4:
     // 0x18fbe4: 0x3e00008  jr          $ra
 label_18fbe8:
     if (ctx->pc == 0x18FBE8u) {
-        ctx->pc = 0x18FBE8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x18FBE4u;
         // 0x18fbe8: 0x27bd0120  addiu       $sp, $sp, 0x120 (Delay Slot)

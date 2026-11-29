@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -35,8 +36,7 @@ void End__7cMcPort_0x7c31c8(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7c31d0: 0xc1f355e  jal         func_7CD578
     SET_GPR_U32(ctx, 31, 0x7C31D8u);
-    ctx->pc = 0x7CD578u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CD578u, 0x7C31D0u, 0x7C31D8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &sceMcEnd_0x7cd578, 0x7CD578u, 0x7C31D8u)) {
         return;
     }
 label_7c31d8:

@@ -43,7 +43,6 @@ void MoveEffect_0x30f228(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     // 0x30f23c: 0x34420800  ori         $v0, $v0, 0x800
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)2048);
     // 0x30f240: 0x8c647a78  lw          $a0, 0x7A78($v1)
-    ctx->pc = 0x30f240u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x747A78u));
     // 0x30f244: 0x3c100075  lui         $s0, 0x75
     SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)117 << 16));
@@ -81,14 +80,12 @@ void MoveEffect_0x30f228(uint8_t* __restrict rdram, R5900Context* __restrict ctx
         }
     }
     // 0x30f264: 0xc0c018a  jal         func_300628
-    ctx->pc = 0x30F264u;
     SET_GPR_U32(ctx, 31, 0x30F26Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &MoveEmitter_0x300628, 0x300628u, 0x30f26cu)) {
         return;
     }
 label_30f26c:
     // 0x30f26c: 0xc0bec3a  jal         func_2FB0E8
-    ctx->pc = 0x30F26Cu;
     SET_GPR_U32(ctx, 31, 0x30F274u);
     if (!runtime->callDirectStatic(rdram, ctx, &MoveEsp_0x2fb0e8, 0x2fb0e8u, 0x30f274u)) {
         return;

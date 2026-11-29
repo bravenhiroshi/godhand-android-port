@@ -154,8 +154,7 @@ label_7ad27c:
     // 0x7ad288: 0x248458d8  addiu       $a0, $a0, 0x58D8 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 22744));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B0438u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B0438u, 0x7AD284u, 0x7AD28Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getObjPtr__C12cEventMotionUsUc_0x7b0438, 0x7B0438u, 0x7AD28Cu)) {
         return;
     }
 label_7ad28c:
@@ -171,7 +170,6 @@ label_7ad28c:
     // 0x7ad298: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x306200u;
     if (!runtime->callDirectStatic(rdram, ctx, &KillEffect_0x306200, 0x306200u, 0x7AD29Cu)) {
         return;
     }
@@ -207,8 +205,7 @@ label_7ad2a4:
     // 0x7ad2b4: 0x248458d8  addiu       $a0, $a0, 0x58D8 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 22744));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B0438u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B0438u, 0x7AD2B0u, 0x7AD2B8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getObjPtr__C12cEventMotionUsUc_0x7b0438, 0x7B0438u, 0x7AD2B8u)) {
         return;
     }
 label_7ad2b8:
@@ -224,7 +221,6 @@ label_7ad2b8:
     // 0x7ad2c4: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x306200u;
     if (!runtime->callDirectStatic(rdram, ctx, &KillEffect_0x306200, 0x306200u, 0x7AD2C8u)) {
         return;
     }
@@ -271,7 +267,6 @@ label_7ad2d0:
     // 0x7ad2f4: 0x24080001  addiu       $t0, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x306470u;
     if (!runtime->callDirectStatic(rdram, ctx, &VanishEffect_0x306470, 0x306470u, 0x7AD2F8u)) {
         return;
     }

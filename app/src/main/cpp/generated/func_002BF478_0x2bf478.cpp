@@ -78,7 +78,6 @@ void func_002BF478_0x2bf478(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
 label_2bf4a0:
     // 0x2bf4a0: 0xc0afd32  jal         func_2BF4C8
-    ctx->pc = 0x2BF4A0u;
     SET_GPR_U32(ctx, 31, 0x2BF4A8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002BF4C8_0x2bf4c8, 0x2bf4c8u, 0x2bf4a8u)) {
         return;
@@ -101,7 +100,6 @@ label_2bf4a8:
     }
 label_2bf4b0:
     // 0x2bf4b0: 0xc0afd46  jal         func_2BF518
-    ctx->pc = 0x2BF4B0u;
     SET_GPR_U32(ctx, 31, 0x2BF4B8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_002BF518_0x2bf518, 0x2bf518u, 0x2bf4b8u)) {
         return;

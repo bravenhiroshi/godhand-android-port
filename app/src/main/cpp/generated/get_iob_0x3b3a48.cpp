@@ -44,7 +44,6 @@ void get_iob_0x3b3a48(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x3b3a5c: 0xc0ece16  jal         func_3B3858
     SET_GPR_U32(ctx, 31, 0x3B3A64u);
-    ctx->pc = 0x3B3A60u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B3A5Cu;
     // 0x3b3a60: 0x3c110040  lui         $s1, 0x40 (Delay Slot)
@@ -120,7 +119,6 @@ label_3b3a88:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 4294946536)));
     // 0x3b3a94: 0xc0ebf30  jal         func_3AFCC0
     SET_GPR_U32(ctx, 31, 0x3B3A9Cu);
-    ctx->pc = 0x3B3A98u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B3A94u;
     // 0x3b3a98: 0x2028021  addu        $s0, $s0, $v0 (Delay Slot)

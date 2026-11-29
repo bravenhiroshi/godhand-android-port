@@ -46,7 +46,6 @@ void InsertAlarm_0x3b6db8(uint8_t* __restrict rdram, R5900Context* __restrict ct
     // 0x3b6dd4: 0x43102d  daddu       $v0, $v0, $v1
     SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 3));
     // 0x3b6dd8: 0x8ca50018  lw          $a1, 0x18($a1)
-    ctx->pc = 0x3b6dd8u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x3FBEA8u));
     // 0x3b6ddc: 0x10000003  b           . + 4 + (0x3 << 2)
     ctx->pc = 0x3B6DDCu;
@@ -105,7 +104,6 @@ label_3b6dec:
     {
         const bool branch_taken_0x3b6e0c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x3b6e0c) {
-            ctx->pc = 0x3B6E10u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3B6E0Cu;
             // 0x3b6e10: 0xa0402d  daddu       $t0, $a1, $zero (Delay Slot)

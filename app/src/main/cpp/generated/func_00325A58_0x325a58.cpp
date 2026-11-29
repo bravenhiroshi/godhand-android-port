@@ -66,7 +66,6 @@ void func_00325A58_0x325a58(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x325a88u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x325a8c: 0x8c430000  lw          $v1, 0x0($v0)
-    ctx->pc = 0x325a8cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C80F0u));
     // 0x325a90: 0x1464000d  bne         $v1, $a0, . + 4 + (0xD << 2)
     ctx->pc = 0x325A90u;
@@ -145,7 +144,6 @@ label_325ac8:
     ctx->pc = 0x325ad4u;
     WRITE32(ADD32(GPR_U32(ctx, 3), 0), GPR_U32(ctx, 0));
     // 0x325ad8: 0xdc820000  ld          $v0, 0x0($a0)
-    ctx->pc = 0x325ad8u;
     SET_GPR_U64(ctx, 2, FAST_READ64(0x3C8190u));
     // 0x325adc: 0x14400018  bnez        $v0, . + 4 + (0x18 << 2)
     ctx->pc = 0x325ADCu;

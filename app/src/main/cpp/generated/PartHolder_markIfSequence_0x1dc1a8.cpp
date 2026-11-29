@@ -46,7 +46,6 @@ void PartHolder_markIfSequence_0x1dc1a8(uint8_t* __restrict rdram, R5900Context*
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 29), 36));
     // 0x1dc1c4: 0xc076fc6  jal         func_1DBF18
     SET_GPR_U32(ctx, 31, 0x1DC1CCu);
-    ctx->pc = 0x1DC1C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DC1C4u;
     // 0x1dc1c8: 0x27a80026  addiu       $t0, $sp, 0x26 (Delay Slot)
@@ -153,7 +152,6 @@ label_1dc1f4:
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 29), 68));
     // 0x1dc228: 0xc076fee  jal         func_1DBFB8
     SET_GPR_U32(ctx, 31, 0x1DC230u);
-    ctx->pc = 0x1DC22Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DC228u;
     // 0x1dc22c: 0x27ab0036  addiu       $t3, $sp, 0x36 (Delay Slot)

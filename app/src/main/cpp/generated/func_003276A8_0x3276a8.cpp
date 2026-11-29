@@ -50,7 +50,6 @@ void func_003276A8_0x3276a8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x3276c8: 0x24120001  addiu       $s2, $zero, 0x1
     SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x3276cc: 0x82020000  lb          $v0, 0x0($s0)
-    ctx->pc = 0x3276ccu;
     SET_GPR_S32(ctx, 2, (int8_t)FAST_READ8(0x3CF9F0u));
 label_3276d0:
     // 0x3276d0: 0x54520004  bnel        $v0, $s2, . + 4 + (0x4 << 2)
@@ -58,7 +57,6 @@ label_3276d0:
     {
         const bool branch_taken_0x3276d0 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 18));
         if (branch_taken_0x3276d0) {
-            ctx->pc = 0x3276D4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3276D0u;
             // 0x3276d4: 0x261000ac  addiu       $s0, $s0, 0xAC (Delay Slot)
@@ -70,7 +68,6 @@ label_3276d0:
     }
     // 0x3276d8: 0xc0c9cdc  jal         func_327370
     SET_GPR_U32(ctx, 31, 0x3276E0u);
-    ctx->pc = 0x3276DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3276D8u;
     // 0x3276dc: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

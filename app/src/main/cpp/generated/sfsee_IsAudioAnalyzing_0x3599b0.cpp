@@ -49,7 +49,6 @@ void sfsee_IsAudioAnalyzing_0x3599b0(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x3599d0: 0xc0d70e0  jal         func_35C380
     SET_GPR_U32(ctx, 31, 0x3599D8u);
-    ctx->pc = 0x3599D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3599D0u;
     // 0x3599d4: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -77,7 +76,6 @@ label_3599d8:
         }
     }
     // 0x3599e4: 0xc0d6872  jal         func_35A1C8
-    ctx->pc = 0x3599E4u;
     SET_GPR_U32(ctx, 31, 0x3599ECu);
     if (!runtime->callDirectStatic(rdram, ctx, &GetArrayElemA0C_35A1C8_0x35a1c8, 0x35a1c8u, 0x3599ecu)) {
         return;

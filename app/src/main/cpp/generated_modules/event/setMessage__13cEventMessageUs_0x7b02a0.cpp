@@ -54,8 +54,7 @@ void setMessage__13cEventMessageUs_0x7b02a0(uint8_t* __restrict rdram, R5900Cont
     // 0x7b02c0: 0x24845280  addiu       $a0, $a0, 0x5280 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 21120));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AEBE8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AEBE8u, 0x7B02BCu, 0x7B02C4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugIsEditMode__C9cEventEnv_0x7aebe8, 0x7AEBE8u, 0x7B02C4u)) {
         return;
     }
 label_7b02c4:
@@ -84,7 +83,6 @@ label_7b02c4:
     // 0x7b02d8: 0x302d  daddu       $a2, $zero, $zero
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x7b02dc: 0x8c4423a4  lw          $a0, 0x23A4($v0)
-    ctx->pc = 0x7b02dcu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C23A4u));
     // 0x7b02e0: 0x382d  daddu       $a3, $zero, $zero
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
@@ -95,7 +93,6 @@ label_7b02c4:
     // 0x7b02e8: 0x402d  daddu       $t0, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AEB68u;
     if (!runtime->callDirectStatic(rdram, ctx, &cMessage_create_0x2aeb68, 0x2AEB68u, 0x7B02ECu)) {
         return;
     }

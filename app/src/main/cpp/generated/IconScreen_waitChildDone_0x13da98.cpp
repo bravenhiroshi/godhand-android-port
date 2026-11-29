@@ -60,7 +60,6 @@ void IconScreen_waitChildDone_0x13da98(uint8_t* __restrict rdram, R5900Context* 
         }
     }
     // 0x13dabc: 0xc0aaa90  jal         func_2AAA40
-    ctx->pc = 0x13DABCu;
     SET_GPR_U32(ctx, 31, 0x13DAC4u);
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_move_0x2aaa40, 0x2aaa40u, 0x13dac4u)) {
         return;

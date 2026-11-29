@@ -83,7 +83,6 @@ void func_00166B60_0x166b60(uint8_t* __restrict rdram, R5900Context* __restrict 
 label_166b98:
     // 0x166b98: 0xc0aab0a  jal         func_2AAC28
     SET_GPR_U32(ctx, 31, 0x166BA0u);
-    ctx->pc = 0x166B9Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x166B98u;
     // 0x166b9c: 0x260400e0  addiu       $a0, $s0, 0xE0 (Delay Slot)
@@ -95,7 +94,6 @@ label_166b98:
 label_166ba0:
     // 0x166ba0: 0xc0aab0a  jal         func_2AAC28
     SET_GPR_U32(ctx, 31, 0x166BA8u);
-    ctx->pc = 0x166BA4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x166BA0u;
     // 0x166ba4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

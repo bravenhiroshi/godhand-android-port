@@ -64,7 +64,6 @@ label_2c1288:
         }
     }
     // 0x2c1298: 0xc0c3d68  jal         func_30F5A0
-    ctx->pc = 0x2C1298u;
     SET_GPR_U32(ctx, 31, 0x2C12A0u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x30f5a0, 0x30f5a0u, 0x2c12a0u)) {
         return;

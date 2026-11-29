@@ -143,7 +143,6 @@ label_1f7aa8:
     WRITE32(ADD32(GPR_U32(ctx, 16), 8), GPR_U32(ctx, 20));
     // 0x1f7ab4: 0xc07deba  jal         func_1F7AE8
     SET_GPR_U32(ctx, 31, 0x1F7ABCu);
-    ctx->pc = 0x1F7AB8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F7AB4u;
     // 0x1f7ab8: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)

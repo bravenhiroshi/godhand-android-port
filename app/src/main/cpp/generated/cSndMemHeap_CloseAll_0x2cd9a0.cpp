@@ -66,7 +66,6 @@ void cSndMemHeap_CloseAll_0x2cd9a0(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)96 << 16));
     // 0x2cd9bc: 0xc0b35e0  jal         func_2CD780
     SET_GPR_U32(ctx, 31, 0x2CD9C4u);
-    ctx->pc = 0x2CD9C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD9BCu;
     // 0x2cd9c0: 0x24842f80  addiu       $a0, $a0, 0x2F80 (Delay Slot)
@@ -80,7 +79,6 @@ label_2cd9c4:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)96 << 16));
     // 0x2cd9c8: 0xc0b35e0  jal         func_2CD780
     SET_GPR_U32(ctx, 31, 0x2CD9D0u);
-    ctx->pc = 0x2CD9CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD9C8u;
     // 0x2cd9cc: 0x24843310  addiu       $a0, $a0, 0x3310 (Delay Slot)
@@ -94,7 +92,6 @@ label_2cd9d0:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)96 << 16));
     // 0x2cd9d4: 0xc0b35e0  jal         func_2CD780
     SET_GPR_U32(ctx, 31, 0x2CD9DCu);
-    ctx->pc = 0x2CD9D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD9D4u;
     // 0x2cd9d8: 0x248436a0  addiu       $a0, $a0, 0x36A0 (Delay Slot)

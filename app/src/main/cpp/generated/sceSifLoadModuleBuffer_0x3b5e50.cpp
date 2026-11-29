@@ -33,7 +33,6 @@ void sceSifLoadModuleBuffer_0x3b5e50(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x3b5e58: 0xc0ed712  jal         func_3B5C48
     SET_GPR_U32(ctx, 31, 0x3B5E60u);
-    ctx->pc = 0x3B5E5Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B5E58u;
     // 0x3b5e5c: 0x3a0382d  daddu       $a3, $sp, $zero (Delay Slot)

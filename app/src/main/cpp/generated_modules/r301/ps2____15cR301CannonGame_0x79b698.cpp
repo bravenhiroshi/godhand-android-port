@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r301_functions.h"
 
 #include "ps2_syscalls.h"
@@ -61,8 +62,7 @@ void ps2____15cR301CannonGame_0x79b698(uint8_t* __restrict rdram, R5900Context* 
     // 0x79b6c0: 0x24050002  addiu       $a1, $zero, 0x2 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79D238u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79D238u, 0x79B6BCu, 0x79B6C4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2____16r301CannonGameId_0x79d238, 0x79D238u, 0x79B6C4u)) {
         return;
     }
 label_79b6c4:
@@ -112,8 +112,7 @@ label_79b6e0:
     // 0x79b6e8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79B0F0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79B0F0u, 0x79B6E4u, 0x79B6ECu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2____15cR301CannonBall_0x79b0f0, 0x79B0F0u, 0x79B6ECu)) {
         return;
     }
 label_79b6ec:
@@ -162,8 +161,7 @@ label_79b6f8:
     // 0x79b708: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7991D0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7991D0u, 0x79B704u, 0x79B70Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x7991d0, 0x7991D0u, 0x79B70Cu)) {
         return;
     }
 label_79b70c:

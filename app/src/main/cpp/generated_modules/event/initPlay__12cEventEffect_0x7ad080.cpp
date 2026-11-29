@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -42,8 +43,7 @@ void initPlay__12cEventEffect_0x7ad080(uint8_t* __restrict rdram, R5900Context* 
     // 0x7ad090: 0x24a54e68  addiu       $a1, $a1, 0x4E68 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), 20072));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B47A8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B47A8u, 0x7AD08Cu, 0x7AD094u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &mappingSeq__t15cEventSeqPlayer1Z15cEventSeqEffectPc_0x7b47a8, 0x7B47A8u, 0x7AD094u)) {
         return;
     }
 label_7ad094:
@@ -52,12 +52,10 @@ label_7ad094:
     // 0x7ad098: 0x3c040058  lui         $a0, 0x58
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)88 << 16));
     // 0x7ad09c: 0x8cc57a84  lw          $a1, 0x7A84($a2)
-    ctx->pc = 0x7ad09cu;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x747A84u));
     // 0x7ad0a0: 0x3c030001  lui         $v1, 0x1
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)1 << 16));
     // 0x7ad0a4: 0x8c826b34  lw          $v0, 0x6B34($a0)
-    ctx->pc = 0x7ad0a4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x586B34u));
     // 0x7ad0a8: 0xa32825  or          $a1, $a1, $v1
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) | GPR_U64(ctx, 3));

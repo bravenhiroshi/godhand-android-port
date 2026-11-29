@@ -91,7 +91,6 @@ label_7abe18:
     // 0x7abe30: 0x8e060054  lw          $a2, 0x54($s0) (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 84)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D9158u;
     if (!runtime->callDirectStatic(rdram, ctx, &cWorldLight_Del_LightData_0x2d9158, 0x2D9158u, 0x7ABE34u)) {
         return;
     }

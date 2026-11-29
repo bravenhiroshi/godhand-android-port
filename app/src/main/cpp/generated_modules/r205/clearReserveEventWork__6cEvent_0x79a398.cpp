@@ -46,7 +46,6 @@ void clearReserveEventWork__6cEvent_0x79a398(uint8_t* __restrict rdram, R5900Con
     // 0x79a3ac: 0x8c840038  lw          $a0, 0x38($a0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 4), 56)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A52F0u;
     if (!runtime->callDirectStatic(rdram, ctx, &memset_0x3a52f0, 0x3A52F0u, 0x79A3B0u)) {
         return;
     }

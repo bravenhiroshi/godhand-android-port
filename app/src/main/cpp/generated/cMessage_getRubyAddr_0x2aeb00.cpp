@@ -22,7 +22,6 @@ void cMessage_getRubyAddr_0x2aeb00(uint8_t* __restrict rdram, R5900Context* __re
     // 0x2aeb00: 0x3c020074  lui         $v0, 0x74
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)116 << 16));
     // 0x2aeb04: 0x8c437a0c  lw          $v1, 0x7A0C($v0)
-    ctx->pc = 0x2aeb04u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A0Cu));
     // 0x2aeb08: 0x1460000d  bnez        $v1, . + 4 + (0xD << 2)
     ctx->pc = 0x2AEB08u;

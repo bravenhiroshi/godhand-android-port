@@ -52,7 +52,6 @@ void sys_write__8stdiobufPCcl_0x3936c0(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_S32(ctx, 7, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 88)));
     // 0x3936e8: 0xc0e9a32  jal         func_3A68C8
     SET_GPR_U32(ctx, 31, 0x3936F0u);
-    ctx->pc = 0x3936ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3936E8u;
     // 0x3936ec: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

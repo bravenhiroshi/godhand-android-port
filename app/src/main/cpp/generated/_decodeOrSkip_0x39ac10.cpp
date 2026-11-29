@@ -53,7 +53,6 @@ void _decodeOrSkip_0x39ac10(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
     // 0x39ac30: 0xc0e69c8  jal         func_39A720
     SET_GPR_U32(ctx, 31, 0x39AC38u);
-    ctx->pc = 0x39AC34u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39AC30u;
     // 0x39ac34: 0xe0202d  daddu       $a0, $a3, $zero (Delay Slot)
@@ -81,7 +80,6 @@ label_39ac38:
 label_39ac40:
     // 0x39ac40: 0xc0e696c  jal         func_39A5B0
     SET_GPR_U32(ctx, 31, 0x39AC48u);
-    ctx->pc = 0x39AC44u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39AC40u;
     // 0x39ac44: 0xe0202d  daddu       $a0, $a3, $zero (Delay Slot)

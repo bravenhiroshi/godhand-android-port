@@ -106,7 +106,6 @@ label_32f124:
     {
         const bool branch_taken_0x32f128 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x32f128) {
-            ctx->pc = 0x32F12Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x32F128u;
             // 0x32f12c: 0x2321026  xor         $v0, $s1, $s2 (Delay Slot)
@@ -121,7 +120,6 @@ label_32f124:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     // 0x32f134: 0xc0ca7e6  jal         func_329F98
     SET_GPR_U32(ctx, 31, 0x32F13Cu);
-    ctx->pc = 0x32F138u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32F134u;
     // 0x32f138: 0x26100004  addiu       $s0, $s0, 0x4 (Delay Slot)

@@ -52,7 +52,6 @@ void func_0035E590_0x35e590(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x35e5b4: 0xc0d783c  jal         func_35E0F0
     SET_GPR_U32(ctx, 31, 0x35E5BCu);
-    ctx->pc = 0x35E5B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35E5B4u;
     // 0x35e5b8: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -82,7 +81,6 @@ label_35e5bc:
         }
     }
     // 0x35e5cc: 0xc0d7a6a  jal         func_35E9A8
-    ctx->pc = 0x35E5CCu;
     SET_GPR_U32(ctx, 31, 0x35E5D4u);
     if (!runtime->callDirectStatic(rdram, ctx, &isEnableVidFtr_0x35e9a8, 0x35e9a8u, 0x35e5d4u)) {
         return;

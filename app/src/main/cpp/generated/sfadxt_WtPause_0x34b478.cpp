@@ -43,7 +43,6 @@ void sfadxt_WtPause_0x34b478(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x34b490: 0xc0cacc0  jal         func_32B300
     SET_GPR_U32(ctx, 31, 0x34B498u);
-    ctx->pc = 0x34B494u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34B490u;
     // 0x34b494: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

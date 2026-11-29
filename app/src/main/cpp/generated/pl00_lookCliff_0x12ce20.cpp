@@ -26,7 +26,6 @@ void pl00_lookCliff_0x12ce20(uint8_t* __restrict rdram, R5900Context* __restrict
     {
         const bool branch_taken_0x12ce24 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 5));
         if (branch_taken_0x12ce24) {
-            ctx->pc = 0x12CE28u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x12CE24u;
             // 0x12ce28: 0x24020035  addiu       $v0, $zero, 0x35 (Delay Slot)

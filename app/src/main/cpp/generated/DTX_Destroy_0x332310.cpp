@@ -66,7 +66,6 @@ void DTX_Destroy_0x332310(uint8_t* __restrict rdram, R5900Context* __restrict ct
     }
 label_332338:
     // 0x332338: 0xc0cc9de  jal         func_332778
-    ctx->pc = 0x332338u;
     SET_GPR_U32(ctx, 31, 0x332340u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00332778_0x332778, 0x332778u, 0x332340u)) {
         return;

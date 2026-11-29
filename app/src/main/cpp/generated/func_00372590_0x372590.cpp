@@ -1509,7 +1509,6 @@ label_372c0c:
     {
         const bool branch_taken_0x372c10 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x372c10) {
-            ctx->pc = 0x372C14u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x372C10u;
             // 0x372c14: 0x29420018  slti        $v0, $t2, 0x18 (Delay Slot)

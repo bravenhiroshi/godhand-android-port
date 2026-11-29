@@ -52,12 +52,10 @@ void cE3_setEnding_0x201e80(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x201ea4: 0x80882d  daddu       $s1, $a0, $zero
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x201ea8: 0x8ce37a84  lw          $v1, 0x7A84($a3)
-    ctx->pc = 0x201ea8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A84u));
     // 0x201eac: 0xa0902d  daddu       $s2, $a1, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     // 0x201eb0: 0x8e06fff4  lw          $a2, -0xC($s0)
-    ctx->pc = 0x201eb0u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x747A78u));
     // 0x201eb4: 0x621825  or          $v1, $v1, $v0
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) | GPR_U64(ctx, 2));

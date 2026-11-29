@@ -75,7 +75,6 @@ void cSndSeVoice_StartAtOrigin_0x2cdf18(uint8_t* __restrict rdram, R5900Context*
     SET_GPR_U64(ctx, 20, (uint64_t)GPR_U64(ctx, 9) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cdf64: 0xc0b368e  jal         func_2CDA38
     SET_GPR_U32(ctx, 31, 0x2CDF6Cu);
-    ctx->pc = 0x2CDF68u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CDF64u;
     // 0x2cdf68: 0x140b02d  daddu       $s6, $t2, $zero (Delay Slot)

@@ -63,7 +63,6 @@ label_340990:
     {
         const bool branch_taken_0x340998 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x340998) {
-            ctx->pc = 0x34099Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x340998u;
             // 0x34099c: 0x3c040045  lui         $a0, 0x45 (Delay Slot)
@@ -80,7 +79,6 @@ label_340990:
     {
         const bool branch_taken_0x3409a4 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3409a4) {
-            ctx->pc = 0x3409A8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3409A4u;
             // 0x3409a8: 0x3c040045  lui         $a0, 0x45 (Delay Slot)
@@ -175,7 +173,6 @@ label_3409ec:
     {
         const bool branch_taken_0x3409f4 = (GPR_S64(ctx, 2) < 0);
         if (branch_taken_0x3409f4) {
-            ctx->pc = 0x3409F8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3409F4u;
             // 0x3409f8: 0x21023  negu        $v0, $v0 (Delay Slot)

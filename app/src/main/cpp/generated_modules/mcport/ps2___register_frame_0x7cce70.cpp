@@ -46,7 +46,6 @@ void ps2___register_frame_0x7cce70(uint8_t* __restrict rdram, R5900Context* __re
     // 0x7cce84: 0x24040018  addiu       $a0, $zero, 0x18 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 24));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A7C70u;
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A7C70_0x3a7c70, 0x3A7C70u, 0x7CCE88u)) {
         return;
     }

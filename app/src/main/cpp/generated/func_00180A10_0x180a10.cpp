@@ -54,7 +54,6 @@ void func_00180A10_0x180a10(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 208), GPR_U64(ctx, 31));
     // 0x180a2c: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x180A34u);
-    ctx->pc = 0x180A30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x180A2Cu;
     // 0x180a30: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -205,7 +204,6 @@ label_180acc:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x180ae0: 0xc07f6bc  jal         func_1FDAF0
     SET_GPR_U32(ctx, 31, 0x180AE8u);
-    ctx->pc = 0x180AE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x180AE0u;
     // 0x180ae4: 0x220302d  daddu       $a2, $s1, $zero (Delay Slot)

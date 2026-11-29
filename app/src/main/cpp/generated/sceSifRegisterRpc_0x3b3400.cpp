@@ -67,7 +67,6 @@ void sceSifRegisterRpc_0x3b3400(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 112), GPR_U64(ctx, 31));
     // 0x3b343c: 0xc0ed8e8  jal         func_3B63A0
     SET_GPR_U32(ctx, 31, 0x3B3444u);
-    ctx->pc = 0x3B3440u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B343Cu;
     // 0x3b3440: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)

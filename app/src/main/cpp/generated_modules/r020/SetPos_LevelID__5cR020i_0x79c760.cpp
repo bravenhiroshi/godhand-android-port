@@ -217,7 +217,6 @@ label_79c850:
     // 0x79c864: 0x8e05fff8  lw          $a1, -0x8($s0) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4294967288)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA410u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_getIDWork_0x2aa410, 0x2AA410u, 0x79C868u)) {
         return;
     }
@@ -240,7 +239,6 @@ label_79c868:
     // 0x79c87c: 0x8e05fffc  lw          $a1, -0x4($s0) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4294967292)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA410u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_getIDWork_0x2aa410, 0x2AA410u, 0x79C880u)) {
         return;
     }
@@ -263,7 +261,6 @@ label_79c880:
     // 0x79c894: 0x8e050000  lw          $a1, 0x0($s0) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA410u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_getIDWork_0x2aa410, 0x2AA410u, 0x79C898u)) {
         return;
     }
@@ -288,7 +285,6 @@ label_79c898:
     // 0x79c8b0: 0x8e05fff8  lw          $a1, -0x8($s0) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4294967288)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA410u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_getIDWork_0x2aa410, 0x2AA410u, 0x79C8B4u)) {
         return;
     }
@@ -309,7 +305,6 @@ label_79c8b4:
     // 0x79c8c4: 0x8e05fffc  lw          $a1, -0x4($s0) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4294967292)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA410u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_getIDWork_0x2aa410, 0x2AA410u, 0x79C8C8u)) {
         return;
     }
@@ -332,7 +327,6 @@ label_79c8c8:
     // 0x79c8dc: 0x2610000c  addiu       $s0, $s0, 0xC (Delay Slot)
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 12));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA410u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_getIDWork_0x2aa410, 0x2AA410u, 0x79C8E0u)) {
         return;
     }

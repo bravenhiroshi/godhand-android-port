@@ -33,7 +33,6 @@ void espSys_effDataRelease_0x305778(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x305780: 0xc0c166a  jal         func_3059A8
     SET_GPR_U32(ctx, 31, 0x305788u);
-    ctx->pc = 0x305784u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x305780u;
     // 0x305784: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)

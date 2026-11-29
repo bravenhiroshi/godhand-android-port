@@ -96,7 +96,6 @@ label_3291f0:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3291f8: 0xc0ccf38  jal         func_333CE0
     SET_GPR_U32(ctx, 31, 0x329200u);
-    ctx->pc = 0x3291FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3291F8u;
     // 0x3291fc: 0x382d  daddu       $a3, $zero, $zero (Delay Slot)

@@ -201,7 +201,6 @@ label_1ab998:
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 0)));
     // 0x1ab9b8: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x1AB9C0u);
-    ctx->pc = 0x1AB9BCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1AB9B8u;
     // 0x1ab9bc: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)

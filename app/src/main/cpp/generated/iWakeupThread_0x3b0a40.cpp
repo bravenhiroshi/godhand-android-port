@@ -62,7 +62,6 @@ label_3b0a54:
         }
     }
     // 0x3b0a60: 0xc0ebef8  jal         func_3AFBE0
-    ctx->pc = 0x3B0A60u;
     SET_GPR_U32(ctx, 31, 0x3B0A68u);
     if (!runtime->callDirectStatic(rdram, ctx, &iWakeupThread_0x3afbe0, 0x3afbe0u, 0x3b0a68u)) {
         return;
@@ -139,7 +138,6 @@ label_3b0a8c:
     // 0x3b0a90: 0x2463df98  addiu       $v1, $v1, -0x2068
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294959000));
     // 0x3b0a94: 0x8ca4df90  lw          $a0, -0x2070($a1)
-    ctx->pc = 0x3b0a94u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x77DF90u));
     // 0x3b0a98: 0x8c620004  lw          $v0, 0x4($v1)
     ctx->pc = 0x3b0a98u;

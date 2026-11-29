@@ -24,13 +24,11 @@ void Obj0000_Set_Fields_68_6C_From_D_007474A0_1615D0_0x1615d0(uint8_t* __restric
     // 0x1615d4: 0x244274a0  addiu       $v0, $v0, 0x74A0
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 29856));
     // 0x1615d8: 0x8c4305d8  lw          $v1, 0x5D8($v0)
-    ctx->pc = 0x1615d8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A78u));
     // 0x1615dc: 0xac830068  sw          $v1, 0x68($a0)
     ctx->pc = 0x1615dcu;
     WRITE32(ADD32(GPR_U32(ctx, 4), 104), GPR_U32(ctx, 3));
     // 0x1615e0: 0x8c4505e0  lw          $a1, 0x5E0($v0)
-    ctx->pc = 0x1615e0u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x747A80u));
     // 0x1615e4: 0x3e00008  jr          $ra
     ctx->pc = 0x1615E4u;

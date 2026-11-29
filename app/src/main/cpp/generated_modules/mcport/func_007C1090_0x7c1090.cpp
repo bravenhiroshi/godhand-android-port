@@ -82,7 +82,6 @@ void func_007C1090_0x7c1090(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x7c10c0: 0x26040020  addiu       $a0, $s0, 0x20 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 32));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9DC0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_0x2a9dc0, 0x2A9DC0u, 0x7C10C4u)) {
         return;
     }

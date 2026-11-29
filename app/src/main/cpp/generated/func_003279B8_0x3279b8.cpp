@@ -38,7 +38,6 @@ void func_003279B8_0x3279b8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x3279c8: 0x24040001  addiu       $a0, $zero, 0x1
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x3279cc: 0x8c430000  lw          $v1, 0x0($v0)
-    ctx->pc = 0x3279ccu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3D04B0u));
     // 0x3279d0: 0x24630001  addiu       $v1, $v1, 0x1
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 1));
@@ -65,7 +64,6 @@ void func_003279B8_0x3279b8(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 1232));
     // 0x3279e8: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x3279F0u);
-    ctx->pc = 0x3279ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3279E8u;
     // 0x3279ec: 0x24060f00  addiu       $a2, $zero, 0xF00 (Delay Slot)

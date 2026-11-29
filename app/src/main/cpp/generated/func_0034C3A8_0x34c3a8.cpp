@@ -154,7 +154,6 @@ void func_0034C3A8_0x34c3a8(uint8_t* __restrict rdram, R5900Context* __restrict 
 label_34c430:
     // 0x34c430: 0xc0d31a0  jal         func_34C680
     SET_GPR_U32(ctx, 31, 0x34C438u);
-    ctx->pc = 0x34C434u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34C430u;
     // 0x34c434: 0x260282d  daddu       $a1, $s3, $zero (Delay Slot)
@@ -173,7 +172,6 @@ label_34c438:
     {
         const bool branch_taken_0x34c440 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x34c440) {
-            ctx->pc = 0x34C444u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x34C440u;
             // 0x34c444: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
@@ -191,7 +189,6 @@ label_34c438:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34c454: 0xc0d31a0  jal         func_34C680
     SET_GPR_U32(ctx, 31, 0x34C45Cu);
-    ctx->pc = 0x34C458u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34C454u;
     // 0x34c458: 0x200302d  daddu       $a2, $s0, $zero (Delay Slot)
@@ -208,7 +205,6 @@ label_34c45c:
     {
         const bool branch_taken_0x34c460 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x34c460) {
-            ctx->pc = 0x34C464u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x34C460u;
             // 0x34c464: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
@@ -224,7 +220,6 @@ label_34c45c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 22) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34c470: 0xc0d375c  jal         func_34DD70
     SET_GPR_U32(ctx, 31, 0x34C478u);
-    ctx->pc = 0x34C474u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34C470u;
     // 0x34c474: 0x34a5040b  ori         $a1, $a1, 0x40B (Delay Slot)
@@ -271,7 +266,6 @@ label_34c480:
     }
     // 0x34c490: 0xc0d313e  jal         func_34C4F8
     SET_GPR_U32(ctx, 31, 0x34C498u);
-    ctx->pc = 0x34C494u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34C490u;
     // 0x34c494: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)

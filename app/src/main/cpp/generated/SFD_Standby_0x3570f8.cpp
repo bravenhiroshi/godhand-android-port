@@ -36,7 +36,6 @@ void SFD_Standby_0x3570f8(uint8_t* __restrict rdram, R5900Context* __restrict ct
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x357104: 0xc0d37b2  jal         func_34DEC8
     SET_GPR_U32(ctx, 31, 0x35710Cu);
-    ctx->pc = 0x357108u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x357104u;
     // 0x357108: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

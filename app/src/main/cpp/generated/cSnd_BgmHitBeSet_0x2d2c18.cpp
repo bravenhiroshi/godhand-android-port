@@ -67,7 +67,6 @@ void cSnd_BgmHitBeSet_0x2d2c18(uint8_t* __restrict rdram, R5900Context* __restri
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)69 << 16));
     // 0x2d2c44: 0xc0e959e  jal         func_3A5678
     SET_GPR_U32(ctx, 31, 0x2D2C4Cu);
-    ctx->pc = 0x2D2C48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D2C44u;
     // 0x2d2c48: 0x24a5d100  addiu       $a1, $a1, -0x2F00 (Delay Slot)

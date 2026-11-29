@@ -35,7 +35,6 @@ void VSync_0x3b0130(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2
     ctx->pc = 0x3b0134u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3b0138: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x3B0138u;
     SET_GPR_U32(ctx, 31, 0x3B0140u);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x3b0140u)) {
         return;
@@ -69,7 +68,6 @@ label_3b0140:
         }
     }
     // 0x3b015c: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B015Cu;
     SET_GPR_U32(ctx, 31, 0x3B0164u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b0164u)) {
         return;
@@ -107,7 +105,6 @@ label_3b0170:
         }
     }
     // 0x3b018c: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x3B018Cu;
     SET_GPR_U32(ctx, 31, 0x3B0194u);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x3b0194u)) {
         return;

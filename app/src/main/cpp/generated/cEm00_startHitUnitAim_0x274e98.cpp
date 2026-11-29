@@ -44,7 +44,6 @@ void cEm00_startHitUnitAim_0x274e98(uint8_t* __restrict rdram, R5900Context* __r
     // 0x274eb0: 0x24040700  addiu       $a0, $zero, 0x700
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1792));
     // 0x274eb4: 0x94437a50  lhu         $v1, 0x7A50($v0)
-    ctx->pc = 0x274eb4u;
     SET_GPR_ZE32(ctx, 3, (uint16_t)FAST_READ16(0x747A50u));
     // 0x274eb8: 0x14640020  bne         $v1, $a0, . + 4 + (0x20 << 2)
     ctx->pc = 0x274EB8u;
@@ -108,7 +107,6 @@ label_274ed8:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x274ee8: 0xc0b098e  jal         func_2C2638
     SET_GPR_U32(ctx, 31, 0x274EF0u);
-    ctx->pc = 0x274EECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x274EE8u;
     // 0x274eec: 0x27a70010  addiu       $a3, $sp, 0x10 (Delay Slot)

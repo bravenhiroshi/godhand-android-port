@@ -108,7 +108,6 @@ void ScaleCtrl__15cR301CannonBall_0x79b340(uint8_t* __restrict rdram, R5900Conte
     // 0x79b390: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F7E28u;
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0LengthSq_0x1f7e28, 0x1F7E28u, 0x79B394u)) {
         return;
     }
@@ -132,7 +131,6 @@ label_79b394:
     }
     // 0x79b3ac: 0xc0e8910  jal         func_3A2440
     SET_GPR_U32(ctx, 31, 0x79B3B4u);
-    ctx->pc = 0x3A2440u;
     if (!runtime->callDirectStatic(rdram, ctx, &sqrtf_0x3a2440, 0x3A2440u, 0x79B3B4u)) {
         return;
     }

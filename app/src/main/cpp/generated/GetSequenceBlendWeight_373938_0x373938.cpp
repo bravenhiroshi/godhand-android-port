@@ -42,7 +42,6 @@ void GetSequenceBlendWeight_373938_0x373938(uint8_t* __restrict rdram, R5900Cont
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x37394c: 0xc0dce94  jal         func_373A50
     SET_GPR_U32(ctx, 31, 0x373954u);
-    ctx->pc = 0x373950u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x37394Cu;
     // 0x373950: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -81,7 +80,6 @@ label_373954:
 label_373968:
     // 0x373968: 0xc0dcec8  jal         func_373B20
     SET_GPR_U32(ctx, 31, 0x373970u);
-    ctx->pc = 0x37396Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x373968u;
     // 0x37396c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -35,7 +35,6 @@ void cScenario_setOmBreak_2C5318_0x2c5318(uint8_t* __restrict rdram, R5900Contex
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2c5324: 0xc0afb2c  jal         func_2BECB0
     SET_GPR_U32(ctx, 31, 0x2C532Cu);
-    ctx->pc = 0x2C5328u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C5324u;
     // 0x2c5328: 0x24848658  addiu       $a0, $a0, -0x79A8 (Delay Slot)

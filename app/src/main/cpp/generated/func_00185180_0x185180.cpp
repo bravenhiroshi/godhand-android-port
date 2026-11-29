@@ -56,7 +56,6 @@ void func_00185180_0x185180(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
     // 0x18519c: 0xc061470  jal         func_1851C0
     SET_GPR_U32(ctx, 31, 0x1851A4u);
-    ctx->pc = 0x1851A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x18519Cu;
     // 0x1851a0: 0x24050004  addiu       $a1, $zero, 0x4 (Delay Slot)

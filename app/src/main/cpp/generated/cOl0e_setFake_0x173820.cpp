@@ -99,7 +99,6 @@ void cOl0e_setFake_0x173820(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
     // 0x173860: 0xc07f59a  jal         func_1FD668
     SET_GPR_U32(ctx, 31, 0x173868u);
-    ctx->pc = 0x173864u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x173860u;
     // 0x173864: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -181,7 +180,6 @@ label_173894:
     }
     // 0x1738a0: 0xc07f59a  jal         func_1FD668
     SET_GPR_U32(ctx, 31, 0x1738A8u);
-    ctx->pc = 0x1738A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1738A0u;
     // 0x1738a4: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

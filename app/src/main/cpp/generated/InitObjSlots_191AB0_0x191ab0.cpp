@@ -51,7 +51,6 @@ void InitObjSlots_191AB0_0x191ab0(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x191ad0: 0xc0709fa  jal         func_1C27E8
     SET_GPR_U32(ctx, 31, 0x191AD8u);
-    ctx->pc = 0x191AD4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x191AD0u;
     // 0x191ad4: 0x26300620  addiu       $s0, $s1, 0x620 (Delay Slot)
@@ -90,7 +89,6 @@ label_191ae8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x191b00: 0xc05bd90  jal         func_16F640
     SET_GPR_U32(ctx, 31, 0x191B08u);
-    ctx->pc = 0x191B04u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x191B00u;
     // 0x191b04: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

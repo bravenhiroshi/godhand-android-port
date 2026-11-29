@@ -38,7 +38,6 @@ void func_0079C200_0x79c200(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79c204: 0x27bdffd0  addiu       $sp, $sp, -0x30
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967248));
     // 0x79c208: 0x8c44c800  lw          $a0, -0x3800($v0)
-    ctx->pc = 0x79c208u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x79C800u));
     // 0x79c20c: 0x7fb10010  sq          $s1, 0x10($sp)
     ctx->pc = 0x79c20cu;
@@ -58,7 +57,6 @@ void func_0079C200_0x79c200(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79c220: 0x40882d  daddu       $s1, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1EEA38u;
     if (!runtime->callDirectStatic(rdram, ctx, &ColiseumBattle_Initialize_0x1eea38, 0x1EEA38u, 0x79C224u)) {
         return;
     }
@@ -86,7 +84,6 @@ label_79c224:
     // 0x79c248: 0x240a0001  addiu       $t2, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x307208u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_start_0x307208, 0x307208u, 0x79C24Cu)) {
         return;
     }
@@ -102,7 +99,6 @@ label_79c250:
     // 0x79c254: 0x24840f00  addiu       $a0, $a0, 0xF00 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 3840));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1EEC98u;
     if (!runtime->callDirectStatic(rdram, ctx, &ColiseumBattle_Main_0x1eec98, 0x1EEC98u, 0x79C258u)) {
         return;
     }
@@ -120,8 +116,7 @@ label_79c258:
     // 0x79c264: 0x8c440020  lw          $a0, 0x20($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 32)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5AA0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2D5AA0u, 0x79C260u, 0x79C268u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cTaskWork_sleep_0x2d5aa0, 0x2D5AA0u, 0x79C268u)) {
         return;
     }
 label_79c268:

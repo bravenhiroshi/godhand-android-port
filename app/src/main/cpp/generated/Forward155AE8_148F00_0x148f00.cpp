@@ -31,14 +31,12 @@ void Forward155AE8_148F00_0x148f00(uint8_t* __restrict rdram, R5900Context* __re
     // 0x148f04: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x148f08: 0x8c4676b0  lw          $a2, 0x76B0($v0)
-    ctx->pc = 0x148f08u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x7476B0u));
     // 0x148f0c: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x148f0cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x148f10: 0xc0556ba  jal         func_155AE8
     SET_GPR_U32(ctx, 31, 0x148F18u);
-    ctx->pc = 0x148F14u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x148F10u;
     // 0x148f14: 0x30c60001  andi        $a2, $a2, 0x1 (Delay Slot)

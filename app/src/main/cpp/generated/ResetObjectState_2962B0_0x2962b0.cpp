@@ -41,7 +41,6 @@ void ResetObjectState_2962B0_0x2962b0(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)87 << 16));
     // 0x2962c4: 0xc07e7fc  jal         func_1F9FF0
     SET_GPR_U32(ctx, 31, 0x2962CCu);
-    ctx->pc = 0x2962C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2962C4u;
     // 0x2962c8: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
@@ -56,7 +55,6 @@ label_2962cc:
     WRITE32(ADD32(GPR_U32(ctx, 16), 56), GPR_U32(ctx, 2));
     // 0x2962d0: 0xc0a5d98  jal         func_297660
     SET_GPR_U32(ctx, 31, 0x2962D8u);
-    ctx->pc = 0x2962D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2962D0u;
     // 0x2962d4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

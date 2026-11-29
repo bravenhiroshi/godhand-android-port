@@ -53,7 +53,6 @@ void VtObj_destroyDerived_0x1710f0(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 6880));
     // 0x171118: 0xc0ab4a2  jal         func_2AD288
     SET_GPR_U32(ctx, 31, 0x171120u);
-    ctx->pc = 0x17111Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x171118u;
     // 0x17111c: 0x24050002  addiu       $a1, $zero, 0x2 (Delay Slot)
@@ -67,7 +66,6 @@ label_171120:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x171124: 0xc06dbce  jal         func_1B6F38
     SET_GPR_U32(ctx, 31, 0x17112Cu);
-    ctx->pc = 0x171128u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x171124u;
     // 0x171128: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

@@ -80,7 +80,6 @@ label_2cd57c:
     }
     // 0x2cd588: 0xc0dcd3c  jal         func_3734F0
     SET_GPR_U32(ctx, 31, 0x2CD590u);
-    ctx->pc = 0x2CD58Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD588u;
     // 0x2cd58c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -100,7 +99,6 @@ label_2cd590:
     ctx->f[13] = FPU_MOV_S(ctx->f[20]);
     // 0x2cd5a0: 0xc0dcd78  jal         func_3735E0
     SET_GPR_U32(ctx, 31, 0x2CD5A8u);
-    ctx->pc = 0x2CD5A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD5A0u;
     // 0x2cd5a4: 0x2405ffff  addiu       $a1, $zero, -0x1 (Delay Slot)

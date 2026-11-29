@@ -45,7 +45,6 @@ void InitSlotParams_200658_0x200658(uint8_t* __restrict rdram, R5900Context* __r
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 31352));
     // 0x200674: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x20067Cu);
-    ctx->pc = 0x200678u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x200674u;
     // 0x200678: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

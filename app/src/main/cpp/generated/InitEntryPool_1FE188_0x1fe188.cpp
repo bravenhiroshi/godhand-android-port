@@ -54,7 +54,6 @@ void InitEntryPool_1FE188_0x1fe188(uint8_t* __restrict rdram, R5900Context* __re
 label_1fe1b0:
     // 0x1fe1b0: 0xc07f852  jal         func_1FE148
     SET_GPR_U32(ctx, 31, 0x1FE1B8u);
-    ctx->pc = 0x1FE1B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FE1B0u;
     // 0x1fe1b4: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)

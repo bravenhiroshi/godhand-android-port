@@ -54,7 +54,6 @@ void ChkReflectKeyInput__15cR301CannonGameP15cR301CannonBall_0x79c9b0(uint8_t* _
     }
     // 0x79c9c4: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x79C9CCu);
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x79C9CCu)) {
         return;
     }
@@ -248,7 +247,6 @@ label_79ca48:
     }
     // 0x79ca90: 0xc0e8910  jal         func_3A2440
     SET_GPR_U32(ctx, 31, 0x79CA98u);
-    ctx->pc = 0x3A2440u;
     if (!runtime->callDirectStatic(rdram, ctx, &sqrtf_0x3a2440, 0x3A2440u, 0x79CA98u)) {
         return;
     }

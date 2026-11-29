@@ -145,7 +145,6 @@ label_2e80bc:
     // 0x2e80c4: 0x46156303  div.s       $f12, $f12, $f21
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[12], ctx->f[21]);
     // 0x2e80c8: 0xc0e871e  jal         func_3A1C78
-    ctx->pc = 0x2E80C8u;
     SET_GPR_U32(ctx, 31, 0x2E80D0u);
     if (!runtime->callDirectStatic(rdram, ctx, &expf_0x3a1c78, 0x3a1c78u, 0x2e80d0u)) {
         return;

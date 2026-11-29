@@ -39,7 +39,6 @@ void _sceFsSemInit_0x3b3e70(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x3b3e80u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
     // 0x3b3e84: 0x8e02aee4  lw          $v0, -0x511C($s0)
-    ctx->pc = 0x3b3e84u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3FAEE4u));
     // 0x3b3e88: 0x1443000b  bne         $v0, $v1, . + 4 + (0xB << 2)
     ctx->pc = 0x3B3E88u;

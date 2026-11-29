@@ -53,7 +53,6 @@ void SetField80AddrAndForwardAlt_140B58_0x140b58(uint8_t* __restrict rdram, R590
         }
     }
     // 0x140b74: 0xc0c3d68  jal         func_30F5A0
-    ctx->pc = 0x140B74u;
     SET_GPR_U32(ctx, 31, 0x140B7Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x30f5a0, 0x30f5a0u, 0x140b7cu)) {
         return;

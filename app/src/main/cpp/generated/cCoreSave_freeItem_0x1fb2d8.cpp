@@ -29,7 +29,6 @@ void cCoreSave_freeItem_0x1fb2d8(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x1fb2d8: 0x3c020074  lui         $v0, 0x74
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)116 << 16));
     // 0x1fb2dc: 0x90437a51  lbu         $v1, 0x7A51($v0)
-    ctx->pc = 0x1fb2dcu;
     SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x747A51u));
     // 0x1fb2e0: 0x10600010  beqz        $v1, . + 4 + (0x10 << 2)
     ctx->pc = 0x1FB2E0u;

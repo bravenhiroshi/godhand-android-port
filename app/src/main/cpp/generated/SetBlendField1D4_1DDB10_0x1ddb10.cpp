@@ -104,7 +104,6 @@ void SetBlendField1D4_1DDB10_0x1ddb10(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) | GPR_U64(ctx, 3));
     // 0x1ddb90: 0xc0b5a44  jal         func_2D6910
     SET_GPR_U32(ctx, 31, 0x1DDB98u);
-    ctx->pc = 0x1DDB94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DDB90u;
     // 0x1ddb94: 0x24070003  addiu       $a3, $zero, 0x3 (Delay Slot)
@@ -132,7 +131,6 @@ label_1ddb98:
 label_1ddba0:
     // 0x1ddba0: 0xc0b5a52  jal         func_2D6948
     SET_GPR_U32(ctx, 31, 0x1DDBA8u);
-    ctx->pc = 0x1DDBA4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DDBA0u;
     // 0x1ddba4: 0x24e401d4  addiu       $a0, $a3, 0x1D4 (Delay Slot)

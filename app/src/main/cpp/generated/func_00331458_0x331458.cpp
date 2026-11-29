@@ -92,7 +92,6 @@ label_331488:
         }
     }
     // 0x331494: 0xc0ced96  jal         func_33B658
-    ctx->pc = 0x331494u;
     SET_GPR_U32(ctx, 31, 0x33149Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward33B568_33B658_0x33b658, 0x33b658u, 0x33149cu)) {
         return;
@@ -115,14 +114,12 @@ label_33149c:
         }
     }
     // 0x3314b0: 0xc0ced9c  jal         func_33B670
-    ctx->pc = 0x3314B0u;
     SET_GPR_U32(ctx, 31, 0x3314B8u);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward33B5C8_33B670_0x33b670, 0x33b670u, 0x3314b8u)) {
         return;
     }
 label_3314b8:
     // 0x3314b8: 0xc0cc4ae  jal         func_3312B8
-    ctx->pc = 0x3314B8u;
     SET_GPR_U32(ctx, 31, 0x3314C0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003312B8_0x3312b8, 0x3312b8u, 0x3314c0u)) {
         return;
@@ -187,7 +184,6 @@ label_3314d4:
     // 0x3314e8: 0x24508410  addiu       $s0, $v0, -0x7BF0
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 2), 4294935568));
     // 0x3314ec: 0x82030001  lb          $v1, 0x1($s0)
-    ctx->pc = 0x3314ecu;
     SET_GPR_S32(ctx, 3, (int8_t)FAST_READ8(0x3D8411u));
     // 0x3314f0: 0x14640004  bne         $v1, $a0, . + 4 + (0x4 << 2)
     ctx->pc = 0x3314F0u;
@@ -206,7 +202,6 @@ label_3314d4:
     }
     // 0x3314f8: 0xc0cc4ba  jal         func_3312E8
     SET_GPR_U32(ctx, 31, 0x331500u);
-    ctx->pc = 0x3314FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3314F8u;
     // 0x3314fc: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -241,7 +236,6 @@ label_331504:
     }
     // 0x331514: 0xc0cc4c4  jal         func_331310
     SET_GPR_U32(ctx, 31, 0x33151Cu);
-    ctx->pc = 0x331518u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x331514u;
     // 0x331518: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -280,7 +274,6 @@ label_331520:
     // 0x331534: 0x2463846c  addiu       $v1, $v1, -0x7B94
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294935660));
     // 0x331538: 0x8c620000  lw          $v0, 0x0($v1)
-    ctx->pc = 0x331538u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3D846Cu));
     // 0x33153c: 0x24420001  addiu       $v0, $v0, 0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 1));

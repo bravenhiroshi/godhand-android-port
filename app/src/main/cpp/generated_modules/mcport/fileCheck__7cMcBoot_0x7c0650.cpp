@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -164,8 +165,7 @@ label_7c06a4:
     // 0x7c06b4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C31F0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C31F0u, 0x7C06B0u, 0x7C06B8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &SetDirName__7cMcPorti_0x7c31f0, 0x7C31F0u, 0x7C06B8u)) {
         return;
     }
 label_7c06b8:
@@ -182,8 +182,7 @@ label_7c06b8:
     // 0x7c06c8: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C3508u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C3508u, 0x7C06C4u, 0x7C06CCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &SearchFile__7cMcPortPCcb_0x7c3508, 0x7C3508u, 0x7C06CCu)) {
         return;
     }
 label_7c06cc:
@@ -199,8 +198,7 @@ label_7c06cc:
     // 0x7c06d8: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C0E80u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C0E80u, 0x7C06D4u, 0x7C06DCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ASyncCommandCheck__7cMcBooti_0x7c0e80, 0x7C0E80u, 0x7C06DCu)) {
         return;
     }
 label_7c06dc:
@@ -234,8 +232,7 @@ label_7c06e8:
     // 0x7c06f4: 0x24841740  addiu       $a0, $a0, 0x1740 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 5952));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C3248u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C3248u, 0x7C06F0u, 0x7C06F8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &CheckCommand__7cMcPortPi_0x7c3248, 0x7C3248u, 0x7C06F8u)) {
         return;
     }
 label_7c06f8:
@@ -268,8 +265,7 @@ label_7c06f8:
     // 0x7c0710: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C0F20u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C0F20u, 0x7C070Cu, 0x7C0714u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &SearchFileCheck__7cMcBooti_0x7c0f20, 0x7C0F20u, 0x7C0714u)) {
         return;
     }
 label_7c0714:

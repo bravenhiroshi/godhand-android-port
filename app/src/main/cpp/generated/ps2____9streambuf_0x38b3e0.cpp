@@ -51,7 +51,6 @@ void ps2____9streambuf_0x38b3e0(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE32(ADD32(GPR_U32(ctx, 17), 80), GPR_U32(ctx, 2));
     // 0x38b404: 0xc0e3322  jal         func_38CC88
     SET_GPR_U32(ctx, 31, 0x38B40Cu);
-    ctx->pc = 0x38B408u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38B404u;
     // 0x38b408: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -80,7 +79,6 @@ label_38b40c:
     }
     // 0x38b418: 0xc0c3d68  jal         func_30F5A0
     SET_GPR_U32(ctx, 31, 0x38B420u);
-    ctx->pc = 0x38B41Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38B418u;
     // 0x38b41c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

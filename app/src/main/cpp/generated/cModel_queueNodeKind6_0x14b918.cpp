@@ -35,7 +35,6 @@ void cModel_queueNodeKind6_0x14b918(uint8_t* __restrict rdram, R5900Context* __r
     ctx->pc = 0x14b920u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x14b924: 0x8c4376b0  lw          $v1, 0x76B0($v0)
-    ctx->pc = 0x14b924u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x7476B0u));
     // 0x14b928: 0x8ca20380  lw          $v0, 0x380($a1)
     ctx->pc = 0x14b928u;
@@ -91,7 +90,6 @@ void cModel_queueNodeKind6_0x14b918(uint8_t* __restrict rdram, R5900Context* __r
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 6));
     // 0x14b960: 0xc0c6994  jal         func_31A650
     SET_GPR_U32(ctx, 31, 0x14B968u);
-    ctx->pc = 0x14B964u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14B960u;
     // 0x14b964: 0x24e800a0  addiu       $t0, $a3, 0xA0 (Delay Slot)
@@ -132,7 +130,6 @@ label_14b970:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
     // 0x14b988: 0xc0c6994  jal         func_31A650
     SET_GPR_U32(ctx, 31, 0x14B990u);
-    ctx->pc = 0x14B98Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14B988u;
     // 0x14b98c: 0x24e800a0  addiu       $t0, $a3, 0xA0 (Delay Slot)

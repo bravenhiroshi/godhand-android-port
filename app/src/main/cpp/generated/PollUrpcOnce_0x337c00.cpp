@@ -31,7 +31,6 @@ void PollUrpcOnce_0x337c00(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x337c04: 0x27bdffd0  addiu       $sp, $sp, -0x30
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967248));
     // 0x337c08: 0x8c620710  lw          $v0, 0x710($v1)
-    ctx->pc = 0x337c08u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3E0710u));
     // 0x337c0c: 0xffb00010  sd          $s0, 0x10($sp)
     ctx->pc = 0x337c0cu;
@@ -59,7 +58,6 @@ void PollUrpcOnce_0x337c00(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x337c20: 0x3c02003e  lui         $v0, 0x3E
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)62 << 16));
     // 0x337c24: 0x8c430708  lw          $v1, 0x708($v0)
-    ctx->pc = 0x337c24u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3E0708u));
     // 0x337c28: 0x58600013  blezl       $v1, . + 4 + (0x13 << 2)
     ctx->pc = 0x337C28u;
@@ -82,7 +80,6 @@ label_337c30:
     // 0x337c34: 0x24510738  addiu       $s1, $v0, 0x738
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 2), 1848));
     // 0x337c38: 0x8e230000  lw          $v1, 0x0($s1)
-    ctx->pc = 0x337c38u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3E0738u));
     // 0x337c3c: 0x1070000d  beq         $v1, $s0, . + 4 + (0xD << 2)
     ctx->pc = 0x337C3Cu;
@@ -107,7 +104,6 @@ label_337c30:
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x337c50: 0xc0cc99c  jal         func_332670
     SET_GPR_U32(ctx, 31, 0x337C58u);
-    ctx->pc = 0x337C54u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x337C50u;
     // 0x337c54: 0x24080002  addiu       $t0, $zero, 0x2 (Delay Slot)

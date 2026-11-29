@@ -40,7 +40,6 @@ void Add_nullspeed_0x2da9b8(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 240)));
     // 0x2da9cc: 0xc0c28ac  jal         func_30A2B0
     SET_GPR_U32(ctx, 31, 0x2DA9D4u);
-    ctx->pc = 0x2DA9D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DA9CCu;
     // 0x2da9d0: 0x24a50080  addiu       $a1, $a1, 0x80 (Delay Slot)

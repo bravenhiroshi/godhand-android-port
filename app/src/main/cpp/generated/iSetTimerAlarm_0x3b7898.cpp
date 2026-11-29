@@ -90,7 +90,6 @@ label_3b78d4:
     // 0x3b78d4: 0x3c120078  lui         $s2, 0x78
     SET_GPR_S32(ctx, 18, (int32_t)((uint32_t)120 << 16));
     // 0x3b78d8: 0x8e504040  lw          $s0, 0x4040($s2)
-    ctx->pc = 0x3b78d8u;
     SET_GPR_S32(ctx, 16, (int32_t)FAST_READ32(0x784040u));
     // 0x3b78dc: 0x12000003  beqz        $s0, . + 4 + (0x3 << 2)
     ctx->pc = 0x3B78DCu;
@@ -136,7 +135,6 @@ label_3b78ec:
     }
 label_3b7900:
     // 0x3b7900: 0xc0edc80  jal         func_3B7200
-    ctx->pc = 0x3B7900u;
     SET_GPR_U32(ctx, 31, 0x3B7908u);
     if (!runtime->callDirectStatic(rdram, ctx, &iAllocTimerCounter_0x3b7200, 0x3b7200u, 0x3b7908u)) {
         return;
@@ -203,7 +201,6 @@ label_3b792c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3b7944: 0xc0edd00  jal         func_3B7400
     SET_GPR_U32(ctx, 31, 0x3B794Cu);
-    ctx->pc = 0x3B7948u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B7944u;
     // 0x3b7948: 0x200382d  daddu       $a3, $s0, $zero (Delay Slot)
@@ -215,7 +212,6 @@ label_3b792c:
 label_3b794c:
     // 0x3b794c: 0xc0edcb4  jal         func_3B72D0
     SET_GPR_U32(ctx, 31, 0x3B7954u);
-    ctx->pc = 0x3B7950u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B794Cu;
     // 0x3b7950: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

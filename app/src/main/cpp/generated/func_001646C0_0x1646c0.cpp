@@ -214,7 +214,6 @@ label_164788:
     SET_GPR_S32(ctx, 16, (int32_t)SLL32(GPR_U32(ctx, 16), 4));
     // 0x1647a0: 0xc0e87ce  jal         func_3A1F38
     SET_GPR_U32(ctx, 31, 0x1647A8u);
-    ctx->pc = 0x1647A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1647A0u;
     // 0x1647a4: 0x4600ab46  mov.s       $f13, $f21 (Delay Slot)
@@ -230,7 +229,6 @@ label_1647a8:
     ctx->f[12] = FPU_MOV_S(ctx->f[23]);
     // 0x1647b0: 0xc0e87ce  jal         func_3A1F38
     SET_GPR_U32(ctx, 31, 0x1647B8u);
-    ctx->pc = 0x1647B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1647B0u;
     // 0x1647b4: 0x4600b346  mov.s       $f13, $f22 (Delay Slot)
@@ -287,7 +285,6 @@ label_1647b8:
     ctx->f[12] = FPU_MOV_S(ctx->f[23]);
     // 0x164804: 0xc0e87ce  jal         func_3A1F38
     SET_GPR_U32(ctx, 31, 0x16480Cu);
-    ctx->pc = 0x164808u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x164804u;
     // 0x164808: 0x4600ab46  mov.s       $f13, $f21 (Delay Slot)
@@ -303,7 +300,6 @@ label_16480c:
     ctx->f[12] = FPU_MOV_S(ctx->f[23]);
     // 0x164814: 0xc0e87ce  jal         func_3A1F38
     SET_GPR_U32(ctx, 31, 0x16481Cu);
-    ctx->pc = 0x164818u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x164814u;
     // 0x164818: 0x4600b346  mov.s       $f13, $f22 (Delay Slot)
@@ -371,7 +367,6 @@ label_16481c:
     ctx->f[12] = FPU_MOV_S(ctx->f[23]);
     // 0x164878: 0xc0e87ce  jal         func_3A1F38
     SET_GPR_U32(ctx, 31, 0x164880u);
-    ctx->pc = 0x16487Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x164878u;
     // 0x16487c: 0x4600ab46  mov.s       $f13, $f21 (Delay Slot)
@@ -387,7 +382,6 @@ label_164880:
     ctx->f[12] = FPU_MOV_S(ctx->f[23]);
     // 0x164888: 0xc0e87ce  jal         func_3A1F38
     SET_GPR_U32(ctx, 31, 0x164890u);
-    ctx->pc = 0x16488Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x164888u;
     // 0x16488c: 0x4600b346  mov.s       $f13, $f22 (Delay Slot)
@@ -447,7 +441,6 @@ label_164890:
     ctx->f[13] = FPU_MOV_S(ctx->f[21]);
     // 0x1648dc: 0xc0e87ce  jal         func_3A1F38
     SET_GPR_U32(ctx, 31, 0x1648E4u);
-    ctx->pc = 0x1648E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1648DCu;
     // 0x1648e0: 0x4600bb06  mov.s       $f12, $f23 (Delay Slot)
@@ -463,7 +456,6 @@ label_1648e4:
     ctx->f[12] = FPU_MOV_S(ctx->f[23]);
     // 0x1648ec: 0xc0e87ce  jal         func_3A1F38
     SET_GPR_U32(ctx, 31, 0x1648F4u);
-    ctx->pc = 0x1648F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1648ECu;
     // 0x1648f0: 0x4600b346  mov.s       $f13, $f22 (Delay Slot)

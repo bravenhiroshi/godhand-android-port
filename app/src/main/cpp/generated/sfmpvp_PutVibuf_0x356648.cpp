@@ -56,7 +56,6 @@ void sfmpvp_PutVibuf_0x356648(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 40), GPR_U64(ctx, 31));
     // 0x356674: 0xc0d56b2  jal         func_355AC8
     SET_GPR_U32(ctx, 31, 0x35667Cu);
-    ctx->pc = 0x356678u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x356674u;
     // 0x356678: 0x80902d  daddu       $s2, $a0, $zero (Delay Slot)
@@ -100,7 +99,6 @@ label_35667c:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3566b4: 0xc0d5a78  jal         func_3569E0
     SET_GPR_U32(ctx, 31, 0x3566BCu);
-    ctx->pc = 0x3566B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3566B4u;
     // 0x3566b8: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -116,7 +114,6 @@ label_3566bc:
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3566c4: 0xc0d56ee  jal         func_355BB8
     SET_GPR_U32(ctx, 31, 0x3566CCu);
-    ctx->pc = 0x3566C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3566C4u;
     // 0x3566c8: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)

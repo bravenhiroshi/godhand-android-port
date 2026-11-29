@@ -69,7 +69,6 @@ void ColiseumUi_StartFade_0x1f4428(uint8_t* __restrict rdram, R5900Context* __re
     }
     // 0x1f4458: 0xc0c1db8  jal         func_3076E0
     SET_GPR_U32(ctx, 31, 0x1F4460u);
-    ctx->pc = 0x1F445Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F4458u;
     // 0x1f445c: 0x26447470  addiu       $a0, $s2, 0x7470 (Delay Slot)
@@ -160,7 +159,6 @@ label_1f449c:
 label_1f44b0:
     // 0x1f44b0: 0xc0c1c82  jal         func_307208
     SET_GPR_U32(ctx, 31, 0x1F44B8u);
-    ctx->pc = 0x1F44B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F44B0u;
     // 0x1f44b4: 0x240a000f  addiu       $t2, $zero, 0xF (Delay Slot)

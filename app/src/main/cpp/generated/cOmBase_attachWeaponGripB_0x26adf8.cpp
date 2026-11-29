@@ -249,7 +249,6 @@ label_26af00:
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x26af08: 0xc073c58  jal         func_1CF160
     SET_GPR_U32(ctx, 31, 0x26AF10u);
-    ctx->pc = 0x26AF0Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x26AF08u;
     // 0x26af0c: 0x27a80010  addiu       $t0, $sp, 0x10 (Delay Slot)

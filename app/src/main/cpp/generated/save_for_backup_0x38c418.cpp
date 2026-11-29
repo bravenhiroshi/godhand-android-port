@@ -103,7 +103,6 @@ label_38c440:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 18), 100));
     // 0x38c470: 0xc0e9f1c  jal         func_3A7C70
     SET_GPR_U32(ctx, 31, 0x38C478u);
-    ctx->pc = 0x38C474u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38C470u;
     // 0x38c474: 0x24150064  addiu       $s5, $zero, 0x64 (Delay Slot)
@@ -156,7 +155,6 @@ label_38c478:
     SET_GPR_S32(ctx, 6, (int32_t)SUB32(GPR_U32(ctx, 0), GPR_U32(ctx, 17)));
     // 0x38c49c: 0xc0e9452  jal         func_3A5148
     SET_GPR_U32(ctx, 31, 0x38C4A4u);
-    ctx->pc = 0x38C4A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38C49Cu;
     // 0x38c4a0: 0xb12821  addu        $a1, $a1, $s1 (Delay Slot)
@@ -176,7 +174,6 @@ label_38c4a4:
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 8)));
     // 0x38c4b0: 0xc0e9452  jal         func_3A5148
     SET_GPR_U32(ctx, 31, 0x38C4B8u);
-    ctx->pc = 0x38C4B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38C4B0u;
     // 0x38c4b4: 0xc53023  subu        $a2, $a2, $a1 (Delay Slot)
@@ -210,7 +207,6 @@ label_38c4c0:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x38c4cc: 0xc0e9452  jal         func_3A5148
     SET_GPR_U32(ctx, 31, 0x38C4D4u);
-    ctx->pc = 0x38C4D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38C4CCu;
     // 0x38c4d0: 0xb12821  addu        $a1, $a1, $s1 (Delay Slot)
@@ -240,7 +236,6 @@ label_38c4d8:
         }
     }
     // 0x38c4e0: 0xc0e9f30  jal         func_3A7CC0
-    ctx->pc = 0x38C4E0u;
     SET_GPR_U32(ctx, 31, 0x38C4E8u);
     if (!runtime->callDirectStatic(rdram, ctx, &UpdateGlobalPtrWithParam_3A7CC0_0x3a7cc0, 0x3a7cc0u, 0x38c4e8u)) {
         return;
@@ -297,7 +292,6 @@ label_38c504:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 8), GPR_U32(ctx, 17)));
     // 0x38c514: 0xc0e947d  jal         func_3A51F4
     SET_GPR_U32(ctx, 31, 0x38C51Cu);
-    ctx->pc = 0x38C518u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38C514u;
     // 0x38c518: 0x113023  negu        $a2, $s1 (Delay Slot)
@@ -357,7 +351,6 @@ label_38c538:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 21)));
 label_38c548:
     // 0x38c548: 0xc0e9452  jal         func_3A5148
-    ctx->pc = 0x38C548u;
     SET_GPR_U32(ctx, 31, 0x38C550u);
     if (!runtime->callDirectStatic(rdram, ctx, &memcpy_0x3a5148, 0x3a5148u, 0x38c550u)) {
         return;

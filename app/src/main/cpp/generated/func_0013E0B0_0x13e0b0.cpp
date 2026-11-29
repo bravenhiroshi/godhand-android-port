@@ -108,7 +108,6 @@ label_13e0f0:
 label_13e118:
     // 0x13e118: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x13E120u);
-    ctx->pc = 0x13E11Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13E118u;
     // 0x13e11c: 0x2912021  addu        $a0, $s4, $s1 (Delay Slot)

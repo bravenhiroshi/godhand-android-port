@@ -69,7 +69,6 @@ label_32ed08:
     {
         const bool branch_taken_0x32ed0c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x32ed0c) {
-            ctx->pc = 0x32ED10u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x32ED0Cu;
             // 0x32ed10: 0x61080  sll         $v0, $a2, 2 (Delay Slot)

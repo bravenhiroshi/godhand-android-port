@@ -57,7 +57,6 @@ void mwPlyCalcWorkCprmSfd_0x342f98(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)69 << 16));
     // 0x342fb4: 0xc0d22f8  jal         func_348BE0
     SET_GPR_U32(ctx, 31, 0x342FBCu);
-    ctx->pc = 0x342FB8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x342FB4u;
     // 0x342fb8: 0x248471d8  addiu       $a0, $a0, 0x71D8 (Delay Slot)
@@ -86,7 +85,6 @@ label_342fbc:
     // NOP
 label_342fc8:
     // 0x342fc8: 0xc0d0ba2  jal         func_342E88
-    ctx->pc = 0x342FC8u;
     SET_GPR_U32(ctx, 31, 0x342FD0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00342E88_0x342e88, 0x342e88u, 0x342fd0u)) {
         return;
@@ -96,7 +94,6 @@ label_342fd0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x342fd4: 0xc0d0bd0  jal         func_342F40
     SET_GPR_U32(ctx, 31, 0x342FDCu);
-    ctx->pc = 0x342FD8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x342FD4u;
     // 0x342fd8: 0x40802d  daddu       $s0, $v0, $zero (Delay Slot)

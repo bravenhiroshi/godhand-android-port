@@ -71,7 +71,6 @@ void opfx__7ostream_0x38a700(uint8_t* __restrict rdram, R5900Context* __restrict
         }
     }
     // 0x38a724: 0xc0e249a  jal         func_389268
-    ctx->pc = 0x38A724u;
     SET_GPR_U32(ctx, 31, 0x38A72Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &flush__7ostream_0x389268, 0x389268u, 0x38a72cu)) {
         return;

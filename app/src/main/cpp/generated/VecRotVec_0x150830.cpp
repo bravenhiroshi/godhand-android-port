@@ -48,7 +48,6 @@ void VecRotVec_0x150830(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x150850: 0xc051dca  jal         func_147728
     SET_GPR_U32(ctx, 31, 0x150858u);
-    ctx->pc = 0x150854u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x150850u;
     // 0x150854: 0x30e600ff  andi        $a2, $a3, 0xFF (Delay Slot)
@@ -64,7 +63,6 @@ label_150858:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x150860: 0xc054236  jal         func_1508D8
     SET_GPR_U32(ctx, 31, 0x150868u);
-    ctx->pc = 0x150864u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x150860u;
     // 0x150864: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)

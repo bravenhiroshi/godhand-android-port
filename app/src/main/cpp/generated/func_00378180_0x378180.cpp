@@ -53,7 +53,6 @@ label_378194:
     {
         const bool branch_taken_0x3781a0 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x3781a0) {
-            ctx->pc = 0x3781A4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3781A0u;
             // 0x3781a4: 0xc31823  subu        $v1, $a2, $v1 (Delay Slot)

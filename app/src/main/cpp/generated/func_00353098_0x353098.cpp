@@ -415,7 +415,6 @@ label_353230:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 9) + (uint64_t)GPR_U64(ctx, 0));
     // 0x353238: 0xc0d529c  jal         func_354A70
     SET_GPR_U32(ctx, 31, 0x353240u);
-    ctx->pc = 0x35323Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x353238u;
     // 0x35323c: 0x25840180  addiu       $a0, $t4, 0x180 (Delay Slot)

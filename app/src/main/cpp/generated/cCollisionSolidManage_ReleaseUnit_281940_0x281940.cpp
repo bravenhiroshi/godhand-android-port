@@ -37,7 +37,6 @@ void cCollisionSolidManage_ReleaseUnit_281940_0x281940(uint8_t* __restrict rdram
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x281950: 0xc04d1fa  jal         func_1347E8
     SET_GPR_U32(ctx, 31, 0x281958u);
-    ctx->pc = 0x281954u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x281950u;
     // 0x281954: 0x24842fc0  addiu       $a0, $a0, 0x2FC0 (Delay Slot)

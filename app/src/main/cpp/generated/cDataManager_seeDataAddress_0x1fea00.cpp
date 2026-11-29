@@ -36,7 +36,6 @@ void cDataManager_seeDataAddress_0x1fea00(uint8_t* __restrict rdram, R5900Contex
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1fea0c: 0xc07fb80  jal         func_1FEE00
     SET_GPR_U32(ctx, 31, 0x1FEA14u);
-    ctx->pc = 0x1FEA10u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FEA0Cu;
     // 0x1fea10: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

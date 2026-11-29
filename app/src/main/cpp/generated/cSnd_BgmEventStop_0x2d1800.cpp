@@ -143,7 +143,6 @@ label_2d1870:
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x2d1884: 0xc0b352a  jal         func_2CD4A8
     SET_GPR_U32(ctx, 31, 0x2D188Cu);
-    ctx->pc = 0x2D1888u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D1884u;
     // 0x2d1888: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -227,7 +226,6 @@ label_2d1894:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x2d18c0: 0xc0b351c  jal         func_2CD470
     SET_GPR_U32(ctx, 31, 0x2D18C8u);
-    ctx->pc = 0x2D18C4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D18C0u;
     // 0x2d18c4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

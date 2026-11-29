@@ -108,7 +108,6 @@ label_1c8df8:
     // 0x1c8df8: 0xc07f852  jal         func_1FE148
 label_1c8dfc:
     if (ctx->pc == 0x1C8DFCu) {
-        ctx->pc = 0x1C8DFCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1C8DF8u;
         // 0x1c8dfc: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -118,7 +117,6 @@ label_1c8dfc:
         goto label_1c8e00;
     }
     SET_GPR_U32(ctx, 31, 0x1C8E00u);
-    ctx->pc = 0x1C8DFCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C8DF8u;
     // 0x1c8dfc: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -132,7 +130,6 @@ label_1c8e00:
     // 0x1c8e00: 0x10400003  beqz        $v0, . + 4 + (0x3 << 2)
 label_1c8e04:
     if (ctx->pc == 0x1C8E04u) {
-        ctx->pc = 0x1C8E04u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1C8E00u;
         // 0x1c8e04: 0x2402ffff  addiu       $v0, $zero, -0x1 (Delay Slot)
@@ -199,7 +196,6 @@ label_1c8e1c:
     // 0x1c8e1c: 0xc06de6c  jal         func_1B79B0
 label_1c8e20:
     if (ctx->pc == 0x1C8E20u) {
-        ctx->pc = 0x1C8E20u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1C8E1Cu;
         // 0x1c8e20: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -209,7 +205,6 @@ label_1c8e20:
         goto label_1c8e24;
     }
     SET_GPR_U32(ctx, 31, 0x1C8E24u);
-    ctx->pc = 0x1C8E20u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C8E1Cu;
     // 0x1c8e20: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -258,7 +253,6 @@ label_1c8e34:
     // 0x1c8e34: 0x60f809  jalr        $v1
 label_1c8e38:
     if (ctx->pc == 0x1C8E38u) {
-        ctx->pc = 0x1C8E38u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1C8E34u;
         // 0x1c8e38: 0x2042021  addu        $a0, $s0, $a0 (Delay Slot)
@@ -294,7 +288,6 @@ label_1c8e44:
     // 0x1c8e44: 0x3e00008  jr          $ra
 label_1c8e48:
     if (ctx->pc == 0x1C8E48u) {
-        ctx->pc = 0x1C8E48u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1C8E44u;
         // 0x1c8e48: 0x27bd0020  addiu       $sp, $sp, 0x20 (Delay Slot)

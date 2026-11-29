@@ -100,7 +100,6 @@ label_39ab38:
     // 0x39ab38: 0x10c00012  beqz        $a2, . + 4 + (0x12 << 2)
 label_39ab3c:
     if (ctx->pc == 0x39AB3Cu) {
-        ctx->pc = 0x39AB3Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x39AB38u;
         // 0x39ab3c: 0x2408000c  addiu       $t0, $zero, 0xC (Delay Slot)
@@ -237,7 +236,6 @@ label_39ab90:
     // 0x39ab90: 0x3e00008  jr          $ra
 label_39ab94:
     if (ctx->pc == 0x39AB94u) {
-        ctx->pc = 0x39AB94u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x39AB90u;
         // 0x39ab94: 0x27bd0020  addiu       $sp, $sp, 0x20 (Delay Slot)

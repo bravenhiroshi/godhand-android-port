@@ -148,7 +148,6 @@ label_38f660:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 8) + (uint64_t)GPR_U64(ctx, 0));
     // 0x38f6c4: 0xc0e3d6e  jal         func_38F5B8
     SET_GPR_U32(ctx, 31, 0x38F6CCu);
-    ctx->pc = 0x38F6C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38F6C4u;
     // 0x38f6c8: 0x24a50001  addiu       $a1, $a1, 0x1 (Delay Slot)

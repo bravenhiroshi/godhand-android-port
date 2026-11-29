@@ -194,7 +194,6 @@ label_2ae290:
     WRITE128(ADD32(GPR_U32(ctx, 29), 0), _mm_castps_si128(ctx->vu0_vf[4]));
     // 0x2ae2d4: 0xc07df8a  jal         func_1F7E28
     SET_GPR_U32(ctx, 31, 0x2AE2DCu);
-    ctx->pc = 0x2AE2D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AE2D4u;
     // 0x2ae2d8: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -260,7 +259,6 @@ label_2ae2dc:
     // 0x2ae324: 0x46146303  div.s       $f12, $f12, $f20
     ctx->f[12] = ps2FpuDivide(ctx->fcr31, ctx->f[12], ctx->f[20]);
     // 0x2ae328: 0xc07dfee  jal         func_1F7FB8
-    ctx->pc = 0x2AE328u;
     SET_GPR_U32(ctx, 31, 0x2AE330u);
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Cos_0x1f7fb8, 0x1f7fb8u, 0x2ae330u)) {
         return;

@@ -141,7 +141,6 @@ label_16dc98:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x16dcac: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x16DCB4u);
-    ctx->pc = 0x16DCB0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x16DCACu;
     // 0x16dcb0: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -157,7 +156,6 @@ label_16dcb4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x16dcbc: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x16DCC4u);
-    ctx->pc = 0x16DCC0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x16DCBCu;
     // 0x16dcc0: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -257,7 +255,6 @@ label_16dd24:
 label_16dd3c:
     // 0x16dd3c: 0xc0aab0a  jal         func_2AAC28
     SET_GPR_U32(ctx, 31, 0x16DD44u);
-    ctx->pc = 0x16DD40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x16DD3Cu;
     // 0x16dd40: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -308,7 +305,6 @@ label_16dd48:
     }
     // 0x16dd68: 0xc0aab0a  jal         func_2AAC28
     SET_GPR_U32(ctx, 31, 0x16DD70u);
-    ctx->pc = 0x16DD6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x16DD68u;
     // 0x16dd6c: 0x26840170  addiu       $a0, $s4, 0x170 (Delay Slot)
@@ -320,7 +316,6 @@ label_16dd48:
 label_16dd70:
     // 0x16dd70: 0xc0aab0a  jal         func_2AAC28
     SET_GPR_U32(ctx, 31, 0x16DD78u);
-    ctx->pc = 0x16DD74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x16DD70u;
     // 0x16dd74: 0x280202d  daddu       $a0, $s4, $zero (Delay Slot)
@@ -449,7 +444,6 @@ label_16dd88:
     ctx->pc = 0x16de18u;
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 200)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
     // 0x16de1c: 0x8c442388  lw          $a0, 0x2388($v0)
-    ctx->pc = 0x16de1cu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2388u));
     // 0x16de20: 0xe7a000b0  swc1        $f0, 0xB0($sp)
     ctx->pc = 0x16de20u;
@@ -575,7 +569,6 @@ label_16de30:
     // 0x16dec8: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x16decc: 0x8c4811b0  lw          $t0, 0x11B0($v0)
-    ctx->pc = 0x16deccu;
     SET_GPR_S32(ctx, 8, (int32_t)FAST_READ32(0x3C11B0u));
     // 0x16ded0: 0xafa30000  sw          $v1, 0x0($sp)
     ctx->pc = 0x16ded0u;

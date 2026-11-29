@@ -58,12 +58,10 @@ void func_0030CF10_0x30cf10(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x30cf38: 0x24502780  addiu       $s0, $v0, 0x2780
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 2), 10112));
     // 0x30cf3c: 0x96251180  lhu         $a1, 0x1180($s1)
-    ctx->pc = 0x30cf3cu;
     SET_GPR_ZE32(ctx, 5, (uint16_t)FAST_READ16(0x3C1180u));
     // 0x30cf40: 0x241400ff  addiu       $s4, $zero, 0xFF
     SET_GPR_S32(ctx, 20, (int32_t)ADD32(GPR_U32(ctx, 0), 255));
     // 0x30cf44: 0x9663118c  lhu         $v1, 0x118C($s3)
-    ctx->pc = 0x30cf44u;
     SET_GPR_ZE32(ctx, 3, (uint16_t)FAST_READ16(0x3C118Cu));
     // 0x30cf48: 0x7fb20050  sq          $s2, 0x50($sp)
     ctx->pc = 0x30cf48u;
@@ -319,7 +317,6 @@ label_30d0a4:
     // 0x30d0a8: 0x3c03003c  lui         $v1, 0x3C
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)60 << 16));
     // 0x30d0ac: 0x9c6511ac  lwu         $a1, 0x11AC($v1)
-    ctx->pc = 0x30d0acu;
     SET_GPR_ZE32(ctx, 5, FAST_READ32(0x3C11ACu));
     // 0x30d0b0: 0x2487003f  addiu       $a3, $a0, 0x3F
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 4), 63));

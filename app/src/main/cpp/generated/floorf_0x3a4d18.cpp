@@ -55,7 +55,6 @@ void floorf_0x3a4d18(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS
     {
         const bool branch_taken_0x3a4d30 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
         if (branch_taken_0x3a4d30) {
-            ctx->pc = 0x3A4D34u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A4D30u;
             // 0x3a4d34: 0x24020080  addiu       $v0, $zero, 0x80 (Delay Slot)
@@ -70,7 +69,6 @@ void floorf_0x3a4d18(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS
     {
         const bool branch_taken_0x3a4d38 = (GPR_S64(ctx, 5) >= 0);
         if (branch_taken_0x3a4d38) {
-            ctx->pc = 0x3A4D3Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3A4D38u;
             // 0x3a4d3c: 0x3c02007f  lui         $v0, 0x7F (Delay Slot)

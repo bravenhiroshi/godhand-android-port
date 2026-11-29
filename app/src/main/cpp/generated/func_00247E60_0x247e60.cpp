@@ -110,7 +110,6 @@ label_247ea0:
     WRITE8(ADD32(GPR_U32(ctx, 16), 6244), (uint8_t)GPR_U32(ctx, 0));
     // 0x247ea4: 0xc09d91a  jal         func_276468
     SET_GPR_U32(ctx, 31, 0x247EACu);
-    ctx->pc = 0x247EA8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x247EA4u;
     // 0x247ea8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -158,7 +157,6 @@ label_247eac:
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
     // 0x247ee8: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x247EF0u);
-    ctx->pc = 0x247EECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x247EE8u;
     // 0x247eec: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)
@@ -191,7 +189,6 @@ label_247ef0:
         }
     }
     // 0x247f04: 0xc0c49c2  jal         func_312708
-    ctx->pc = 0x247F04u;
     SET_GPR_U32(ctx, 31, 0x247F0Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &ReleaseObj_0x312708, 0x312708u, 0x247f0cu)) {
         return;
@@ -202,7 +199,6 @@ label_247f0c:
     WRITE32(ADD32(GPR_U32(ctx, 16), 1860), GPR_U32(ctx, 0));
     // 0x247f10: 0xc09d76a  jal         func_275DA8
     SET_GPR_U32(ctx, 31, 0x247F18u);
-    ctx->pc = 0x247F14u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x247F10u;
     // 0x247f14: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -313,7 +309,6 @@ label_247f18:
     SET_GPR_S32(ctx, 8, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x247fac: 0xc0c194a  jal         func_306528
     SET_GPR_U32(ctx, 31, 0x247FB4u);
-    ctx->pc = 0x247FB0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x247FACu;
     // 0x247fb0: 0x3529ffff  ori         $t1, $t1, 0xFFFF (Delay Slot)
@@ -329,7 +324,6 @@ label_247fb4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x247fbc: 0xc052dcc  jal         func_14B730
     SET_GPR_U32(ctx, 31, 0x247FC4u);
-    ctx->pc = 0x247FC0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x247FBCu;
     // 0x247fc0: 0x24a5cad0  addiu       $a1, $a1, -0x3530 (Delay Slot)

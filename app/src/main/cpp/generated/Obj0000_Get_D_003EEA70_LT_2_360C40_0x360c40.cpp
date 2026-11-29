@@ -22,7 +22,6 @@ void Obj0000_Get_D_003EEA70_LT_2_360C40_0x360c40(uint8_t* __restrict rdram, R590
     // 0x360c40: 0x3c03003f  lui         $v1, 0x3F
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)63 << 16));
     // 0x360c44: 0xdc62ea70  ld          $v0, -0x1590($v1)
-    ctx->pc = 0x360c44u;
     SET_GPR_U64(ctx, 2, FAST_READ64(0x3EEA70u));
     // 0x360c48: 0x3e00008  jr          $ra
     ctx->pc = 0x360C48u;

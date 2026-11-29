@@ -58,7 +58,6 @@ void SJRMT_GetNumData_0x33af70(uint8_t* __restrict rdram, R5900Context* __restri
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     // 0x33afa4: 0xc0cc99c  jal         func_332670
     SET_GPR_U32(ctx, 31, 0x33AFACu);
-    ctx->pc = 0x33AFA8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x33AFA4u;
     // 0x33afa8: 0x24080001  addiu       $t0, $zero, 0x1 (Delay Slot)

@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -35,8 +36,7 @@ void ps2___deregister_frame_0x7ccf70(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7ccf78: 0xc1f33be  jal         func_7CCEF8
     SET_GPR_U32(ctx, 31, 0x7CCF80u);
-    ctx->pc = 0x7CCEF8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CCEF8u, 0x7CCF78u, 0x7CCF80u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___deregister_frame_info_0x7ccef8, 0x7CCEF8u, 0x7CCF80u)) {
         return;
     }
 label_7ccf80:

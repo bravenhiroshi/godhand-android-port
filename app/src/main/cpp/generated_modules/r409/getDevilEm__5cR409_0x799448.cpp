@@ -38,7 +38,6 @@ void getDevilEm__5cR409_0x799448(uint8_t* __restrict rdram, R5900Context* __rest
     ctx->pc = 0x799450u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
     // 0x799454: 0x8c5169f0  lw          $s1, 0x69F0($v0)
-    ctx->pc = 0x799454u;
     SET_GPR_S32(ctx, 17, (int32_t)FAST_READ32(0x5869F0u));
     // 0x799458: 0x7fb00020  sq          $s0, 0x20($sp)
     ctx->pc = 0x799458u;
@@ -165,7 +164,6 @@ label_7994a8:
     // 0x7994b8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x28FB38u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmBase_checkDeadFlag_0x28fb38, 0x28FB38u, 0x7994BCu)) {
         return;
     }

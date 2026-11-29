@@ -81,7 +81,6 @@ void ForwardAttackByMode_14B5D8_0x14b5d8(uint8_t* __restrict rdram, R5900Context
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 7) + (uint64_t)GPR_U64(ctx, 0));
     // 0x14b60c: 0xc0522f6  jal         func_148BD8
     SET_GPR_U32(ctx, 31, 0x14B614u);
-    ctx->pc = 0x14B610u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14B60Cu;
     // 0x14b610: 0x382d  daddu       $a3, $zero, $zero (Delay Slot)
@@ -113,7 +112,6 @@ label_14b61c:
 label_14b620:
     // 0x14b620: 0xc05234c  jal         func_148D30
     SET_GPR_U32(ctx, 31, 0x14B628u);
-    ctx->pc = 0x14B624u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14B620u;
     // 0x14b624: 0xe0202d  daddu       $a0, $a3, $zero (Delay Slot)

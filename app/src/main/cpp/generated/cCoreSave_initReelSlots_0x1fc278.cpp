@@ -96,7 +96,6 @@ label_1fc298:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fc2b8: 0xc07f05c  jal         func_1FC170
     SET_GPR_U32(ctx, 31, 0x1FC2C0u);
-    ctx->pc = 0x1FC2BCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FC2B8u;
     // 0x1fc2bc: 0x24060001  addiu       $a2, $zero, 0x1 (Delay Slot)
@@ -112,7 +111,6 @@ label_1fc2c0:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x1fc2c8: 0xc07f05c  jal         func_1FC170
     SET_GPR_U32(ctx, 31, 0x1FC2D0u);
-    ctx->pc = 0x1FC2CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FC2C8u;
     // 0x1fc2cc: 0x24060002  addiu       $a2, $zero, 0x2 (Delay Slot)
@@ -128,7 +126,6 @@ label_1fc2d0:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     // 0x1fc2d8: 0xc07f05c  jal         func_1FC170
     SET_GPR_U32(ctx, 31, 0x1FC2E0u);
-    ctx->pc = 0x1FC2DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FC2D8u;
     // 0x1fc2dc: 0x24060003  addiu       $a2, $zero, 0x3 (Delay Slot)
@@ -144,7 +141,6 @@ label_1fc2e0:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
     // 0x1fc2e8: 0xc07f05c  jal         func_1FC170
     SET_GPR_U32(ctx, 31, 0x1FC2F0u);
-    ctx->pc = 0x1FC2ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FC2E8u;
     // 0x1fc2ec: 0x24060007  addiu       $a2, $zero, 0x7 (Delay Slot)
@@ -160,7 +156,6 @@ label_1fc2f0:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
     // 0x1fc2f8: 0xc07f05c  jal         func_1FC170
     SET_GPR_U32(ctx, 31, 0x1FC300u);
-    ctx->pc = 0x1FC2FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FC2F8u;
     // 0x1fc2fc: 0x2406000e  addiu       $a2, $zero, 0xE (Delay Slot)
@@ -176,7 +171,6 @@ label_1fc300:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 5));
     // 0x1fc308: 0xc07f05c  jal         func_1FC170
     SET_GPR_U32(ctx, 31, 0x1FC310u);
-    ctx->pc = 0x1FC30Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FC308u;
     // 0x1fc30c: 0x24060017  addiu       $a2, $zero, 0x17 (Delay Slot)

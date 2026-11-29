@@ -39,7 +39,6 @@ void mwPlyCalcYccPlane_0x344e18(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x344e28: 0xc0d4092  jal         func_350248
     SET_GPR_U32(ctx, 31, 0x344E30u);
-    ctx->pc = 0x344E2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x344E28u;
     // 0x344e2c: 0x3a0382d  daddu       $a3, $sp, $zero (Delay Slot)
@@ -53,7 +52,6 @@ label_344e30:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x344e34: 0xc0d1396  jal         func_344E58
     SET_GPR_U32(ctx, 31, 0x344E3Cu);
-    ctx->pc = 0x344E38u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x344E34u;
     // 0x344e38: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

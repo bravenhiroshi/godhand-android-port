@@ -46,7 +46,6 @@ void scePadInit_0x397630(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     ctx->pc = 0x39763cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 18));
     // 0x397640: 0x8e6285c8  lw          $v0, -0x7A38($s3)
-    ctx->pc = 0x397640u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3F85C8u));
     // 0x397644: 0x80902d  daddu       $s2, $a0, $zero
     SET_GPR_U64(ctx, 18, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
@@ -244,7 +243,6 @@ label_3976f0:
         }
     }
     // 0x3976fc: 0xc0e611a  jal         func_398468
-    ctx->pc = 0x3976FCu;
     SET_GPR_U32(ctx, 31, 0x397704u);
     if (!runtime->callDirectStatic(rdram, ctx, &scePadGetModVersion_0x398468, 0x398468u, 0x397704u)) {
         return;
@@ -341,7 +339,6 @@ label_397748:
 label_397750:
     // 0x397750: 0xc0e5df2  jal         func_3977C8
     SET_GPR_U32(ctx, 31, 0x397758u);
-    ctx->pc = 0x397754u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397750u;
     // 0x397754: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)

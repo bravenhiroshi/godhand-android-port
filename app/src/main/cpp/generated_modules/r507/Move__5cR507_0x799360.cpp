@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r507_functions.h"
 
 #include "ps2_syscalls.h"
@@ -49,15 +50,13 @@ void Move__5cR507_0x799360(uint8_t* __restrict rdram, R5900Context* __restrict c
     // 0x799378: 0x2610a520  addiu       $s0, $s0, -0x5AE0 (Delay Slot)
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 4294944032));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799B40u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799B40u, 0x799374u, 0x79937Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &NumberEm__5cR507_0x799b40, 0x799B40u, 0x79937Cu)) {
         return;
     }
 label_79937c:
     // 0x79937c: 0x3c11003c  lui         $s1, 0x3C
     SET_GPR_S32(ctx, 17, (int32_t)((uint32_t)60 << 16));
     // 0x799380: 0x8e242f84  lw          $a0, 0x2F84($s1)
-    ctx->pc = 0x799380u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x799384: 0x200282d  daddu       $a1, $s0, $zero
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
@@ -68,8 +67,7 @@ label_79937c:
     // 0x79938c: 0x40302d  daddu       $a2, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79A368u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79A368u, 0x799388u, 0x799390u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugPrint__9cScenarioPCce_0x79a368, 0x79A368u, 0x799390u)) {
         return;
     }
 label_799390:

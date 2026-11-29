@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -1015,8 +1016,7 @@ label_7aff30:
     // 0x7b002c: 0x26940002  addiu       $s4, $s4, 0x2 (Delay Slot)
     SET_GPR_S32(ctx, 20, (int32_t)ADD32(GPR_U32(ctx, 20), 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AECB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AECB8u, 0x7B0028u, 0x7B0030u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &EventInterpolateFloat__Ffff_0x7aecb8, 0x7AECB8u, 0x7B0030u)) {
         return;
     }
 label_7b0030:
@@ -1175,8 +1175,7 @@ label_7b0090:
     // 0x7b010c: 0x460dab40  add.s       $f13, $f21, $f13 (Delay Slot)
     ctx->f[13] = FPU_ADD_S(ctx->f[21], ctx->f[13]);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AECB8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AECB8u, 0x7B0108u, 0x7B0110u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &EventInterpolateFloat__Ffff_0x7aecb8, 0x7AECB8u, 0x7B0110u)) {
         return;
     }
 label_7b0110:

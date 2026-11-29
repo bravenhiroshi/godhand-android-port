@@ -37,7 +37,6 @@ void GetSoundEntryStatus_375EF8_0x375ef8(uint8_t* __restrict rdram, R5900Context
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x375f04: 0xc0dda6c  jal         func_3769B0
     SET_GPR_U32(ctx, 31, 0x375F0Cu);
-    ctx->pc = 0x375F08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x375F04u;
     // 0x375f08: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -64,7 +63,6 @@ label_375f0c:
     }
     // 0x375f14: 0xc0ddaa4  jal         func_376A90
     SET_GPR_U32(ctx, 31, 0x375F1Cu);
-    ctx->pc = 0x375F18u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x375F14u;
     // 0x375f18: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

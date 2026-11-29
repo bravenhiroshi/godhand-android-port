@@ -43,7 +43,6 @@ void func_00381EA0_0x381ea0(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x381eb0 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x381eb0) {
-            ctx->pc = 0x381EB4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x381EB0u;
             // 0x381eb4: 0x24020003  addiu       $v0, $zero, 0x3 (Delay Slot)
@@ -58,7 +57,6 @@ void func_00381EA0_0x381ea0(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x381eb8 = (GPR_U64(ctx, 6) != GPR_U64(ctx, 0));
         if (branch_taken_0x381eb8) {
-            ctx->pc = 0x381EBCu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x381EB8u;
             // 0x381ebc: 0x24c6ffff  addiu       $a2, $a2, -0x1 (Delay Slot)
@@ -119,7 +117,6 @@ label_381ed0:
     }
 label_381ee0:
     // 0x381ee0: 0xc0e07c6  jal         func_381F18
-    ctx->pc = 0x381EE0u;
     SET_GPR_U32(ctx, 31, 0x381EE8u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00381F18_0x381f18, 0x381f18u, 0x381ee8u)) {
         return;
@@ -143,7 +140,6 @@ label_381ee8:
 label_381ef0:
     // 0x381ef0: 0xc0e08b4  jal         func_3822D0
     SET_GPR_U32(ctx, 31, 0x381EF8u);
-    ctx->pc = 0x381EF4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x381EF0u;
     // 0x381ef4: 0x30c600ff  andi        $a2, $a2, 0xFF (Delay Slot)
@@ -170,7 +166,6 @@ label_381ef8:
     }
 label_381f00:
     // 0x381f00: 0xc0e0998  jal         func_382660
-    ctx->pc = 0x381F00u;
     SET_GPR_U32(ctx, 31, 0x381F08u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00382660_0x382660, 0x382660u, 0x381f08u)) {
         return;

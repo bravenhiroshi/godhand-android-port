@@ -78,7 +78,6 @@ void func_0032C1E0_0x32c1e0(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x32c208: 0xc0c9e0c  jal         func_327830
-    ctx->pc = 0x32C208u;
     SET_GPR_U32(ctx, 31, 0x32C210u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00327830_0x327830, 0x327830u, 0x32c210u)) {
         return;
@@ -205,7 +204,6 @@ label_32c264:
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 8)));
     // 0x32c26c: 0xc0ca112  jal         func_328448
     SET_GPR_U32(ctx, 31, 0x32C274u);
-    ctx->pc = 0x32C270u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32C26Cu;
     // 0x32c270: 0x34a5ffff  ori         $a1, $a1, 0xFFFF (Delay Slot)
@@ -242,7 +240,6 @@ label_32c280:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x32c28c: 0xc0ca036  jal         func_3280D8
     SET_GPR_U32(ctx, 31, 0x32C294u);
-    ctx->pc = 0x32C290u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32C28Cu;
     // 0x32c290: 0x62ac3  sra         $a1, $a2, 11 (Delay Slot)

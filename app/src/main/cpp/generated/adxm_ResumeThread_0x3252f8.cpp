@@ -56,7 +56,6 @@ void adxm_ResumeThread_0x3252f8(uint8_t* __restrict rdram, R5900Context* __restr
     }
     // 0x325314: 0xc0ebee8  jal         func_3AFBA0
     SET_GPR_U32(ctx, 31, 0x32531Cu);
-    ctx->pc = 0x325318u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x325314u;
     // 0x325318: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
@@ -105,7 +104,6 @@ label_32531c:
     }
 label_325338:
     // 0x325338: 0xc0ebf0c  jal         func_3AFC30
-    ctx->pc = 0x325338u;
     SET_GPR_U32(ctx, 31, 0x325340u);
     if (!runtime->callDirectStatic(rdram, ctx, &ResumeThread_0x3afc30, 0x3afc30u, 0x325340u)) {
         return;

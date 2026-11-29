@@ -129,7 +129,6 @@ label_2872a8:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 3)));
     // 0x2872d8: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x2872E0u);
-    ctx->pc = 0x2872DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2872D8u;
     // 0x2872dc: 0xc33021  addu        $a2, $a2, $v1 (Delay Slot)
@@ -176,7 +175,6 @@ label_2872f8:
 label_28730c:
     // 0x28730c: 0xc0528ac  jal         func_14A2B0
     SET_GPR_U32(ctx, 31, 0x287314u);
-    ctx->pc = 0x287310u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28730Cu;
     // 0x287310: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -188,7 +186,6 @@ label_28730c:
 label_287314:
     // 0x287314: 0xc0b6a6e  jal         func_2DA9B8
     SET_GPR_U32(ctx, 31, 0x28731Cu);
-    ctx->pc = 0x287318u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x287314u;
     // 0x287318: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -200,7 +197,6 @@ label_287314:
 label_28731c:
     // 0x28731c: 0xc0a2506  jal         func_289418
     SET_GPR_U32(ctx, 31, 0x287324u);
-    ctx->pc = 0x287320u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28731Cu;
     // 0x287320: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -266,7 +262,6 @@ label_287324:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x28736c: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x287374u);
-    ctx->pc = 0x287370u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28736Cu;
     // 0x287370: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -278,8 +273,7 @@ label_287324:
 label_287374:
     // 0x287374: 0xc0c7400  jal         func_31D000
     SET_GPR_U32(ctx, 31, 0x28737Cu);
-    ctx->pc = 0x31D000u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D000u, 0x287374u, 0x28737Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand0_1_0x31d000, 0x31D000u, 0x28737Cu)) {
         return;
     }
 label_28737c:

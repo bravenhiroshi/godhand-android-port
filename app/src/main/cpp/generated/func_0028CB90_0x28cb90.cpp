@@ -170,7 +170,6 @@ label_28cc04:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 21) + (uint64_t)GPR_U64(ctx, 0));
     // 0x28cc1c: 0xc051d5a  jal         func_147568
     SET_GPR_U32(ctx, 31, 0x28CC24u);
-    ctx->pc = 0x28CC20u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28CC1Cu;
     // 0x28cc20: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -196,7 +195,6 @@ label_28cc24:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x28cc3c: 0xc0c28ac  jal         func_30A2B0
     SET_GPR_U32(ctx, 31, 0x28CC44u);
-    ctx->pc = 0x28CC40u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28CC3Cu;
     // 0x28cc40: 0x200302d  daddu       $a2, $s0, $zero (Delay Slot)
@@ -243,7 +241,6 @@ label_28cc44:
     // 0x28cc78: 0x460d0344  c1          0xD0344
     ctx->f[13] = ps2FpuSqrt(ctx->fcr31, ctx->f[13]);
     // 0x28cc7c: 0xc07e060  jal         func_1F8180
-    ctx->pc = 0x28CC7Cu;
     SET_GPR_U32(ctx, 31, 0x28CC84u);
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Atan2_0x1f8180, 0x1f8180u, 0x28cc84u)) {
         return;
@@ -268,7 +265,6 @@ label_28cc84:
     {
         const bool branch_taken_0x28cca0 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x28cca0) {
-            ctx->pc = 0x28CCA4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x28CCA0u;
             // 0x28cca4: 0x46001046  mov.s       $f1, $f2 (Delay Slot)
@@ -296,7 +292,6 @@ label_28cca8:
     {
         const bool branch_taken_0x28ccc0 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x28ccc0) {
-            ctx->pc = 0x28CCC4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x28CCC0u;
             // 0x28ccc4: 0x46001846  mov.s       $f1, $f3 (Delay Slot)

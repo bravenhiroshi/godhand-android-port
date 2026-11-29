@@ -50,7 +50,6 @@ void IsAnyActorActive_289418_0x289418(uint8_t* __restrict rdram, R5900Context* _
 label_289438:
     // 0x289438: 0xc0a5232  jal         func_2948C8
     SET_GPR_U32(ctx, 31, 0x289440u);
-    ctx->pc = 0x28943Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x289438u;
     // 0x28943c: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -65,7 +64,6 @@ label_289440:
     {
         const bool branch_taken_0x289440 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x289440) {
-            ctx->pc = 0x289444u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x289440u;
             // 0x289444: 0x26100001  addiu       $s0, $s0, 0x1 (Delay Slot)
@@ -77,7 +75,6 @@ label_289440:
     }
     // 0x289448: 0xc06e190  jal         func_1B8640
     SET_GPR_U32(ctx, 31, 0x289450u);
-    ctx->pc = 0x28944Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x289448u;
     // 0x28944c: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)

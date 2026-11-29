@@ -40,7 +40,6 @@ void AllocTimerCounter_0x3b7270(uint8_t* __restrict rdram, R5900Context* __restr
     ctx->pc = 0x3b727cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x3b7280: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x3B7280u;
     SET_GPR_U32(ctx, 31, 0x3B7288u);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x3b7288u)) {
         return;
@@ -48,7 +47,6 @@ void AllocTimerCounter_0x3b7270(uint8_t* __restrict rdram, R5900Context* __restr
 label_3b7288:
     // 0x3b7288: 0xc0edc80  jal         func_3B7200
     SET_GPR_U32(ctx, 31, 0x3B7290u);
-    ctx->pc = 0x3B728Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B7288u;
     // 0x3b728c: 0x40802d  daddu       $s0, $v0, $zero (Delay Slot)
@@ -74,7 +72,6 @@ label_3b7290:
         }
     }
     // 0x3b7298: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B7298u;
     SET_GPR_U32(ctx, 31, 0x3B72A0u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b72a0u)) {
         return;

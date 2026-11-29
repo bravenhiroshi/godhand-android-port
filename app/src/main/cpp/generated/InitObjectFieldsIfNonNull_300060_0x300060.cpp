@@ -46,7 +46,6 @@ void InitObjectFieldsIfNonNull_300060_0x300060(uint8_t* __restrict rdram, R5900C
         }
     }
     // 0x300070: 0xc0bdc44  jal         func_2F7110
-    ctx->pc = 0x300070u;
     SET_GPR_U32(ctx, 31, 0x300078u);
     if (!runtime->callDirectStatic(rdram, ctx, &InitObjectFields_2F7110_0x2f7110, 0x2f7110u, 0x300078u)) {
         return;

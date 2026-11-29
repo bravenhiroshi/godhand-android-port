@@ -50,7 +50,6 @@ void cCoreSave_translateSaveItem_0x1fb4d8(uint8_t* __restrict rdram, R5900Contex
     // 0x1fb4f8: 0x30b6ffff  andi        $s6, $a1, 0xFFFF
     SET_GPR_U64(ctx, 22, GPR_U64(ctx, 5) & (uint64_t)(uint16_t)65535);
     // 0x1fb4fc: 0x90437a51  lbu         $v1, 0x7A51($v0)
-    ctx->pc = 0x1fb4fcu;
     SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x747A51u));
     // 0x1fb500: 0xe0b82d  daddu       $s7, $a3, $zero
     SET_GPR_U64(ctx, 23, (uint64_t)GPR_U64(ctx, 7) + (uint64_t)GPR_U64(ctx, 0));
@@ -144,7 +143,6 @@ label_1fb560:
     {
         const bool branch_taken_0x1fb56c = (GPR_U64(ctx, 3) != GPR_U64(ctx, 21));
         if (branch_taken_0x1fb56c) {
-            ctx->pc = 0x1FB570u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1FB56Cu;
             // 0x1fb570: 0x26730001  addiu       $s3, $s3, 0x1 (Delay Slot)
@@ -231,7 +229,6 @@ label_1fb560:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 23) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1fb5f0: 0xc0c28ac  jal         func_30A2B0
     SET_GPR_U32(ctx, 31, 0x1FB5F8u);
-    ctx->pc = 0x1FB5F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FB5F0u;
     // 0x1fb5f4: 0x240302d  daddu       $a2, $s2, $zero (Delay Slot)

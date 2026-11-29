@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -61,8 +62,7 @@ label_7c9568:
     // 0x7c956c: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C8F58u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8F58u, 0x7C9568u, 0x7C9570u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &GetInfoSavePoint__6cMcSysi_0x7c8f58, 0x7C8F58u, 0x7C9570u)) {
         return;
     }
 label_7c9570:

@@ -24,7 +24,6 @@ void func_0031CF78_0x31cf78(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x31cf7c: 0x3c020001  lui         $v0, 0x1
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)1 << 16));
     // 0x31cf80: 0x8c837b14  lw          $v1, 0x7B14($a0)
-    ctx->pc = 0x31cf80u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747B14u));
     // 0x31cf84: 0x34420dcd  ori         $v0, $v0, 0xDCD
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)3533);

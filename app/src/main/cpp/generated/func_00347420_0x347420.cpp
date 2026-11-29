@@ -52,7 +52,6 @@ label_34742c:
     // 0x34742c: 0x10400005  beqz        $v0, . + 4 + (0x5 << 2)
 label_347430:
     if (ctx->pc == 0x347430u) {
-        ctx->pc = 0x347430u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x34742Cu;
         // 0x347430: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
@@ -107,7 +106,6 @@ label_347448:
     // 0x347448: 0x3e00008  jr          $ra
 label_34744c:
     if (ctx->pc == 0x34744Cu) {
-        ctx->pc = 0x34744Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x347448u;
         // 0x34744c: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)

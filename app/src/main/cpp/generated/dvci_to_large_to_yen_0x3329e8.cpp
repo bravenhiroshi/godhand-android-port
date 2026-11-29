@@ -37,7 +37,6 @@ void dvci_to_large_to_yen_0x3329e8(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x3329f4: 0xc0e9637  jal         func_3A58DC
     SET_GPR_U32(ctx, 31, 0x3329FCu);
-    ctx->pc = 0x3329F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3329F4u;
     // 0x3329f8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

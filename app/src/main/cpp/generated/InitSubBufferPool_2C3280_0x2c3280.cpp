@@ -45,7 +45,6 @@ void InitSubBufferPool_2C3280_0x2c3280(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2c329c: 0xc0b543a  jal         func_2D50E8
     SET_GPR_U32(ctx, 31, 0x2C32A4u);
-    ctx->pc = 0x2C32A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C329Cu;
     // 0x2c32a0: 0x24070030  addiu       $a3, $zero, 0x30 (Delay Slot)
@@ -57,7 +56,6 @@ void InitSubBufferPool_2C3280_0x2c3280(uint8_t* __restrict rdram, R5900Context* 
 label_2c32a4:
     // 0x2c32a4: 0xc0b547c  jal         func_2D51F0
     SET_GPR_U32(ctx, 31, 0x2C32ACu);
-    ctx->pc = 0x2C32A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C32A4u;
     // 0x2c32a8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

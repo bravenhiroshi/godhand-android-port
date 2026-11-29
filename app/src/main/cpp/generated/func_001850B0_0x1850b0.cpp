@@ -81,7 +81,6 @@ void func_001850B0_0x1850b0(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x1850f4 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x1850f4) {
-            ctx->pc = 0x1850F8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1850F4u;
             // 0x1850f8: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)
@@ -215,7 +214,6 @@ label_185140:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 4));
 label_18515c:
     // 0x18515c: 0xc0617d4  jal         func_185F50
-    ctx->pc = 0x18515Cu;
     SET_GPR_U32(ctx, 31, 0x185164u);
     if (!runtime->callDirectStatic(rdram, ctx, &cOmBase_setDispModeLayers2E_0x185f50, 0x185f50u, 0x185164u)) {
         return;

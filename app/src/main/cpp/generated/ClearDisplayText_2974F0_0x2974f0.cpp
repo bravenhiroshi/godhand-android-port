@@ -60,7 +60,6 @@ void ClearDisplayText_2974F0_0x2974f0(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)95 << 16));
     // 0x297514: 0xc0afa2c  jal         func_2BE8B0
     SET_GPR_U32(ctx, 31, 0x29751Cu);
-    ctx->pc = 0x297518u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x297514u;
     // 0x297518: 0x24848640  addiu       $a0, $a0, -0x79C0 (Delay Slot)

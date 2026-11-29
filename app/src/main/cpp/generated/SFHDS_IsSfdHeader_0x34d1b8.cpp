@@ -37,7 +37,6 @@ void SFHDS_IsSfdHeader_0x34d1b8(uint8_t* __restrict rdram, R5900Context* __restr
     ctx->pc = 0x34d1c0u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x34d1c4: 0xc0d7584  jal         func_35D610
-    ctx->pc = 0x34D1C4u;
     SET_GPR_U32(ctx, 31, 0x34D1CCu);
     if (!runtime->callDirectStatic(rdram, ctx, &SFH_Create_0x35d610, 0x35d610u, 0x34d1ccu)) {
         return;
@@ -63,7 +62,6 @@ label_34d1cc:
         }
     }
     // 0x34d1dc: 0xc0d760a  jal         func_35D828
-    ctx->pc = 0x34D1DCu;
     SET_GPR_U32(ctx, 31, 0x34D1E4u);
     if (!runtime->callDirectStatic(rdram, ctx, &SFH_IsSfdHeader_0x35d828, 0x35d828u, 0x34d1e4u)) {
         return;

@@ -66,7 +66,6 @@ void SetIdColor__6cMcSysQ26cMcSys11eMcIdMarkNoUi_0x7c8a58(uint8_t* __restrict rd
     // 0x7c8a7c: 0x24840020  addiu       $a0, $a0, 0x20 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 32));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA410u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_getIDWork_0x2aa410, 0x2AA410u, 0x7C8A80u)) {
         return;
     }

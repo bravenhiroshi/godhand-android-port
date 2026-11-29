@@ -146,7 +146,6 @@ label_25a974:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 2)));
     // 0x25a998: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x25A9A0u);
-    ctx->pc = 0x25A99Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x25A998u;
     // 0x25a99c: 0xc23021  addu        $a2, $a2, $v0 (Delay Slot)
@@ -162,7 +161,6 @@ label_25a9a0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x25a9a8: 0xc05657c  jal         func_1595F0
     SET_GPR_U32(ctx, 31, 0x25A9B0u);
-    ctx->pc = 0x25A9ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x25A9A8u;
     // 0x25a9ac: 0x2610ee00  addiu       $s0, $s0, -0x1200 (Delay Slot)
@@ -190,7 +188,6 @@ label_25a9b0:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x25a9d0: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x25A9D8u);
-    ctx->pc = 0x25A9D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x25A9D0u;
     // 0x25a9d4: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -318,7 +315,6 @@ label_25aa34:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 2)));
     // 0x25aa58: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x25AA60u);
-    ctx->pc = 0x25AA5Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x25AA58u;
     // 0x25aa5c: 0xc23021  addu        $a2, $a2, $v0 (Delay Slot)
@@ -461,7 +457,6 @@ label_25aad0:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 2)));
     // 0x25aaf4: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x25AAFCu);
-    ctx->pc = 0x25AAF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x25AAF4u;
     // 0x25aaf8: 0xc23021  addu        $a2, $a2, $v0 (Delay Slot)
@@ -510,7 +505,6 @@ label_25ab1c:
     }
     // 0x25ab24: 0xc09c176  jal         func_2705D8
     SET_GPR_U32(ctx, 31, 0x25AB2Cu);
-    ctx->pc = 0x25AB28u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x25AB24u;
     // 0x25ab28: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

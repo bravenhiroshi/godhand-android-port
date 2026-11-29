@@ -112,7 +112,6 @@ void TexObj_updateTexExchange_0x26a558(uint8_t* __restrict rdram, R5900Context* 
     }
     // 0x26a5b0: 0xc09cfc2  jal         func_273F08
     SET_GPR_U32(ctx, 31, 0x26A5B8u);
-    ctx->pc = 0x26A5B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x26A5B0u;
     // 0x26a5b4: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -150,7 +149,6 @@ label_26a5c0:
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 96)));
     // 0x26a5d0: 0xc0526b6  jal         func_149AD8
     SET_GPR_U32(ctx, 31, 0x26A5D8u);
-    ctx->pc = 0x26A5D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x26A5D0u;
     // 0x26a5d4: 0xc23021  addu        $a2, $a2, $v0 (Delay Slot)

@@ -144,7 +144,6 @@ label_397928:
     WRITE32(ADD32(GPR_U32(ctx, 17), 0), GPR_U32(ctx, 6));
     // 0x397964: 0xc0ec144  jal         func_3B0510
     SET_GPR_U32(ctx, 31, 0x39796Cu);
-    ctx->pc = 0x397968u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397964u;
     // 0x397968: 0x2028021  addu        $s0, $s0, $v0 (Delay Slot)

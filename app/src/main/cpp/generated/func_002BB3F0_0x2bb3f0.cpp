@@ -101,7 +101,6 @@ void func_002BB3F0_0x2bb3f0(uint8_t* __restrict rdram, R5900Context* __restrict 
 label_2bb44c:
     // 0x2bb44c: 0xc07df8a  jal         func_1F7E28
     SET_GPR_U32(ctx, 31, 0x2BB454u);
-    ctx->pc = 0x2BB450u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BB44Cu;
     // 0x2bb450: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

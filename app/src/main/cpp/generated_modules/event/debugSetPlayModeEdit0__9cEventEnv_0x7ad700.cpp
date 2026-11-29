@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -107,8 +108,7 @@ label_7ad750:
     // 0x7ad75c: 0x982d  daddu       $s3, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 19, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7ACEE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7ACEE0u, 0x7AD758u, 0x7AD760u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getCutLength__C12cEventCamerai_0x7acee0, 0x7ACEE0u, 0x7AD760u)) {
         return;
     }
 label_7ad760:
@@ -121,7 +121,6 @@ label_7ad760:
     // 0x7ad76c: 0x24844f80  addiu       $a0, $a0, 0x4F80
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 20352));
     // 0x7ad770: 0x8c830004  lw          $v1, 0x4($a0)
-    ctx->pc = 0x7ad770u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x7B4F84u));
     // 0x7ad774: 0x18600016  blez        $v1, . + 4 + (0x16 << 2)
     ctx->pc = 0x7AD774u;
@@ -162,8 +161,7 @@ label_7ad788:
     // 0x7ad7a0: 0x26730001  addiu       $s3, $s3, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 19, (int32_t)ADD32(GPR_U32(ctx, 19), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7A9880u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7A9880u, 0x7AD79Cu, 0x7AD7A4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getMainMotionLength__C11cEventActorSci_0x7a9880, 0x7A9880u, 0x7AD7A4u)) {
         return;
     }
 label_7ad7a4:
@@ -180,8 +178,7 @@ label_7ad7a4:
     // 0x7ad7b4: 0x280302d  daddu       $a2, $s4, $zero (Delay Slot)
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 20) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7A9910u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7A9910u, 0x7AD7B0u, 0x7AD7B8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getLoopMotionLengthNoRepeat__C11cEventActorSci_0x7a9910, 0x7A9910u, 0x7AD7B8u)) {
         return;
     }
 label_7ad7b8:

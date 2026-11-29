@@ -27,7 +27,6 @@ void SetPositionMulti_12CE60_0x12ce60(uint8_t* __restrict rdram, R5900Context* _
     {
         const bool branch_taken_0x12ce64 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 5));
         if (branch_taken_0x12ce64) {
-            ctx->pc = 0x12CE68u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x12CE64u;
             // 0x12ce68: 0x24820490  addiu       $v0, $a0, 0x490 (Delay Slot)

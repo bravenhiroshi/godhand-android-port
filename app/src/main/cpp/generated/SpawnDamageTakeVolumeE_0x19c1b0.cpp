@@ -48,7 +48,6 @@ void SpawnDamageTakeVolumeE_0x19c1b0(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x19c1c8: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x19C1D0u);
-    ctx->pc = 0x19C1CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19C1C8u;
     // 0x19c1cc: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -177,7 +176,6 @@ label_19c24c:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x19c274: 0xc07f676  jal         func_1FD9D8
     SET_GPR_U32(ctx, 31, 0x19C27Cu);
-    ctx->pc = 0x19C278u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19C274u;
     // 0x19c278: 0x26050080  addiu       $a1, $s0, 0x80 (Delay Slot)

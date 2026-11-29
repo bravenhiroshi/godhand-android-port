@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -42,8 +43,7 @@ void ReadOpen__7cMcPortPCcb_0x7c33d0(uint8_t* __restrict rdram, R5900Context* __
     // 0x7c33e0: 0x24060001  addiu       $a2, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C3300u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C3300u, 0x7C33DCu, 0x7C33E4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &FileOpen__7cMcPortPCcib_0x7c3300, 0x7C3300u, 0x7C33E4u)) {
         return;
     }
 label_7c33e4:

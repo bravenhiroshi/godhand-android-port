@@ -53,7 +53,6 @@ void SetField80AndForward_13CFB0_0x13cfb0(uint8_t* __restrict rdram, R5900Contex
         }
     }
     // 0x13cfcc: 0xc0c3d68  jal         func_30F5A0
-    ctx->pc = 0x13CFCCu;
     SET_GPR_U32(ctx, 31, 0x13CFD4u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x30f5a0, 0x30f5a0u, 0x13cfd4u)) {
         return;

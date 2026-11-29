@@ -36,7 +36,6 @@ void MPS_Destroy_0x369188(uint8_t* __restrict rdram, R5900Context* __restrict ct
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x369194: 0xc0da3f0  jal         func_368FC0
     SET_GPR_U32(ctx, 31, 0x36919Cu);
-    ctx->pc = 0x369198u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x369194u;
     // 0x369198: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

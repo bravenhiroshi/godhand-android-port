@@ -42,7 +42,6 @@ void cOmBase_dropTestB_0x2e2d40(uint8_t* __restrict rdram, R5900Context* __restr
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 48));
     // 0x2e2d54: 0xc0ad858  jal         func_2B6160
     SET_GPR_U32(ctx, 31, 0x2E2D5Cu);
-    ctx->pc = 0x2E2D58u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E2D54u;
     // 0x2e2d58: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -129,7 +128,6 @@ label_2e2d5c:
     WRITE32(ADD32(GPR_U32(ctx, 29), 24), GPR_U32(ctx, 0));
     // 0x2e2dd4: 0xc04c784  jal         func_131E10
     SET_GPR_U32(ctx, 31, 0x2E2DDCu);
-    ctx->pc = 0x2E2DD8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E2DD4u;
     // 0x2e2dd8: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -156,7 +154,6 @@ label_2e2ddc:
     }
     // 0x2e2de4: 0xc0b8a3c  jal         func_2E28F0
     SET_GPR_U32(ctx, 31, 0x2E2DECu);
-    ctx->pc = 0x2E2DE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E2DE4u;
     // 0x2e2de8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

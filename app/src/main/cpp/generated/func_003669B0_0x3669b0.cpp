@@ -34,7 +34,6 @@ void func_003669B0_0x3669b0(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x3669b4 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 0));
         if (branch_taken_0x3669b4) {
-            ctx->pc = 0x3669B8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3669B4u;
             // 0x3669b8: 0x63142  srl         $a2, $a2, 5 (Delay Slot)

@@ -44,7 +44,6 @@ void sceFsReset_0x3b41e8(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3b4204: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x3B420Cu);
-    ctx->pc = 0x3B4208u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B4204u;
     // 0x3b4208: 0x24060004  addiu       $a2, $zero, 0x4 (Delay Slot)

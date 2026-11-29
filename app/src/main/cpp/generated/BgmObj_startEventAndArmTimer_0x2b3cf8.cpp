@@ -55,7 +55,6 @@ void BgmObj_startEventAndArmTimer_0x2b3cf8(uint8_t* __restrict rdram, R5900Conte
     SET_GPR_ZE32(ctx, 16, (uint16_t)READ16(ADD32(GPR_U32(ctx, 2), 2)));
     // 0x2b3d24: 0xc0b4584  jal         func_2D1610
     SET_GPR_U32(ctx, 31, 0x2B3D2Cu);
-    ctx->pc = 0x2B3D28u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B3D24u;
     // 0x2b3d28: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -104,7 +103,6 @@ label_2b3d2c:
     {
         const bool branch_taken_0x2b3d44 = (GPR_U64(ctx, 16) != GPR_U64(ctx, 2));
         if (branch_taken_0x2b3d44) {
-            ctx->pc = 0x2B3D48u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2B3D44u;
             // 0x2b3d48: 0x2402002f  addiu       $v0, $zero, 0x2F (Delay Slot)

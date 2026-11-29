@@ -517,7 +517,6 @@ label_2d8c30:
     // 0x2d8c34: 0x3c042000  lui         $a0, 0x2000
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)8192 << 16));
     // 0x2d8c38: 0x8c437a84  lw          $v1, 0x7A84($v0)
-    ctx->pc = 0x2d8c38u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A84u));
     // 0x2d8c3c: 0x102d  daddu       $v0, $zero, $zero
     SET_GPR_U64(ctx, 2, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));

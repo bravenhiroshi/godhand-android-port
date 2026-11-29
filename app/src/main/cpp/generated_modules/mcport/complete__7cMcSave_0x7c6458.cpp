@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -163,8 +164,7 @@ label_7c649c:
     // 0x7c64dc: 0x8c670004  lw          $a3, 0x4($v1) (Delay Slot)
     SET_GPR_S32(ctx, 7, (int32_t)READ32(ADD32(GPR_U32(ctx, 3), 4)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C80D8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C80D8u, 0x7C64D8u, 0x7C64E0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &SetPrintSaveDataSub__6cMcSysiiiiiiScUsUs_0x7c80d8, 0x7C80D8u, 0x7C64E0u)) {
         return;
     }
 label_7c64e0:
@@ -192,8 +192,7 @@ label_7c64e0:
     // 0x7c6500: 0xae2500e8  sw          $a1, 0xE8($s1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 17), 232), GPR_U32(ctx, 5));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C7AE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C7AE0u, 0x7C64FCu, 0x7C6504u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ClearProgressCnt__6cMcSys_0x7c7ae0, 0x7C7AE0u, 0x7C6504u)) {
         return;
     }
 label_7c6504:
@@ -205,7 +204,6 @@ label_7c6504:
     // 0x7c650c: 0x24040001  addiu       $a0, $zero, 0x1
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x7c6510: 0x8c627a24  lw          $v0, 0x7A24($v1)
-    ctx->pc = 0x7c6510u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A24u));
     // 0x7c6514: 0x34420004  ori         $v0, $v0, 0x4
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)4);

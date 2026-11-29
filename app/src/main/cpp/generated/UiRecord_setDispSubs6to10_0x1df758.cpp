@@ -49,7 +49,6 @@ void UiRecord_setDispSubs6to10_0x1df758(uint8_t* __restrict rdram, R5900Context*
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1df774: 0xc077b98  jal         func_1DEE60
     SET_GPR_U32(ctx, 31, 0x1DF77Cu);
-    ctx->pc = 0x1DF778u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DF774u;
     // 0x1df778: 0x24050006  addiu       $a1, $zero, 0x6 (Delay Slot)
@@ -65,7 +64,6 @@ label_1df77c:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1df784: 0xc077b98  jal         func_1DEE60
     SET_GPR_U32(ctx, 31, 0x1DF78Cu);
-    ctx->pc = 0x1DF788u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DF784u;
     // 0x1df788: 0x24050007  addiu       $a1, $zero, 0x7 (Delay Slot)
@@ -81,7 +79,6 @@ label_1df78c:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1df794: 0xc077b98  jal         func_1DEE60
     SET_GPR_U32(ctx, 31, 0x1DF79Cu);
-    ctx->pc = 0x1DF798u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DF794u;
     // 0x1df798: 0x24050008  addiu       $a1, $zero, 0x8 (Delay Slot)
@@ -97,7 +94,6 @@ label_1df79c:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1df7a4: 0xc077b98  jal         func_1DEE60
     SET_GPR_U32(ctx, 31, 0x1DF7ACu);
-    ctx->pc = 0x1DF7A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DF7A4u;
     // 0x1df7a8: 0x24050009  addiu       $a1, $zero, 0x9 (Delay Slot)
@@ -113,7 +109,6 @@ label_1df7ac:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1df7b4: 0xc077b98  jal         func_1DEE60
     SET_GPR_U32(ctx, 31, 0x1DF7BCu);
-    ctx->pc = 0x1DF7B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1DF7B4u;
     // 0x1df7b8: 0x2405000a  addiu       $a1, $zero, 0xA (Delay Slot)

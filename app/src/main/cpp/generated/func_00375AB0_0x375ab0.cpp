@@ -182,7 +182,6 @@ void func_00375AB0_0x375ab0(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
 label_375b74:
     // 0x375b74: 0xc0dd6e4  jal         func_375B90
-    ctx->pc = 0x375B74u;
     SET_GPR_U32(ctx, 31, 0x375B7Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &InitSoundEntry_375B90_0x375b90, 0x375b90u, 0x375b7cu)) {
         return;

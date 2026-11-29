@@ -44,7 +44,6 @@ void SysFlags_saveAndFreeze_0x2bf790(uint8_t* __restrict rdram, R5900Context* __
     // 0x2bf7b4: 0x3c084000  lui         $t0, 0x4000
     SET_GPR_S32(ctx, 8, (int32_t)((uint32_t)16384 << 16));
     // 0x2bf7b8: 0x8ca27a78  lw          $v0, 0x7A78($a1)
-    ctx->pc = 0x2bf7b8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A78u));
     // 0x2bf7bc: 0x3c090002  lui         $t1, 0x2
     SET_GPR_S32(ctx, 9, (int32_t)((uint32_t)2 << 16));

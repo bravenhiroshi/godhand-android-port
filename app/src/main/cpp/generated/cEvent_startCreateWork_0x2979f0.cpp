@@ -40,7 +40,6 @@ void cEvent_startCreateWork_0x2979f0(uint8_t* __restrict rdram, R5900Context* __
     ctx->pc = 0x2979fcu;
     WRITE128(ADD32(GPR_U32(ctx, 29), 32), GPR_VEC(ctx, 16));
     // 0x297a00: 0x3c040000  lui         $a0, 0x0
-    ctx->pc = 0x297a00u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)((uint32_t)(FAST_READ32(0x297A00u) & 0xFFFFu)) << 16));
     // 0x297a04: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x297a04u;
@@ -78,7 +77,6 @@ label_297a10:
         }
     }
     // 0x297a18: 0x24500000  addiu       $s0, $v0, 0x0
-    ctx->pc = 0x297a18u;
     /* runtime-relocated */ SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 2), ((uint32_t)(int32_t)(int16_t)(FAST_READ32(0x297A18u) & 0xFFFFu))));
     // 0x297a1c: 0xc000000  jal         func_000000
     ctx->pc = 0x297A1Cu;

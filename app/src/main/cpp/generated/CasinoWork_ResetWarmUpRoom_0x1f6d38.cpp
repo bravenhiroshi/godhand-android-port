@@ -51,7 +51,6 @@ void CasinoWork_ResetWarmUpRoom_0x1f6d38(uint8_t* __restrict rdram, R5900Context
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1f6d50: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x1F6D58u);
-    ctx->pc = 0x1F6D54u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6D50u;
     // 0x1f6d54: 0x80882d  daddu       $s1, $a0, $zero (Delay Slot)
@@ -119,7 +118,6 @@ label_1f6d7c:
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 4294941552));
     // 0x1f6d90: 0xc07eb26  jal         func_1FAC98
     SET_GPR_U32(ctx, 31, 0x1F6D98u);
-    ctx->pc = 0x1F6D94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6D90u;
     // 0x1f6d94: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -136,7 +134,6 @@ label_1f6d98:
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)93 << 16));
     // 0x1f6da0: 0xc0aa716  jal         func_2A9C58
     SET_GPR_U32(ctx, 31, 0x1F6DA8u);
-    ctx->pc = 0x1F6DA4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6DA0u;
     // 0x1f6da4: 0x2484b000  addiu       $a0, $a0, -0x5000 (Delay Slot)
@@ -151,7 +148,6 @@ label_1f6da8:
     SET_GPR_S32(ctx, 5, (int16_t)READ16(ADD32(GPR_U32(ctx, 17), 12)));
     // 0x1f6dac: 0xc07e98e  jal         func_1FA638
     SET_GPR_U32(ctx, 31, 0x1F6DB4u);
-    ctx->pc = 0x1F6DB0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6DACu;
     // 0x1f6db0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -163,7 +159,6 @@ label_1f6da8:
 label_1f6db4:
     // 0x1f6db4: 0xc07eaca  jal         func_1FAB28
     SET_GPR_U32(ctx, 31, 0x1F6DBCu);
-    ctx->pc = 0x1F6DB8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6DB4u;
     // 0x1f6db8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -198,7 +193,6 @@ label_1f6dbc:
 label_1f6dd0:
     // 0x1f6dd0: 0xc07ead4  jal         func_1FAB50
     SET_GPR_U32(ctx, 31, 0x1F6DD8u);
-    ctx->pc = 0x1F6DD4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F6DD0u;
     // 0x1f6dd4: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

@@ -101,7 +101,6 @@ label_39d610:
 label_39d614:
     // 0x39d614: 0xc0e75fe  jal         func_39D7F8
     SET_GPR_U32(ctx, 31, 0x39D61Cu);
-    ctx->pc = 0x39D618u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39D614u;
     // 0x39d618: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -145,7 +144,6 @@ label_39d61c:
     }
     // 0x39d630: 0xc0e7b2e  jal         func_39ECB8
     SET_GPR_U32(ctx, 31, 0x39D638u);
-    ctx->pc = 0x39D634u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39D630u;
     // 0x39d634: 0x24160001  addiu       $s6, $zero, 0x1 (Delay Slot)
@@ -157,7 +155,6 @@ label_39d61c:
 label_39d638:
     // 0x39d638: 0xc0e7b2e  jal         func_39ECB8
     SET_GPR_U32(ctx, 31, 0x39D640u);
-    ctx->pc = 0x39D63Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39D638u;
     // 0x39d63c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -411,7 +408,6 @@ label_39d710:
     }
 label_39d718:
     // 0x39d718: 0xc0e708a  jal         func_39C228
-    ctx->pc = 0x39D718u;
     SET_GPR_U32(ctx, 31, 0x39D720u);
     if (!runtime->callDirectStatic(rdram, ctx, &_sceMpegStopIpuDma_0x39c228, 0x39c228u, 0x39d720u)) {
         return;
@@ -465,7 +461,6 @@ label_39d72c:
     }
     // 0x39d748: 0xc0e70b2  jal         func_39C2C8
     SET_GPR_U32(ctx, 31, 0x39D750u);
-    ctx->pc = 0x39D74Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39D748u;
     // 0x39d74c: 0xb02d  daddu       $s6, $zero, $zero (Delay Slot)
@@ -570,7 +565,6 @@ label_39d780:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x39d7ac: 0xc0e74e6  jal         func_39D398
     SET_GPR_U32(ctx, 31, 0x39D7B4u);
-    ctx->pc = 0x39D7B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39D7ACu;
     // 0x39d7b0: 0x2ca50001  sltiu       $a1, $a1, 0x1 (Delay Slot)

@@ -100,7 +100,6 @@ void func_002AFC48_0x2afc48(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x2afc98 = (GPR_U64(ctx, 18) != GPR_U64(ctx, 2));
         if (branch_taken_0x2afc98) {
-            ctx->pc = 0x2AFC9Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2AFC98u;
             // 0x2afc9c: 0xe0a02d  daddu       $s4, $a3, $zero (Delay Slot)
@@ -305,7 +304,6 @@ label_2afd5c:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[14], &bits, sizeof(bits)); }
     // 0x2afd84: 0xc0a94ea  jal         func_2A53A8
     SET_GPR_U32(ctx, 31, 0x2AFD8Cu);
-    ctx->pc = 0x2AFD88u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AFD84u;
     // 0x2afd88: 0x460cab00  add.s       $f12, $f21, $f12 (Delay Slot)
@@ -453,7 +451,6 @@ label_2afdf0:
     ctx->f[14] = FPU_MUL_S(ctx->f[14], ctx->f[1]);
     // 0x2afe1c: 0xc0ac4c0  jal         func_2B1300
     SET_GPR_U32(ctx, 31, 0x2AFE24u);
-    ctx->pc = 0x2AFE20u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AFE1Cu;
     // 0x2afe20: 0x46007382  mul.s       $f14, $f14, $f0 (Delay Slot)
@@ -497,7 +494,6 @@ label_2afe2c:
     SET_GPR_ZE32(ctx, 5, (uint16_t)READ16(ADD32(GPR_U32(ctx, 18), 0)));
     // 0x2afe48: 0xc0a94ea  jal         func_2A53A8
     SET_GPR_U32(ctx, 31, 0x2AFE50u);
-    ctx->pc = 0x2AFE4Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AFE48u;
     // 0x2afe4c: 0x4600bb86  mov.s       $f14, $f23 (Delay Slot)
@@ -542,7 +538,6 @@ label_2afe50:
     ctx->f[13] = FPU_ADD_S(ctx->f[22], ctx->f[20]);
     // 0x2afe78: 0xc0a94ea  jal         func_2A53A8
     SET_GPR_U32(ctx, 31, 0x2AFE80u);
-    ctx->pc = 0x2AFE7Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AFE78u;
     // 0x2afe7c: 0x4600ab06  mov.s       $f12, $f21 (Delay Slot)
@@ -564,7 +559,6 @@ label_2afe80:
     ctx->f[12] = FPU_MOV_S(ctx->f[21]);
     // 0x2afe90: 0xc0a94ea  jal         func_2A53A8
     SET_GPR_U32(ctx, 31, 0x2AFE98u);
-    ctx->pc = 0x2AFE94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2AFE90u;
     // 0x2afe94: 0x4600bb86  mov.s       $f14, $f23 (Delay Slot)

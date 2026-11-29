@@ -147,7 +147,6 @@ label_7cba68:
 label_7cba8c:
     // 0x7cba8c: 0xc0e9ed2  jal         func_3A7B48
     SET_GPR_U32(ctx, 31, 0x7CBA94u);
-    ctx->pc = 0x3A7B48u;
     if (!runtime->callDirectStatic(rdram, ctx, &abort_0x3a7b48, 0x3A7B48u, 0x7CBA94u)) {
         return;
     }

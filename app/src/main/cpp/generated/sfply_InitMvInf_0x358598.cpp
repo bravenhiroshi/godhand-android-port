@@ -40,7 +40,6 @@ void sfply_InitMvInf_0x358598(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x3585ac: 0xc0d9b14  jal         func_366C50
     SET_GPR_U32(ctx, 31, 0x3585B4u);
-    ctx->pc = 0x3585B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3585ACu;
     // 0x3585b0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

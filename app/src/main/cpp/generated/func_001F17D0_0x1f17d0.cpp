@@ -55,7 +55,6 @@ void func_001F17D0_0x1f17d0(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x1f17ec: 0xc07be5e  jal         func_1EF978
-    ctx->pc = 0x1F17ECu;
     SET_GPR_U32(ctx, 31, 0x1F17F4u);
     if (!runtime->callDirectStatic(rdram, ctx, &ColiseumBattle_DefeatAllEnemies_0x1ef978, 0x1ef978u, 0x1f17f4u)) {
         return;

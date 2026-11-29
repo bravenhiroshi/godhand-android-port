@@ -55,8 +55,7 @@ void deleteMessage__13cEventMessageUs_0x7b0380(uint8_t* __restrict rdram, R5900C
     // 0x7b03a0: 0x24845280  addiu       $a0, $a0, 0x5280 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 21120));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AEBE8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AEBE8u, 0x7B039Cu, 0x7B03A4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &debugIsEditMode__C9cEventEnv_0x7aebe8, 0x7AEBE8u, 0x7B03A4u)) {
         return;
     }
 label_7b03a4:
@@ -100,7 +99,6 @@ label_7b03a4:
     // 0x7b03bc: 0x8c4423a4  lw          $a0, 0x23A4($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 9124)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AEC88u;
     if (!runtime->callDirectStatic(rdram, ctx, &cMessage_deleteAll_0x2aec88, 0x2AEC88u, 0x7B03C0u)) {
         return;
     }
@@ -131,7 +129,6 @@ label_7b03c8:
     // 0x7b03d0: 0x8c4423a4  lw          $a0, 0x23A4($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 9124)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AEC40u;
     if (!runtime->callDirectStatic(rdram, ctx, &cMessage_deleteMessNo_0x2aec40, 0x2AEC40u, 0x7B03D4u)) {
         return;
     }

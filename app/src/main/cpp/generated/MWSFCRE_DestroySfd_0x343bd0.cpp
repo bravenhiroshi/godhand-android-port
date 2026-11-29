@@ -33,7 +33,6 @@ void MWSFCRE_DestroySfd_0x343bd0(uint8_t* __restrict rdram, R5900Context* __rest
     ctx->pc = 0x343bd4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x343bd8: 0xc0d61fa  jal         func_3587E8
-    ctx->pc = 0x343BD8u;
     SET_GPR_U32(ctx, 31, 0x343BE0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003587E8_0x3587e8, 0x3587e8u, 0x343be0u)) {
         return;
@@ -55,7 +54,6 @@ label_343be0:
         }
     }
     // 0x343be8: 0xc0d15d4  jal         func_345750
-    ctx->pc = 0x343BE8u;
     SET_GPR_U32(ctx, 31, 0x343BF0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00345750_0x345750, 0x345750u, 0x343bf0u)) {
         return;

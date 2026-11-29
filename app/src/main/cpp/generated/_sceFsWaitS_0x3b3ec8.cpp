@@ -33,7 +33,6 @@ void _sceFsWaitS_0x3b3ec8(uint8_t* __restrict rdram, R5900Context* __restrict ct
     ctx->pc = 0x3b3eccu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3b3ed0: 0xc0ecf9c  jal         func_3B3E70
-    ctx->pc = 0x3B3ED0u;
     SET_GPR_U32(ctx, 31, 0x3B3ED8u);
     if (!runtime->callDirectStatic(rdram, ctx, &_sceFsSemInit_0x3b3e70, 0x3b3e70u, 0x3b3ed8u)) {
         return;

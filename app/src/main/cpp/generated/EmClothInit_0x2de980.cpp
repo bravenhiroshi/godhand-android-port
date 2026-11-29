@@ -1576,7 +1576,6 @@ label_2df1b0:
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 13), 112), bits); }
     // 0x2df1cc: 0xc040e38  jal         func_1038E0
     SET_GPR_U32(ctx, 31, 0x2DF1D4u);
-    ctx->pc = 0x2DF1D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DF1CCu;
     // 0x2df1d0: 0x46006346  mov.s       $f13, $f12 (Delay Slot)
@@ -2554,7 +2553,6 @@ label_2df718:
 label_2df720:
     // 0x2df720: 0xc040e38  jal         func_1038E0
     SET_GPR_U32(ctx, 31, 0x2DF728u);
-    ctx->pc = 0x2DF724u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DF720u;
     // 0x2df724: 0x1e0302d  daddu       $a2, $t7, $zero (Delay Slot)
@@ -2767,7 +2765,6 @@ label_2df82c:
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 13), 112), bits); }
     // 0x2df848: 0xc040e38  jal         func_1038E0
     SET_GPR_U32(ctx, 31, 0x2DF850u);
-    ctx->pc = 0x2DF84Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2DF848u;
     // 0x2df84c: 0x1e0302d  daddu       $a2, $t7, $zero (Delay Slot)

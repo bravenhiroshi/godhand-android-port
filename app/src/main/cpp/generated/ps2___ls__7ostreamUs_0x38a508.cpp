@@ -33,7 +33,6 @@ void ps2___ls__7ostreamUs_0x38a508(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38a510: 0xc0e22a8  jal         func_388AA0
     SET_GPR_U32(ctx, 31, 0x38A518u);
-    ctx->pc = 0x38A514u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38A510u;
     // 0x38a514: 0x30a5ffff  andi        $a1, $a1, 0xFFFF (Delay Slot)

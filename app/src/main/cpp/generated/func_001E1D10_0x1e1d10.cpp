@@ -447,7 +447,6 @@ label_1e1e88:
     {
         const bool branch_taken_0x1e1e8c = (GPR_U64(ctx, 7) != GPR_U64(ctx, 2));
         if (branch_taken_0x1e1e8c) {
-            ctx->pc = 0x1E1E90u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E1E8Cu;
             // 0x1e1e90: 0x24c60001  addiu       $a2, $a2, 0x1 (Delay Slot)
@@ -468,7 +467,6 @@ label_1e1e88:
     {
         const bool branch_taken_0x1e1e9c = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x1e1e9c) {
-            ctx->pc = 0x1E1EA0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E1E9Cu;
             // 0x1e1ea0: 0x24c60001  addiu       $a2, $a2, 0x1 (Delay Slot)
@@ -541,7 +539,6 @@ label_1e1ed0:
     {
         const bool branch_taken_0x1e1ed4 = (GPR_U64(ctx, 7) != GPR_U64(ctx, 2));
         if (branch_taken_0x1e1ed4) {
-            ctx->pc = 0x1E1ED8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E1ED4u;
             // 0x1e1ed8: 0x24c60001  addiu       $a2, $a2, 0x1 (Delay Slot)
@@ -562,7 +559,6 @@ label_1e1ed0:
     {
         const bool branch_taken_0x1e1ee4 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x1e1ee4) {
-            ctx->pc = 0x1E1EE8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E1EE4u;
             // 0x1e1ee8: 0x24c60001  addiu       $a2, $a2, 0x1 (Delay Slot)
@@ -636,7 +632,6 @@ label_1e1f18:
     {
         const bool branch_taken_0x1e1f1c = (GPR_U64(ctx, 7) != GPR_U64(ctx, 2));
         if (branch_taken_0x1e1f1c) {
-            ctx->pc = 0x1E1F20u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E1F1Cu;
             // 0x1e1f20: 0x24c60001  addiu       $a2, $a2, 0x1 (Delay Slot)
@@ -657,7 +652,6 @@ label_1e1f18:
     {
         const bool branch_taken_0x1e1f2c = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x1e1f2c) {
-            ctx->pc = 0x1E1F30u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E1F2Cu;
             // 0x1e1f30: 0x24c60001  addiu       $a2, $a2, 0x1 (Delay Slot)
@@ -730,7 +724,6 @@ label_1e1f60:
     {
         const bool branch_taken_0x1e1f64 = (GPR_U64(ctx, 7) != GPR_U64(ctx, 2));
         if (branch_taken_0x1e1f64) {
-            ctx->pc = 0x1E1F68u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E1F64u;
             // 0x1e1f68: 0x24c60001  addiu       $a2, $a2, 0x1 (Delay Slot)
@@ -751,7 +744,6 @@ label_1e1f60:
     {
         const bool branch_taken_0x1e1f74 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x1e1f74) {
-            ctx->pc = 0x1E1F78u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E1F74u;
             // 0x1e1f78: 0x24c60001  addiu       $a2, $a2, 0x1 (Delay Slot)
@@ -825,7 +817,6 @@ label_1e1fa8:
     {
         const bool branch_taken_0x1e1fac = (GPR_U64(ctx, 7) != GPR_U64(ctx, 2));
         if (branch_taken_0x1e1fac) {
-            ctx->pc = 0x1E1FB0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E1FACu;
             // 0x1e1fb0: 0x24c60001  addiu       $a2, $a2, 0x1 (Delay Slot)
@@ -846,7 +837,6 @@ label_1e1fa8:
     {
         const bool branch_taken_0x1e1fbc = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x1e1fbc) {
-            ctx->pc = 0x1E1FC0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E1FBCu;
             // 0x1e1fc0: 0x24c60001  addiu       $a2, $a2, 0x1 (Delay Slot)

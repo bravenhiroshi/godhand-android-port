@@ -38,7 +38,6 @@ void cPlCamera_setCamUpdate_0x13b9b8(uint8_t* __restrict rdram, R5900Context* __
     ctx->pc = 0x13b9c0u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 160), GPR_VEC(ctx, 17));
     // 0x13b9c4: 0x8cc2aff0  lw          $v0, -0x5010($a2)
-    ctx->pc = 0x13b9c4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x5CAFF0u));
     // 0x13b9c8: 0x80882d  daddu       $s1, $a0, $zero
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
@@ -90,7 +89,6 @@ void cPlCamera_setCamUpdate_0x13b9b8(uint8_t* __restrict rdram, R5900Context* __
     {
         const bool branch_taken_0x13b9f0 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
         if (branch_taken_0x13b9f0) {
-            ctx->pc = 0x13B9F4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x13B9F0u;
             // 0x13b9f4: 0x26230200  addiu       $v1, $s1, 0x200 (Delay Slot)
@@ -191,7 +189,6 @@ label_13ba48:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x13ba58: 0xc051dca  jal         func_147728
     SET_GPR_U32(ctx, 31, 0x13BA60u);
-    ctx->pc = 0x13BA5Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13BA58u;
     // 0x13ba5c: 0x24a50100  addiu       $a1, $a1, 0x100 (Delay Slot)
@@ -344,7 +341,6 @@ label_13bb08:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x13bb10: 0xc051dca  jal         func_147728
     SET_GPR_U32(ctx, 31, 0x13BB18u);
-    ctx->pc = 0x13BB14u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13BB10u;
     // 0x13bb14: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)

@@ -41,7 +41,6 @@ void ClearFlagBits_373858_0x373858(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x37386c: 0xc0dce94  jal         func_373A50
     SET_GPR_U32(ctx, 31, 0x373874u);
-    ctx->pc = 0x373870u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x37386Cu;
     // 0x373870: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)

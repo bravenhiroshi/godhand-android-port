@@ -24,7 +24,6 @@ void sync_with_stdio__3iosi_0x38afb0(uint8_t* __restrict rdram, R5900Context* __
     // 0x38afb4: 0x80482d  daddu       $t1, $a0, $zero
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     // 0x38afb8: 0x8d423d18  lw          $v0, 0x3D18($t2)
-    ctx->pc = 0x38afb8u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3F3D18u));
     // 0x38afbc: 0x1122001a  beq         $t1, $v0, . + 4 + (0x1A << 2)
     ctx->pc = 0x38AFBCu;

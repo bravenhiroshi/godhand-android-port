@@ -60,7 +60,6 @@ void ps2___7filebufiPci_0x38ec90(uint8_t* __restrict rdram, R5900Context* __rest
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x38ecb8: 0xc0e2cea  jal         func_38B3A8
     SET_GPR_U32(ctx, 31, 0x38ECC0u);
-    ctx->pc = 0x38ECBCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38ECB8u;
     // 0x38ecbc: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -92,7 +91,6 @@ label_38ecd4:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x38ecd8: 0xc0e4a66  jal         func_392998
     SET_GPR_U32(ctx, 31, 0x38ECE0u);
-    ctx->pc = 0x38ECDCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38ECD8u;
     // 0x38ecdc: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -108,7 +106,6 @@ label_38ece0:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x38ece8: 0xc0e3bd8  jal         func_38EF60
     SET_GPR_U32(ctx, 31, 0x38ECF0u);
-    ctx->pc = 0x38ECECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38ECE8u;
     // 0x38ecec: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -135,7 +132,6 @@ label_38ecf0:
     }
 label_38ecf8:
     // 0x38ecf8: 0xc0c8386  jal         func_320E18
-    ctx->pc = 0x38ECF8u;
     SET_GPR_U32(ctx, 31, 0x38ED00u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___throw_0x320e18, 0x320e18u, 0x38ed00u)) {
         return;
@@ -160,7 +156,6 @@ label_38ed00:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x38ed0c: 0xc0e2cf8  jal         func_38B3E0
     SET_GPR_U32(ctx, 31, 0x38ED14u);
-    ctx->pc = 0x38ED10u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38ED0Cu;
     // 0x38ed10: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -183,7 +178,6 @@ label_38ed14:
         }
     }
     // 0x38ed1c: 0xc0c8478  jal         func_3211E0
-    ctx->pc = 0x38ED1Cu;
     SET_GPR_U32(ctx, 31, 0x38ED24u);
     if (!runtime->callDirectStatic(rdram, ctx, &terminate_0x3211e0, 0x3211e0u, 0x38ed24u)) {
         return;

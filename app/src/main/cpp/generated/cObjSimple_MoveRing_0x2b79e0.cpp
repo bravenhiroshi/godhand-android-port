@@ -301,7 +301,6 @@ label_2b7a6c:
     ctx->f[13] = ps2FpuSqrt(ctx->fcr31, ctx->f[13]);
     // 0x2b7b1c: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x2B7B24u);
-    ctx->pc = 0x2B7B20u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B7B1Cu;
     // 0x2b7b20: 0x26963000  addiu       $s6, $s4, 0x3000 (Delay Slot)
@@ -315,7 +314,6 @@ label_2b7b24:
     ctx->f[12] = FPU_NEG_S(ctx->f[0]);
     // 0x2b7b28: 0xc07dfbc  jal         func_1F7EF0
     SET_GPR_U32(ctx, 31, 0x2B7B30u);
-    ctx->pc = 0x2B7B2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B7B28u;
     // 0x2b7b2c: 0x26973010  addiu       $s7, $s4, 0x3010 (Delay Slot)
@@ -568,7 +566,6 @@ label_2b7c60:
     {
         const bool branch_taken_0x2b7c74 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x2b7c74) {
-            ctx->pc = 0x2B7C78u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2B7C74u;
             // 0x2b7c78: 0x46000046  mov.s       $f1, $f0 (Delay Slot)
@@ -714,7 +711,6 @@ label_2b7d08:
     ctx->f[13] = FPU_MOV_S(ctx->f[20]);
     // 0x2b7d24: 0xc0ae034  jal         func_2B80D0
     SET_GPR_U32(ctx, 31, 0x2B7D2Cu);
-    ctx->pc = 0x2B7D28u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B7D24u;
     // 0x2b7d28: 0x4600b306  mov.s       $f12, $f22 (Delay Slot)
@@ -732,7 +728,6 @@ label_2b7d2c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 20) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2b7d38: 0xc0ae034  jal         func_2B80D0
     SET_GPR_U32(ctx, 31, 0x2B7D40u);
-    ctx->pc = 0x2B7D3Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B7D38u;
     // 0x2b7d3c: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
@@ -750,7 +745,6 @@ label_2b7d40:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 20) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2b7d4c: 0xc0ae034  jal         func_2B80D0
     SET_GPR_U32(ctx, 31, 0x2B7D54u);
-    ctx->pc = 0x2B7D50u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B7D4Cu;
     // 0x2b7d50: 0x24050002  addiu       $a1, $zero, 0x2 (Delay Slot)
@@ -979,7 +973,6 @@ label_2b7da4:
     ctx->f[13] = ps2FpuSqrt(ctx->fcr31, ctx->f[13]);
     // 0x2b7e54: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x2B7E5Cu);
-    ctx->pc = 0x2B7E58u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B7E54u;
     // 0x2b7e58: 0x26963020  addiu       $s6, $s4, 0x3020 (Delay Slot)
@@ -993,7 +986,6 @@ label_2b7e5c:
     ctx->f[12] = FPU_NEG_S(ctx->f[0]);
     // 0x2b7e60: 0xc07dfbc  jal         func_1F7EF0
     SET_GPR_U32(ctx, 31, 0x2B7E68u);
-    ctx->pc = 0x2B7E64u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B7E60u;
     // 0x2b7e64: 0x26973030  addiu       $s7, $s4, 0x3030 (Delay Slot)
@@ -1246,7 +1238,6 @@ label_2b7f98:
     {
         const bool branch_taken_0x2b7fac = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x2b7fac) {
-            ctx->pc = 0x2B7FB0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2B7FACu;
             // 0x2b7fb0: 0x46000046  mov.s       $f1, $f0 (Delay Slot)
@@ -1392,7 +1383,6 @@ label_2b8040:
     ctx->f[13] = FPU_MOV_S(ctx->f[20]);
     // 0x2b805c: 0xc0ae034  jal         func_2B80D0
     SET_GPR_U32(ctx, 31, 0x2B8064u);
-    ctx->pc = 0x2B8060u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B805Cu;
     // 0x2b8060: 0x4600b306  mov.s       $f12, $f22 (Delay Slot)
@@ -1410,7 +1400,6 @@ label_2b8064:
     ctx->f[13] = FPU_MOV_S(ctx->f[20]);
     // 0x2b8070: 0xc0ae034  jal         func_2B80D0
     SET_GPR_U32(ctx, 31, 0x2B8078u);
-    ctx->pc = 0x2B8074u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B8070u;
     // 0x2b8074: 0x24050004  addiu       $a1, $zero, 0x4 (Delay Slot)
@@ -1428,7 +1417,6 @@ label_2b8078:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 20) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2b8084: 0xc0ae034  jal         func_2B80D0
     SET_GPR_U32(ctx, 31, 0x2B808Cu);
-    ctx->pc = 0x2B8088u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B8084u;
     // 0x2b8088: 0x24050005  addiu       $a1, $zero, 0x5 (Delay Slot)

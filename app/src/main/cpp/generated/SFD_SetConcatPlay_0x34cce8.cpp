@@ -37,7 +37,6 @@ void SFD_SetConcatPlay_0x34cce8(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x34ccf4: 0xc0d37b2  jal         func_34DEC8
     SET_GPR_U32(ctx, 31, 0x34CCFCu);
-    ctx->pc = 0x34CCF8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34CCF4u;
     // 0x34ccf8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -91,7 +90,6 @@ label_34ccfc:
 label_34cd28:
     // 0x34cd28: 0xc0d6800  jal         func_35A000
     SET_GPR_U32(ctx, 31, 0x34CD30u);
-    ctx->pc = 0x34CD2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34CD28u;
     // 0x34cd2c: 0x24050031  addiu       $a1, $zero, 0x31 (Delay Slot)

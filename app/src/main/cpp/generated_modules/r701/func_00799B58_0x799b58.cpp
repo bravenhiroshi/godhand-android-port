@@ -66,7 +66,6 @@ void func_00799B58_0x799b58(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x799b88: 0x3c120058  lui         $s2, 0x58 (Delay Slot)
     SET_GPR_S32(ctx, 18, (int32_t)((uint32_t)88 << 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2BF108u;
     if (!runtime->callDirectStatic(rdram, ctx, &cRoomSave_getFree_0x2bf108, 0x2BF108u, 0x799B8Cu)) {
         return;
     }
@@ -122,7 +121,6 @@ label_799ba0:
     // 0x799bc8: 0x320500ff  andi        $a1, $s0, 0xFF (Delay Slot)
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 16) & (uint64_t)(uint16_t)255);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2952D0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmSetParam_setEm_0x2952d0, 0x2952D0u, 0x799BCCu)) {
         return;
     }
@@ -134,7 +132,6 @@ label_799bcc:
     // 0x799bd0: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x295CE8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmWrap_StartAction_0x295ce8, 0x295CE8u, 0x799BD4u)) {
         return;
     }

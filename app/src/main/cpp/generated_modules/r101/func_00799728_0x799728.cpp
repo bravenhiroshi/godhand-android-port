@@ -54,7 +54,6 @@ void func_00799728_0x799728(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x799748: 0x240503e3  addiu       $a1, $zero, 0x3E3 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 995));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x295E38u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmWrap_setDropItem_0x295e38, 0x295E38u, 0x79974Cu)) {
         return;
     }
@@ -68,7 +67,6 @@ label_79974c:
     // 0x799754: 0x240503e3  addiu       $a1, $zero, 0x3E3 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 995));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x295E38u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmWrap_setDropItem_0x295e38, 0x295E38u, 0x799758u)) {
         return;
     }

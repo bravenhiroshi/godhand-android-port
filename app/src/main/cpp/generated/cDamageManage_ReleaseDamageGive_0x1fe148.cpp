@@ -51,7 +51,6 @@ void cDamageManage_ReleaseDamageGive_0x1fe148(uint8_t* __restrict rdram, R5900Co
     }
     // 0x1fe15c: 0xc07f560  jal         func_1FD580
     SET_GPR_U32(ctx, 31, 0x1FE164u);
-    ctx->pc = 0x1FE160u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FE15Cu;
     // 0x1fe160: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -63,7 +62,6 @@ void cDamageManage_ReleaseDamageGive_0x1fe148(uint8_t* __restrict rdram, R5900Co
 label_1fe164:
     // 0x1fe164: 0xc07f36e  jal         func_1FCDB8
     SET_GPR_U32(ctx, 31, 0x1FE16Cu);
-    ctx->pc = 0x1FE168u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FE164u;
     // 0x1fe168: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

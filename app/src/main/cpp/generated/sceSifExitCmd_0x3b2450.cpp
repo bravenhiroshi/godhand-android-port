@@ -34,7 +34,6 @@ void sceSifExitCmd_0x3b2450(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3b2458: 0xc0ec1ea  jal         func_3B07A8
     SET_GPR_U32(ctx, 31, 0x3B2460u);
-    ctx->pc = 0x3B245Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B2458u;
     // 0x3b245c: 0x24040005  addiu       $a0, $zero, 0x5 (Delay Slot)

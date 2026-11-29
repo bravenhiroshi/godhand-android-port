@@ -110,10 +110,8 @@ label_335270:
     // 0x335290: 0x2487a398  addiu       $a3, $a0, -0x5C68
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 4), 4294943640));
     // 0x335294: 0x81030000  lb          $v1, 0x0($t0)
-    ctx->pc = 0x335294u;
     SET_GPR_S32(ctx, 3, (int8_t)FAST_READ8(0x454A00u));
     // 0x335298: 0x81060001  lb          $a2, 0x1($t0)
-    ctx->pc = 0x335298u;
     SET_GPR_S32(ctx, 6, (int8_t)FAST_READ8(0x454A01u));
     // 0x33529c: 0xa0e30000  sb          $v1, 0x0($a3)
     ctx->pc = 0x33529cu;

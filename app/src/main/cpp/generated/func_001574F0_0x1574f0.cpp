@@ -52,16 +52,12 @@ void func_001574F0_0x1574f0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x15750c: 0x2442d8d0  addiu       $v0, $v0, -0x2730
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294957264));
     // 0x157510: 0xd8440000  lqc2        $vf4, 0x0($v0)
-    ctx->pc = 0x157510u;
     ctx->vu0_vf[4] = _mm_castsi128_ps(FAST_READ128(0x3BD8D0u));
     // 0x157514: 0xd8450010  lqc2        $vf5, 0x10($v0)
-    ctx->pc = 0x157514u;
     ctx->vu0_vf[5] = _mm_castsi128_ps(FAST_READ128(0x3BD8E0u));
     // 0x157518: 0xd8460020  lqc2        $vf6, 0x20($v0)
-    ctx->pc = 0x157518u;
     ctx->vu0_vf[6] = _mm_castsi128_ps(FAST_READ128(0x3BD8F0u));
     // 0x15751c: 0xd8470030  lqc2        $vf7, 0x30($v0)
-    ctx->pc = 0x15751cu;
     ctx->vu0_vf[7] = _mm_castsi128_ps(FAST_READ128(0x3BD900u));
     // 0x157520: 0xf8640000  sqc2        $vf4, 0x0($v1)
     ctx->pc = 0x157520u;

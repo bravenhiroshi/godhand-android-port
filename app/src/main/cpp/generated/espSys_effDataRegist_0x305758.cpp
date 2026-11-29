@@ -32,7 +32,6 @@ void espSys_effDataRegist_0x305758(uint8_t* __restrict rdram, R5900Context* __re
     ctx->pc = 0x30575cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x305760: 0xc0c1642  jal         func_305908
-    ctx->pc = 0x305760u;
     SET_GPR_U32(ctx, 31, 0x305768u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00305908_0x305908, 0x305908u, 0x305768u)) {
         return;

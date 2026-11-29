@@ -41,7 +41,6 @@ void NumberEm__5cR501_0x79b728(uint8_t* __restrict rdram, R5900Context* __restri
     ctx->pc = 0x79b734u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 16), GPR_VEC(ctx, 17));
     // 0x79b738: 0x8c5069f0  lw          $s0, 0x69F0($v0)
-    ctx->pc = 0x79b738u;
     SET_GPR_S32(ctx, 16, (int32_t)FAST_READ32(0x5869F0u));
     // 0x79b73c: 0x882d  daddu       $s1, $zero, $zero
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
@@ -162,7 +161,6 @@ label_79b78c:
     }
     // 0x79b798: 0xc0a3ece  jal         func_28FB38
     SET_GPR_U32(ctx, 31, 0x79B7A0u);
-    ctx->pc = 0x28FB38u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmBase_checkDeadFlag_0x28fb38, 0x28FB38u, 0x79B7A0u)) {
         return;
     }

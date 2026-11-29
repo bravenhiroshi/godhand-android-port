@@ -192,8 +192,7 @@ label_1c8c78:
     // 0x1c8c7c: 0xae200104  sw          $zero, 0x104($s1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 17), 260), GPR_U32(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31D020u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D020u, 0x1C8C78u, 0x1C8C80u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand1_1_0x31d020, 0x31D020u, 0x1C8C80u)) {
         return;
     }
 label_1c8c80:

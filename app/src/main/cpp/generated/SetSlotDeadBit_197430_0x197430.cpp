@@ -53,7 +53,6 @@ void SetSlotDeadBit_197430_0x197430(uint8_t* __restrict rdram, R5900Context* __r
     {
         const bool branch_taken_0x197454 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
         if (branch_taken_0x197454) {
-            ctx->pc = 0x197458u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x197454u;
             // 0x197458: 0x102142  srl         $a0, $s0, 5 (Delay Slot)
@@ -65,7 +64,6 @@ void SetSlotDeadBit_197430_0x197430(uint8_t* __restrict rdram, R5900Context* __r
     }
     // 0x19745c: 0xc07f59a  jal         func_1FD668
     SET_GPR_U32(ctx, 31, 0x197464u);
-    ctx->pc = 0x197460u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19745Cu;
     // 0x197460: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

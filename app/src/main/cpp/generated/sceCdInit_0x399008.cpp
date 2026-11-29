@@ -519,7 +519,6 @@ label_399200:
     {
         const bool branch_taken_0x399214 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x399214) {
-            ctx->pc = 0x399218u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x399214u;
             // 0x399218: 0x24100002  addiu       $s0, $zero, 0x2 (Delay Slot)
@@ -640,7 +639,6 @@ label_399240:
     }
 label_399270:
     // 0x399270: 0xc0e61c8  jal         func_398720
-    ctx->pc = 0x399270u;
     SET_GPR_U32(ctx, 31, 0x399278u);
     if (!runtime->callDirectStatic(rdram, ctx, &cdvd_exit_0x398720, 0x398720u, 0x399278u)) {
         return;
@@ -682,14 +680,12 @@ label_399278:
     }
 label_3992a0:
     // 0x3992a0: 0xc0e618e  jal         func_398638
-    ctx->pc = 0x3992A0u;
     SET_GPR_U32(ctx, 31, 0x3992A8u);
     if (!runtime->callDirectStatic(rdram, ctx, &cmd_sem_init_0x398638, 0x398638u, 0x3992a8u)) {
         return;
     }
 label_3992a8:
     // 0x3992a8: 0xc0e6206  jal         func_398818
-    ctx->pc = 0x3992A8u;
     SET_GPR_U32(ctx, 31, 0x3992B0u);
     if (!runtime->callDirectStatic(rdram, ctx, &PowerOffCB_0x398818, 0x398818u, 0x3992b0u)) {
         return;

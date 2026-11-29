@@ -84,7 +84,6 @@ label_2d14c0:
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)16 << 16));
     // 0x2d14cc: 0xc0b3540  jal         func_2CD500
     SET_GPR_U32(ctx, 31, 0x2D14D4u);
-    ctx->pc = 0x2D14D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D14CCu;
     // 0x2d14d0: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

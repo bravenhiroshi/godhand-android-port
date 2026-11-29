@@ -29,7 +29,6 @@ void func_0031BDC8_0x31bdc8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x31bdc8: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x31bdcc: 0x8c627a78  lw          $v0, 0x7A78($v1)
-    ctx->pc = 0x31bdccu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A78u));
     // 0x31bdd0: 0x2117a  dsrl        $v0, $v0, 5
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) >> 5);
@@ -108,7 +107,6 @@ label_31bdf8:
     // 0x31be28: 0x3c030075  lui         $v1, 0x75
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)117 << 16));
     // 0x31be2c: 0x8c645804  lw          $a0, 0x5804($v1)
-    ctx->pc = 0x31be2cu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x755804u));
     // 0x31be30: 0x24420001  addiu       $v0, $v0, 0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 1));

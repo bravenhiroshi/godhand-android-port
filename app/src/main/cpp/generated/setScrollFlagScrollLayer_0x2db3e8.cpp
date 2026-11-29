@@ -29,7 +29,6 @@ void setScrollFlagScrollLayer_0x2db3e8(uint8_t* __restrict rdram, R5900Context* 
     // 0x2db3e8: 0x3c090075  lui         $t1, 0x75
     SET_GPR_S32(ctx, 9, (int32_t)((uint32_t)117 << 16));
     // 0x2db3ec: 0x8d234c38  lw          $v1, 0x4C38($t1)
-    ctx->pc = 0x2db3ecu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x754C38u));
     // 0x2db3f0: 0x8c620008  lw          $v0, 0x8($v1)
     ctx->pc = 0x2db3f0u;

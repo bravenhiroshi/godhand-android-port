@@ -46,7 +46,6 @@ void sceSifRemoveRpc_0x3b34d0(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 48), GPR_U64(ctx, 31));
     // 0x3b34e8: 0xc0ed8e8  jal         func_3B63A0
     SET_GPR_U32(ctx, 31, 0x3B34F0u);
-    ctx->pc = 0x3B34ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B34E8u;
     // 0x3b34ec: 0x80882d  daddu       $s1, $a0, $zero (Delay Slot)
@@ -158,7 +157,6 @@ label_3b353c:
     WRITE32(ADD32(GPR_U32(ctx, 16), 56), GPR_U32(ctx, 2));
 label_3b3540:
     // 0x3b3540: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B3540u;
     SET_GPR_U32(ctx, 31, 0x3B3548u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b3548u)) {
         return;

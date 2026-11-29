@@ -42,7 +42,6 @@ void ps2____12streammarker_0x38b5a0(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x38b5b4: 0xc0e340e  jal         func_38D038
     SET_GPR_U32(ctx, 31, 0x38B5BCu);
-    ctx->pc = 0x38B5B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38B5B4u;
     // 0x38b5b8: 0xa0802d  daddu       $s0, $a1, $zero (Delay Slot)
@@ -71,7 +70,6 @@ label_38b5bc:
     }
     // 0x38b5c8: 0xc0c3d68  jal         func_30F5A0
     SET_GPR_U32(ctx, 31, 0x38B5D0u);
-    ctx->pc = 0x38B5CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38B5C8u;
     // 0x38b5cc: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

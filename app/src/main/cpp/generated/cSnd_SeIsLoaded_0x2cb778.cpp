@@ -64,7 +64,6 @@ void cSnd_SeIsLoaded_0x2cb778(uint8_t* __restrict rdram, R5900Context* __restric
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cb7a0: 0xc0b312e  jal         func_2CC4B8
     SET_GPR_U32(ctx, 31, 0x2CB7A8u);
-    ctx->pc = 0x2CB7A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CB7A0u;
     // 0x2cb7a4: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -94,7 +93,6 @@ label_2cb7a8:
     }
     // 0x2cb7b4: 0xc0b312e  jal         func_2CC4B8
     SET_GPR_U32(ctx, 31, 0x2CB7BCu);
-    ctx->pc = 0x2CB7B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CB7B4u;
     // 0x2cb7b8: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -106,7 +104,6 @@ label_2cb7a8:
 label_2cb7bc:
     // 0x2cb7bc: 0xc0b3f1a  jal         func_2CFC68
     SET_GPR_U32(ctx, 31, 0x2CB7C4u);
-    ctx->pc = 0x2CB7C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CB7BCu;
     // 0x2cb7c0: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)

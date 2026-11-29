@@ -74,7 +74,6 @@ label_1eba58:
     {
         const bool branch_taken_0x1eba64 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x1eba64) {
-            ctx->pc = 0x1EBA68u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1EBA64u;
             // 0x1eba68: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
@@ -257,7 +256,6 @@ label_1ebb20:
     {
         const bool branch_taken_0x1ebb28 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x1ebb28) {
-            ctx->pc = 0x1EBB2Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1EBB28u;
             // 0x1ebb2c: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
@@ -278,8 +276,7 @@ label_1ebb20:
     // 0x1ebb38: 0xc7ac0010  lwc1        $f12, 0x10($sp) (Delay Slot)
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 29), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x158288u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x158288u, 0x1EBB34u, 0x1EBB3Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &SetMotionStep_0x158288, 0x158288u, 0x1EBB3Cu)) {
         return;
     }
 label_1ebb3c:

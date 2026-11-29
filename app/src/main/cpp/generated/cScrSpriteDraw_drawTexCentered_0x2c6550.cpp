@@ -53,7 +53,6 @@ void cScrSpriteDraw_drawTexCentered_0x2c6550(uint8_t* __restrict rdram, R5900Con
     ctx->f[12] = FPU_SUB_S(ctx->f[12], ctx->f[0]);
     // 0x2c657c: 0xc0b16f6  jal         func_2C5BD8
     SET_GPR_U32(ctx, 31, 0x2C6584u);
-    ctx->pc = 0x2C6580u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C657Cu;
     // 0x2c6580: 0x46016b41  sub.s       $f13, $f13, $f1 (Delay Slot)

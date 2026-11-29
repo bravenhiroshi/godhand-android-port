@@ -22,7 +22,6 @@ void func_002BF518_0x2bf518(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2bf518: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x2bf51c: 0x8c627a88  lw          $v0, 0x7A88($v1)
-    ctx->pc = 0x2bf51cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A88u));
     // 0x2bf520: 0x4400005  bltz        $v0, . + 4 + (0x5 << 2)
     ctx->pc = 0x2BF520u;

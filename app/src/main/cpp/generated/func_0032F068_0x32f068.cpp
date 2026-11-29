@@ -87,7 +87,6 @@ label_32f0a0:
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 4294967295));
     // 0x32f0a8: 0xc0cad98  jal         func_32B660
     SET_GPR_U32(ctx, 31, 0x32F0B0u);
-    ctx->pc = 0x32F0ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32F0A8u;
     // 0x32f0ac: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)

@@ -88,7 +88,6 @@ void SFD_GetCond_0x35a128(uint8_t* __restrict rdram, R5900Context* __restrict ct
     // NOP
 label_35a168:
     // 0x35a168: 0xc0d37b2  jal         func_34DEC8
-    ctx->pc = 0x35A168u;
     SET_GPR_U32(ctx, 31, 0x35A170u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj34D8_SetGlobalEE0B8_IfField48_0x34dec8, 0x34dec8u, 0x35a170u)) {
         return;
@@ -140,7 +139,6 @@ label_35a198:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x35a19c: 0xc0d6872  jal         func_35A1C8
     SET_GPR_U32(ctx, 31, 0x35A1A4u);
-    ctx->pc = 0x35A1A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35A19Cu;
     // 0x35a1a0: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

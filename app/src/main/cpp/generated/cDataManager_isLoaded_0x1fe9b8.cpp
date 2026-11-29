@@ -37,7 +37,6 @@ void cDataManager_isLoaded_0x1fe9b8(uint8_t* __restrict rdram, R5900Context* __r
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1fe9c4: 0xc07fb80  jal         func_1FEE00
     SET_GPR_U32(ctx, 31, 0x1FE9CCu);
-    ctx->pc = 0x1FE9C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FE9C4u;
     // 0x1fe9c8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -87,7 +86,6 @@ label_1fe9e0:
     { int64_t result = (int64_t)GPR_S32(ctx, 3) * (int64_t)GPR_S32(ctx, 4); ctx->lo = (uint64_t)(int64_t)(int32_t)result; ctx->hi = (uint64_t)(int64_t)(int32_t)(result >> 32); SET_GPR_S32(ctx, 4, (int32_t)result); }
     // 0x1fe9e8: 0xc07fc8e  jal         func_1FF238
     SET_GPR_U32(ctx, 31, 0x1FE9F0u);
-    ctx->pc = 0x1FE9ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FE9E8u;
     // 0x1fe9ec: 0x442021  addu        $a0, $v0, $a0 (Delay Slot)

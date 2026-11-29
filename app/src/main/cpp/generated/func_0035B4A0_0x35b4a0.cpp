@@ -73,7 +73,6 @@ void func_0035B4A0_0x35b4a0(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x35b4c8: 0xc0d6d6e  jal         func_35B5B8
     SET_GPR_U32(ctx, 31, 0x35B4D0u);
-    ctx->pc = 0x35B4CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35B4C8u;
     // 0x35b4cc: 0x27a60004  addiu       $a2, $sp, 0x4 (Delay Slot)

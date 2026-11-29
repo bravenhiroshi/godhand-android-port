@@ -80,7 +80,6 @@ void Quaternion_SetEulerXYZ_0x15a590(uint8_t* __restrict rdram, R5900Context* __
     ctx->f[22] = FPU_MUL_S(ctx->f[22], ctx->f[0]);
     // 0x15a5d8: 0xc0e867e  jal         func_3A19F8
     SET_GPR_U32(ctx, 31, 0x15A5E0u);
-    ctx->pc = 0x15A5DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15A5D8u;
     // 0x15a5dc: 0x4600bdc2  mul.s       $f23, $f23, $f0 (Delay Slot)
@@ -94,7 +93,6 @@ label_15a5e0:
     ctx->f[21] = FPU_MOV_S(ctx->f[0]);
     // 0x15a5e4: 0xc0e863c  jal         func_3A18F0
     SET_GPR_U32(ctx, 31, 0x15A5ECu);
-    ctx->pc = 0x15A5E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15A5E4u;
     // 0x15a5e8: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
@@ -108,7 +106,6 @@ label_15a5ec:
     ctx->f[20] = FPU_MOV_S(ctx->f[0]);
     // 0x15a5f0: 0xc0e867e  jal         func_3A19F8
     SET_GPR_U32(ctx, 31, 0x15A5F8u);
-    ctx->pc = 0x15A5F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15A5F0u;
     // 0x15a5f4: 0x4600b306  mov.s       $f12, $f22 (Delay Slot)
@@ -122,7 +119,6 @@ label_15a5f8:
     ctx->f[25] = FPU_MOV_S(ctx->f[0]);
     // 0x15a5fc: 0xc0e863c  jal         func_3A18F0
     SET_GPR_U32(ctx, 31, 0x15A604u);
-    ctx->pc = 0x15A600u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15A5FCu;
     // 0x15a600: 0x4600b306  mov.s       $f12, $f22 (Delay Slot)
@@ -136,7 +132,6 @@ label_15a604:
     ctx->f[24] = FPU_MOV_S(ctx->f[0]);
     // 0x15a608: 0xc0e867e  jal         func_3A19F8
     SET_GPR_U32(ctx, 31, 0x15A610u);
-    ctx->pc = 0x15A60Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15A608u;
     // 0x15a60c: 0x4600bb06  mov.s       $f12, $f23 (Delay Slot)
@@ -150,7 +145,6 @@ label_15a610:
     ctx->f[22] = FPU_MOV_S(ctx->f[0]);
     // 0x15a614: 0xc0e863c  jal         func_3A18F0
     SET_GPR_U32(ctx, 31, 0x15A61Cu);
-    ctx->pc = 0x15A618u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15A614u;
     // 0x15a618: 0x4600bb06  mov.s       $f12, $f23 (Delay Slot)

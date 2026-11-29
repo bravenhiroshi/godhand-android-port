@@ -43,8 +43,7 @@ void R503PreInit__Fv_0x799220(uint8_t* __restrict rdram, R5900Context* __restric
     // 0x79922c: 0x24040501  addiu       $a0, $zero, 0x501 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1281));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799C10u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799C10u, 0x799228u, 0x799230u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &RestoreBrokenOm__FUs_0x799c10, 0x799C10u, 0x799230u)) {
         return;
     }
 label_799230:
@@ -105,7 +104,6 @@ label_799230:
     ctx->pc = 0x79928cu;
     { float f = ctx->f[2]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 6), 12), bits); }
     // 0x799290: 0xd8440000  lqc2        $vf4, 0x0($v0)
-    ctx->pc = 0x799290u;
     ctx->vu0_vf[4] = _mm_castsi128_ps(FAST_READ128(0x3BD890u));
     // 0x799294: 0xfba40060  sqc2        $vf4, 0x60($sp)
     ctx->pc = 0x799294u;
@@ -119,7 +117,6 @@ label_799230:
     // 0x7992a0: 0x402d  daddu       $t0, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x147A48u;
     if (!runtime->callDirectStatic(rdram, ctx, &MtxInitCoord_0x147a48, 0x147A48u, 0x7992A4u)) {
         return;
     }
@@ -139,7 +136,6 @@ label_7992a4:
     // 0x7992b8: 0x3a0382d  daddu       $a3, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FB4D8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_translateSaveItem_0x1fb4d8, 0x1FB4D8u, 0x7992BCu)) {
         return;
     }

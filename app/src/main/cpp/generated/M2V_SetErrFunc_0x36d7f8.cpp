@@ -46,7 +46,6 @@ void M2V_SetErrFunc_0x36d7f8(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x36d814: 0xc0db5a2  jal         func_36D688
     SET_GPR_U32(ctx, 31, 0x36D81Cu);
-    ctx->pc = 0x36D818u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x36D814u;
     // 0x36d818: 0xa0902d  daddu       $s2, $a1, $zero (Delay Slot)

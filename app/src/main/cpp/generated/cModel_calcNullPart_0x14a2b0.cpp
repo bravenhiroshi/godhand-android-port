@@ -73,7 +73,6 @@ void cModel_calcNullPart_0x14a2b0(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 16), 256));
     // 0x14a2e8: 0xc051e92  jal         func_147A48
     SET_GPR_U32(ctx, 31, 0x14A2F0u);
-    ctx->pc = 0x14A2ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14A2E8u;
     // 0x14a2ec: 0x220382d  daddu       $a3, $s1, $zero (Delay Slot)

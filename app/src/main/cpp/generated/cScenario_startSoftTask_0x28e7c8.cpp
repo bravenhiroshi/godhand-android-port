@@ -61,7 +61,6 @@ label_28e7ec:
     // 0x28e7f0: 0x3c02fffe  lui         $v0, 0xFFFE
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)65534 << 16));
     // 0x28e7f4: 0x8cc37a84  lw          $v1, 0x7A84($a2)
-    ctx->pc = 0x28e7f4u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A84u));
     // 0x28e7f8: 0x3442ffff  ori         $v0, $v0, 0xFFFF
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)65535);
@@ -81,7 +80,6 @@ label_28e7ec:
     SET_GPR_S32(ctx, 7, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x28e814: 0xc0b0e48  jal         func_2C3920
     SET_GPR_U32(ctx, 31, 0x28E81Cu);
-    ctx->pc = 0x28E818u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28E814u;
     // 0x28e818: 0x220302d  daddu       $a2, $s1, $zero (Delay Slot)

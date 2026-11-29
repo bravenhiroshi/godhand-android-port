@@ -49,7 +49,6 @@ void ADXF_ReadNw_0x323ed8(uint8_t* __restrict rdram, R5900Context* __restrict ct
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)69 << 16));
     // 0x323eec: 0xc0cfc4c  jal         func_33F130
     SET_GPR_U32(ctx, 31, 0x323EF4u);
-    ctx->pc = 0x323EF0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x323EECu;
     // 0x323ef0: 0x248417c8  addiu       $a0, $a0, 0x17C8 (Delay Slot)

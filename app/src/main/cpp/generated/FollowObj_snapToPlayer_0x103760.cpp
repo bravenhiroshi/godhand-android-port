@@ -43,7 +43,6 @@ void FollowObj_snapToPlayer_0x103760(uint8_t* __restrict rdram, R5900Context* __
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x103774: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x10377Cu);
-    ctx->pc = 0x103778u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x103774u;
     // 0x103778: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -64,7 +63,6 @@ label_10377c:
     {
         const bool branch_taken_0x103784 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 3));
         if (branch_taken_0x103784) {
-            ctx->pc = 0x103788u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x103784u;
             // 0x103788: 0x26030490  addiu       $v1, $s0, 0x490 (Delay Slot)
@@ -127,7 +125,6 @@ label_1037ac:
     { float f = ctx->f[0]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 3), 8), bits); }
 label_1037cc:
     // 0x1037cc: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x1037CCu;
     SET_GPR_U32(ctx, 31, 0x1037D4u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x1037d4u)) {
         return;
@@ -167,7 +164,6 @@ label_1037d4:
 label_1037fc:
     // 0x1037fc: 0xc0527ae  jal         func_149EB8
     SET_GPR_U32(ctx, 31, 0x103804u);
-    ctx->pc = 0x103800u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1037FCu;
     // 0x103800: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -52,7 +52,6 @@ void func_0032AE10_0x32ae10(uint8_t* __restrict rdram, R5900Context* __restrict 
 label_32ae28:
     // 0x32ae28: 0xc0cab94  jal         func_32AE50
     SET_GPR_U32(ctx, 31, 0x32AE30u);
-    ctx->pc = 0x32AE2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32AE28u;
     // 0x32ae2c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -64,7 +63,6 @@ label_32ae28:
 label_32ae30:
     // 0x32ae30: 0xc0cf9ac  jal         func_33E6B0
     SET_GPR_U32(ctx, 31, 0x32AE38u);
-    ctx->pc = 0x32AE34u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32AE30u;
     // 0x32ae34: 0x46000506  mov.s       $f20, $f0 (Delay Slot)

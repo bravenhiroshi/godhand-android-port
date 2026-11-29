@@ -131,7 +131,6 @@ label_2e8f4c:
     { uint32_t bits; std::memcpy(&bits, &ctx->f[1], sizeof(bits)); SET_GPR_U32(ctx, 2, bits); }
     // 0x2e8f68: 0xc056c3c  jal         func_15B0F0
     SET_GPR_U32(ctx, 31, 0x2E8F70u);
-    ctx->pc = 0x2E8F6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2E8F68u;
     // 0x2e8f6c: 0x305400ff  andi        $s4, $v0, 0xFF (Delay Slot)
@@ -828,7 +827,6 @@ label_2e92e0:
     // 0x2e93cc: 0x36730008  ori         $s3, $s3, 0x8
     SET_GPR_U64(ctx, 19, GPR_U64(ctx, 19) | (uint64_t)(uint16_t)8);
     // 0x2e93d0: 0x8d64118c  lw          $a0, 0x118C($t3)
-    ctx->pc = 0x2e93d0u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3C118Cu));
     // 0x2e93d4: 0x3c100708  lui         $s0, 0x708
     SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)1800 << 16));

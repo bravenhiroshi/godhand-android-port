@@ -90,7 +90,6 @@ void ColiseumBattle_stepEntryWait_0x1f0978(uint8_t* __restrict rdram, R5900Conte
 label_1f09a4:
     // 0x1f09a4: 0xc07be5e  jal         func_1EF978
     SET_GPR_U32(ctx, 31, 0x1F09ACu);
-    ctx->pc = 0x1F09A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F09A4u;
     // 0x1f09a8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -137,7 +136,6 @@ label_1f09bc:
         }
     }
     // 0x1f09c4: 0xc070924  jal         func_1C2490
-    ctx->pc = 0x1F09C4u;
     SET_GPR_U32(ctx, 31, 0x1F09CCu);
     if (!runtime->callDirectStatic(rdram, ctx, &IsEntryActive_1C2490_0x1c2490, 0x1c2490u, 0x1f09ccu)) {
         return;
@@ -179,7 +177,6 @@ label_1f09d8:
         }
     }
     // 0x1f09e0: 0xc070924  jal         func_1C2490
-    ctx->pc = 0x1F09E0u;
     SET_GPR_U32(ctx, 31, 0x1F09E8u);
     if (!runtime->callDirectStatic(rdram, ctx, &IsEntryActive_1C2490_0x1c2490, 0x1c2490u, 0x1f09e8u)) {
         return;
@@ -221,7 +218,6 @@ label_1f09f4:
         }
     }
     // 0x1f09fc: 0xc070924  jal         func_1C2490
-    ctx->pc = 0x1F09FCu;
     SET_GPR_U32(ctx, 31, 0x1F0A04u);
     if (!runtime->callDirectStatic(rdram, ctx, &IsEntryActive_1C2490_0x1c2490, 0x1c2490u, 0x1f0a04u)) {
         return;

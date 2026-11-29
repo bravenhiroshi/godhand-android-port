@@ -63,7 +63,6 @@ void startCreateObj__11cEventActor_0x7a8da0(uint8_t* __restrict rdram, R5900Cont
     // 0x7a8dd4: 0xacc30000  sw          $v1, 0x0($a2) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 6), 0), GPR_U32(ctx, 3));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D54F0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cTaskManager_execute_2D54F0_0x2d54f0, 0x2D54F0u, 0x7A8DD8u)) {
         return;
     }

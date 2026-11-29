@@ -78,7 +78,6 @@ label_1865c0:
     {
         const bool branch_taken_0x1865d4 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1865d4) {
-            ctx->pc = 0x1865D8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1865D4u;
             // 0x1865d8: 0x46000306  mov.s       $f12, $f0 (Delay Slot)
@@ -151,8 +150,7 @@ label_186624:
     // 0x18662c: 0xe6140e18  swc1        $f20, 0xE18($s0) (Delay Slot)
     { float f = ctx->f[20]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 16), 3608), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x186628u, 0x186630u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x186630u)) {
         return;
     }
 label_186630:

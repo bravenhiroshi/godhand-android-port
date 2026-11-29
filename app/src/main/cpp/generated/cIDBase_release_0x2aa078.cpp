@@ -60,7 +60,6 @@ void cIDBase_release_0x2aa078(uint8_t* __restrict rdram, R5900Context* __restric
     ctx->pc = 0x2aa098u;
     SET_GPR_S32(ctx, 6, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 20)));
     // 0x2aa09c: 0x8c432384  lw          $v1, 0x2384($v0)
-    ctx->pc = 0x2aa09cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3C2384u));
     // 0x2aa0a0: 0x8e070010  lw          $a3, 0x10($s0)
     ctx->pc = 0x2aa0a0u;

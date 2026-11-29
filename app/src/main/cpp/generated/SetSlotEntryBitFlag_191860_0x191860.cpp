@@ -53,7 +53,6 @@ void SetSlotEntryBitFlag_191860_0x191860(uint8_t* __restrict rdram, R5900Context
     {
         const bool branch_taken_0x191884 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
         if (branch_taken_0x191884) {
-            ctx->pc = 0x191888u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x191884u;
             // 0x191888: 0x102142  srl         $a0, $s0, 5 (Delay Slot)
@@ -65,7 +64,6 @@ void SetSlotEntryBitFlag_191860_0x191860(uint8_t* __restrict rdram, R5900Context
     }
     // 0x19188c: 0xc07f59a  jal         func_1FD668
     SET_GPR_U32(ctx, 31, 0x191894u);
-    ctx->pc = 0x191890u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19188Cu;
     // 0x191890: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

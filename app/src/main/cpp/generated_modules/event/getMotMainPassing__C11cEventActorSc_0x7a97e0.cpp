@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -80,8 +81,7 @@ void getMotMainPassing__C11cEventActorSc_0x7a97e0(uint8_t* __restrict rdram, R59
     // 0x7a981c: 0xc48c0010  lwc1        $f12, 0x10($a0) (Delay Slot)
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 4), 16)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AB6D8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AB6D8u, 0x7A9818u, 0x7A9820u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getMotMainPassing__C15cEventActorWorkUcUcf_0x7ab6d8, 0x7AB6D8u, 0x7A9820u)) {
         return;
     }
 label_7a9820:

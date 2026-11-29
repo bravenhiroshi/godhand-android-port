@@ -258,7 +258,6 @@ label_269c24:
         }
     }
     // 0x269c30: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x269C30u;
     SET_GPR_U32(ctx, 31, 0x269C38u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x269c38u)) {
         return;
@@ -315,7 +314,6 @@ label_269c60:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 16), 5876)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x269c6c: 0xc0b687e  jal         func_2DA1F8
     SET_GPR_U32(ctx, 31, 0x269C74u);
-    ctx->pc = 0x269C70u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x269C6Cu;
     // 0x269c70: 0x460ea382  mul.s       $f14, $f20, $f14 (Delay Slot)

@@ -39,7 +39,6 @@ void fptoui_0x31ed08(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS
     { float f = ctx->f[12]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 16), bits); }
     // 0x31ed18: 0xc0c7b12  jal         func_31EC48
     SET_GPR_U32(ctx, 31, 0x31ED20u);
-    ctx->pc = 0x31ED1Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31ED18u;
     // 0x31ed1c: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
@@ -156,7 +155,6 @@ label_31ed40:
     {
         const bool branch_taken_0x31ed5c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x31ed5c) {
-            ctx->pc = 0x31ED60u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x31ED5Cu;
             // 0x31ed60: 0x2882001f  slti        $v0, $a0, 0x1F (Delay Slot)
@@ -190,7 +188,6 @@ label_31ed70:
     {
         const bool branch_taken_0x31ed70 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x31ed70) {
-            ctx->pc = 0x31ED74u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x31ED70u;
             // 0x31ed74: 0x2402001e  addiu       $v0, $zero, 0x1E (Delay Slot)

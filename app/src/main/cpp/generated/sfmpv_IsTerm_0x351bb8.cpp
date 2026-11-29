@@ -55,7 +55,6 @@ void sfmpv_IsTerm_0x351bb8(uint8_t* __restrict rdram, R5900Context* __restrict c
     {
         const bool branch_taken_0x351bd0 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 0));
         if (branch_taken_0x351bd0) {
-            ctx->pc = 0x351BD4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x351BD0u;
             // 0x351bd4: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -66,7 +65,6 @@ void sfmpv_IsTerm_0x351bb8(uint8_t* __restrict rdram, R5900Context* __restrict c
         }
     }
     // 0x351bd8: 0xc0d4700  jal         func_351C00
-    ctx->pc = 0x351BD8u;
     SET_GPR_U32(ctx, 31, 0x351BE0u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00351C00_0x351c00, 0x351c00u, 0x351be0u)) {
         return;

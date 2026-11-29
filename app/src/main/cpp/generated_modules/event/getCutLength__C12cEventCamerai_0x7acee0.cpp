@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -35,8 +36,7 @@ void getCutLength__C12cEventCamerai_0x7acee0(uint8_t* __restrict rdram, R5900Con
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7acee8: 0xc1eb3b0  jal         func_7ACEC0
     SET_GPR_U32(ctx, 31, 0x7ACEF0u);
-    ctx->pc = 0x7ACEC0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7ACEC0u, 0x7ACEE8u, 0x7ACEF0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getCutMotionAddr__C12cEventCamerai_0x7acec0, 0x7ACEC0u, 0x7ACEF0u)) {
         return;
     }
 label_7acef0:

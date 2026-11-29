@@ -81,7 +81,6 @@ void SFHDS_SetHdr_0x34d0a8(uint8_t* __restrict rdram, R5900Context* __restrict c
         }
     }
     // 0x34d0ec: 0xc0d3458  jal         func_34D160
-    ctx->pc = 0x34D0ECu;
     SET_GPR_U32(ctx, 31, 0x34D0F4u);
     if (!runtime->callDirectStatic(rdram, ctx, &sfhds_IsPrvate2PketStart_0x34d160, 0x34d160u, 0x34d0f4u)) {
         return;
@@ -92,7 +91,6 @@ label_34d0f4:
     {
         const bool branch_taken_0x34d0f4 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x34d0f4) {
-            ctx->pc = 0x34D0F8u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x34D0F4u;
             // 0x34d0f8: 0x2610fff4  addiu       $s0, $s0, -0xC (Delay Slot)
@@ -108,7 +106,6 @@ label_34d0f4:
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 2));
     // 0x34d104: 0xc0d3458  jal         func_34D160
     SET_GPR_U32(ctx, 31, 0x34D10Cu);
-    ctx->pc = 0x34D108u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34D104u;
     // 0x34d108: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -140,7 +137,6 @@ label_34d114:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34d11c: 0xc0d346e  jal         func_34D1B8
     SET_GPR_U32(ctx, 31, 0x34D124u);
-    ctx->pc = 0x34D120u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34D11Cu;
     // 0x34d120: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
@@ -170,7 +166,6 @@ label_34d124:
         }
     }
     // 0x34d134: 0xc0d3484  jal         func_34D210
-    ctx->pc = 0x34D134u;
     SET_GPR_U32(ctx, 31, 0x34D13Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0034D210_0x34d210, 0x34d210u, 0x34d13cu)) {
         return;

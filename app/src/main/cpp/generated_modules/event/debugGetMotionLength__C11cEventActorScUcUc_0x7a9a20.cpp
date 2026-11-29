@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -84,8 +85,7 @@ void debugGetMotionLength__C11cEventActorScUcUc_0x7a9a20(uint8_t* __restrict rdr
 label_7a9a50:
     // 0x7a9a50: 0xc1ea620  jal         func_7A9880
     SET_GPR_U32(ctx, 31, 0x7A9A58u);
-    ctx->pc = 0x7A9880u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7A9880u, 0x7A9A50u, 0x7A9A58u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getMainMotionLength__C11cEventActorSci_0x7a9880, 0x7A9880u, 0x7A9A58u)) {
         return;
     }
 label_7a9a58:
@@ -107,8 +107,7 @@ label_7a9a58:
 label_7a9a60:
     // 0x7a9a60: 0xc1ea644  jal         func_7A9910
     SET_GPR_U32(ctx, 31, 0x7A9A68u);
-    ctx->pc = 0x7A9910u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7A9910u, 0x7A9A60u, 0x7A9A68u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getLoopMotionLengthNoRepeat__C11cEventActorSci_0x7a9910, 0x7A9910u, 0x7A9A68u)) {
         return;
     }
 label_7a9a68:

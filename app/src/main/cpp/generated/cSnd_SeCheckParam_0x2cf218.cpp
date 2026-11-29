@@ -41,7 +41,6 @@ void cSnd_SeCheckParam_0x2cf218(uint8_t* __restrict rdram, R5900Context* __restr
     SET_GPR_S32(ctx, 5, SRA32(GPR_S32(ctx, 5), 16));
     // 0x2cf230: 0xc0dd32e  jal         func_374CB8
     SET_GPR_U32(ctx, 31, 0x2CF238u);
-    ctx->pc = 0x2CF234u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CF230u;
     // 0x2cf234: 0xe0302d  daddu       $a2, $a3, $zero (Delay Slot)

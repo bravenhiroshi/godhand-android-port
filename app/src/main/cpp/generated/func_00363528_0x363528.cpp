@@ -165,7 +165,6 @@ label_3635c0:
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 4294967295));
     // 0x3635d0: 0xc0d835e  jal         func_360D78
     SET_GPR_U32(ctx, 31, 0x3635D8u);
-    ctx->pc = 0x3635D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3635D0u;
     // 0x3635d4: 0x2e0302d  daddu       $a2, $s7, $zero (Delay Slot)

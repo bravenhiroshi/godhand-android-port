@@ -198,7 +198,6 @@ label_298f60:
     // 0x298f60: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x298f64: 0x9043054a  lbu         $v1, 0x54A($v0)
-    ctx->pc = 0x298f64u;
     SET_GPR_ZE32(ctx, 3, (uint8_t)FAST_READ8(0x3C054Au));
 label_298f68:
     // 0x298f68: 0x14600004  bnez        $v1, . + 4 + (0x4 << 2)

@@ -68,7 +68,6 @@ void ReleaseField6ECByTag564_26B1E8_0x26b1e8(uint8_t* __restrict rdram, R5900Con
         }
     }
     // 0x26b210: 0xc074206  jal         func_1D0818
-    ctx->pc = 0x26B210u;
     SET_GPR_U32(ctx, 31, 0x26B218u);
     if (!runtime->callDirectStatic(rdram, ctx, &cOmWeapon_SetBreak_0x1d0818, 0x1d0818u, 0x26b218u)) {
         return;
@@ -91,7 +90,6 @@ label_26b218:
     }
 label_26b220:
     // 0x26b220: 0xc073d2a  jal         func_1CF4A8
-    ctx->pc = 0x26B220u;
     SET_GPR_U32(ctx, 31, 0x26B228u);
     if (!runtime->callDirectStatic(rdram, ctx, &cOmWeapon_setFall_0x1cf4a8, 0x1cf4a8u, 0x26b228u)) {
         return;

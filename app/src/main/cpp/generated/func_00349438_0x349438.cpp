@@ -51,7 +51,6 @@ label_349444:
         ctx->pc = 0x349448u;
         goto label_349448;
     }
-    ctx->pc = 0x349440u;
     SET_GPR_U32(ctx, 31, 0x349448u);
     if (!runtime->callDirectStatic(rdram, ctx, &GetD003EC7E0_3452B0_0x3452b0, 0x3452b0u, 0x349448u)) {
         return;
@@ -112,7 +111,6 @@ label_349460:
     // 0x349460: 0x3e00008  jr          $ra
 label_349464:
     if (ctx->pc == 0x349464u) {
-        ctx->pc = 0x349464u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x349460u;
         // 0x349464: 0x27bd0010  addiu       $sp, $sp, 0x10 (Delay Slot)

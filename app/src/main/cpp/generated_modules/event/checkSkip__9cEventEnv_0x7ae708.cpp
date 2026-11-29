@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -44,8 +45,7 @@ void checkSkip__9cEventEnv_0x7ae708(uint8_t* __restrict rdram, R5900Context* __r
     // 0x7ae718: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AE750u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AE750u, 0x7AE714u, 0x7AE71Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &canSkip__C9cEventEnv_0x7ae750, 0x7AE750u, 0x7AE71Cu)) {
         return;
     }
 label_7ae71c:
@@ -93,8 +93,7 @@ label_7ae71c:
     // 0x7ae73c: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AE490u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AE490u, 0x7AE738u, 0x7AE740u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &setQuitFadeOut__9cEventEnvb_0x7ae490, 0x7AE490u, 0x7AE740u)) {
         return;
     }
 label_7ae740:

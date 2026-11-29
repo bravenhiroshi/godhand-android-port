@@ -118,7 +118,6 @@ void cModel_setNodeMaterial_0x14b4d0(uint8_t* __restrict rdram, R5900Context* __
     {
         const bool branch_taken_0x14b558 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x14b558) {
-            ctx->pc = 0x14B55Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x14B558u;
             // 0x14b55c: 0x24070003  addiu       $a3, $zero, 0x3 (Delay Slot)
@@ -174,7 +173,6 @@ label_14b560:
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 6), 708)));
     // 0x14b584: 0xc0522f6  jal         func_148BD8
     SET_GPR_U32(ctx, 31, 0x14B58Cu);
-    ctx->pc = 0x14B588u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14B584u;
     // 0x14b588: 0x40302d  daddu       $a2, $v0, $zero (Delay Slot)
@@ -227,7 +225,6 @@ label_14b594:
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 6), 708)));
     // 0x14b5ac: 0xc0521a4  jal         func_148690
     SET_GPR_U32(ctx, 31, 0x14B5B4u);
-    ctx->pc = 0x14B5B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14B5ACu;
     // 0x14b5b0: 0x24c602d4  addiu       $a2, $a2, 0x2D4 (Delay Slot)
@@ -258,7 +255,6 @@ label_14b5bc:
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 6), 708)));
     // 0x14b5c0: 0xc0521a4  jal         func_148690
     SET_GPR_U32(ctx, 31, 0x14B5C8u);
-    ctx->pc = 0x14B5C4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14B5C0u;
     // 0x14b5c4: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)

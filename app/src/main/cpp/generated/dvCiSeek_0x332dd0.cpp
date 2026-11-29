@@ -49,7 +49,6 @@ void dvCiSeek_0x332dd0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, 
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)69 << 16));
     // 0x332de4: 0xc0cca02  jal         func_332808
     SET_GPR_U32(ctx, 31, 0x332DECu);
-    ctx->pc = 0x332DE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x332DE4u;
     // 0x332de8: 0x24a54458  addiu       $a1, $a1, 0x4458 (Delay Slot)

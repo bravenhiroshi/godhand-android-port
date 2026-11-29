@@ -41,7 +41,6 @@ void ResetChannelPairFields_37B5E0_0x37b5e0(uint8_t* __restrict rdram, R5900Cont
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 16), 364));
     // 0x37b5f4: 0xc0dd260  jal         func_374980
     SET_GPR_U32(ctx, 31, 0x37B5FCu);
-    ctx->pc = 0x37B5F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x37B5F4u;
     // 0x37b5f8: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)
@@ -55,7 +54,6 @@ label_37b5fc:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 16), 396));
     // 0x37b600: 0xc0dd260  jal         func_374980
     SET_GPR_U32(ctx, 31, 0x37B608u);
-    ctx->pc = 0x37B604u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x37B600u;
     // 0x37b604: 0x24040001  addiu       $a0, $zero, 0x1 (Delay Slot)

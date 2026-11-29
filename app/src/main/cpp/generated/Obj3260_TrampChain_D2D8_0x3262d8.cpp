@@ -39,7 +39,6 @@ void Obj3260_TrampChain_D2D8_0x3262d8(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x3262e8: 0xc0ce0ce  jal         func_338338
     SET_GPR_U32(ctx, 31, 0x3262F0u);
-    ctx->pc = 0x3262ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3262E8u;
     // 0x3262ec: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -53,7 +52,6 @@ label_3262f0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3262f4: 0xc0ce0a8  jal         func_3382A0
     SET_GPR_U32(ctx, 31, 0x3262FCu);
-    ctx->pc = 0x3262F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3262F4u;
     // 0x3262f8: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

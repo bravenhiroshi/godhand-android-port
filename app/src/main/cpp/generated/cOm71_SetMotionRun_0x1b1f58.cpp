@@ -34,7 +34,6 @@ void cOm71_SetMotionRun_0x1b1f58(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x1b1f60: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x1b1f64: 0x94447a50  lhu         $a0, 0x7A50($v0)
-    ctx->pc = 0x1b1f64u;
     SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x747A50u));
     // 0x1b1f68: 0x24030305  addiu       $v1, $zero, 0x305
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 773));
@@ -73,7 +72,6 @@ void cOm71_SetMotionRun_0x1b1f58(uint8_t* __restrict rdram, R5900Context* __rest
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1b1f94: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x1B1F9Cu);
-    ctx->pc = 0x1B1F98u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B1F94u;
     // 0x1b1f98: 0xa22821  addu        $a1, $a1, $v0 (Delay Slot)
@@ -122,7 +120,6 @@ label_1b1fa4:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 2)));
     // 0x1b1fc8: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x1B1FD0u);
-    ctx->pc = 0x1B1FCCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B1FC8u;
     // 0x1b1fcc: 0xc23021  addu        $a2, $a2, $v0 (Delay Slot)

@@ -31,7 +31,6 @@ void func_00337320_0x337320(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x337324: 0x302d  daddu       $a2, $zero, $zero
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x337328: 0x8d050708  lw          $a1, 0x708($t0)
-    ctx->pc = 0x337328u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x3E0708u));
     // 0x33732c: 0x18a00011  blez        $a1, . + 4 + (0x11 << 2)
     ctx->pc = 0x33732Cu;
@@ -53,7 +52,6 @@ void func_00337320_0x337320(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x337338: 0x24440768  addiu       $a0, $v0, 0x768
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), 1896));
     // 0x33733c: 0x80830000  lb          $v1, 0x0($a0)
-    ctx->pc = 0x33733cu;
     SET_GPR_S32(ctx, 3, (int8_t)FAST_READ8(0x3E0768u));
     // 0x337340: 0x1060000c  beqz        $v1, . + 4 + (0xC << 2)
     ctx->pc = 0x337340u;

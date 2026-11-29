@@ -37,7 +37,6 @@ void HeapBuf_release_0x2be5f0(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2be5fc: 0xc0af9b2  jal         func_2BE6C8
     SET_GPR_U32(ctx, 31, 0x2BE604u);
-    ctx->pc = 0x2BE600u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BE5FCu;
     // 0x2be600: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -73,8 +72,7 @@ label_2be604:
     // 0x2be614: 0x8ca4ffe0  lw          $a0, -0x20($a1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4294967264)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x2BE610u, 0x2BE618u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cHeap_free_0x2a9680, 0x2A9680u, 0x2BE618u)) {
         return;
     }
 label_2be618:

@@ -248,7 +248,6 @@ label_39ad68:
 label_39ad74:
     // 0x39ad74: 0xc0e756e  jal         func_39D5B8
     SET_GPR_U32(ctx, 31, 0x39AD7Cu);
-    ctx->pc = 0x39AD78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39AD74u;
     // 0x39ad78: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

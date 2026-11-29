@@ -53,7 +53,6 @@ void InitPtrField80AndForward_143AF0_0x143af0(uint8_t* __restrict rdram, R5900Co
         }
     }
     // 0x143b0c: 0xc0c3d68  jal         func_30F5A0
-    ctx->pc = 0x143B0Cu;
     SET_GPR_U32(ctx, 31, 0x143B14u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x30f5a0, 0x30f5a0u, 0x143b14u)) {
         return;

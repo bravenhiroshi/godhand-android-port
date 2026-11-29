@@ -31,7 +31,6 @@ void cEmSetParam_resetRoom_0x295600(uint8_t* __restrict rdram, R5900Context* __r
     // 0x295604: 0x27bdffe0  addiu       $sp, $sp, -0x20
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
     // 0x295608: 0x8c437a24  lw          $v1, 0x7A24($v0)
-    ctx->pc = 0x295608u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A24u));
     // 0x29560c: 0x3c050100  lui         $a1, 0x100
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)256 << 16));
@@ -63,7 +62,6 @@ void cEmSetParam_resetRoom_0x295600(uint8_t* __restrict rdram, R5900Context* __r
     // 0x295628: 0x24050001  addiu       $a1, $zero, 0x1
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x29562c: 0x8c822f84  lw          $v0, 0x2F84($a0)
-    ctx->pc = 0x29562cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2F84u));
     // 0x295630: 0x90430014  lbu         $v1, 0x14($v0)
     ctx->pc = 0x295630u;
@@ -87,7 +85,6 @@ void cEmSetParam_resetRoom_0x295600(uint8_t* __restrict rdram, R5900Context* __r
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x295640: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x295648u);
-    ctx->pc = 0x295644u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295640u;
     // 0x295644: 0x24060030  addiu       $a2, $zero, 0x30 (Delay Slot)

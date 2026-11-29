@@ -153,7 +153,6 @@ void _dispRefImage_0x39b130(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_S64(ctx, 16, GPR_S64(ctx, 16) >> (32 + 0));
     // 0x39b1c0: 0xc0c7784  jal         func_31DE10
     SET_GPR_U32(ctx, 31, 0x39B1C8u);
-    ctx->pc = 0x39B1C4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39B1C0u;
     // 0x39b1c4: 0xa0282d  daddu       $a1, $a1, $zero (Delay Slot)
@@ -503,7 +502,6 @@ label_39b334:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x39b350: 0xc0ec7b8  jal         func_3B1EE0
     SET_GPR_U32(ctx, 31, 0x39B358u);
-    ctx->pc = 0x39B354u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39B350u;
     // 0x39b354: 0x24050100  addiu       $a1, $zero, 0x100 (Delay Slot)
@@ -583,7 +581,6 @@ label_39b370:
     }
     // 0x39b388: 0xc0e6ec8  jal         func_39BB20
     SET_GPR_U32(ctx, 31, 0x39B390u);
-    ctx->pc = 0x39B38Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39B388u;
     // 0x39b38c: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)
@@ -611,7 +608,6 @@ label_39b390:
 label_39b398:
     // 0x39b398: 0xc0e6ba8  jal         func_39AEA0
     SET_GPR_U32(ctx, 31, 0x39B3A0u);
-    ctx->pc = 0x39B39Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39B398u;
     // 0x39b39c: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)

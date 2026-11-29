@@ -37,7 +37,6 @@ void cGameObj_constructSubclassA_0x1a5fd8(uint8_t* __restrict rdram, R5900Contex
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1a5fe4: 0xc06dba4  jal         func_1B6E90
     SET_GPR_U32(ctx, 31, 0x1A5FECu);
-    ctx->pc = 0x1A5FE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A5FE4u;
     // 0x1a5fe8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -79,7 +78,6 @@ label_1a5fec:
     WRITE128(ADD32(GPR_U32(ctx, 16), 1648), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x1a6018: 0xc05bd90  jal         func_16F640
     SET_GPR_U32(ctx, 31, 0x1A6020u);
-    ctx->pc = 0x1A601Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A6018u;
     // 0x1a601c: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

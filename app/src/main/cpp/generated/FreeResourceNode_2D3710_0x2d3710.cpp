@@ -50,7 +50,6 @@ void FreeResourceNode_2D3710_0x2d3710(uint8_t* __restrict rdram, R5900Context* _
         }
     }
     // 0x2d372c: 0xc0d17b2  jal         func_345EC8
-    ctx->pc = 0x2D372Cu;
     SET_GPR_U32(ctx, 31, 0x2D3734u);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward345EE0_345EC8_0x345ec8, 0x345ec8u, 0x2d3734u)) {
         return;
@@ -58,7 +57,6 @@ void FreeResourceNode_2D3710_0x2d3710(uint8_t* __restrict rdram, R5900Context* _
 label_2d3734:
     // 0x2d3734: 0xc0b503e  jal         func_2D40F8
     SET_GPR_U32(ctx, 31, 0x2D373Cu);
-    ctx->pc = 0x2D3738u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2D3734u;
     // 0x2d3738: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -81,7 +81,6 @@ label_2ba1dc:
     // 0x2ba1dc: 0xc0a9ca0  jal         func_2A7280
 label_2ba1e0:
     if (ctx->pc == 0x2BA1E0u) {
-        ctx->pc = 0x2BA1E0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2BA1DCu;
         // 0x2ba1e0: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -91,7 +90,6 @@ label_2ba1e0:
         goto label_2ba1e4;
     }
     SET_GPR_U32(ctx, 31, 0x2BA1E4u);
-    ctx->pc = 0x2BA1E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BA1DCu;
     // 0x2ba1e0: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -127,7 +125,6 @@ label_2ba1fc:
     // 0x2ba1fc: 0x40f809  jalr        $v0
 label_2ba200:
     if (ctx->pc == 0x2BA200u) {
-        ctx->pc = 0x2BA200u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2BA1FCu;
         // 0x2ba200: 0x2042021  addu        $a0, $s0, $a0 (Delay Slot)
@@ -212,7 +209,6 @@ label_2ba22c:
     // 0x2ba22c: 0x60f809  jalr        $v1
 label_2ba230:
     if (ctx->pc == 0x2BA230u) {
-        ctx->pc = 0x2BA230u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2BA22Cu;
         // 0x2ba230: 0x2042021  addu        $a0, $s0, $a0 (Delay Slot)
@@ -255,7 +251,6 @@ label_2ba244:
     // 0x2ba244: 0x3e00008  jr          $ra
 label_2ba248:
     if (ctx->pc == 0x2BA248u) {
-        ctx->pc = 0x2BA248u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x2BA244u;
         // 0x2ba248: 0x27bd0030  addiu       $sp, $sp, 0x30 (Delay Slot)

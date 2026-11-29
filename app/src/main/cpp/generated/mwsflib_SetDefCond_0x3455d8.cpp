@@ -42,7 +42,6 @@ void mwsflib_SetDefCond_0x3455d8(uint8_t* __restrict rdram, R5900Context* __rest
     { uint32_t bits; std::memcpy(&bits, &ctx->f[1], sizeof(bits)); SET_GPR_U32(ctx, 6, bits); }
     // 0x3455f0: 0xc0d19e6  jal         func_346798
     SET_GPR_U32(ctx, 31, 0x3455F8u);
-    ctx->pc = 0x3455F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3455F0u;
     // 0x3455f4: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)

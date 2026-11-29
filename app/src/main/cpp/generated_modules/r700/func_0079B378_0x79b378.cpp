@@ -68,7 +68,6 @@ void func_0079B378_0x79b378(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE128(ADD32(GPR_U32(ctx, 29), 16), _mm_castps_si128(ctx->vu0_vf[4]));
     // 0x79b3ac: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x79B3B4u);
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x79B3B4u)) {
         return;
     }
@@ -116,7 +115,6 @@ label_79b3d8:
     // 0x79b3dc: 0x3c107fff  lui         $s0, 0x7FFF (Delay Slot)
     SET_GPR_S32(ctx, 16, (int32_t)((uint32_t)32767 << 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2DB6B0u;
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2DB6B0u, 0x79B3E0u)) {
         return;
     }
@@ -131,7 +129,6 @@ label_79b3e0:
     // 0x79b3ec: 0x3a0202d  daddu       $a0, $sp, $zero
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x79b3f0: 0x8c43d6e8  lw          $v1, -0x2918($v0)
-    ctx->pc = 0x79b3f0u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3BD6E8u));
     // 0x79b3f4: 0x3c110074  lui         $s1, 0x74
     SET_GPR_S32(ctx, 17, (int32_t)((uint32_t)116 << 16));
@@ -148,7 +145,6 @@ label_79b3e0:
     // 0x79b404: 0xac621f20  sw          $v0, 0x1F20($v1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 3), 7968), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x295B38u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmWrap_release_0x295b38, 0x295B38u, 0x79B408u)) {
         return;
     }
@@ -174,8 +170,7 @@ label_79b408:
     // 0x79b424: 0xae237a8c  sw          $v1, 0x7A8C($s1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 17), 31372), GPR_U32(ctx, 3));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79AD90u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79AD90u, 0x79B420u, 0x79B428u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_0079AD90_0x79ad90, 0x79AD90u, 0x79B428u)) {
         return;
     }
 label_79b428:
@@ -200,7 +195,6 @@ label_79b428:
     // 0x79b444: 0xae227a8c  sw          $v0, 0x7A8C($s1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 17), 31372), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D0AB8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cSnd_SetBgmState_0x2d0ab8, 0x2D0AB8u, 0x79B448u)) {
         return;
     }

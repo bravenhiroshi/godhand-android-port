@@ -48,7 +48,6 @@ void modeFadeInWait__7cMcSave_0x7c3e18(uint8_t* __restrict rdram, R5900Context* 
     // 0x7c3e2c: 0x24517470  addiu       $s1, $v0, 0x7470
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 2), 29808));
     // 0x7c3e30: 0x9222001c  lbu         $v0, 0x1C($s1)
-    ctx->pc = 0x7c3e30u;
     SET_GPR_ZE32(ctx, 2, (uint8_t)FAST_READ8(0x74748Cu));
     // 0x7c3e34: 0x10400005  beqz        $v0, . + 4 + (0x5 << 2)
     ctx->pc = 0x7C3E34u;
@@ -92,8 +91,7 @@ label_7c3e4c:
     // 0x7c3e50: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C8B08u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C8B08u, 0x7C3E4Cu, 0x7C3E54u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &DispSet__6cMcSys_0x7c8b08, 0x7C8B08u, 0x7C3E54u)) {
         return;
     }
 label_7c3e54:
@@ -104,8 +102,7 @@ label_7c3e54:
     // 0x7c3e58: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C3C40u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C3C40u, 0x7C3E54u, 0x7C3E5Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &iconDataLoad__7cMcSave_0x7c3c40, 0x7C3C40u, 0x7C3E5Cu)) {
         return;
     }
 label_7c3e5c:
@@ -147,8 +144,7 @@ label_7c3e6c:
     // 0x7c3e70: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7C84E8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7C84E8u, 0x7C3E6Cu, 0x7C3E74u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &DispInit__6cMcSysUi_0x7c84e8, 0x7C84E8u, 0x7C3E74u)) {
         return;
     }
 label_7c3e74:
@@ -200,7 +196,6 @@ label_7c3e84:
     // 0x7c3e9c: 0x240a000a  addiu       $t2, $zero, 0xA (Delay Slot)
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 0), 10));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x307208u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_start_0x307208, 0x307208u, 0x7C3EA0u)) {
         return;
     }

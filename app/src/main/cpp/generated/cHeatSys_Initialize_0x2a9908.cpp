@@ -81,7 +81,6 @@ label_2a994c:
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x2a9950: 0xc0aa716  jal         func_2A9C58
     SET_GPR_U32(ctx, 31, 0x2A9958u);
-    ctx->pc = 0x2A9954u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A9950u;
     // 0x2a9954: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -95,7 +94,6 @@ label_2a9958:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2a995c: 0xc0aa724  jal         func_2A9C90
     SET_GPR_U32(ctx, 31, 0x2A9964u);
-    ctx->pc = 0x2A9960u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A995Cu;
     // 0x2a9960: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

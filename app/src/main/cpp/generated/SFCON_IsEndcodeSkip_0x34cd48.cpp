@@ -33,7 +33,6 @@ void SFCON_IsEndcodeSkip_0x34cd48(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x34cd50: 0xc0d6872  jal         func_35A1C8
     SET_GPR_U32(ctx, 31, 0x34CD58u);
-    ctx->pc = 0x34CD54u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34CD50u;
     // 0x34cd54: 0x24050031  addiu       $a1, $zero, 0x31 (Delay Slot)

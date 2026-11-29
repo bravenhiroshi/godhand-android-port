@@ -33,7 +33,6 @@ void _copyRefImage_0x39eea8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x39eeb0: 0x254aef50  addiu       $t2, $t2, -0x10B0
     SET_GPR_S32(ctx, 10, (int32_t)ADD32(GPR_U32(ctx, 10), 4294963024));
     // 0x39eeb4: 0x79430000  lq          $v1, 0x0($t2)
-    ctx->pc = 0x39eeb4u;
     SET_GPR_VEC(ctx, 3, FAST_READ128(0x39EF50u));
 label_39eeb8:
     // 0x39eeb8: 0x78a80000  lq          $t0, 0x0($a1)

@@ -41,7 +41,6 @@ void cSndMemHeap_OpenMain_0x2cd638(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 20608));
     // 0x2cd650: 0xc0b359a  jal         func_2CD668
     SET_GPR_U32(ctx, 31, 0x2CD658u);
-    ctx->pc = 0x2CD654u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD650u;
     // 0x2cd654: 0x34c6af80  ori         $a2, $a2, 0xAF80 (Delay Slot)

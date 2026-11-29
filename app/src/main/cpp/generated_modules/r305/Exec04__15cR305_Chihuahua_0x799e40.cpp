@@ -140,7 +140,6 @@ label_799e7c:
 label_799e8c:
     // 0x799e8c: 0xc0c73be  jal         func_31CEF8
     SET_GPR_U32(ctx, 31, 0x799E94u);
-    ctx->pc = 0x31CEF8u;
     if (!runtime->callDirectStatic(rdram, ctx, &Rnd_0x31cef8, 0x31CEF8u, 0x799E94u)) {
         return;
     }
@@ -163,7 +162,6 @@ label_799e94:
     // 0x799eac: 0xae02000c  sw          $v0, 0xC($s0) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 16), 12), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F7FB8u;
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Cos_0x1f7fb8, 0x1F7FB8u, 0x799EB0u)) {
         return;
     }
@@ -192,7 +190,6 @@ label_799eb0:
     // 0x799ec8: 0x8e040000  lw          $a0, 0x0($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1B1FE0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cOm71_SetMotionTurn_0x1b1fe0, 0x1B1FE0u, 0x799ECCu)) {
         return;
     }
@@ -221,7 +218,6 @@ label_799ed4:
     // 0x799ed8: 0x8e040000  lw          $a0, 0x0($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1B20A8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cOm71_SetMotion100_0x1b20a8, 0x1B20A8u, 0x799EDCu)) {
         return;
     }
@@ -269,7 +265,6 @@ label_799ee8:
     }
     // 0x799efc: 0xc06c82a  jal         func_1B20A8
     SET_GPR_U32(ctx, 31, 0x799F04u);
-    ctx->pc = 0x1B20A8u;
     if (!runtime->callDirectStatic(rdram, ctx, &cOm71_SetMotion100_0x1b20a8, 0x1B20A8u, 0x799F04u)) {
         return;
     }
@@ -337,8 +332,7 @@ label_799f38:
     // 0x799f50: 0x8e040000  lw          $a0, 0x0($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A7498u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A7498u, 0x799F4Cu, 0x799F54u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::cGameObj_SetTgtTurn_0x2a7498, 0x2A7498u, 0x799F54u)) {
         return;
     }
 label_799f54:

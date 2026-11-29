@@ -49,7 +49,6 @@ void DoorBoxObj_construct_0x192050(uint8_t* __restrict rdram, R5900Context* __re
     WRITE64(ADD32(GPR_U32(ctx, 29), 64), GPR_U64(ctx, 31));
     // 0x192068: 0xc06dbee  jal         func_1B6FB8
     SET_GPR_U32(ctx, 31, 0x192070u);
-    ctx->pc = 0x19206Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x192068u;
     // 0x19206c: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -182,7 +181,6 @@ label_1920f4:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
     // 0x19211c: 0xc07f676  jal         func_1FD9D8
     SET_GPR_U32(ctx, 31, 0x192124u);
-    ctx->pc = 0x192120u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19211Cu;
     // 0x192120: 0x26050080  addiu       $a1, $s0, 0x80 (Delay Slot)
@@ -235,7 +233,6 @@ label_192124:
 label_192150:
     // 0x192150: 0xc06f48a  jal         func_1BD228
     SET_GPR_U32(ctx, 31, 0x192158u);
-    ctx->pc = 0x192154u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x192150u;
     // 0x192154: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

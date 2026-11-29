@@ -42,7 +42,6 @@ void next_stack_level_0x320a50(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x320a64: 0xc0c895c  jal         func_322570
     SET_GPR_U32(ctx, 31, 0x320A6Cu);
-    ctx->pc = 0x320A68u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x320A64u;
     // 0x320a68: 0xc0282d  daddu       $a1, $a2, $zero (Delay Slot)
@@ -107,7 +106,6 @@ label_320a80:
     }
     // 0x320a90: 0xc0c8252  jal         func_320948
     SET_GPR_U32(ctx, 31, 0x320A98u);
-    ctx->pc = 0x320A94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x320A90u;
     // 0x320a94: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)

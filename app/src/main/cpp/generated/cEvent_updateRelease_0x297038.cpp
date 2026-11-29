@@ -82,7 +82,6 @@ void cEvent_updateRelease_0x297038(uint8_t* __restrict rdram, R5900Context* __re
 label_297064:
     // 0x297064: 0xc0a5c4a  jal         func_297128
     SET_GPR_U32(ctx, 31, 0x29706Cu);
-    ctx->pc = 0x297068u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x297064u;
     // 0x297068: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -151,7 +150,6 @@ label_29708c:
     // 0x29708c: 0x3c030058  lui         $v1, 0x58
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)88 << 16));
     // 0x297090: 0x8c626b34  lw          $v0, 0x6B34($v1)
-    ctx->pc = 0x297090u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x586B34u));
     // 0x297094: 0x211ba  dsrl        $v0, $v0, 6
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) >> 6);
@@ -186,7 +184,6 @@ label_29708c:
     SET_GPR_S32(ctx, 9, (int32_t)((uint32_t)65280 << 16));
     // 0x2970bc: 0xc0c1c82  jal         func_307208
     SET_GPR_U32(ctx, 31, 0x2970C4u);
-    ctx->pc = 0x2970C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2970BCu;
     // 0x2970c0: 0x502d  daddu       $t2, $zero, $zero (Delay Slot)
@@ -204,7 +201,6 @@ label_2970c4:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2970d0: 0xc0c3970  jal         func_30E5C0
     SET_GPR_U32(ctx, 31, 0x2970D8u);
-    ctx->pc = 0x2970D4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2970D0u;
     // 0x2970d4: 0x382d  daddu       $a3, $zero, $zero (Delay Slot)
@@ -230,7 +226,6 @@ label_2970d8:
 label_2970e4:
     // 0x2970e4: 0xc0a5ea2  jal         func_297A88
     SET_GPR_U32(ctx, 31, 0x2970ECu);
-    ctx->pc = 0x2970E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2970E4u;
     // 0x2970e8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -264,7 +259,6 @@ label_2970f0:
 label_2970fc:
     // 0x2970fc: 0xc0a5eaa  jal         func_297AA8
     SET_GPR_U32(ctx, 31, 0x297104u);
-    ctx->pc = 0x297100u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2970FCu;
     // 0x297100: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -291,7 +285,6 @@ label_297104:
     }
     // 0x29710c: 0xc0a5c4a  jal         func_297128
     SET_GPR_U32(ctx, 31, 0x297114u);
-    ctx->pc = 0x297110u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x29710Cu;
     // 0x297110: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

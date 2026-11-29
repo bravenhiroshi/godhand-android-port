@@ -46,7 +46,6 @@ void getItemNumInRoom_0x2dddf8(uint8_t* __restrict rdram, R5900Context* __restri
     ctx->pc = 0x2dde10u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2dde14: 0x8c434c58  lw          $v1, 0x4C58($v0)
-    ctx->pc = 0x2dde14u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x754C58u));
     // 0x2dde18: 0x8c640008  lw          $a0, 0x8($v1)
     ctx->pc = 0x2dde18u;
@@ -120,7 +119,6 @@ label_2dde4c:
         }
     }
     // 0x2dde58: 0xc06e00c  jal         func_1B8030
-    ctx->pc = 0x2DDE58u;
     SET_GPR_U32(ctx, 31, 0x2DDE60u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_001B8030_0x1b8030, 0x1b8030u, 0x2dde60u)) {
         return;

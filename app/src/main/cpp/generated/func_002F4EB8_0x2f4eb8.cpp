@@ -80,8 +80,7 @@ void func_002F4EB8_0x2f4eb8(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
     // 0x2f4ef8: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x2F4F00u);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x2F4EF8u, 0x2F4F00u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x2F4F00u)) {
         return;
     }
     ctx->pc = 0x2F4F00u;

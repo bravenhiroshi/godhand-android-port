@@ -41,7 +41,6 @@ void func_00350BE8_0x350be8(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x350bfc: 0xc0d553a  jal         func_3554E8
     SET_GPR_U32(ctx, 31, 0x350C04u);
-    ctx->pc = 0x350C00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x350BFCu;
     // 0x350c00: 0xa0882d  daddu       $s1, $a1, $zero (Delay Slot)
@@ -89,7 +88,6 @@ label_350c04:
     {
         const bool branch_taken_0x350c18 = (GPR_U64(ctx, 3) != GPR_U64(ctx, 2));
         if (branch_taken_0x350c18) {
-            ctx->pc = 0x350C1Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x350C18u;
             // 0x350c1c: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)
@@ -104,7 +102,6 @@ label_350c04:
     {
         const bool branch_taken_0x350c20 = (GPR_U64(ctx, 17) != GPR_U64(ctx, 3));
         if (branch_taken_0x350c20) {
-            ctx->pc = 0x350C24u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x350C20u;
             // 0x350c24: 0x102d  daddu       $v0, $zero, $zero (Delay Slot)

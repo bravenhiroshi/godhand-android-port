@@ -31,7 +31,6 @@ void func_002C5028_0x2c5028(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2c502c: 0x30a5ffff  andi        $a1, $a1, 0xFFFF
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) & (uint64_t)(uint16_t)65535);
     // 0x2c5030: 0x944426c0  lhu         $a0, 0x26C0($v0)
-    ctx->pc = 0x2c5030u;
     SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x3C26C0u));
     // 0x2c5034: 0x3403ffff  ori         $v1, $zero, 0xFFFF
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 0) | (uint64_t)(uint16_t)65535);
@@ -59,7 +58,6 @@ label_2c5040:
     {
         const bool branch_taken_0x2c5044 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 5));
         if (branch_taken_0x2c5044) {
-            ctx->pc = 0x2C5048u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2C5044u;
             // 0x2c5048: 0x24c60014  addiu       $a2, $a2, 0x14 (Delay Slot)

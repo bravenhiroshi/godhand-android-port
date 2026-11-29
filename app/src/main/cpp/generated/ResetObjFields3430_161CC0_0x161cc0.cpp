@@ -38,7 +38,6 @@ void ResetObjFields3430_161CC0_0x161cc0(uint8_t* __restrict rdram, R5900Context*
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x161ccc: 0xc05857c  jal         func_1615F0
     SET_GPR_U32(ctx, 31, 0x161CD4u);
-    ctx->pc = 0x161CD0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x161CCCu;
     // 0x161cd0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -50,7 +49,6 @@ void ResetObjFields3430_161CC0_0x161cc0(uint8_t* __restrict rdram, R5900Context*
 label_161cd4:
     // 0x161cd4: 0xc0aa81e  jal         func_2AA078
     SET_GPR_U32(ctx, 31, 0x161CDCu);
-    ctx->pc = 0x161CD8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x161CD4u;
     // 0x161cd8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -65,7 +63,6 @@ label_161cdc:
     // 0x161ce0: 0x200202d  daddu       $a0, $s0, $zero
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x161ce4: 0x8ca22384  lw          $v0, 0x2384($a1)
-    ctx->pc = 0x161ce4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2384u));
     // 0x161ce8: 0x8c430000  lw          $v1, 0x0($v0)
     ctx->pc = 0x161ce8u;

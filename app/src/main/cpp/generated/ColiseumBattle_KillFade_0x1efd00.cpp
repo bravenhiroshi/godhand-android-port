@@ -62,7 +62,6 @@ void ColiseumBattle_KillFade_0x1efd00(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)116 << 16));
     // 0x1efd28: 0xc0c1db8  jal         func_3076E0
     SET_GPR_U32(ctx, 31, 0x1EFD30u);
-    ctx->pc = 0x1EFD2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EFD28u;
     // 0x1efd2c: 0x24847470  addiu       $a0, $a0, 0x7470 (Delay Slot)

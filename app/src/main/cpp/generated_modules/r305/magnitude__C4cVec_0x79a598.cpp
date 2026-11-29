@@ -36,7 +36,6 @@ void magnitude__C4cVec_0x79a598(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x79a5a0: 0xc07df7e  jal         func_1F7DF8
     SET_GPR_U32(ctx, 31, 0x79A5A8u);
-    ctx->pc = 0x1F7DF8u;
     if (!runtime->callDirectStatic(rdram, ctx, &capVu0Length_0x1f7df8, 0x1F7DF8u, 0x79A5A8u)) {
         return;
     }

@@ -65,7 +65,6 @@ void ADXB_EvokeExpandSte_0x33d320(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x33d35c: 0xc0cfea8  jal         func_33FAA0
     SET_GPR_U32(ctx, 31, 0x33D364u);
-    ctx->pc = 0x33D360u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x33D35Cu;
     // 0x33d360: 0xe84021  addu        $t0, $a3, $t0 (Delay Slot)

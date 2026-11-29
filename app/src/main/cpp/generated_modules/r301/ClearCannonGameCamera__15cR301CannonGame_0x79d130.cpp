@@ -45,7 +45,6 @@ void ClearCannonGameCamera__15cR301CannonGame_0x79d130(uint8_t* __restrict rdram
     // 0x79d144: 0x24843050  addiu       $a0, $a0, 0x3050 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 12368));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x138D40u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCamManager_setPlCamera_0x138d40, 0x138D40u, 0x79D148u)) {
         return;
     }

@@ -60,7 +60,6 @@ void cSceAtUnit_SetEnable_0x2c0de8(uint8_t* __restrict rdram, R5900Context* __re
     }
     // 0x2c0e0c: 0xc0b0388  jal         func_2C0E20
     SET_GPR_U32(ctx, 31, 0x2C0E14u);
-    ctx->pc = 0x2C0E10u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C0E0Cu;
     // 0x2c0e10: 0xa0202d  daddu       $a0, $a1, $zero (Delay Slot)

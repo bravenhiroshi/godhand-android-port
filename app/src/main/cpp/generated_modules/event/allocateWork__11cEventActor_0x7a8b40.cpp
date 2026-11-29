@@ -94,7 +94,6 @@ label_7a8b68:
     // 0x7a8b7c: 0x24050010  addiu       $a1, $zero, 0x10 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30EE08u;
     if (!runtime->callDirectStatic(rdram, ctx, &EnsureInitThenForward_2A9538_30EE08_0x30ee08, 0x30EE08u, 0x7A8B80u)) {
         return;
     }
@@ -130,7 +129,6 @@ label_7a8b80:
     // 0x7a8b9c: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A52F0u;
     if (!runtime->callDirectStatic(rdram, ctx, &memset_0x3a52f0, 0x3A52F0u, 0x7A8BA0u)) {
         return;
     }
@@ -141,7 +139,6 @@ label_7a8ba0:
     ctx->pc = 0x7a8ba4u;
     SET_GPR_S32(ctx, 2, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4)));
     // 0x7a8ba8: 0x8c685288  lw          $t0, 0x5288($v1)
-    ctx->pc = 0x7a8ba8u;
     SET_GPR_S32(ctx, 8, (int32_t)FAST_READ32(0x7B5288u));
     // 0x7a8bac: 0x18400017  blez        $v0, . + 4 + (0x17 << 2)
     ctx->pc = 0x7A8BACu;

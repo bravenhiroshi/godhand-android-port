@@ -96,7 +96,6 @@ label_2017d0:
     }
     // 0x2017f0: 0xc08046c  jal         func_2011B0
     SET_GPR_U32(ctx, 31, 0x2017F8u);
-    ctx->pc = 0x2017F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2017F0u;
     // 0x2017f4: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -123,7 +122,6 @@ label_201808:
     {
         const bool branch_taken_0x20180c = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x20180c) {
-            ctx->pc = 0x201810u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x20180Cu;
             // 0x201810: 0x24630088  addiu       $v1, $v1, 0x88 (Delay Slot)

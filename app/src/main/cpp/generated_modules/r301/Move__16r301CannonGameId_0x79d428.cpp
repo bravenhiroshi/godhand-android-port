@@ -57,8 +57,7 @@ void Move__16r301CannonGameId_0x79d428(uint8_t* __restrict rdram, R5900Context* 
     // 0x79d448: 0x26500060  addiu       $s0, $s2, 0x60 (Delay Slot)
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 18), 96));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79D5A0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79D5A0u, 0x79D444u, 0x79D44Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ExecCountDownAnim__16r301CannonGameId_0x79d5a0, 0x79D5A0u, 0x79D44Cu)) {
         return;
     }
 label_79d44c:
@@ -74,7 +73,6 @@ label_79d450:
     // 0x79d458: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 17), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5DE0u;
     if (!runtime->callDirectStatic(rdram, ctx, &CustomIDWork_Main_0x2d5de0, 0x2D5DE0u, 0x79D45Cu)) {
         return;
     }
@@ -106,7 +104,6 @@ label_79d45c:
     // 0x79d46c: 0x26440010  addiu       $a0, $s2, 0x10 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 18), 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AAA40u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_move_0x2aaa40, 0x2AAA40u, 0x79D470u)) {
         return;
     }

@@ -52,7 +52,6 @@ void func_00333390_0x333390(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x3333b0: 0xc0e95f1  jal         func_3A57C4
     SET_GPR_U32(ctx, 31, 0x3333B8u);
-    ctx->pc = 0x3333B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3333B0u;
     // 0x3333b4: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -101,7 +100,6 @@ label_3333b8:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3333d4: 0xc0e94ea  jal         func_3A53A8
     SET_GPR_U32(ctx, 31, 0x3333DCu);
-    ctx->pc = 0x3333D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3333D4u;
     // 0x3333d8: 0x24a544e0  addiu       $a1, $a1, 0x44E0 (Delay Slot)
@@ -119,7 +117,6 @@ label_3333dc:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3333e8: 0xc0e94ea  jal         func_3A53A8
     SET_GPR_U32(ctx, 31, 0x3333F0u);
-    ctx->pc = 0x3333ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3333E8u;
     // 0x3333ec: 0x261044e8  addiu       $s0, $s0, 0x44E8 (Delay Slot)
@@ -131,7 +128,6 @@ label_3333dc:
 label_3333f0:
     // 0x3333f0: 0xc0e9637  jal         func_3A58DC
     SET_GPR_U32(ctx, 31, 0x3333F8u);
-    ctx->pc = 0x3333F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3333F0u;
     // 0x3333f4: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -147,7 +143,6 @@ label_3333f8:
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 17), GPR_U32(ctx, 2)));
     // 0x333400: 0xc0e959e  jal         func_3A5678
     SET_GPR_U32(ctx, 31, 0x333408u);
-    ctx->pc = 0x333404u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x333400u;
     // 0x333404: 0x2444fffe  addiu       $a0, $v0, -0x2 (Delay Slot)
@@ -175,7 +170,6 @@ label_333408:
         }
     }
     // 0x333414: 0xc0e94ea  jal         func_3A53A8
-    ctx->pc = 0x333414u;
     SET_GPR_U32(ctx, 31, 0x33341Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003A53A8_0x3a53a8, 0x3a53a8u, 0x33341cu)) {
         return;

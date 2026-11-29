@@ -45,7 +45,6 @@ void _sceMpegError1_0x39c3e8(uint8_t* __restrict rdram, R5900Context* __restrict
     WRITE64(ADD32(GPR_U32(ctx, 29), 272), GPR_U64(ctx, 31));
     // 0x39c404: 0xc0ec7b8  jal         func_3B1EE0
     SET_GPR_U32(ctx, 31, 0x39C40Cu);
-    ctx->pc = 0x39C408u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x39C404u;
     // 0x39c408: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

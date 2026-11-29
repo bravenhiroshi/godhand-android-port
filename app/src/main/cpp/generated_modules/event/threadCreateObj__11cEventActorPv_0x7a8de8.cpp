@@ -37,8 +37,7 @@ void threadCreateObj__11cEventActorPv_0x7a8de8(uint8_t* __restrict rdram, R5900C
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7a8df0: 0xc1ea384  jal         func_7A8E10
     SET_GPR_U32(ctx, 31, 0x7A8DF8u);
-    ctx->pc = 0x7A8E10u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7A8E10u, 0x7A8DF0u, 0x7A8DF8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &moveCreateObj__11cEventActor_0x7a8e10, 0x7A8E10u, 0x7A8DF8u)) {
         return;
     }
 label_7a8df8:
@@ -52,7 +51,6 @@ label_7a8df8:
     // 0x7a8e00: 0x8c442c04  lw          $a0, 0x2C04($v0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 11268)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5A48u;
     if (!runtime->callDirectStatic(rdram, ctx, &cTaskWork_exit_0x2d5a48, 0x2D5A48u, 0x7A8E04u)) {
         return;
     }

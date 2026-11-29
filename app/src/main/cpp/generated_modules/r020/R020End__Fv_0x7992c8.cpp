@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r020_functions.h"
 
 #include "ps2_syscalls.h"
@@ -47,8 +48,7 @@ void R020End__Fv_0x7992c8(uint8_t* __restrict rdram, R5900Context* __restrict ct
     // 0x7992dc: 0x8e04ce80  lw          $a0, -0x3180($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4294954624)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799600u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799600u, 0x7992D8u, 0x7992E0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Quit__5cR020_0x799600, 0x799600u, 0x7992E0u)) {
         return;
     }
 label_7992e0:
@@ -60,8 +60,7 @@ label_7992e0:
     // 0x7992e4: 0x8e04ce80  lw          $a0, -0x3180($s0) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 4294954624)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7991D0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7991D0u, 0x7992E0u, 0x7992E8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___builtin_delete_0x7991d0, 0x7991D0u, 0x7992E8u)) {
         return;
     }
 label_7992e8:

@@ -46,7 +46,6 @@ void SVM_SetCbBdr_0x33bb80(uint8_t* __restrict rdram, R5900Context* __restrict c
     WRITE64(ADD32(GPR_U32(ctx, 29), 24), GPR_U64(ctx, 31));
     // 0x33bb9c: 0xc0ced96  jal         func_33B658
     SET_GPR_U32(ctx, 31, 0x33BBA4u);
-    ctx->pc = 0x33BBA0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x33BB9Cu;
     // 0x33bba0: 0xc0902d  daddu       $s2, $a2, $zero (Delay Slot)

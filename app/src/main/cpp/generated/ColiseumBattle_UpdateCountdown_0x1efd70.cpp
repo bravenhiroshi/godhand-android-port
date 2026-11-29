@@ -46,7 +46,6 @@ void ColiseumBattle_UpdateCountdown_0x1efd70(uint8_t* __restrict rdram, R5900Con
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1efd8c: 0xc0a4bd4  jal         func_292F50
     SET_GPR_U32(ctx, 31, 0x1EFD94u);
-    ctx->pc = 0x1EFD90u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EFD8Cu;
     // 0x1efd90: 0x248464f0  addiu       $a0, $a0, 0x64F0 (Delay Slot)
@@ -163,7 +162,6 @@ label_1efdb4:
     { uint32_t bits; std::memcpy(&bits, &ctx->f[0], sizeof(bits)); SET_GPR_U32(ctx, 8, bits); }
     // 0x1efe48: 0xc07cae0  jal         func_1F2B80
     SET_GPR_U32(ctx, 31, 0x1EFE50u);
-    ctx->pc = 0x1EFE4Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1EFE48u;
     // 0x1efe4c: 0x24090001  addiu       $t1, $zero, 0x1 (Delay Slot)

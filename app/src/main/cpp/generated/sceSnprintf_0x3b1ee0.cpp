@@ -61,7 +61,6 @@ void sceSnprintf_0x3b1ee0(uint8_t* __restrict rdram, R5900Context* __restrict ct
     WRITE64(ADD32(GPR_U32(ctx, 29), 136), GPR_U64(ctx, 11));
     // 0x3b1f14: 0xc0ec434  jal         func_3B10D0
     SET_GPR_U32(ctx, 31, 0x3B1F1Cu);
-    ctx->pc = 0x3B1F18u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B1F14u;
     // 0x3b1f18: 0x27a80068  addiu       $t0, $sp, 0x68 (Delay Slot)

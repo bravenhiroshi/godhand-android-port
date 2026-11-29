@@ -41,7 +41,6 @@ void Trans__16r301CannonGameId_0x79d488(uint8_t* __restrict rdram, R5900Context*
     // 0x79d494: 0x24840010  addiu       $a0, $a0, 0x10 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AAC28u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_trans_0x2aac28, 0x2AAC28u, 0x79D498u)) {
         return;
     }

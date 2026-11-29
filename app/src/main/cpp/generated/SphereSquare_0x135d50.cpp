@@ -81,7 +81,6 @@ void SphereSquare_0x135d50(uint8_t* __restrict rdram, R5900Context* __restrict c
     SET_GPR_U64(ctx, 7, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x135da4: 0xc04d4d2  jal         func_135348
     SET_GPR_U32(ctx, 31, 0x135DACu);
-    ctx->pc = 0x135DA8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x135DA4u;
     // 0x135da8: 0x240402d  daddu       $t0, $s2, $zero (Delay Slot)
@@ -101,7 +100,6 @@ label_135dac:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 16));
     // 0x135dbc: 0xc04d4d2  jal         func_135348
     SET_GPR_U32(ctx, 31, 0x135DC4u);
-    ctx->pc = 0x135DC0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x135DBCu;
     // 0x135dc0: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -194,7 +192,6 @@ label_135dc4:
     {
         const bool branch_taken_0x135e38 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 29));
         if (branch_taken_0x135e38) {
-            ctx->pc = 0x135E3Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x135E38u;
             // 0x135e3c: 0x4614a002  mul.s       $f0, $f20, $f20 (Delay Slot)

@@ -44,7 +44,6 @@ void Slot2_PayoutNone_0x1e66c0(uint8_t* __restrict rdram, R5900Context* __restri
     {
         const bool branch_taken_0x1e66d0 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x1e66d0) {
-            ctx->pc = 0x1E66D4u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E66D0u;
             // 0x1e66d4: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)

@@ -117,7 +117,6 @@ label_12696c:
     SET_GPR_ZE32(ctx, 6, (uint16_t)READ16(ADD32(GPR_U32(ctx, 17), 1504)));
     // 0x126978: 0xc07edd4  jal         func_1FB750
     SET_GPR_U32(ctx, 31, 0x126980u);
-    ctx->pc = 0x12697Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x126978u;
     // 0x12697c: 0x240202d  daddu       $a0, $s2, $zero (Delay Slot)

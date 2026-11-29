@@ -56,7 +56,6 @@ void cEm00_GetPlMotion_0x23a300(uint8_t* __restrict rdram, R5900Context* __restr
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x23a328: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x23A330u);
-    ctx->pc = 0x23A32Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x23A328u;
     // 0x23a32c: 0x46006506  mov.s       $f20, $f12 (Delay Slot)
@@ -2193,7 +2192,6 @@ label_23a8fc:
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 4), GPR_U32(ctx, 2)));
     // 0x23a904: 0xc0c7b42  jal         func_31ED08
     SET_GPR_U32(ctx, 31, 0x23A90Cu);
-    ctx->pc = 0x23A908u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x23A904u;
     // 0x23a908: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)
@@ -2217,7 +2215,6 @@ label_23a90c:
     SET_GPR_U64(ctx, 8, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x23a924: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x23A92Cu);
-    ctx->pc = 0x23A928u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x23A924u;
     // 0x23a928: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)

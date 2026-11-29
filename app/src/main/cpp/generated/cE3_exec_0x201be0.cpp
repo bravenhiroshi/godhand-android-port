@@ -75,7 +75,6 @@ void cE3_exec_0x201be0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, 
     }
 label_201c04:
     // 0x201c04: 0xc08070a  jal         func_201C28
-    ctx->pc = 0x201C04u;
     SET_GPR_U32(ctx, 31, 0x201C0Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &cE3_stepMenuClock_0x201c28, 0x201c28u, 0x201c0cu)) {
         return;
@@ -98,7 +97,6 @@ label_201c0c:
     }
 label_201c14:
     // 0x201c14: 0xc080748  jal         func_201D20
-    ctx->pc = 0x201C14u;
     SET_GPR_U32(ctx, 31, 0x201C1Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &cE3_runDemo_0x201d20, 0x201d20u, 0x201c1cu)) {
         return;

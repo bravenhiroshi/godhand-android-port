@@ -78,7 +78,6 @@ label_325e0c:
     }
 label_325e20:
     // 0x325e20: 0xc0c9584  jal         func_325610
-    ctx->pc = 0x325E20u;
     SET_GPR_U32(ctx, 31, 0x325E28u);
     if (!runtime->callDirectStatic(rdram, ctx, &GetD003C80A8_325610_0x325610, 0x325610u, 0x325e28u)) {
         return;
@@ -107,7 +106,6 @@ label_325e28:
     ctx->pc = 0x325e38u;
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 16), 0)));
     // 0x325e3c: 0xc0c94be  jal         func_3252F8
-    ctx->pc = 0x325E3Cu;
     SET_GPR_U32(ctx, 31, 0x325E44u);
     if (!runtime->callDirectStatic(rdram, ctx, &adxm_ResumeThread_0x3252f8, 0x3252f8u, 0x325e44u)) {
         return;

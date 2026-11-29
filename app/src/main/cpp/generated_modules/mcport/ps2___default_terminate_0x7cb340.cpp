@@ -28,7 +28,6 @@ void ps2___default_terminate_0x7cb340(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x7cb348: 0xc0e9ed2  jal         func_3A7B48
     SET_GPR_U32(ctx, 31, 0x7CB350u);
-    ctx->pc = 0x3A7B48u;
     if (!runtime->callDirectStatic(rdram, ctx, &abort_0x3a7b48, 0x3A7B48u, 0x7CB350u)) {
         return;
     }

@@ -24,7 +24,6 @@ void func_003389C8_0x3389c8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x3389cc: 0x24423a90  addiu       $v0, $v0, 0x3A90
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 14992));
     // 0x3389d0: 0x8c430000  lw          $v1, 0x0($v0)
-    ctx->pc = 0x3389d0u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x3E3A90u));
     // 0x3389d4: 0x2463ffff  addiu       $v1, $v1, -0x1
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294967295));
@@ -32,7 +31,6 @@ void func_003389C8_0x3389c8(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x3389d8u;
     do { uint32_t _value = static_cast<uint32_t>(GPR_U32(ctx, 3)); ps2TraceGuestWrite(rdram, 0x3E3A90u, 4u, _value, 0u, "WRITE32", ctx); FAST_WRITE32(0x3E3A90u, _value); } while (0);
     // 0x3389dc: 0x8c440000  lw          $a0, 0x0($v0)
-    ctx->pc = 0x3389dcu;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3E3A90u));
     // 0x3389e0: 0x14800003  bnez        $a0, . + 4 + (0x3 << 2)
     ctx->pc = 0x3389E0u;

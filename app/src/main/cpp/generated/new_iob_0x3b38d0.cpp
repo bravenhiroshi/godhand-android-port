@@ -43,7 +43,6 @@ void new_iob_0x3b38d0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x3b38e0: 0xc0ece16  jal         func_3B3858
     SET_GPR_U32(ctx, 31, 0x3B38E8u);
-    ctx->pc = 0x3B38E4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B38E0u;
     // 0x3b38e4: 0x3c110040  lui         $s1, 0x40 (Delay Slot)
@@ -99,7 +98,6 @@ label_3b3910:
     {
         const bool branch_taken_0x3b3910 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x3b3910) {
-            ctx->pc = 0x3B3914u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3B3910u;
             // 0x3b3914: 0x26100010  addiu       $s0, $s0, 0x10 (Delay Slot)

@@ -64,7 +64,6 @@ void BuildSoundNode_374DF8_0x374df8(uint8_t* __restrict rdram, R5900Context* __r
         }
     }
     // 0x374e20: 0xc0df45c  jal         func_37D170
-    ctx->pc = 0x374E20u;
     SET_GPR_U32(ctx, 31, 0x374E28u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0037D170_0x37d170, 0x37d170u, 0x374e28u)) {
         return;
@@ -136,7 +135,6 @@ label_374e3c:
     }
 label_374e4c:
     // 0x374e4c: 0xc0ddffe  jal         func_377FF8
-    ctx->pc = 0x374E4Cu;
     SET_GPR_U32(ctx, 31, 0x374E54u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00377FF8_0x377ff8, 0x377ff8u, 0x374e54u)) {
         return;

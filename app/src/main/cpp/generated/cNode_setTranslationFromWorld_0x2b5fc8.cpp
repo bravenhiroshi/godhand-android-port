@@ -49,7 +49,6 @@ void cNode_setTranslationFromWorld_0x2b5fc8(uint8_t* __restrict rdram, R5900Cont
     WRITE64(ADD32(GPR_U32(ctx, 29), 96), GPR_U64(ctx, 31));
     // 0x2b5fe0: 0xc0ad8dc  jal         func_2B6370
     SET_GPR_U32(ctx, 31, 0x2B5FE8u);
-    ctx->pc = 0x2B5FE4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B5FE0u;
     // 0x2b5fe4: 0xa0902d  daddu       $s2, $a1, $zero (Delay Slot)
@@ -61,7 +60,6 @@ void cNode_setTranslationFromWorld_0x2b5fc8(uint8_t* __restrict rdram, R5900Cont
 label_2b5fe8:
     // 0x2b5fe8: 0xc0ad794  jal         func_2B5E50
     SET_GPR_U32(ctx, 31, 0x2B5FF0u);
-    ctx->pc = 0x2B5FECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B5FE8u;
     // 0x2b5fec: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -82,7 +80,6 @@ label_2b5ff0:
     }
     // 0x2b5ff8: 0xc0ad86c  jal         func_2B61B0
     SET_GPR_U32(ctx, 31, 0x2B6000u);
-    ctx->pc = 0x2B5FFCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B5FF8u;
     // 0x2b5ffc: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)
@@ -96,7 +93,6 @@ label_2b6000:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2b6004: 0xc051d5a  jal         func_147568
     SET_GPR_U32(ctx, 31, 0x2B600Cu);
-    ctx->pc = 0x2B6008u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B6004u;
     // 0x2b6008: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -157,7 +153,6 @@ label_2b6038:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2b6048: 0xc0c28ac  jal         func_30A2B0
     SET_GPR_U32(ctx, 31, 0x2B6050u);
-    ctx->pc = 0x2B604Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B6048u;
     // 0x2b604c: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
@@ -177,7 +172,6 @@ label_2b6050:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2b605c: 0xc0ad8a2  jal         func_2B6288
     SET_GPR_U32(ctx, 31, 0x2B6064u);
-    ctx->pc = 0x2B6060u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B605Cu;
     // 0x2b6060: 0x27a50040  addiu       $a1, $sp, 0x40 (Delay Slot)

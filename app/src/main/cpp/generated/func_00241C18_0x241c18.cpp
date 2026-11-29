@@ -106,7 +106,6 @@ label_241c54:
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[20], &bits, sizeof(bits)); }
     // 0x241c58: 0xc09d91a  jal         func_276468
     SET_GPR_U32(ctx, 31, 0x241C60u);
-    ctx->pc = 0x241C5Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x241C58u;
     // 0x241c5c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -139,7 +138,6 @@ label_241c60:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 3)));
     // 0x241c84: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x241C8Cu);
-    ctx->pc = 0x241C88u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x241C84u;
     // 0x241c88: 0xc33021  addu        $a2, $a2, $v1 (Delay Slot)
@@ -320,7 +318,6 @@ label_241d64:
     ctx->f[12] = FPU_NEG_S(ctx->f[12]);
     // 0x241d70: 0xc07e060  jal         func_1F8180
     SET_GPR_U32(ctx, 31, 0x241D78u);
-    ctx->pc = 0x241D74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x241D70u;
     // 0x241d74: 0x46006b47  neg.s       $f13, $f13 (Delay Slot)

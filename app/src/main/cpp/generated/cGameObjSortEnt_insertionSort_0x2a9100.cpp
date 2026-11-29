@@ -244,7 +244,6 @@ label_2a91b4:
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) << (32 + 0));
     // 0x2a91d4: 0xc0aa426  jal         func_2A9098
     SET_GPR_U32(ctx, 31, 0x2A91DCu);
-    ctx->pc = 0x2A91D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2A91D4u;
     // 0x2a91d8: 0xa22825  or          $a1, $a1, $v0 (Delay Slot)

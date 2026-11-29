@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -481,8 +482,7 @@ label_7cb79c:
     // 0x7cb79c: 0xacc30000  sw          $v1, 0x0($a2) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 6), 0), GPR_U32(ctx, 3));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7CB510u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CB510u, 0x7CB798u, 0x7CB7A0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___sjthrow_0x7cb510, 0x7CB510u, 0x7CB7A0u)) {
         return;
     }
 label_fallthrough_0x7cb798:

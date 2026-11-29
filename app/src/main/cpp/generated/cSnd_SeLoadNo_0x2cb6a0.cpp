@@ -42,7 +42,6 @@ void cSnd_SeLoadNo_0x2cb6a0(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2cb6b4: 0xc0b312e  jal         func_2CC4B8
     SET_GPR_U32(ctx, 31, 0x2CB6BCu);
-    ctx->pc = 0x2CB6B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CB6B4u;
     // 0x2cb6b8: 0xc0882d  daddu       $s1, $a2, $zero (Delay Slot)
@@ -58,7 +57,6 @@ label_2cb6bc:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2cb6c4: 0xc0b3dbe  jal         func_2CF6F8
     SET_GPR_U32(ctx, 31, 0x2CB6CCu);
-    ctx->pc = 0x2CB6C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CB6C4u;
     // 0x2cb6c8: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)

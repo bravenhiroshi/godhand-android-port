@@ -34,7 +34,6 @@ void R202PreInit__Fv_0x799220(uint8_t* __restrict rdram, R5900Context* __restric
     // 0x799224: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x799228: 0x8c437a30  lw          $v1, 0x7A30($v0)
-    ctx->pc = 0x799228u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A30u));
     // 0x79922c: 0x3c040020  lui         $a0, 0x20
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)32 << 16));
@@ -58,7 +57,6 @@ void R202PreInit__Fv_0x799220(uint8_t* __restrict rdram, R5900Context* __restric
     // 0x79923c: 0x3c02005f  lui         $v0, 0x5F
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)95 << 16));
     // 0x799240: 0x8c438658  lw          $v1, -0x79A8($v0)
-    ctx->pc = 0x799240u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x5E8658u));
     // 0x799244: 0x8c640004  lw          $a0, 0x4($v1)
     ctx->pc = 0x799244u;
@@ -87,7 +85,6 @@ void R202PreInit__Fv_0x799220(uint8_t* __restrict rdram, R5900Context* __restric
     // 0x799258: 0x24846ab0  addiu       $a0, $a0, 0x6AB0 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 27312));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2955F0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cEmSetParam_stopEmSet1Time_0x2955f0, 0x2955F0u, 0x79925Cu)) {
         return;
     }

@@ -91,7 +91,6 @@ label_32efa0:
     }
     // 0x32efa8: 0xc0cacc0  jal         func_32B300
     SET_GPR_U32(ctx, 31, 0x32EFB0u);
-    ctx->pc = 0x32EFACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x32EFA8u;
     // 0x32efac: 0x260282d  daddu       $a1, $s3, $zero (Delay Slot)

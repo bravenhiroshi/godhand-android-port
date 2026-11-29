@@ -210,7 +210,6 @@ label_333318:
     }
 label_333338:
     // 0x333338: 0xc0ccc9e  jal         func_333278
-    ctx->pc = 0x333338u;
     SET_GPR_U32(ctx, 31, 0x333340u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00333278_0x333278, 0x333278u, 0x333340u)) {
         return;
@@ -233,7 +232,6 @@ label_333340:
     }
 label_333348:
     // 0x333348: 0xc0ccca2  jal         func_333288
-    ctx->pc = 0x333348u;
     SET_GPR_U32(ctx, 31, 0x333350u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00333288_0x333288, 0x333288u, 0x333350u)) {
         return;
@@ -256,7 +254,6 @@ label_333350:
     }
 label_333358:
     // 0x333358: 0xc0cccaa  jal         func_3332A8
-    ctx->pc = 0x333358u;
     SET_GPR_U32(ctx, 31, 0x333360u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_003332A8_0x3332a8, 0x3332a8u, 0x333360u)) {
         return;
@@ -279,7 +276,6 @@ label_333360:
     }
 label_333368:
     // 0x333368: 0xc0cccac  jal         func_3332B0
-    ctx->pc = 0x333368u;
     SET_GPR_U32(ctx, 31, 0x333370u);
     if (!runtime->callDirectStatic(rdram, ctx, &Forward3331E0_3332B0_0x3332b0, 0x3332b0u, 0x333370u)) {
         return;

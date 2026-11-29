@@ -31,7 +31,6 @@ void func_00369020_0x369020(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x369024: 0x302d  daddu       $a2, $zero, $zero
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x369028: 0x8c621a98  lw          $v0, 0x1A98($v1)
-    ctx->pc = 0x369028u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3F1A98u));
     // 0x36902c: 0x8c45000c  lw          $a1, 0xC($v0)
     ctx->pc = 0x36902cu;

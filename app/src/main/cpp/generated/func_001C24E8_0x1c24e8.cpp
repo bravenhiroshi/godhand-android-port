@@ -79,7 +79,6 @@ void func_001C24E8_0x1c24e8(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_ZE32(ctx, 5, (uint16_t)READ16(ADD32(GPR_U32(ctx, 5), 1634)));
     // 0x1c2528: 0xc07ecb6  jal         func_1FB2D8
     SET_GPR_U32(ctx, 31, 0x1C2530u);
-    ctx->pc = 0x1C252Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C2528u;
     // 0x1c252c: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
@@ -112,7 +111,6 @@ label_1c2538:
     SET_GPR_U64(ctx, 5, READ64(ADD32(GPR_U32(ctx, 5), 1336)));
     // 0x1c2540: 0xc0afb2c  jal         func_2BECB0
     SET_GPR_U32(ctx, 31, 0x1C2548u);
-    ctx->pc = 0x1C2544u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1C2540u;
     // 0x1c2544: 0x24848658  addiu       $a0, $a0, -0x79A8 (Delay Slot)

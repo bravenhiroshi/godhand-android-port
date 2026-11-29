@@ -50,7 +50,6 @@ void ClearProgressCnt__6cMcSys_0x7c7ae0(uint8_t* __restrict rdram, R5900Context*
     // 0x7c7afc: 0x26040098  addiu       $a0, $s0, 0x98 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 16), 152));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A52F0u;
     if (!runtime->callDirectStatic(rdram, ctx, &memset_0x3a52f0, 0x3A52F0u, 0x7C7B00u)) {
         return;
     }

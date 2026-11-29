@@ -195,8 +195,7 @@ label_1cfcd8:
     // 0x1cfcec: 0xae200104  sw          $zero, 0x104($s1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 17), 260), GPR_U32(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x31D020u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31D020u, 0x1CFCE8u, 0x1CFCF0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &fRand1_1_0x31d020, 0x31D020u, 0x1CFCF0u)) {
         return;
     }
 label_1cfcf0:
@@ -231,7 +230,6 @@ label_1cfd10:
     {
         const bool branch_taken_0x1cfd14 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 18));
         if (branch_taken_0x1cfd14) {
-            ctx->pc = 0x1CFD18u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1CFD14u;
             // 0x1cfd18: 0x24020005  addiu       $v0, $zero, 0x5 (Delay Slot)

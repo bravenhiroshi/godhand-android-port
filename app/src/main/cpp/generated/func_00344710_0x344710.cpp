@@ -56,7 +56,6 @@ label_344730:
     {
         const bool branch_taken_0x344734 = (GPR_U64(ctx, 5) == GPR_U64(ctx, 0));
         if (branch_taken_0x344734) {
-            ctx->pc = 0x344738u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x344734u;
             // 0x344738: 0x2652ffff  addiu       $s2, $s2, -0x1 (Delay Slot)
@@ -68,7 +67,6 @@ label_344730:
     }
     // 0x34473c: 0xc0d11a0  jal         func_344680
     SET_GPR_U32(ctx, 31, 0x344744u);
-    ctx->pc = 0x344740u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34473Cu;
     // 0x344740: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

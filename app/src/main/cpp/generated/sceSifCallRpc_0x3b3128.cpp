@@ -89,7 +89,6 @@ void sceSifCallRpc_0x3b3128(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_U64(ctx, 23, (uint64_t)GPR_U64(ctx, 11) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3b3178: 0xc0ecab2  jal         func_3B2AC8
     SET_GPR_U32(ctx, 31, 0x3B3180u);
-    ctx->pc = 0x3B317Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B3178u;
     // 0x3b317c: 0x2484ff40  addiu       $a0, $a0, -0xC0 (Delay Slot)
@@ -428,7 +427,6 @@ label_3b3288:
     }
     // 0x3b3290: 0xc0ecadc  jal         func_3B2B70
     SET_GPR_U32(ctx, 31, 0x3B3298u);
-    ctx->pc = 0x3B3294u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B3290u;
     // 0x3b3294: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -505,7 +503,6 @@ label_3b32c4:
 label_3b32d4:
     // 0x3b32d4: 0xc0ecadc  jal         func_3B2B70
     SET_GPR_U32(ctx, 31, 0x3B32DCu);
-    ctx->pc = 0x3B32D8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B32D4u;
     // 0x3b32d8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

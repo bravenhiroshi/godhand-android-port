@@ -37,7 +37,6 @@ void SetMotionStep_0x158288(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x158290 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x158290) {
-            ctx->pc = 0x158294u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x158290u;
             // 0x158294: 0x46006307  neg.s       $f12, $f12 (Delay Slot)

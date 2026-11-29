@@ -56,7 +56,6 @@ void cSndBgmNode_SetFlagsFadeOut_0x2cd500(uint8_t* __restrict rdram, R5900Contex
     WRITE32(ADD32(GPR_U32(ctx, 2), 152), GPR_U32(ctx, 3));
     // 0x2cd530: 0xc0dcd78  jal         func_3735E0
     SET_GPR_U32(ctx, 31, 0x2CD538u);
-    ctx->pc = 0x2CD534u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2CD530u;
     // 0x2cd534: 0x2405ffff  addiu       $a1, $zero, -0x1 (Delay Slot)

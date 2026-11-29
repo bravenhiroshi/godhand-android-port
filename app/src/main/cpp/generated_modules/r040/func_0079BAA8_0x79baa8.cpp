@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r040_functions.h"
 
 #include "ps2_syscalls.h"
@@ -33,7 +34,6 @@ void func_0079BAA8_0x79baa8(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x79baac: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x79bab0: 0x8c44c804  lw          $a0, -0x37FC($v0)
-    ctx->pc = 0x79bab0u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x79C804u));
     // 0x79bab4: 0x2c830009  sltiu       $v1, $a0, 0x9
     SET_GPR_U64(ctx, 3, ((uint64_t)GPR_U64(ctx, 4) < (uint64_t)(int64_t)(int32_t)9) ? 1 : 0);
@@ -84,7 +84,6 @@ label_79badc:
     // 0x79badc: 0x3c02007a  lui         $v0, 0x7A
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)122 << 16));
     // 0x79bae0: 0x8c44c800  lw          $a0, -0x3800($v0)
-    ctx->pc = 0x79bae0u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x79C800u));
     // 0x79bae4: 0x90830014  lbu         $v1, 0x14($a0)
     ctx->pc = 0x79bae4u;
@@ -108,7 +107,6 @@ label_79baf0:
     // 0x79baf0: 0x3c02007a  lui         $v0, 0x7A
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)122 << 16));
     // 0x79baf4: 0x8c44c800  lw          $a0, -0x3800($v0)
-    ctx->pc = 0x79baf4u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x79C800u));
     // 0x79baf8: 0x90830014  lbu         $v1, 0x14($a0)
     ctx->pc = 0x79baf8u;
@@ -132,7 +130,6 @@ label_79bb04:
     // 0x79bb04: 0x3c02007a  lui         $v0, 0x7A
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)122 << 16));
     // 0x79bb08: 0x8c44c800  lw          $a0, -0x3800($v0)
-    ctx->pc = 0x79bb08u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x79C800u));
     // 0x79bb0c: 0x90830014  lbu         $v1, 0x14($a0)
     ctx->pc = 0x79bb0cu;
@@ -173,8 +170,7 @@ label_79bb14:
 label_79bb24:
     // 0x79bb24: 0xc1e6eda  jal         func_79BB68
     SET_GPR_U32(ctx, 31, 0x79BB2Cu);
-    ctx->pc = 0x79BB68u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79BB68u, 0x79BB24u, 0x79BB2Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_0079BB68_0x79bb68, 0x79BB68u, 0x79BB2Cu)) {
         return;
     }
 label_79bb2c:
@@ -212,7 +208,6 @@ label_79bb3c:
     // 0x79bb3c: 0x3c05007a  lui         $a1, 0x7A
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)122 << 16));
     // 0x79bb40: 0x8ca4c800  lw          $a0, -0x3800($a1)
-    ctx->pc = 0x79bb40u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x79C800u));
     // 0x79bb44: 0x90830014  lbu         $v1, 0x14($a0)
     ctx->pc = 0x79bb44u;

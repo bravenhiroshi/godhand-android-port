@@ -119,7 +119,6 @@ label_1231b4:
     SET_GPR_S32(ctx, 17, (int32_t)ADD32(GPR_U32(ctx, 2), 12368));
     // 0x1231bc: 0xc04e3e2  jal         func_138F88
     SET_GPR_U32(ctx, 31, 0x1231C4u);
-    ctx->pc = 0x1231C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1231BCu;
     // 0x1231c0: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -225,10 +224,8 @@ label_1231c4:
     // 0x123228: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x12322c: 0xc462d490  lwc1        $f2, -0x2B70($v1)
-    ctx->pc = 0x12322cu;
     { uint32_t bits = FAST_READ32(0x3BD490u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
     // 0x123230: 0xc440d494  lwc1        $f0, -0x2B6C($v0)
-    ctx->pc = 0x123230u;
     { uint32_t bits = FAST_READ32(0x3BD494u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x123234: 0x46020841  sub.s       $f1, $f1, $f2
     ctx->f[1] = FPU_SUB_S(ctx->f[1], ctx->f[2]);
@@ -489,10 +486,8 @@ label_1232e0:
     // 0x123344: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x123348: 0xc462d498  lwc1        $f2, -0x2B68($v1)
-    ctx->pc = 0x123348u;
     { uint32_t bits = FAST_READ32(0x3BD498u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[2] = f; }
     // 0x12334c: 0xc440d49c  lwc1        $f0, -0x2B64($v0)
-    ctx->pc = 0x12334cu;
     { uint32_t bits = FAST_READ32(0x3BD49Cu); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[0] = f; }
     // 0x123350: 0x46020841  sub.s       $f1, $f1, $f2
     ctx->f[1] = FPU_SUB_S(ctx->f[1], ctx->f[2]);

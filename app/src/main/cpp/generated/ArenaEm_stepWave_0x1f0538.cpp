@@ -84,7 +84,6 @@ void ArenaEm_stepWave_0x1f0538(uint8_t* __restrict rdram, R5900Context* __restri
 label_1f0564:
     // 0x1f0564: 0xc07be5e  jal         func_1EF978
     SET_GPR_U32(ctx, 31, 0x1F056Cu);
-    ctx->pc = 0x1F0568u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F0564u;
     // 0x1f0568: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -122,7 +121,6 @@ label_1f056c:
 label_1f0584:
     // 0x1f0584: 0xc07be2e  jal         func_1EF8B8
     SET_GPR_U32(ctx, 31, 0x1F058Cu);
-    ctx->pc = 0x1F0588u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F0584u;
     // 0x1f0588: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -177,7 +175,6 @@ label_1f05a4:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 27312));
     // 0x1f05b0: 0xc0a54b4  jal         func_2952D0
     SET_GPR_U32(ctx, 31, 0x1F05B8u);
-    ctx->pc = 0x1F05B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F05B0u;
     // 0x1f05b4: 0x24050002  addiu       $a1, $zero, 0x2 (Delay Slot)
@@ -189,7 +186,6 @@ label_1f05a4:
 label_1f05b8:
     // 0x1f05b8: 0xc0a573a  jal         func_295CE8
     SET_GPR_U32(ctx, 31, 0x1F05C0u);
-    ctx->pc = 0x1F05BCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F05B8u;
     // 0x1f05bc: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

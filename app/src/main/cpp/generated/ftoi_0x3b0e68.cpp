@@ -139,7 +139,6 @@ label_3b0e9c:
     {
         const bool branch_taken_0x3b0ecc = (GPR_U64(ctx, 4) != GPR_U64(ctx, 2));
         if (branch_taken_0x3b0ecc) {
-            ctx->pc = 0x3B0ED0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x3B0ECCu;
             // 0x3b0ed0: 0x528ba  dsrl        $a1, $a1, 2 (Delay Slot)

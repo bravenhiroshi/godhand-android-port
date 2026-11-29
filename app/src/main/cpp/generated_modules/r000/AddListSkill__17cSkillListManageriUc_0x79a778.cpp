@@ -70,7 +70,6 @@ void AddListSkill__17cSkillListManageriUc_0x79a778(uint8_t* __restrict rdram, R5
     // 0x79a7a4: 0x63603  sra         $a2, $a2, 24 (Delay Slot)
     SET_GPR_S32(ctx, 6, SRA32(GPR_S32(ctx, 6), 24));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1FAF20u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_setSkill_0x1faf20, 0x1FAF20u, 0x79A7A8u)) {
         return;
     }

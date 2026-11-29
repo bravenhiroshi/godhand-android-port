@@ -41,7 +41,6 @@ void sceIpuInit_0x3bad80(uint8_t* __restrict rdram, R5900Context* __restrict ctx
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3bad88: 0xc0eeb42  jal         func_3BAD08
     SET_GPR_U32(ctx, 31, 0x3BAD90u);
-    ctx->pc = 0x3BAD8Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3BAD88u;
     // 0x3bad8c: 0x24040001  addiu       $a0, $zero, 0x1 (Delay Slot)
@@ -132,7 +131,6 @@ label_3badd8:
     // 0x3bae00: 0x34847010  ori         $a0, $a0, 0x7010
     SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)28688);
     // 0x3bae04: 0x78a20000  lq          $v0, 0x0($a1)
-    ctx->pc = 0x3bae04u;
     SET_GPR_VEC(ctx, 2, FAST_READ128(0x3FC810u));
     // 0x3bae08: 0x3c061000  lui         $a2, 0x1000
     SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)4096 << 16));
@@ -148,43 +146,36 @@ label_3badd8:
     // 0x3bae1c: 0x35082010  ori         $t0, $t0, 0x2010
     SET_GPR_U64(ctx, 8, GPR_U64(ctx, 8) | (uint64_t)(uint16_t)8208);
     // 0x3bae20: 0x78a30010  lq          $v1, 0x10($a1)
-    ctx->pc = 0x3bae20u;
     SET_GPR_VEC(ctx, 3, FAST_READ128(0x3FC820u));
     // 0x3bae24: 0x7c830000  sq          $v1, 0x0($a0)
     ctx->pc = 0x3bae24u;
     runtime->Store128(rdram, ctx, 0x10007010u, GPR_VEC(ctx, 3));
     // 0x3bae28: 0x78a20020  lq          $v0, 0x20($a1)
-    ctx->pc = 0x3bae28u;
     SET_GPR_VEC(ctx, 2, FAST_READ128(0x3FC830u));
     // 0x3bae2c: 0x7c820000  sq          $v0, 0x0($a0)
     ctx->pc = 0x3bae2cu;
     runtime->Store128(rdram, ctx, 0x10007010u, GPR_VEC(ctx, 2));
     // 0x3bae30: 0x78a30030  lq          $v1, 0x30($a1)
-    ctx->pc = 0x3bae30u;
     SET_GPR_VEC(ctx, 3, FAST_READ128(0x3FC840u));
     // 0x3bae34: 0x7c830000  sq          $v1, 0x0($a0)
     ctx->pc = 0x3bae34u;
     runtime->Store128(rdram, ctx, 0x10007010u, GPR_VEC(ctx, 3));
     // 0x3bae38: 0x78a20040  lq          $v0, 0x40($a1)
-    ctx->pc = 0x3bae38u;
     SET_GPR_VEC(ctx, 2, FAST_READ128(0x3FC850u));
     // 0x3bae3c: 0x7c820000  sq          $v0, 0x0($a0)
     ctx->pc = 0x3bae3cu;
     runtime->Store128(rdram, ctx, 0x10007010u, GPR_VEC(ctx, 2));
     // 0x3bae40: 0x78a30040  lq          $v1, 0x40($a1)
-    ctx->pc = 0x3bae40u;
     SET_GPR_VEC(ctx, 3, FAST_READ128(0x3FC850u));
     // 0x3bae44: 0x7c830000  sq          $v1, 0x0($a0)
     ctx->pc = 0x3bae44u;
     runtime->Store128(rdram, ctx, 0x10007010u, GPR_VEC(ctx, 3));
     // 0x3bae48: 0x78a20040  lq          $v0, 0x40($a1)
-    ctx->pc = 0x3bae48u;
     SET_GPR_VEC(ctx, 2, FAST_READ128(0x3FC850u));
     // 0x3bae4c: 0x7c820000  sq          $v0, 0x0($a0)
     ctx->pc = 0x3bae4cu;
     runtime->Store128(rdram, ctx, 0x10007010u, GPR_VEC(ctx, 2));
     // 0x3bae50: 0x78a30040  lq          $v1, 0x40($a1)
-    ctx->pc = 0x3bae50u;
     SET_GPR_VEC(ctx, 3, FAST_READ128(0x3FC850u));
     // 0x3bae54: 0x7c830000  sq          $v1, 0x0($a0)
     ctx->pc = 0x3bae54u;
@@ -266,7 +257,6 @@ label_3bae98:
     // 0x3baec0: 0x34847010  ori         $a0, $a0, 0x7010
     SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)28688);
     // 0x3baec4: 0x78620000  lq          $v0, 0x0($v1)
-    ctx->pc = 0x3baec4u;
     SET_GPR_VEC(ctx, 2, FAST_READ128(0x3FC860u));
     // 0x3baec8: 0x3c051000  lui         $a1, 0x1000
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)4096 << 16));
@@ -282,7 +272,6 @@ label_3bae98:
     // 0x3baedc: 0x34e72010  ori         $a3, $a3, 0x2010
     SET_GPR_U64(ctx, 7, GPR_U64(ctx, 7) | (uint64_t)(uint16_t)8208);
     // 0x3baee0: 0x78620010  lq          $v0, 0x10($v1)
-    ctx->pc = 0x3baee0u;
     SET_GPR_VEC(ctx, 2, FAST_READ128(0x3FC870u));
     // 0x3baee4: 0x7c820000  sq          $v0, 0x0($a0)
     ctx->pc = 0x3baee4u;

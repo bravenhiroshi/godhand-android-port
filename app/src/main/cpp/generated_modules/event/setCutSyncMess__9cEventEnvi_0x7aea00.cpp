@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -52,8 +53,7 @@ void setCutSyncMess__9cEventEnvi_0x7aea00(uint8_t* __restrict rdram, R5900Contex
     // 0x7aea20: 0x24845248  addiu       $a0, $a0, 0x5248 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 21064));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AD040u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AD040u, 0x7AEA1Cu, 0x7AEA24u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &isLoopCut__C12cEventCamerai_0x7ad040, 0x7AD040u, 0x7AEA24u)) {
         return;
     }
 label_7aea24:

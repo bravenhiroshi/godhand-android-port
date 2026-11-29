@@ -50,7 +50,6 @@ void ColiseumBattle_PlCtrlOff_0x1efe70(uint8_t* __restrict rdram, R5900Context* 
         }
     }
     // 0x1efe84: 0xc0c6be8  jal         func_31AFA0
-    ctx->pc = 0x1EFE84u;
     SET_GPR_U32(ctx, 31, 0x1EFE8Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &KeyStop_0x31afa0, 0x31afa0u, 0x1efe8cu)) {
         return;
@@ -80,7 +79,6 @@ label_1efe98:
     // 0x1efe9c: 0x3c02fdff  lui         $v0, 0xFDFF
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)65023 << 16));
     // 0x1efea0: 0x8c837a78  lw          $v1, 0x7A78($a0)
-    ctx->pc = 0x1efea0u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A78u));
     // 0x1efea4: 0x3442ffff  ori         $v0, $v0, 0xFFFF
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) | (uint64_t)(uint16_t)65535);

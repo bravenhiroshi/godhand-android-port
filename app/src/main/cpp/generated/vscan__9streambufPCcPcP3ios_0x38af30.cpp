@@ -41,7 +41,6 @@ void vscan__9streambufPCcPcP3ios_0x38af30(uint8_t* __restrict rdram, R5900Contex
     WRITE32(ADD32(GPR_U32(ctx, 29), 0), GPR_U32(ctx, 0));
     // 0x38af44: 0xc0e34ae  jal         func_38D2B8
     SET_GPR_U32(ctx, 31, 0x38AF4Cu);
-    ctx->pc = 0x38AF48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38AF44u;
     // 0x38af48: 0x3a0382d  daddu       $a3, $sp, $zero (Delay Slot)

@@ -75,7 +75,6 @@ void func_001A47F8_0x1a47f8(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x1a4824 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x1a4824) {
-            ctx->pc = 0x1A4828u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1A4824u;
             // 0x1a4828: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)
@@ -227,7 +226,6 @@ label_1a4854:
     WRITE32(ADD32(GPR_U32(ctx, 29), 8), GPR_U32(ctx, 0));
     // 0x1a48ac: 0xc071a62  jal         func_1C6988
     SET_GPR_U32(ctx, 31, 0x1A48B4u);
-    ctx->pc = 0x1A48B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A48ACu;
     // 0x1a48b0: 0x482d  daddu       $t1, $zero, $zero (Delay Slot)
@@ -251,7 +249,6 @@ label_1a48b4:
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 3));
     // 0x1a48cc: 0xc071f54  jal         func_1C7D50
     SET_GPR_U32(ctx, 31, 0x1A48D4u);
-    ctx->pc = 0x1A48D0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A48CCu;
     // 0x1a48d0: 0x46006386  mov.s       $f14, $f12 (Delay Slot)
@@ -310,7 +307,6 @@ label_1a48e8:
     SET_GPR_U64(ctx, 9, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1a4910: 0xc0b2e28  jal         func_2CB8A0
     SET_GPR_U32(ctx, 31, 0x1A4918u);
-    ctx->pc = 0x1A4914u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A4910u;
     // 0x1a4914: 0x502d  daddu       $t2, $zero, $zero (Delay Slot)
@@ -343,7 +339,6 @@ label_1a4918:
 label_1a4928:
     // 0x1a4928: 0xc070fce  jal         func_1C3F38
     SET_GPR_U32(ctx, 31, 0x1A4930u);
-    ctx->pc = 0x1A492Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A4928u;
     // 0x1a492c: 0x26240600  addiu       $a0, $s1, 0x600 (Delay Slot)
@@ -423,7 +418,6 @@ label_1a495c:
     }
     // 0x1a4968: 0xc06933e  jal         func_1A4CF8
     SET_GPR_U32(ctx, 31, 0x1A4970u);
-    ctx->pc = 0x1A496Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1A4968u;
     // 0x1a496c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

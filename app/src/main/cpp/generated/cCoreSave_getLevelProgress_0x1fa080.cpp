@@ -68,7 +68,6 @@ void cCoreSave_getLevelProgress_0x1fa080(uint8_t* __restrict rdram, R5900Context
 label_1fa0a8:
     // 0x1fa0a8: 0xc07e804  jal         func_1FA010
     SET_GPR_U32(ctx, 31, 0x1FA0B0u);
-    ctx->pc = 0x1FA0ACu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FA0A8u;
     // 0x1fa0ac: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

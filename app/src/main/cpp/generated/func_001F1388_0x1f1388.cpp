@@ -100,7 +100,6 @@ void func_001F1388_0x1f1388(uint8_t* __restrict rdram, R5900Context* __restrict 
     ctx->pc = 0x1f13f0u;
     { uint32_t addr = ADD32(GPR_U32(ctx, 6), 8); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint64_t mem = READ64(aligned_addr); uint32_t shift = offset << 3; uint64_t keepMask = (offset == 0) ? 0ull : (0xFFFFFFFFFFFFFFFFull << ((8u - offset) << 3)); SET_GPR_U64(ctx, 4, (GPR_U64(ctx, 4) & keepMask) | (mem >> shift)); }
     // 0x1f13f4: 0x8cc50010  lw          $a1, 0x10($a2)
-    ctx->pc = 0x1f13f4u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x42BEF0u));
     // 0x1f13f8: 0xb3a30007  sdl         $v1, 0x7($sp)
     ctx->pc = 0x1f13f8u;
@@ -128,7 +127,6 @@ label_1f1410:
     ctx->f[12] = FPU_MOV_S(ctx->f[23]);
     // 0x1f141c: 0xc0c7414  jal         func_31D050
     SET_GPR_U32(ctx, 31, 0x1F1424u);
-    ctx->pc = 0x1F1420u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F141Cu;
     // 0x1f1420: 0x2652ffff  addiu       $s2, $s2, -0x1 (Delay Slot)
@@ -150,7 +148,6 @@ label_1f1424:
     SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 2), 2));
     // 0x1f1438: 0xc0c7414  jal         func_31D050
     SET_GPR_U32(ctx, 31, 0x1F1440u);
-    ctx->pc = 0x1F143Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F1438u;
     // 0x1f143c: 0x3a28021  addu        $s0, $sp, $v0 (Delay Slot)
@@ -166,7 +163,6 @@ label_1f1440:
     ctx->f[12] = FPU_MOV_S(ctx->f[22]);
     // 0x1f1448: 0xc0c7414  jal         func_31D050
     SET_GPR_U32(ctx, 31, 0x1F1450u);
-    ctx->pc = 0x1F144Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F1448u;
     // 0x1f144c: 0x4600ab46  mov.s       $f13, $f21 (Delay Slot)
@@ -218,7 +214,6 @@ label_1f147c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1f1488: 0xc07c126  jal         func_1F0498
     SET_GPR_U32(ctx, 31, 0x1F1490u);
-    ctx->pc = 0x1F148Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1F1488u;
     // 0x1f148c: 0x220302d  daddu       $a2, $s1, $zero (Delay Slot)

@@ -72,7 +72,6 @@ void TimerUSec2BusClock_0x3b7638(uint8_t* __restrict rdram, R5900Context* __rest
     SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) >> (32 + 0));
     // 0x3b768c: 0xc0ee3a2  jal         func_3B8E88
     SET_GPR_U32(ctx, 31, 0x3B7694u);
-    ctx->pc = 0x3B7690u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B768Cu;
     // 0x3b7690: 0x2068025  or          $s0, $s0, $a2 (Delay Slot)

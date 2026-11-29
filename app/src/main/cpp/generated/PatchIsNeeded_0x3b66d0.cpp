@@ -39,7 +39,6 @@ void PatchIsNeeded_0x3b66d0(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 32), GPR_U64(ctx, 31));
     // 0x3b66dc: 0xc0ebf54  jal         func_3AFD50
     SET_GPR_U32(ctx, 31, 0x3B66E4u);
-    ctx->pc = 0x3B66E0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B66DCu;
     // 0x3b66e0: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -78,7 +77,6 @@ label_3b66e4:
 label_3b6708:
     // 0x3b6708: 0xc0ebf54  jal         func_3AFD50
     SET_GPR_U32(ctx, 31, 0x3B6710u);
-    ctx->pc = 0x3B670Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B6708u;
     // 0x3b670c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -90,7 +88,6 @@ label_3b6708:
 label_3b6710:
     // 0x3b6710: 0xc0ebf50  jal         func_3AFD40
     SET_GPR_U32(ctx, 31, 0x3B6718u);
-    ctx->pc = 0x3B6714u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3B6710u;
     // 0x3b6714: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

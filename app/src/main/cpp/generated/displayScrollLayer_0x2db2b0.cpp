@@ -29,7 +29,6 @@ void displayScrollLayer_0x2db2b0(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x2db2b0: 0x3c080075  lui         $t0, 0x75
     SET_GPR_S32(ctx, 8, (int32_t)((uint32_t)117 << 16));
     // 0x2db2b4: 0x8d024c38  lw          $v0, 0x4C38($t0)
-    ctx->pc = 0x2db2b4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x754C38u));
     // 0x2db2b8: 0x8c430008  lw          $v1, 0x8($v0)
     ctx->pc = 0x2db2b8u;

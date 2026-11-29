@@ -66,7 +66,6 @@ void ps2___16r301CannonGameId_0x79d1c8(uint8_t* __restrict rdram, R5900Context* 
     // 0x79d1f8: 0x2413ffff  addiu       $s3, $zero, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 19, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9DC0u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_0x2a9dc0, 0x2A9DC0u, 0x79D1FCu)) {
         return;
     }
@@ -83,7 +82,6 @@ label_79d200:
     // 0x79d208: 0x2652ffff  addiu       $s2, $s2, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 18), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2D5D60u;
     if (!runtime->callDirectStatic(rdram, ctx, &CustomIDWork_0x2d5d60, 0x2D5D60u, 0x79D20Cu)) {
         return;
     }

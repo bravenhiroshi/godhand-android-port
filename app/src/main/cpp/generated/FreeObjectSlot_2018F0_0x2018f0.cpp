@@ -106,8 +106,7 @@ label_201914:
     // 0x201934: 0x8c450080  lw          $a1, 0x80($v0) (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 128)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9648u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9648u, 0x201930u, 0x201938u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_002A9648_0x2a9648, 0x2A9648u, 0x201938u)) {
         return;
     }
 label_201938:
@@ -118,7 +117,6 @@ label_201938:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x201940: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x201948u);
-    ctx->pc = 0x201944u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x201940u;
     // 0x201944: 0x24060088  addiu       $a2, $zero, 0x88 (Delay Slot)

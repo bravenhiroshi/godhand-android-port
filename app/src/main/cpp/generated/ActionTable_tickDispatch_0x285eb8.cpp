@@ -149,7 +149,6 @@ label_285ef4:
     // 0x285ef4: 0x4a0000a  bltz        $a1, . + 4 + (0xA << 2)
 label_285ef8:
     if (ctx->pc == 0x285EF8u) {
-        ctx->pc = 0x285EF8u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x285EF4u;
         // 0x285ef8: 0x60402d  daddu       $t0, $v1, $zero (Delay Slot)
@@ -201,7 +200,6 @@ label_285f18:
     // 0x285f18: 0x10000004  b           . + 4 + (0x4 << 2)
 label_285f1c:
     if (ctx->pc == 0x285F1Cu) {
-        ctx->pc = 0x285F1Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x285F18u;
         // 0x285f1c: 0x252303f8  addiu       $v1, $t1, 0x3F8 (Delay Slot)
@@ -282,7 +280,6 @@ label_285f48:
     // 0x285f48: 0x10000002  b           . + 4 + (0x2 << 2)
 label_285f4c:
     if (ctx->pc == 0x285F4Cu) {
-        ctx->pc = 0x285F4Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x285F48u;
         // 0x285f4c: 0x431021  addu        $v0, $v0, $v1 (Delay Slot)
@@ -313,7 +310,6 @@ label_285f54:
     // 0x285f54: 0xc0f809  jalr        $a2
 label_285f58:
     if (ctx->pc == 0x285F58u) {
-        ctx->pc = 0x285F58u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x285F54u;
         // 0x285f58: 0x2022021  addu        $a0, $s0, $v0 (Delay Slot)
@@ -345,7 +341,6 @@ label_285f60:
     // 0x285f60: 0xc0aa1fa  jal         func_2A87E8
 label_285f64:
     if (ctx->pc == 0x285F64u) {
-        ctx->pc = 0x285F64u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x285F60u;
         // 0x285f64: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -355,7 +350,6 @@ label_285f64:
         goto label_285f68;
     }
     SET_GPR_U32(ctx, 31, 0x285F68u);
-    ctx->pc = 0x285F64u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x285F60u;
     // 0x285f64: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -376,7 +370,6 @@ label_285f70:
     // 0x285f70: 0x3e00008  jr          $ra
 label_285f74:
     if (ctx->pc == 0x285F74u) {
-        ctx->pc = 0x285F74u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x285F70u;
         // 0x285f74: 0x27bd0020  addiu       $sp, $sp, 0x20 (Delay Slot)

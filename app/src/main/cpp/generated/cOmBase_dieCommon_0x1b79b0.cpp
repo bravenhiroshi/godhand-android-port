@@ -32,7 +32,6 @@ void cOmBase_dieCommon_0x1b79b0(uint8_t* __restrict rdram, R5900Context* __restr
     ctx->pc = 0x1b79b4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1b79b8: 0xc0c49c2  jal         func_312708
-    ctx->pc = 0x1B79B8u;
     SET_GPR_U32(ctx, 31, 0x1B79C0u);
     if (!runtime->callDirectStatic(rdram, ctx, &ReleaseObj_0x312708, 0x312708u, 0x1b79c0u)) {
         return;

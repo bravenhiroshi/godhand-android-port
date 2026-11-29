@@ -45,7 +45,6 @@ void RegisterCostumeHookPair_0x298388(uint8_t* __restrict rdram, R5900Context* _
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 16), 27376));
     // 0x2983a4: 0xc0a5ec8  jal         func_297B20
     SET_GPR_U32(ctx, 31, 0x2983ACu);
-    ctx->pc = 0x2983A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2983A4u;
     // 0x2983a8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -61,7 +60,6 @@ label_2983ac:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2983b4: 0xc0a5ed0  jal         func_297B40
     SET_GPR_U32(ctx, 31, 0x2983BCu);
-    ctx->pc = 0x2983B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2983B4u;
     // 0x2983b8: 0x24a58460  addiu       $a1, $a1, -0x7BA0 (Delay Slot)

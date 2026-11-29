@@ -40,7 +40,6 @@ void cEma2_setDamage_0x288f00(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x288f10: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x288F18u);
-    ctx->pc = 0x288F14u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x288F10u;
     // 0x288f14: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -86,7 +85,6 @@ label_288f18:
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x288f44: 0xc0b2e92  jal         func_2CBA48
     SET_GPR_U32(ctx, 31, 0x288F4Cu);
-    ctx->pc = 0x288F48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x288F44u;
     // 0x288f48: 0x582d  daddu       $t3, $zero, $zero (Delay Slot)
@@ -101,7 +99,6 @@ label_288f4c:
     // 0x288f50: 0x24040501  addiu       $a0, $zero, 0x501
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1281));
     // 0x288f54: 0x94627a50  lhu         $v0, 0x7A50($v1)
-    ctx->pc = 0x288f54u;
     SET_GPR_ZE32(ctx, 2, (uint16_t)FAST_READ16(0x747A50u));
     // 0x288f58: 0x1444000a  bne         $v0, $a0, . + 4 + (0xA << 2)
     ctx->pc = 0x288F58u;

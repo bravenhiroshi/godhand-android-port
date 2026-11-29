@@ -55,7 +55,6 @@ void CallWithAndClearField698_12AC28_0x12ac28(uint8_t* __restrict rdram, R5900Co
         }
     }
     // 0x12ac44: 0xc073d2a  jal         func_1CF4A8
-    ctx->pc = 0x12AC44u;
     SET_GPR_U32(ctx, 31, 0x12AC4Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &cOmWeapon_setFall_0x1cf4a8, 0x1cf4a8u, 0x12ac4cu)) {
         return;

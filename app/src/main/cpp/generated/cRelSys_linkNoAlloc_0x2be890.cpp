@@ -35,7 +35,6 @@ void cRelSys_linkNoAlloc_0x2be890(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x2be89c: 0xc0af98c  jal         func_2BE630
     SET_GPR_U32(ctx, 31, 0x2BE8A4u);
-    ctx->pc = 0x2BE8A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2BE89Cu;
     // 0x2be8a0: 0x872021  addu        $a0, $a0, $a3 (Delay Slot)

@@ -196,7 +196,6 @@ label_1bc228:
     // 0x1bc228: 0x4a0000c  bltz        $a1, . + 4 + (0xC << 2)
 label_1bc22c:
     if (ctx->pc == 0x1BC22Cu) {
-        ctx->pc = 0x1BC22Cu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1BC228u;
         // 0x1bc22c: 0x27a20004  addiu       $v0, $sp, 0x4 (Delay Slot)
@@ -336,7 +335,6 @@ label_1bc284:
     // 0x1bc284: 0x10000002  b           . + 4 + (0x2 << 2)
 label_1bc288:
     if (ctx->pc == 0x1BC288u) {
-        ctx->pc = 0x1BC288u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1BC284u;
         // 0x1bc288: 0x431021  addu        $v0, $v0, $v1 (Delay Slot)
@@ -367,7 +365,6 @@ label_1bc290:
     // 0x1bc290: 0xc0f809  jalr        $a2
 label_1bc294:
     if (ctx->pc == 0x1BC294u) {
-        ctx->pc = 0x1BC294u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1BC290u;
         // 0x1bc294: 0x2022021  addu        $a0, $s0, $v0 (Delay Slot)
@@ -399,7 +396,6 @@ label_1bc29c:
     // 0x1bc29c: 0xc06dce0  jal         func_1B7380
 label_1bc2a0:
     if (ctx->pc == 0x1BC2A0u) {
-        ctx->pc = 0x1BC2A0u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1BC29Cu;
         // 0x1bc2a0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -414,8 +410,7 @@ label_1bc2a0:
     // 0x1bc2a0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1B7380u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x1B7380u, 0x1BC29Cu, 0x1BC2A4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cOmBase_checkDamage_0x1b7380, 0x1B7380u, 0x1BC2A4u)) {
         return;
     }
 label_1bc2a4:
@@ -560,7 +555,6 @@ label_1bc2f8:
     // 0x1bc2f8: 0x3e00008  jr          $ra
 label_1bc2fc:
     if (ctx->pc == 0x1BC2FCu) {
-        ctx->pc = 0x1BC2FCu;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x1BC2F8u;
         // 0x1bc2fc: 0x27bd0040  addiu       $sp, $sp, 0x40 (Delay Slot)

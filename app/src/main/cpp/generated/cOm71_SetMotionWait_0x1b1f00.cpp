@@ -55,7 +55,6 @@ void cOm71_SetMotionWait_0x1b1f00(uint8_t* __restrict rdram, R5900Context* __res
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 2), 16)));
     // 0x1b1f2c: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x1B1F34u);
-    ctx->pc = 0x1B1F30u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B1F2Cu;
     // 0x1b1f30: 0xa22821  addu        $a1, $a1, $v0 (Delay Slot)
@@ -76,8 +75,7 @@ label_1b1f34:
     // 0x1b1f40: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x158288u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x158288u, 0x1B1F3Cu, 0x1B1F44u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &SetMotionStep_0x158288, 0x158288u, 0x1B1F44u)) {
         return;
     }
 label_1b1f44:

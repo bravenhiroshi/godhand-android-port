@@ -40,7 +40,6 @@ void CountdownObj_tickIsSpent_0x1b1a80(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)88 << 16));
     // 0x1b1a94: 0xc0a4bd4  jal         func_292F50
     SET_GPR_U32(ctx, 31, 0x1B1A9Cu);
-    ctx->pc = 0x1B1A98u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B1A94u;
     // 0x1b1a98: 0x248464f0  addiu       $a0, $a0, 0x64F0 (Delay Slot)

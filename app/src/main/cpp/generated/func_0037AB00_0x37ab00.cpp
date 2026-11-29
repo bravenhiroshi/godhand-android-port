@@ -112,7 +112,6 @@ label_37ab38:
         }
     }
     // 0x37ab44: 0xc0dd7be  jal         func_375EF8
-    ctx->pc = 0x37AB44u;
     SET_GPR_U32(ctx, 31, 0x37AB4Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &GetSoundEntryStatus_375EF8_0x375ef8, 0x375ef8u, 0x37ab4cu)) {
         return;

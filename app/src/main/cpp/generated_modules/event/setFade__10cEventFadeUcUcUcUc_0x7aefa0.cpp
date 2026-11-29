@@ -73,8 +73,7 @@ void setFade__10cEventFadeUcUcUcUc_0x7aefa0(uint8_t* __restrict rdram, R5900Cont
     // 0x7aefdc: 0x24050020  addiu       $a1, $zero, 0x20 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 32));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B4A00u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B4A00u, 0x7AEFD8u, 0x7AEFE0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &flagCk__C9cEventEnvQ29cEventEnv5eFlag_0x7b4a00, 0x7B4A00u, 0x7AEFE0u)) {
         return;
     }
 label_7aefe0:
@@ -117,8 +116,7 @@ label_7aefe0:
     // 0x7aeff8: 0x280202d  daddu       $a0, $s4, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 20) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AF078u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AF078u, 0x7AEFF4u, 0x7AEFFCu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &killFade__10cEventFade_0x7af078, 0x7AF078u, 0x7AEFFCu)) {
         return;
     }
 label_7aeffc:
@@ -169,7 +167,6 @@ label_7af004:
     // 0x7af038: 0x502d  daddu       $t2, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 10, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x307208u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_start_0x307208, 0x307208u, 0x7AF03Cu)) {
         return;
     }
@@ -185,7 +182,6 @@ label_7af03c:
     // 0x7af048: 0x24060009  addiu       $a2, $zero, 0x9 (Delay Slot)
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 9));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x307760u;
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_setOt_0x307760, 0x307760u, 0x7AF04Cu)) {
         return;
     }

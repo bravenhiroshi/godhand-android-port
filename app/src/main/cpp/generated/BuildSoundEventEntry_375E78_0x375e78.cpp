@@ -50,7 +50,6 @@ void BuildSoundEventEntry_375E78_0x375e78(uint8_t* __restrict rdram, R5900Contex
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x375e9c: 0xc0dda5e  jal         func_376978
     SET_GPR_U32(ctx, 31, 0x375EA4u);
-    ctx->pc = 0x375EA0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x375E9Cu;
     // 0x375ea0: 0x59403  sra         $s2, $a1, 16 (Delay Slot)

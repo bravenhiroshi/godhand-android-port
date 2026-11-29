@@ -50,7 +50,6 @@ void FreeFieldObject_1267F8_0x1267f8(uint8_t* __restrict rdram, R5900Context* __
         }
     }
     // 0x12680c: 0xc07dbb8  jal         func_1F6EE0
-    ctx->pc = 0x12680Cu;
     SET_GPR_U32(ctx, 31, 0x126814u);
     if (!runtime->callDirectStatic(rdram, ctx, &cActionButtonUnit_setOk_0x1f6ee0, 0x1f6ee0u, 0x126814u)) {
         return;

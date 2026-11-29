@@ -207,7 +207,6 @@ label_2824f8:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 2)));
     // 0x282500: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x282508u);
-    ctx->pc = 0x282504u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x282500u;
     // 0x282504: 0xc23021  addu        $a2, $a2, $v0 (Delay Slot)
@@ -254,7 +253,6 @@ label_282510:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 2)));
     // 0x282530: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x282538u);
-    ctx->pc = 0x282534u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x282530u;
     // 0x282534: 0xc23021  addu        $a2, $a2, $v0 (Delay Slot)

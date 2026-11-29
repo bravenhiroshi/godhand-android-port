@@ -34,7 +34,6 @@ void CutCmd_resolveCuts_0x2b2bd8(uint8_t* __restrict rdram, R5900Context* __rest
     // 0x2b2bdc: 0x27bdffd0  addiu       $sp, $sp, -0x30
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967248));
     // 0x2b2be0: 0x8c437a84  lw          $v1, 0x7A84($v0)
-    ctx->pc = 0x2b2be0u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A84u));
     // 0x2b2be4: 0x3c052000  lui         $a1, 0x2000
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)8192 << 16));
@@ -201,7 +200,6 @@ label_2b2c64:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2b2c6c: 0xc0a5eea  jal         func_297BA8
     SET_GPR_U32(ctx, 31, 0x2B2C74u);
-    ctx->pc = 0x2B2C70u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2B2C6Cu;
     // 0x2b2c70: 0x304500ff  andi        $a1, $v0, 0xFF (Delay Slot)

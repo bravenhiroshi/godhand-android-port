@@ -56,7 +56,6 @@ void func_0017D798_0x17d798(uint8_t* __restrict rdram, R5900Context* __restrict 
     WRITE64(ADD32(GPR_U32(ctx, 29), 80), GPR_U64(ctx, 31));
     // 0x17d7b4: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x17D7BCu);
-    ctx->pc = 0x17D7B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17D7B4u;
     // 0x17d7b8: 0x80882d  daddu       $s1, $a0, $zero (Delay Slot)
@@ -72,7 +71,6 @@ label_17d7bc:
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x17d7c4: 0xc0a4bd4  jal         func_292F50
     SET_GPR_U32(ctx, 31, 0x17D7CCu);
-    ctx->pc = 0x17D7C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17D7C4u;
     // 0x17d7c8: 0x248464f0  addiu       $a0, $a0, 0x64F0 (Delay Slot)
@@ -408,7 +406,6 @@ label_17d92c:
 label_17d930:
     // 0x17d930: 0xc04b3bc  jal         func_12CEF0
     SET_GPR_U32(ctx, 31, 0x17D938u);
-    ctx->pc = 0x17D934u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17D930u;
     // 0x17d934: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -457,7 +454,6 @@ label_17d948:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x17d954: 0xc05f816  jal         func_17E058
     SET_GPR_U32(ctx, 31, 0x17D95Cu);
-    ctx->pc = 0x17D958u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17D954u;
     // 0x17d958: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -537,7 +533,6 @@ label_17d95c:
 label_17d9a0:
     // 0x17d9a0: 0xc04b37c  jal         func_12CDF0
     SET_GPR_U32(ctx, 31, 0x17D9A8u);
-    ctx->pc = 0x17D9A4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17D9A0u;
     // 0x17d9a4: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
@@ -577,7 +572,6 @@ label_17d9ac:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x17d9c4: 0xc05f816  jal         func_17E058
     SET_GPR_U32(ctx, 31, 0x17D9CCu);
-    ctx->pc = 0x17D9C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17D9C4u;
     // 0x17d9c8: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -717,7 +711,6 @@ label_17d9fc:
     {
         const bool branch_taken_0x17da74 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
         if (branch_taken_0x17da74) {
-            ctx->pc = 0x17DA78u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x17DA74u;
             // 0x17da78: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)
@@ -832,7 +825,6 @@ label_17dac0:
     { uint32_t bits = GPR_U32(ctx, 1); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x17dae4: 0xc05f816  jal         func_17E058
     SET_GPR_U32(ctx, 31, 0x17DAECu);
-    ctx->pc = 0x17DAE8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17DAE4u;
     // 0x17dae8: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

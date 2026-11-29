@@ -78,7 +78,6 @@ void func_00158CD0_0x158cd0(uint8_t* __restrict rdram, R5900Context* __restrict 
     SET_GPR_ZE32(ctx, 4, (uint16_t)READ16(ADD32(GPR_U32(ctx, 17), 0)));
     // 0x158d14: 0xc055942  jal         func_156508
     SET_GPR_U32(ctx, 31, 0x158D1Cu);
-    ctx->pc = 0x158D18u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x158D14u;
     // 0x158d18: 0x2632000c  addiu       $s2, $s1, 0xC (Delay Slot)
@@ -93,7 +92,6 @@ label_158d1c:
     SET_GPR_ZE32(ctx, 4, (uint16_t)READ16(ADD32(GPR_U32(ctx, 17), 2)));
     // 0x158d20: 0xc055942  jal         func_156508
     SET_GPR_U32(ctx, 31, 0x158D28u);
-    ctx->pc = 0x158D24u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x158D20u;
     // 0x158d24: 0x46000606  mov.s       $f24, $f0 (Delay Slot)
@@ -461,7 +459,6 @@ label_158e58:
     { uint32_t addr = ADD32(GPR_U32(ctx, 29), 8); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint32_t shift = offset << 3; uint64_t mask = 0xFFFFFFFFFFFFFFFFull << shift; uint64_t old_data = READ64(aligned_addr); uint64_t val = GPR_U64(ctx, 3); uint64_t new_data = (old_data & ~mask) | ((val << shift) & mask); WRITE64(aligned_addr, new_data); }
     // 0x158e9c: 0xc055954  jal         func_156550
     SET_GPR_U32(ctx, 31, 0x158EA4u);
-    ctx->pc = 0x158EA0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x158E9Cu;
     // 0x158ea0: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)

@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r501_functions.h"
 
 #include "ps2_syscalls.h"
@@ -55,8 +56,7 @@ void fpmul_0x79c3c0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2
     // 0x79c3dc: 0xe7ad0034  swc1        $f13, 0x34($sp) (Delay Slot)
     { float f = ctx->f[13]; uint32_t bits; std::memcpy(&bits, &f, sizeof(bits)); WRITE32(ADD32(GPR_U32(ctx, 29), 52), bits); }
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79C038u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79C038u, 0x79C3D8u, 0x79C3E0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___unpack_f_0x79c038, 0x79C038u, 0x79C3E0u)) {
         return;
     }
 label_79c3e0:
@@ -71,8 +71,7 @@ label_79c3e0:
     // 0x79c3ec: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79C038u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79C038u, 0x79C3E8u, 0x79C3F0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___unpack_f_0x79c038, 0x79C038u, 0x79C3F0u)) {
         return;
     }
 label_79c3f0:
@@ -554,8 +553,7 @@ label_79c590:
 label_79c59c:
     // 0x79c59c: 0xc1e6fca  jal         func_79BF28
     SET_GPR_U32(ctx, 31, 0x79C5A4u);
-    ctx->pc = 0x79BF28u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79BF28u, 0x79C59Cu, 0x79C5A4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___pack_f_0x79bf28, 0x79BF28u, 0x79C5A4u)) {
         return;
     }
 label_79c5a4:

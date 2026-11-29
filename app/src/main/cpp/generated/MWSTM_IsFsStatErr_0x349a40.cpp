@@ -32,7 +32,6 @@ void MWSTM_IsFsStatErr_0x349a40(uint8_t* __restrict rdram, R5900Context* __restr
     ctx->pc = 0x349a44u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x349a48: 0xc0ca026  jal         func_328098
-    ctx->pc = 0x349A48u;
     SET_GPR_U32(ctx, 31, 0x349A50u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00328098_0x328098, 0x328098u, 0x349a50u)) {
         return;

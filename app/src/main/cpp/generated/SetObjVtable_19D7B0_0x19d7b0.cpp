@@ -36,7 +36,6 @@ void SetObjVtable_19D7B0_0x19d7b0(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x19d7bc: 0xc06feb2  jal         func_1BFAC8
     SET_GPR_U32(ctx, 31, 0x19D7C4u);
-    ctx->pc = 0x19D7C0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19D7BCu;
     // 0x19d7c0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

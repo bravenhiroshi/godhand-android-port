@@ -31,7 +31,6 @@ void cEvent_startPlayFade_0x296738(uint8_t* __restrict rdram, R5900Context* __re
     // 0x29673c: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x296740: 0x8c437a2c  lw          $v1, 0x7A2C($v0)
-    ctx->pc = 0x296740u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A2Cu));
     // 0x296744: 0x4600016  bltz        $v1, . + 4 + (0x16 << 2)
     ctx->pc = 0x296744u;
@@ -51,7 +50,6 @@ void cEvent_startPlayFade_0x296738(uint8_t* __restrict rdram, R5900Context* __re
     // 0x29674c: 0x3c030058  lui         $v1, 0x58
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)88 << 16));
     // 0x296750: 0x8c636b34  lw          $v1, 0x6B34($v1)
-    ctx->pc = 0x296750u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x586B34u));
     // 0x296754: 0x3107a  dsrl        $v0, $v1, 1
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 3) >> 1);
@@ -122,7 +120,6 @@ void cEvent_startPlayFade_0x296738(uint8_t* __restrict rdram, R5900Context* __re
     SET_GPR_S32(ctx, 9, (int32_t)((uint32_t)65280 << 16));
     // 0x296798: 0xc0c1c82  jal         func_307208
     SET_GPR_U32(ctx, 31, 0x2967A0u);
-    ctx->pc = 0x29679Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x296798u;
     // 0x29679c: 0x240a000f  addiu       $t2, $zero, 0xF (Delay Slot)

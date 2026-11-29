@@ -244,7 +244,6 @@ label_129ac0:
     { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 18), 260)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
     // 0x129ac8: 0xc051e62  jal         func_147988
     SET_GPR_U32(ctx, 31, 0x129AD0u);
-    ctx->pc = 0x129ACCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x129AC8u;
     // 0x129acc: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)
@@ -295,7 +294,6 @@ label_129ad0:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     // 0x129b0c: 0xc0c28ac  jal         func_30A2B0
     SET_GPR_U32(ctx, 31, 0x129B14u);
-    ctx->pc = 0x129B10u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x129B0Cu;
     // 0x129b10: 0x200302d  daddu       $a2, $s0, $zero (Delay Slot)

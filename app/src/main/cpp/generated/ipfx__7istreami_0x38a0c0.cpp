@@ -127,7 +127,6 @@ label_38a0f4:
 label_38a124:
     // 0x38a124: 0xc0e249a  jal         func_389268
     SET_GPR_U32(ctx, 31, 0x38A12Cu);
-    ctx->pc = 0x38A128u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38A124u;
     // 0x38a128: 0xa0202d  daddu       $a0, $a1, $zero (Delay Slot)
@@ -181,7 +180,6 @@ label_38a12c:
     }
     // 0x38a150: 0xc0e24e6  jal         func_389398
     SET_GPR_U32(ctx, 31, 0x38A158u);
-    ctx->pc = 0x38A154u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x38A150u;
     // 0x38a154: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

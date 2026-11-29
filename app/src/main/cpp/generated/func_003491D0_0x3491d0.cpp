@@ -56,7 +56,6 @@ void func_003491D0_0x3491d0(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x3491ec: 0xc0d2690  jal         func_349A40
-    ctx->pc = 0x3491ECu;
     SET_GPR_U32(ctx, 31, 0x3491F4u);
     if (!runtime->callDirectStatic(rdram, ctx, &MWSTM_IsFsStatErr_0x349a40, 0x349a40u, 0x3491f4u)) {
         return;
@@ -100,7 +99,6 @@ label_349200:
         }
     }
     // 0x34920c: 0xc0d1f7e  jal         func_347DF8
-    ctx->pc = 0x34920Cu;
     SET_GPR_U32(ctx, 31, 0x349214u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_00347DF8_0x347df8, 0x347df8u, 0x349214u)) {
         return;

@@ -101,7 +101,6 @@ void scePadSetReqState_0x397e18(uint8_t* __restrict rdram, R5900Context* __restr
     }
 label_397e6c:
     // 0x397e6c: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x397E6Cu;
     SET_GPR_U32(ctx, 31, 0x397E74u);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x397e74u)) {
         return;
@@ -115,7 +114,6 @@ label_397e74:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x397e80: 0xc0e5ef2  jal         func_397BC8
     SET_GPR_U32(ctx, 31, 0x397E88u);
-    ctx->pc = 0x397E84u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397E80u;
     // 0x397e84: 0x240282d  daddu       $a1, $s2, $zero (Delay Slot)
@@ -132,7 +130,6 @@ label_397e88:
     WRITE8(ADD32(GPR_U32(ctx, 2), 113), (uint8_t)GPR_U32(ctx, 19));
     // 0x397e90: 0xc0ec144  jal         func_3B0510
     SET_GPR_U32(ctx, 31, 0x397E98u);
-    ctx->pc = 0x397E94u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x397E90u;
     // 0x397e94: 0x2485007f  addiu       $a1, $a0, 0x7F (Delay Slot)
@@ -160,7 +157,6 @@ label_397e98:
         }
     }
     // 0x397ea4: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x397EA4u;
     SET_GPR_U32(ctx, 31, 0x397EACu);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x397eacu)) {
         return;

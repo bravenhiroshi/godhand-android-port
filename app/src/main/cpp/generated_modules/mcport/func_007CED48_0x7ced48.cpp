@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "mcport_functions.h"
 
 #include "ps2_syscalls.h"
@@ -52,8 +53,7 @@ void func_007CED48_0x7ced48(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x7ced64: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 29) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7CECC8u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7CECC8u, 0x7CED60u, 0x7CED68u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &func_007CECC8_0x7cecc8, 0x7CECC8u, 0x7CED68u)) {
         return;
     }
 label_7ced68:

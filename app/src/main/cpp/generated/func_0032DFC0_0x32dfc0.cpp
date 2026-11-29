@@ -88,7 +88,6 @@ void func_0032DFC0_0x32dfc0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // NOP
 label_32e008:
     // 0x32e008: 0xc0cff1c  jal         func_33FC70
-    ctx->pc = 0x32E008u;
     SET_GPR_U32(ctx, 31, 0x32E010u);
     if (!runtime->callDirectStatic(rdram, ctx, &Obj33F8_Tramp_0033B658_FC70_0x33fc70, 0x33fc70u, 0x32e010u)) {
         return;

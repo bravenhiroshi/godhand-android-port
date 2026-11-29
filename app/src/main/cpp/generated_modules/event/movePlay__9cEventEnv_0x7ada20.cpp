@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -50,8 +51,7 @@ void movePlay__9cEventEnv_0x7ada20(uint8_t* __restrict rdram, R5900Context* __re
     // 0x7ada3c: 0xac430028  sw          $v1, 0x28($v0) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 2), 40), GPR_U32(ctx, 3));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7AE3A0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7AE3A0u, 0x7ADA38u, 0x7ADA40u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &setUnplayable__9cEventEnv_0x7ae3a0, 0x7AE3A0u, 0x7ADA40u)) {
         return;
     }
 label_7ada40:

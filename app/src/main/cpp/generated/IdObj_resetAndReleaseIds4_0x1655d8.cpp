@@ -41,7 +41,6 @@ void IdObj_resetAndReleaseIds4_0x1655d8(uint8_t* __restrict rdram, R5900Context*
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1655e4: 0xc05857c  jal         func_1615F0
     SET_GPR_U32(ctx, 31, 0x1655ECu);
-    ctx->pc = 0x1655E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1655E4u;
     // 0x1655e8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -53,7 +52,6 @@ void IdObj_resetAndReleaseIds4_0x1655d8(uint8_t* __restrict rdram, R5900Context*
 label_1655ec:
     // 0x1655ec: 0xc0aa81e  jal         func_2AA078
     SET_GPR_U32(ctx, 31, 0x1655F4u);
-    ctx->pc = 0x1655F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1655ECu;
     // 0x1655f0: 0x26040230  addiu       $a0, $s0, 0x230 (Delay Slot)
@@ -65,7 +63,6 @@ label_1655ec:
 label_1655f4:
     // 0x1655f4: 0xc0aa81e  jal         func_2AA078
     SET_GPR_U32(ctx, 31, 0x1655FCu);
-    ctx->pc = 0x1655F8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1655F4u;
     // 0x1655f8: 0x26040100  addiu       $a0, $s0, 0x100 (Delay Slot)
@@ -77,7 +74,6 @@ label_1655f4:
 label_1655fc:
     // 0x1655fc: 0xc0aa81e  jal         func_2AA078
     SET_GPR_U32(ctx, 31, 0x165604u);
-    ctx->pc = 0x165600u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1655FCu;
     // 0x165600: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -89,7 +85,6 @@ label_1655fc:
 label_165604:
     // 0x165604: 0xc0aa81e  jal         func_2AA078
     SET_GPR_U32(ctx, 31, 0x16560Cu);
-    ctx->pc = 0x165608u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x165604u;
     // 0x165608: 0x26040180  addiu       $a0, $s0, 0x180 (Delay Slot)
@@ -104,7 +99,6 @@ label_16560c:
     // 0x165610: 0x200202d  daddu       $a0, $s0, $zero
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x165614: 0x8ca22384  lw          $v0, 0x2384($a1)
-    ctx->pc = 0x165614u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2384u));
     // 0x165618: 0x8c430000  lw          $v1, 0x0($v0)
     ctx->pc = 0x165618u;

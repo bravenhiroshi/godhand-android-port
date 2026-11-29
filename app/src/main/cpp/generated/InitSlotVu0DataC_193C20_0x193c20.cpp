@@ -51,7 +51,6 @@ void InitSlotVu0DataC_193C20_0x193c20(uint8_t* __restrict rdram, R5900Context* _
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x193c40: 0xc0709fa  jal         func_1C27E8
     SET_GPR_U32(ctx, 31, 0x193C48u);
-    ctx->pc = 0x193C44u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x193C40u;
     // 0x193c44: 0x26300620  addiu       $s0, $s1, 0x620 (Delay Slot)
@@ -90,7 +89,6 @@ label_193c58:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x193c70: 0xc05bd90  jal         func_16F640
     SET_GPR_U32(ctx, 31, 0x193C78u);
-    ctx->pc = 0x193C74u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x193C70u;
     // 0x193c74: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)

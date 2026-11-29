@@ -37,7 +37,6 @@ void cObjBase_0x14e990(uint8_t* __restrict rdram, R5900Context* __restrict ctx, 
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x14e99c: 0xc053966  jal         func_14E598
     SET_GPR_U32(ctx, 31, 0x14E9A4u);
-    ctx->pc = 0x14E9A0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14E99Cu;
     // 0x14e9a0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -100,7 +99,6 @@ label_14e9a4:
     WRITE32(ADD32(GPR_U32(ctx, 16), 1196), GPR_U32(ctx, 2));
     // 0x14e9f0: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x14E9F8u);
-    ctx->pc = 0x14E9F4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x14E9F0u;
     // 0x14e9f4: 0x24060004  addiu       $a2, $zero, 0x4 (Delay Slot)

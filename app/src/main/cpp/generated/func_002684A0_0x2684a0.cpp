@@ -31,7 +31,6 @@ void func_002684A0_0x2684a0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x2684a4: 0x27bdffe0  addiu       $sp, $sp, -0x20
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967264));
     // 0x2684a8: 0x8c437a80  lw          $v1, 0x7A80($v0)
-    ctx->pc = 0x2684a8u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A80u));
     // 0x2684ac: 0x3c054000  lui         $a1, 0x4000
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)16384 << 16));
@@ -59,7 +58,6 @@ void func_002684A0_0x2684a0(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x2684c4: 0xc0a9d12  jal         func_2A7448
-    ctx->pc = 0x2684C4u;
     SET_GPR_U32(ctx, 31, 0x2684CCu);
     if (!runtime->callDirectStatic(rdram, ctx, &cGameObj_isClip_0x2a7448, 0x2a7448u, 0x2684ccu)) {
         return;
@@ -70,7 +68,6 @@ label_2684cc:
     {
         const bool branch_taken_0x2684cc = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x2684cc) {
-            ctx->pc = 0x2684D0u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x2684CCu;
             // 0x2684d0: 0x24020001  addiu       $v0, $zero, 0x1 (Delay Slot)

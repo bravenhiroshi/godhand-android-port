@@ -80,7 +80,6 @@ void func_00145460_0x145460(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x145494 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x145494) {
-            ctx->pc = 0x145498u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x145494u;
             // 0x145498: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)
@@ -240,7 +239,6 @@ label_1454f0:
     {
         const bool branch_taken_0x145538 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x145538) {
-            ctx->pc = 0x14553Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x145538u;
             // 0x14553c: 0x26220001  addiu       $v0, $s1, 0x1 (Delay Slot)
@@ -344,7 +342,6 @@ label_14557c:
     // 0x14559c: 0x3c020042  lui         $v0, 0x42
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)66 << 16));
     // 0x1455a0: 0xc464e840  lwc1        $f4, -0x17C0($v1)
-    ctx->pc = 0x1455a0u;
     { uint32_t bits = FAST_READ32(0x41E840u); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[4] = f; }
     // 0x1455a4: 0x246de840  addiu       $t5, $v1, -0x17C0
     SET_GPR_S32(ctx, 13, (int32_t)ADD32(GPR_U32(ctx, 3), 4294961216));
@@ -560,7 +557,6 @@ label_1456c0:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 256));
     // 0x1456c4: 0xc0aaa90  jal         func_2AAA40
     SET_GPR_U32(ctx, 31, 0x1456CCu);
-    ctx->pc = 0x1456C8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1456C4u;
     // 0x1456c8: 0x2042021  addu        $a0, $s0, $a0 (Delay Slot)

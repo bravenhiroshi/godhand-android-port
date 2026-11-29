@@ -45,14 +45,12 @@ void R022Fin__Fv_0x799370(uint8_t* __restrict rdram, R5900Context* __restrict ct
     // 0x799384: 0x3c04fdff  lui         $a0, 0xFDFF
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)65023 << 16));
     // 0x799388: 0x8d220008  lw          $v0, 0x8($t1)
-    ctx->pc = 0x799388u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x747A80u));
     // 0x79938c: 0x34c6ffff  ori         $a2, $a2, 0xFFFF
     SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) | (uint64_t)(uint16_t)65535);
     // 0x799390: 0x3484ffff  ori         $a0, $a0, 0xFFFF
     SET_GPR_U64(ctx, 4, GPR_U64(ctx, 4) | (uint64_t)(uint16_t)65535);
     // 0x799394: 0x8d057a78  lw          $a1, 0x7A78($t0)
-    ctx->pc = 0x799394u;
     SET_GPR_S32(ctx, 5, (int32_t)FAST_READ32(0x747A78u));
     // 0x799398: 0x461024  and         $v0, $v0, $a2
     SET_GPR_U64(ctx, 2, GPR_U64(ctx, 2) & GPR_U64(ctx, 6));
@@ -126,8 +124,7 @@ void R022Fin__Fv_0x799370(uint8_t* __restrict rdram, R5900Context* __restrict ct
     // 0x799418: 0xad220008  sw          $v0, 0x8($t1) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 9), 8), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x799980u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x799980u, 0x799414u, 0x79941Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &Fin__5cR022_0x799980, 0x799980u, 0x79941Cu)) {
         return;
     }
 label_79941c:
@@ -140,7 +137,6 @@ label_79941c:
     // 0x799424: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294941552));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1F9B10u;
     if (!runtime->callDirectStatic(rdram, ctx, &cCoreSave_stageInit_0x1f9b10, 0x1F9B10u, 0x799428u)) {
         return;
     }
@@ -154,7 +150,6 @@ label_799428:
     // 0x799430: 0x24848658  addiu       $a0, $a0, -0x79A8 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 4294936152));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2BEB80u;
     if (!runtime->callDirectStatic(rdram, ctx, &cRoomSave_systemInit_0x2beb80, 0x2BEB80u, 0x799434u)) {
         return;
     }

@@ -48,7 +48,6 @@ void ScrObj_reset_0x144c08(uint8_t* __restrict rdram, R5900Context* __restrict c
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x144c20: 0xc051324  jal         func_144C90
     SET_GPR_U32(ctx, 31, 0x144C28u);
-    ctx->pc = 0x144C24u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x144C20u;
     // 0x144c24: 0x882d  daddu       $s1, $zero, $zero (Delay Slot)
@@ -67,7 +66,6 @@ label_144c30:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 256));
     // 0x144c34: 0xc0aae9e  jal         func_2ABA78
     SET_GPR_U32(ctx, 31, 0x144C3Cu);
-    ctx->pc = 0x144C38u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x144C34u;
     // 0x144c38: 0x2042021  addu        $a0, $s0, $a0 (Delay Slot)
@@ -103,7 +101,6 @@ label_144c3c:
     }
     // 0x144c50: 0xc0aae9e  jal         func_2ABA78
     SET_GPR_U32(ctx, 31, 0x144C58u);
-    ctx->pc = 0x144C54u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x144C50u;
     // 0x144c54: 0x26040430  addiu       $a0, $s0, 0x430 (Delay Slot)
@@ -115,7 +112,6 @@ label_144c3c:
 label_144c58:
     // 0x144c58: 0xc0aae9e  jal         func_2ABA78
     SET_GPR_U32(ctx, 31, 0x144C60u);
-    ctx->pc = 0x144C5Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x144C58u;
     // 0x144c5c: 0x26040480  addiu       $a0, $s0, 0x480 (Delay Slot)
@@ -140,7 +136,6 @@ label_144c60:
     ctx->pc = 0x144c70u;
     SET_GPR_VEC(ctx, 17, READ128(ADD32(GPR_U32(ctx, 29), 32)));
     // 0x144c74: 0x9443d70c  lhu         $v1, -0x28F4($v0)
-    ctx->pc = 0x144c74u;
     SET_GPR_ZE32(ctx, 3, (uint16_t)FAST_READ16(0x3BD70Cu));
     // 0x144c78: 0x7bb20010  lq          $s2, 0x10($sp)
     ctx->pc = 0x144c78u;

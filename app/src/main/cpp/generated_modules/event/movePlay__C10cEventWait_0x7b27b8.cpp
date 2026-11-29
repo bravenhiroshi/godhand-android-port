@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -42,8 +43,7 @@ void movePlay__C10cEventWait_0x7b27b8(uint8_t* __restrict rdram, R5900Context* _
     // 0x7b27c4: 0x2405ffff  addiu       $a1, $zero, -0x1 (Delay Slot)
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7B29E0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7B29E0u, 0x7B27C0u, 0x7B27C8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getPrevSeqPtr__Ct15cEventSeqPlayer1Z13cEventSeqWaiti_0x7b29e0, 0x7B29E0u, 0x7B27C8u)) {
         return;
     }
 label_7b27c8:
@@ -64,8 +64,7 @@ label_7b27c8:
     // 0x7b27d4: 0x90440008  lbu         $a0, 0x8($v0) (Delay Slot)
     SET_GPR_ZE32(ctx, 4, (uint8_t)READ8(ADD32(GPR_U32(ctx, 2), 8)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30D168u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x30D168u, 0x7B27D0u, 0x7B27D8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::SetEventFrame_0x30d168, 0x30D168u, 0x7B27D8u)) {
         return;
     }
 label_7b27d8:
@@ -92,8 +91,7 @@ label_7b27e0:
     // 0x7b27e4: 0x24040002  addiu       $a0, $zero, 0x2 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x30D168u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x30D168u, 0x7B27E0u, 0x7B27E8u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &::SetEventFrame_0x30d168, 0x30D168u, 0x7B27E8u)) {
         return;
     }
 label_7b27e8:

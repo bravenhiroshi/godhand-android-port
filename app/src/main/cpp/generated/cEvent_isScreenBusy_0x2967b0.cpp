@@ -29,7 +29,6 @@ void cEvent_isScreenBusy_0x2967b0(uint8_t* __restrict rdram, R5900Context* __res
     // 0x2967b0: 0x3c020074  lui         $v0, 0x74
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)116 << 16));
     // 0x2967b4: 0x8c437a2c  lw          $v1, 0x7A2C($v0)
-    ctx->pc = 0x2967b4u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A2Cu));
     // 0x2967b8: 0x4610003  bgez        $v1, . + 4 + (0x3 << 2)
     ctx->pc = 0x2967B8u;

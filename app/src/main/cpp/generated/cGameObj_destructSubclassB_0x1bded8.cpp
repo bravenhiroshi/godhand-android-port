@@ -55,7 +55,6 @@ void cGameObj_destructSubclassB_0x1bded8(uint8_t* __restrict rdram, R5900Context
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 6560));
     // 0x1bdf04: 0xc0c15de  jal         func_305778
     SET_GPR_U32(ctx, 31, 0x1BDF0Cu);
-    ctx->pc = 0x1BDF08u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BDF04u;
     // 0x1bdf08: 0x24050241  addiu       $a1, $zero, 0x241 (Delay Slot)
@@ -69,7 +68,6 @@ label_1bdf0c:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1bdf10: 0xc06dbce  jal         func_1B6F38
     SET_GPR_U32(ctx, 31, 0x1BDF18u);
-    ctx->pc = 0x1BDF14u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1BDF10u;
     // 0x1bdf14: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

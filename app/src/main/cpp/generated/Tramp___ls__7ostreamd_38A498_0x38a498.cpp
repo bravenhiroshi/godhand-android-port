@@ -32,7 +32,6 @@ void Tramp___ls__7ostreamd_38A498_0x38a498(uint8_t* __restrict rdram, R5900Conte
     ctx->pc = 0x38a49cu;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38a4a0: 0xc0e2346  jal         func_388D18
-    ctx->pc = 0x38A4A0u;
     SET_GPR_U32(ctx, 31, 0x38A4A8u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2___ls__7ostreamd_0x388d18, 0x388d18u, 0x38a4a8u)) {
         return;

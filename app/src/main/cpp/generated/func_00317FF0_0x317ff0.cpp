@@ -123,7 +123,6 @@ label_31803c:
     SET_GPR_S32(ctx, 16, (int32_t)READ32(ADD32(GPR_U32(ctx, 21), 0)));
     // 0x31805c: 0xc0e947d  jal         func_3A51F4
     SET_GPR_U32(ctx, 31, 0x318064u);
-    ctx->pc = 0x318060u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31805Cu;
     // 0x318060: 0x862023  subu        $a0, $a0, $a2 (Delay Slot)
@@ -155,7 +154,6 @@ label_31806c:
     // 0x318070: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x318074: 0x8c463cf0  lw          $a2, 0x3CF0($v0)
-    ctx->pc = 0x318074u;
     SET_GPR_S32(ctx, 6, (int32_t)FAST_READ32(0x3C3CF0u));
     // 0x318078: 0x24040001  addiu       $a0, $zero, 0x1
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
@@ -174,7 +172,6 @@ label_31806c:
     SET_GPR_S32(ctx, 20, (int32_t)SLL32(GPR_U32(ctx, 4), 2));
     // 0x318094: 0xc0c3b82  jal         func_30EE08
     SET_GPR_U32(ctx, 31, 0x31809Cu);
-    ctx->pc = 0x318098u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x318094u;
     // 0x318098: 0x280202d  daddu       $a0, $s4, $zero (Delay Slot)
@@ -199,7 +196,6 @@ label_31809c:
     SET_GPR_S32(ctx, 16, (int32_t)ADD32(GPR_U32(ctx, 18), GPR_U32(ctx, 2)));
     // 0x3180b4: 0xc0e947d  jal         func_3A51F4
     SET_GPR_U32(ctx, 31, 0x3180BCu);
-    ctx->pc = 0x3180B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3180B4u;
     // 0x3180b8: 0x63080  sll         $a2, $a2, 2 (Delay Slot)
@@ -248,7 +244,6 @@ label_3180d0:
     SET_GPR_S32(ctx, 6, SRA32(GPR_S32(ctx, 6), 2));
     // 0x3180e8: 0xc0e947d  jal         func_3A51F4
     SET_GPR_U32(ctx, 31, 0x3180F0u);
-    ctx->pc = 0x3180ECu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3180E8u;
     // 0x3180ec: 0x63080  sll         $a2, $a2, 2 (Delay Slot)
@@ -284,8 +279,7 @@ label_3180f0:
     // 0x318100: 0x8ca4ffe0  lw          $a0, -0x20($a1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4294967264)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x3180FCu, 0x318104u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cHeap_free_0x2a9680, 0x2A9680u, 0x318104u)) {
         return;
     }
 label_318104:

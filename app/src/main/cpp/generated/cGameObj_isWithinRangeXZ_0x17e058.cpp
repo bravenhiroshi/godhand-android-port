@@ -48,7 +48,6 @@ void cGameObj_isWithinRangeXZ_0x17e058(uint8_t* __restrict rdram, R5900Context* 
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 5) + (uint64_t)GPR_U64(ctx, 0));
     // 0x17e078: 0xc07dfac  jal         func_1F7EB0
     SET_GPR_U32(ctx, 31, 0x17E080u);
-    ctx->pc = 0x17E07Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x17E078u;
     // 0x17e07c: 0x40282d  daddu       $a1, $v0, $zero (Delay Slot)
@@ -67,7 +66,6 @@ label_17e080:
     {
         const bool branch_taken_0x17e088 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x17e088) {
-            ctx->pc = 0x17E08Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x17E088u;
             // 0x17e08c: 0x24100001  addiu       $s0, $zero, 0x1 (Delay Slot)

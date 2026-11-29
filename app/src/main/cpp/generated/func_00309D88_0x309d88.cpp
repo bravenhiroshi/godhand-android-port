@@ -748,7 +748,6 @@ label_30a108:
     SET_GPR_ZE32(ctx, 4, (uint16_t)READ16(ADD32(GPR_U32(ctx, 16), 4)));
     // 0x30a134: 0xc0c28a6  jal         func_30A298
     SET_GPR_U32(ctx, 31, 0x30A13Cu);
-    ctx->pc = 0x30A138u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30A134u;
     // 0x30a138: 0x442021  addu        $a0, $v0, $a0 (Delay Slot)
@@ -860,7 +859,6 @@ label_30a150:
 label_30a1c8:
     // 0x30a1c8: 0xc0ebfc8  jal         func_3AFF20
     SET_GPR_U32(ctx, 31, 0x30A1D0u);
-    ctx->pc = 0x30A1CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x30A1C8u;
     // 0x30a1cc: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)

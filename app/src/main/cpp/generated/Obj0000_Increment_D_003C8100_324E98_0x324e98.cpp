@@ -24,7 +24,6 @@ void Obj0000_Increment_D_003C8100_324E98_0x324e98(uint8_t* __restrict rdram, R59
     // 0x324e9c: 0x24638100  addiu       $v1, $v1, -0x7F00
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294934784));
     // 0x324ea0: 0xdc620000  ld          $v0, 0x0($v1)
-    ctx->pc = 0x324ea0u;
     SET_GPR_U64(ctx, 2, FAST_READ64(0x3C8100u));
     // 0x324ea4: 0x64420001  daddiu      $v0, $v0, 0x1
     SET_GPR_S64(ctx, 2, (int64_t)GPR_S64(ctx, 2) + (int64_t)(int32_t)1);

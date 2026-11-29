@@ -99,7 +99,6 @@ void mwsfcre_ConvBufFmtFromMwsfd_0x342e00(uint8_t* __restrict rdram, R5900Contex
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)69 << 16));
     // 0x342e34: 0xc0d22f8  jal         func_348BE0
     SET_GPR_U32(ctx, 31, 0x342E3Cu);
-    ctx->pc = 0x342E38u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x342E34u;
     // 0x342e38: 0x24847140  addiu       $a0, $a0, 0x7140 (Delay Slot)

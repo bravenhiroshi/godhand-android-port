@@ -47,7 +47,6 @@ void dpsub_0x31e2e0(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS2
     WRITE64(ADD32(GPR_U32(ctx, 29), 128), GPR_U64(ctx, 31));
     // 0x31e2f8: 0xc0c77ea  jal         func_31DFA8
     SET_GPR_U32(ctx, 31, 0x31E300u);
-    ctx->pc = 0x31E2FCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31E2F8u;
     // 0x31e2fc: 0x3a0282d  daddu       $a1, $sp, $zero (Delay Slot)
@@ -63,7 +62,6 @@ label_31e300:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 104));
     // 0x31e308: 0xc0c77ea  jal         func_31DFA8
     SET_GPR_U32(ctx, 31, 0x31E310u);
-    ctx->pc = 0x31E30Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31E308u;
     // 0x31e30c: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -98,7 +96,6 @@ label_31e310:
 label_31e32c:
     // 0x31e32c: 0xc0c779e  jal         func_31DE78
     SET_GPR_U32(ctx, 31, 0x31E334u);
-    ctx->pc = 0x31E330u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x31E32Cu;
     // 0x31e330: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)

@@ -93,7 +93,6 @@ label_15a094:
     ctx->f[21] = FPU_MOV_S(ctx->f[0]);
     // 0x15a098: 0xc07dfee  jal         func_1F7FB8
     SET_GPR_U32(ctx, 31, 0x15A0A0u);
-    ctx->pc = 0x15A09Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x15A098u;
     // 0x15a09c: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

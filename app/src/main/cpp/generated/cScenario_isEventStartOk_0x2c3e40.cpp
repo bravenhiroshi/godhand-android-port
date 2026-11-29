@@ -32,7 +32,6 @@ void cScenario_isEventStartOk_0x2c3e40(uint8_t* __restrict rdram, R5900Context* 
     // 0x2c3e44: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x2c3e48: 0x8c437a84  lw          $v1, 0x7A84($v0)
-    ctx->pc = 0x2c3e48u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A84u));
     // 0x2c3e4c: 0x3c044000  lui         $a0, 0x4000
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)16384 << 16));
@@ -54,7 +53,6 @@ void cScenario_isEventStartOk_0x2c3e40(uint8_t* __restrict rdram, R5900Context* 
         }
     }
     // 0x2c3e5c: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x2C3E5Cu;
     SET_GPR_U32(ctx, 31, 0x2C3E64u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x2c3e64u)) {
         return;
@@ -62,7 +60,6 @@ void cScenario_isEventStartOk_0x2c3e40(uint8_t* __restrict rdram, R5900Context* 
 label_2c3e64:
     // 0x2c3e64: 0xc04aebc  jal         func_12BAF0
     SET_GPR_U32(ctx, 31, 0x2C3E6Cu);
-    ctx->pc = 0x2C3E68u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2C3E64u;
     // 0x2c3e68: 0x40202d  daddu       $a0, $v0, $zero (Delay Slot)

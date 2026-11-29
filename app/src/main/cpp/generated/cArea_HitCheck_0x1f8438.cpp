@@ -84,7 +84,6 @@ void cArea_HitCheck_0x1f8438(uint8_t* __restrict rdram, R5900Context* __restrict
     }
 label_1f8460:
     // 0x1f8460: 0xc07e174  jal         func_1F85D0
-    ctx->pc = 0x1F8460u;
     SET_GPR_U32(ctx, 31, 0x1F8468u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_001F85D0_0x1f85d0, 0x1f85d0u, 0x1f8468u)) {
         return;
@@ -107,7 +106,6 @@ label_1f8468:
     }
 label_1f8470:
     // 0x1f8470: 0xc07e204  jal         func_1F8810
-    ctx->pc = 0x1F8470u;
     SET_GPR_U32(ctx, 31, 0x1F8478u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_001F8810_0x1f8810, 0x1f8810u, 0x1f8478u)) {
         return;

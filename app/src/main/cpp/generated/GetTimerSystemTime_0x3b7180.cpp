@@ -36,7 +36,6 @@ void GetTimerSystemTime_0x3b7180(uint8_t* __restrict rdram, R5900Context* __rest
     ctx->pc = 0x3b7188u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 31));
     // 0x3b718c: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x3B718Cu;
     SET_GPR_U32(ctx, 31, 0x3B7194u);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x3b7194u)) {
         return;
@@ -55,7 +54,6 @@ label_3b7194:
     ctx->pc = 0x3b71a4u;
     SET_GPR_S32(ctx, 8, (int32_t)runtime->Load32(rdram, ctx, 0x10001010u));
     // 0x3b71a8: 0xdc8abe90  ld          $t2, -0x4170($a0)
-    ctx->pc = 0x3b71a8u;
     SET_GPR_U64(ctx, 10, FAST_READ64(0x3FBE90u));
     // 0x3b71ac: 0x31090800  andi        $t1, $t0, 0x800
     SET_GPR_U64(ctx, 9, GPR_U64(ctx, 8) & (uint64_t)(uint16_t)2048);
@@ -109,7 +107,6 @@ label_3b71c0:
         }
     }
     // 0x3b71e0: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B71E0u;
     SET_GPR_U32(ctx, 31, 0x3B71E8u);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b71e8u)) {
         return;

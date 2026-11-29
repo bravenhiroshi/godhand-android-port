@@ -165,7 +165,6 @@ label_360088:
     WRITE32(ADD32(GPR_U32(ctx, 19), 0), GPR_U32(ctx, 17));
     // 0x3600ac: 0xc0ceb7e  jal         func_33ADF8
     SET_GPR_U32(ctx, 31, 0x3600B4u);
-    ctx->pc = 0x3600B0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3600ACu;
     // 0x3600b0: 0x3a0202d  daddu       $a0, $sp, $zero (Delay Slot)

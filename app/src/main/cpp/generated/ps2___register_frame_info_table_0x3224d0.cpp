@@ -22,7 +22,6 @@ void ps2___register_frame_info_table_0x3224d0(uint8_t* __restrict rdram, R5900Co
     // 0x3224d0: 0x3c030075  lui         $v1, 0x75
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)117 << 16));
     // 0x3224d4: 0x8c625c18  lw          $v0, 0x5C18($v1)
-    ctx->pc = 0x3224d4u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x755C18u));
     // 0x3224d8: 0xaca4000c  sw          $a0, 0xC($a1)
     ctx->pc = 0x3224d8u;

@@ -36,7 +36,6 @@ void InitFieldsAndVtable600_1B1B38_0x1b1b38(uint8_t* __restrict rdram, R5900Cont
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1b1b44: 0xc06dba4  jal         func_1B6E90
     SET_GPR_U32(ctx, 31, 0x1B1B4Cu);
-    ctx->pc = 0x1B1B48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1B1B44u;
     // 0x1b1b48: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)

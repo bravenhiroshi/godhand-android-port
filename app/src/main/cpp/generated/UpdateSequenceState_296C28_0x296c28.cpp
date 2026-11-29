@@ -89,7 +89,6 @@ void UpdateSequenceState_296C28_0x296c28(uint8_t* __restrict rdram, R5900Context
 label_296c54:
     // 0x296c54: 0xc0a5b2a  jal         func_296CA8
     SET_GPR_U32(ctx, 31, 0x296C5Cu);
-    ctx->pc = 0x296C58u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x296C54u;
     // 0x296c58: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -110,7 +109,6 @@ label_296c5c:
 label_296c68:
     // 0x296c68: 0xc0a5b76  jal         func_296DD8
     SET_GPR_U32(ctx, 31, 0x296C70u);
-    ctx->pc = 0x296C6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x296C68u;
     // 0x296c6c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -137,7 +135,6 @@ label_296c70:
     }
     // 0x296c78: 0xc0a5bbc  jal         func_296EF0
     SET_GPR_U32(ctx, 31, 0x296C80u);
-    ctx->pc = 0x296C7Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x296C78u;
     // 0x296c7c: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -66,7 +66,6 @@ void KillEffect_306168_0x306168(uint8_t* __restrict rdram, R5900Context* __restr
     {
         const bool branch_taken_0x30618c = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x30618c) {
-            ctx->pc = 0x306190u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x30618Cu;
             // 0x306190: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)
@@ -140,7 +139,6 @@ label_3061a4:
 label_3061b4:
     // 0x3061b4: 0xc0c0348  jal         func_300D20
     SET_GPR_U32(ctx, 31, 0x3061BCu);
-    ctx->pc = 0x3061B8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3061B4u;
     // 0x3061b8: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
@@ -170,7 +168,6 @@ label_3061c4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3061c8: 0xc0bee26  jal         func_2FB898
     SET_GPR_U32(ctx, 31, 0x3061D0u);
-    ctx->pc = 0x3061CCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3061C8u;
     // 0x3061cc: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
@@ -198,7 +195,6 @@ label_3061d0:
 label_3061d8:
     // 0x3061d8: 0xc0bee26  jal         func_2FB898
     SET_GPR_U32(ctx, 31, 0x3061E0u);
-    ctx->pc = 0x3061DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3061D8u;
     // 0x3061dc: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)
@@ -212,7 +208,6 @@ label_3061e0:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x3061e4: 0xc0c0348  jal         func_300D20
     SET_GPR_U32(ctx, 31, 0x3061ECu);
-    ctx->pc = 0x3061E8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3061E4u;
     // 0x3061e8: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

@@ -32,7 +32,6 @@ void Tramp__IO_file_doallocate_38EF80_0x38ef80(uint8_t* __restrict rdram, R5900C
     ctx->pc = 0x38ef84u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x38ef88: 0xc0e3cf6  jal         func_38F3D8
-    ctx->pc = 0x38EF88u;
     SET_GPR_U32(ctx, 31, 0x38EF90u);
     if (!runtime->callDirectStatic(rdram, ctx, &ps2__IO_file_doallocate_0x38f3d8, 0x38f3d8u, 0x38ef90u)) {
         return;

@@ -111,7 +111,6 @@ label_26bb20:
     }
     // 0x26bb28: 0xc073fa2  jal         func_1CFE88
     SET_GPR_U32(ctx, 31, 0x26BB30u);
-    ctx->pc = 0x26BB2Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x26BB28u;
     // 0x26bb2c: 0x26310001  addiu       $s1, $s1, 0x1 (Delay Slot)

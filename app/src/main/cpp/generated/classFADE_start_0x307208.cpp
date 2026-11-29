@@ -97,7 +97,6 @@ void classFADE_start_0x307208(uint8_t* __restrict rdram, R5900Context* __restric
     // 0x307268: 0x3c030074  lui         $v1, 0x74
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)116 << 16));
     // 0x30726c: 0x8c637a04  lw          $v1, 0x7A04($v1)
-    ctx->pc = 0x30726cu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A04u));
     // 0x307270: 0x621004  sllv        $v0, $v0, $v1
     SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 2), GPR_U32(ctx, 3) & 0x1F));
@@ -110,7 +109,6 @@ void classFADE_start_0x307208(uint8_t* __restrict rdram, R5900Context* __restric
     // 0x30727c: 0x3c02003c  lui         $v0, 0x3C
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)60 << 16));
     // 0x307280: 0x8c421180  lw          $v0, 0x1180($v0)
-    ctx->pc = 0x307280u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C1180u));
     // 0x307284: 0x21fc3  sra         $v1, $v0, 31
     SET_GPR_S32(ctx, 3, SRA32(GPR_S32(ctx, 2), 31));
@@ -136,7 +134,6 @@ void classFADE_start_0x307208(uint8_t* __restrict rdram, R5900Context* __restric
     // 0x3072ac: 0x3c020058  lui         $v0, 0x58
     SET_GPR_S32(ctx, 2, (int32_t)((uint32_t)88 << 16));
     // 0x3072b0: 0x94426b80  lhu         $v0, 0x6B80($v0)
-    ctx->pc = 0x3072b0u;
     SET_GPR_ZE32(ctx, 2, (uint16_t)FAST_READ16(0x586B80u));
     // 0x3072b4: 0x21900  sll         $v1, $v0, 4
     SET_GPR_S32(ctx, 3, (int32_t)SLL32(GPR_U32(ctx, 2), 4));
@@ -263,7 +260,6 @@ label_307344:
     // 0x30734c: 0x24060001  addiu       $a2, $zero, 0x1
     SET_GPR_S32(ctx, 6, (int32_t)ADD32(GPR_U32(ctx, 0), 1));
     // 0x307350: 0xc0c1dd8  jal         func_307760
-    ctx->pc = 0x307350u;
     SET_GPR_U32(ctx, 31, 0x307358u);
     if (!runtime->callDirectStatic(rdram, ctx, &classFADE_setOt_0x307760, 0x307760u, 0x307358u)) {
         return;

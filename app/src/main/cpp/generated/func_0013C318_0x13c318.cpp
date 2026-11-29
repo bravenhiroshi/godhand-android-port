@@ -66,7 +66,6 @@ void func_0013C318_0x13c318(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x13c340 = (GPR_S64(ctx, 2) >= 0);
         if (branch_taken_0x13c340) {
-            ctx->pc = 0x13C344u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x13C340u;
             // 0x13c344: 0x651024  and         $v0, $v1, $a1 (Delay Slot)

@@ -84,7 +84,6 @@ label_292c54:
     ctx->pc = 0x292c60u;
     WRITE128(ADD32(GPR_U32(ctx, 29), 64), _mm_castps_si128(ctx->vu0_vf[0]));
     // 0x292c64: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x292C64u;
     SET_GPR_U32(ctx, 31, 0x292C6Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x292c6cu)) {
         return;
@@ -206,7 +205,6 @@ label_292cd4:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     // 0x292cfc: 0xc0a4174  jal         func_2905D0
     SET_GPR_U32(ctx, 31, 0x292D04u);
-    ctx->pc = 0x292D00u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x292CFCu;
     // 0x292d00: 0x382d  daddu       $a3, $zero, $zero (Delay Slot)

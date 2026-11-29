@@ -41,7 +41,6 @@ void Fin__5cR022_0x799980(uint8_t* __restrict rdram, R5900Context* __restrict ct
     // 0x79998c: 0x24840010  addiu       $a0, $a0, 0x10 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), 16));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2AA078u;
     if (!runtime->callDirectStatic(rdram, ctx, &cIDBase_release_0x2aa078, 0x2AA078u, 0x799990u)) {
         return;
     }
@@ -52,7 +51,6 @@ label_799990:
     ctx->pc = 0x799994u;
     SET_GPR_U64(ctx, 31, READ64(ADD32(GPR_U32(ctx, 29), 0)));
     // 0x799998: 0x8c622384  lw          $v0, 0x2384($v1)
-    ctx->pc = 0x799998u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3C2384u));
     // 0x79999c: 0x8c440000  lw          $a0, 0x0($v0)
     ctx->pc = 0x79999cu;

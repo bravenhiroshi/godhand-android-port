@@ -58,7 +58,6 @@ void func_0037C330_0x37c330(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x37c350: 0xc0df0e2  jal         func_37C388
-    ctx->pc = 0x37C350u;
     SET_GPR_U32(ctx, 31, 0x37C358u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0037C388_0x37c388, 0x37c388u, 0x37c358u)) {
         return;
@@ -81,7 +80,6 @@ label_37c358:
     }
 label_37c360:
     // 0x37c360: 0xc0df108  jal         func_37C420
-    ctx->pc = 0x37C360u;
     SET_GPR_U32(ctx, 31, 0x37C368u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0037C420_0x37c420, 0x37c420u, 0x37c368u)) {
         return;
@@ -104,7 +102,6 @@ label_37c368:
     }
 label_37c370:
     // 0x37c370: 0xc0df130  jal         func_37C4C0
-    ctx->pc = 0x37C370u;
     SET_GPR_U32(ctx, 31, 0x37C378u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0037C4C0_0x37c4c0, 0x37c4c0u, 0x37c378u)) {
         return;

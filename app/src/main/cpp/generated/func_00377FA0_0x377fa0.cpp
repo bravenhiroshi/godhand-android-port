@@ -24,10 +24,8 @@ void func_00377FA0_0x377fa0(uint8_t* __restrict rdram, R5900Context* __restrict 
     // 0x377fa4: 0x2445a790  addiu       $a1, $v0, -0x5870
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 2), 4294944656));
     // 0x377fa8: 0x84a30020  lh          $v1, 0x20($a1)
-    ctx->pc = 0x377fa8u;
     SET_GPR_S32(ctx, 3, (int16_t)FAST_READ16(0x76A7B0u));
     // 0x377fac: 0x94a40020  lhu         $a0, 0x20($a1)
-    ctx->pc = 0x377facu;
     SET_GPR_ZE32(ctx, 4, (uint16_t)FAST_READ16(0x76A7B0u));
     // 0x377fb0: 0x31040  sll         $v0, $v1, 1
     SET_GPR_S32(ctx, 2, (int32_t)SLL32(GPR_U32(ctx, 3), 1));

@@ -68,8 +68,7 @@ void BufHolder_deletingDtor_0x1483c8(uint8_t* __restrict rdram, R5900Context* __
     // 0x1483f0: 0x8ca4ffe0  lw          $a0, -0x20($a1) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 5), 4294967264)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x2A9680u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x2A9680u, 0x1483ECu, 0x1483F4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &cHeap_free_0x2a9680, 0x2A9680u, 0x1483F4u)) {
         return;
     }
 label_1483f4:
@@ -93,7 +92,6 @@ label_1483f8:
     }
     // 0x148400: 0xc0c3d68  jal         func_30F5A0
     SET_GPR_U32(ctx, 31, 0x148408u);
-    ctx->pc = 0x148404u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x148400u;
     // 0x148404: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

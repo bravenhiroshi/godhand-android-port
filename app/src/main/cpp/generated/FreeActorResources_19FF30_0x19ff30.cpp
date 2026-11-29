@@ -71,7 +71,6 @@ void FreeActorResources_19FF30_0x19ff30(uint8_t* __restrict rdram, R5900Context*
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 3) + (uint64_t)GPR_U64(ctx, 0));
     // 0x19ff64: 0xc07f89e  jal         func_1FE278
     SET_GPR_U32(ctx, 31, 0x19FF6Cu);
-    ctx->pc = 0x19FF68u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19FF64u;
     // 0x19ff68: 0x24844380  addiu       $a0, $a0, 0x4380 (Delay Slot)
@@ -89,7 +88,6 @@ label_19ff70:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x19ff74: 0xc070a08  jal         func_1C2820
     SET_GPR_U32(ctx, 31, 0x19FF7Cu);
-    ctx->pc = 0x19FF78u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x19FF74u;
     // 0x19ff78: 0x220282d  daddu       $a1, $s1, $zero (Delay Slot)

@@ -37,7 +37,6 @@ void sfply_AdjustPrepEnd_0x357648(uint8_t* __restrict rdram, R5900Context* __res
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x357654: 0xc0d5d9e  jal         func_357678
     SET_GPR_U32(ctx, 31, 0x35765Cu);
-    ctx->pc = 0x357658u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x357654u;
     // 0x357658: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -49,7 +48,6 @@ void sfply_AdjustPrepEnd_0x357648(uint8_t* __restrict rdram, R5900Context* __res
 label_35765c:
     // 0x35765c: 0xc0d5dc8  jal         func_357720
     SET_GPR_U32(ctx, 31, 0x357664u);
-    ctx->pc = 0x357660u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35765Cu;
     // 0x357660: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

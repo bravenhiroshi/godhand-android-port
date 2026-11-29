@@ -45,7 +45,6 @@ void UiPanel_setMessAndShow_0x1e7908(uint8_t* __restrict rdram, R5900Context* __
     SET_GPR_U64(ctx, 17, (uint64_t)GPR_U64(ctx, 6) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1e7920: 0xc0b5958  jal         func_2D6560
     SET_GPR_U32(ctx, 31, 0x1E7928u);
-    ctx->pc = 0x1E7924u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E7920u;
     // 0x1e7924: 0x260405fc  addiu       $a0, $s0, 0x5FC (Delay Slot)
@@ -61,7 +60,6 @@ label_1e7928:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1e7930: 0xc079d4e  jal         func_1E7538
     SET_GPR_U32(ctx, 31, 0x1E7938u);
-    ctx->pc = 0x1E7934u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E7930u;
     // 0x1e7934: 0x282d  daddu       $a1, $zero, $zero (Delay Slot)
@@ -77,7 +75,6 @@ label_1e7938:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x1e7940: 0xc079d4e  jal         func_1E7538
     SET_GPR_U32(ctx, 31, 0x1E7948u);
-    ctx->pc = 0x1E7944u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E7940u;
     // 0x1e7944: 0x24050001  addiu       $a1, $zero, 0x1 (Delay Slot)

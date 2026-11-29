@@ -77,7 +77,6 @@ label_394378:
     {
         const bool branch_taken_0x394380 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 19));
         if (branch_taken_0x394380) {
-            ctx->pc = 0x394384u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x394380u;
             // 0x394384: 0x2631ffff  addiu       $s1, $s1, -0x1 (Delay Slot)
@@ -97,8 +96,7 @@ label_394378:
     // 0x394390: 0x30a500ff  andi        $a1, $a1, 0xFF (Delay Slot)
     SET_GPR_U64(ctx, 5, GPR_U64(ctx, 5) & (uint64_t)(uint16_t)255);
     ctx->in_delay_slot = false;
-    ctx->pc = 0x394328u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x394328u, 0x39438Cu, 0x394394u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &patch_394328_0x394328, 0x394328u, 0x394394u)) {
         return;
     }
 label_394394:

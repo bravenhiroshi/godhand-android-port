@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "r501_functions.h"
 
 #include "ps2_syscalls.h"
@@ -46,8 +47,7 @@ void dptofp_0x79d7a8(uint8_t* __restrict rdram, R5900Context* __restrict ctx, PS
     // 0x79d7bc: 0x27a40020  addiu       $a0, $sp, 0x20 (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), 32));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79CC38u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79CC38u, 0x79D7B8u, 0x79D7C0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___unpack_d_0x79cc38, 0x79CC38u, 0x79D7C0u)) {
         return;
     }
 label_79d7c0:
@@ -83,8 +83,7 @@ label_79d7c0:
     // 0x79d7ec: 0x102380a  movz        $a3, $t0, $v0 (Delay Slot)
     if (GPR_U64(ctx, 2) == 0) SET_GPR_VEC(ctx, 7, GPR_VEC(ctx, 8));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x79CA98u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x79CA98u, 0x79D7E8u, 0x79D7F0u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &ps2___make_fp_0x79ca98, 0x79CA98u, 0x79D7F0u)) {
         return;
     }
 label_79d7f0:

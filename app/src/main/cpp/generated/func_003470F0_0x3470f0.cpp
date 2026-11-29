@@ -61,7 +61,6 @@ void func_003470F0_0x3470f0(uint8_t* __restrict rdram, R5900Context* __restrict 
     {
         const bool branch_taken_0x347110 = (GPR_U64(ctx, 4) == GPR_U64(ctx, 0));
         if (branch_taken_0x347110) {
-            ctx->pc = 0x347114u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x347110u;
             // 0x347114: 0x24020003  addiu       $v0, $zero, 0x3 (Delay Slot)
@@ -107,7 +106,6 @@ label_347128:
     {
         const bool branch_taken_0x347128 = (GPR_U64(ctx, 3) == GPR_U64(ctx, 2));
         if (branch_taken_0x347128) {
-            ctx->pc = 0x34712Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x347128u;
             // 0x34712c: 0x24100003  addiu       $s0, $zero, 0x3 (Delay Slot)
@@ -151,7 +149,6 @@ label_347138:
 label_347140:
     // 0x347140: 0xc0d22f8  jal         func_348BE0
     SET_GPR_U32(ctx, 31, 0x347148u);
-    ctx->pc = 0x347144u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x347140u;
     // 0x347144: 0x24848900  addiu       $a0, $a0, -0x7700 (Delay Slot)

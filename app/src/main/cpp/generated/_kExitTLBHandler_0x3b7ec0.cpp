@@ -355,7 +355,6 @@ label_3b7fd0:
     // 0x3b7fd0: 0x20f809  jalr        $at
 label_3b7fd4:
     if (ctx->pc == 0x3B7FD4u) {
-        ctx->pc = 0x3B7FD4u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x3B7FD0u;
         // 0x3b7fd4: 0x27bd1000  addiu       $sp, $sp, 0x1000 (Delay Slot)

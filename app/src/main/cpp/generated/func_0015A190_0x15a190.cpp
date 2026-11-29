@@ -113,7 +113,6 @@ void func_0015A190_0x15a190(uint8_t* __restrict rdram, R5900Context* __restrict 
         }
     }
     // 0x15a204: 0xc0e8910  jal         func_3A2440
-    ctx->pc = 0x15A204u;
     SET_GPR_U32(ctx, 31, 0x15A20Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &sqrtf_0x3a2440, 0x3a2440u, 0x15a20cu)) {
         return;
@@ -228,7 +227,6 @@ label_15a280:
     {
         const bool branch_taken_0x15a298 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x15a298) {
-            ctx->pc = 0x15A29Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x15A298u;
             // 0x15a29c: 0x24160002  addiu       $s6, $zero, 0x2 (Delay Slot)
@@ -304,7 +302,6 @@ label_15a2a0:
         }
     }
     // 0x15a30c: 0xc0e8910  jal         func_3A2440
-    ctx->pc = 0x15A30Cu;
     SET_GPR_U32(ctx, 31, 0x15A314u);
     if (!runtime->callDirectStatic(rdram, ctx, &sqrtf_0x3a2440, 0x3a2440u, 0x15a314u)) {
         return;

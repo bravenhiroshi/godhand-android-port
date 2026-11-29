@@ -65,7 +65,6 @@ label_1ae724:
     {
         const bool branch_taken_0x1ae738 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x1ae738) {
-            ctx->pc = 0x1AE73Cu;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1AE738u;
             // 0x1ae73c: 0x24020002  addiu       $v0, $zero, 0x2 (Delay Slot)

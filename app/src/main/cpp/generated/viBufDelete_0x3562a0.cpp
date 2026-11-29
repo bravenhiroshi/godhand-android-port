@@ -39,7 +39,6 @@ void viBufDelete_0x3562a0(uint8_t* __restrict rdram, R5900Context* __restrict ct
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x3562b0: 0xc0d5620  jal         func_355880
     SET_GPR_U32(ctx, 31, 0x3562B8u);
-    ctx->pc = 0x3562B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x3562B0u;
     // 0x3562b4: 0x24040005  addiu       $a0, $zero, 0x5 (Delay Slot)

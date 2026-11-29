@@ -24,7 +24,6 @@ void Obj0000_PreDec_D_003EC450_340520_0x340520(uint8_t* __restrict rdram, R5900C
     // 0x340524: 0x2463c450  addiu       $v1, $v1, -0x3BB0
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 3), 4294952016));
     // 0x340528: 0x8c620000  lw          $v0, 0x0($v1)
-    ctx->pc = 0x340528u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3EC450u));
     // 0x34052c: 0x2442ffff  addiu       $v0, $v0, -0x1
     SET_GPR_S32(ctx, 2, (int32_t)ADD32(GPR_U32(ctx, 2), 4294967295));

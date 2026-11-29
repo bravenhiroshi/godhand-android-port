@@ -65,7 +65,6 @@ void sfhds_AnlyAudio_0x34d820(uint8_t* __restrict rdram, R5900Context* __restric
     SET_GPR_S32(ctx, 6, (int32_t)((uint32_t)54 << 16));
     // 0x34d848: 0xc0d36a2  jal         func_34DA88
     SET_GPR_U32(ctx, 31, 0x34D850u);
-    ctx->pc = 0x34D84Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34D848u;
     // 0x34d84c: 0x24c6e148  addiu       $a2, $a2, -0x1EB8 (Delay Slot)
@@ -86,7 +85,6 @@ label_34d850:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34d860: 0xc0d36a2  jal         func_34DA88
     SET_GPR_U32(ctx, 31, 0x34D868u);
-    ctx->pc = 0x34D864u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34D860u;
     // 0x34d864: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -107,7 +105,6 @@ label_34d868:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34d878: 0xc0d36a2  jal         func_34DA88
     SET_GPR_U32(ctx, 31, 0x34D880u);
-    ctx->pc = 0x34D87Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34D878u;
     // 0x34d87c: 0x200282d  daddu       $a1, $s0, $zero (Delay Slot)
@@ -128,7 +125,6 @@ label_34d880:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 16) + (uint64_t)GPR_U64(ctx, 0));
     // 0x34d890: 0xc0d36a2  jal         func_34DA88
     SET_GPR_U32(ctx, 31, 0x34D898u);
-    ctx->pc = 0x34D894u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x34D890u;
     // 0x34d894: 0x24c6e2a8  addiu       $a2, $a2, -0x1D58 (Delay Slot)

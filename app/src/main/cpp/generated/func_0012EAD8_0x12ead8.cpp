@@ -158,7 +158,6 @@ label_12eb48:
 label_12eb60:
     // 0x12eb60: 0xc0c3d54  jal         func_30F550
     SET_GPR_U32(ctx, 31, 0x12EB68u);
-    ctx->pc = 0x12EB64u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12EB60u;
     // 0x12eb64: 0x24040190  addiu       $a0, $zero, 0x190 (Delay Slot)
@@ -256,7 +255,6 @@ label_12eba8:
 label_12ebc4:
     // 0x12ebc4: 0xc0c3d54  jal         func_30F550
     SET_GPR_U32(ctx, 31, 0x12EBCCu);
-    ctx->pc = 0x12EBC8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x12EBC4u;
     // 0x12ebc8: 0x24040190  addiu       $a0, $zero, 0x190 (Delay Slot)

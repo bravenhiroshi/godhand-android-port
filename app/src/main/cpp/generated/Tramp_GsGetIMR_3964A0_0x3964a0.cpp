@@ -32,7 +32,6 @@ void Tramp_GsGetIMR_3964A0_0x3964a0(uint8_t* __restrict rdram, R5900Context* __r
     ctx->pc = 0x3964a4u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x3964a8: 0xc0ebff0  jal         func_3AFFC0
-    ctx->pc = 0x3964A8u;
     SET_GPR_U32(ctx, 31, 0x3964B0u);
     if (!runtime->callDirectStatic(rdram, ctx, &GsGetIMR_0x3affc0, 0x3affc0u, 0x3964b0u)) {
         return;

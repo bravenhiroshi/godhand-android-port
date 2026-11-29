@@ -113,7 +113,6 @@ void func_002170B8_0x2170b8(uint8_t* __restrict rdram, R5900Context* __restrict 
 label_2170ec:
     // 0x2170ec: 0xc09d91a  jal         func_276468
     SET_GPR_U32(ctx, 31, 0x2170F4u);
-    ctx->pc = 0x2170F0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2170ECu;
     // 0x2170f0: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -146,7 +145,6 @@ label_2170f4:
     SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 2)));
     // 0x217118: 0xc0aa15e  jal         func_2A8578
     SET_GPR_U32(ctx, 31, 0x217120u);
-    ctx->pc = 0x21711Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x217118u;
     // 0x21711c: 0xc23021  addu        $a2, $a2, $v0 (Delay Slot)
@@ -165,7 +163,6 @@ label_217120:
     WRITE32(ADD32(GPR_U32(ctx, 17), 1520), GPR_U32(ctx, 2));
     // 0x21712c: 0xc07e804  jal         func_1FA010
     SET_GPR_U32(ctx, 31, 0x217134u);
-    ctx->pc = 0x217130u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x21712Cu;
     // 0x217130: 0x24849b70  addiu       $a0, $a0, -0x6490 (Delay Slot)
@@ -446,7 +443,6 @@ label_217240:
     }
     // 0x217248: 0xc09c176  jal         func_2705D8
     SET_GPR_U32(ctx, 31, 0x217250u);
-    ctx->pc = 0x21724Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x217248u;
     // 0x21724c: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)
@@ -535,7 +531,6 @@ label_217274:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x217298: 0xc09afbc  jal         func_26BEF0
     SET_GPR_U32(ctx, 31, 0x2172A0u);
-    ctx->pc = 0x21729Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x217298u;
     // 0x21729c: 0x302d  daddu       $a2, $zero, $zero (Delay Slot)
@@ -598,7 +593,6 @@ label_2172d4:
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 17) + (uint64_t)GPR_U64(ctx, 0));
     // 0x2172d8: 0xc052dcc  jal         func_14B730
     SET_GPR_U32(ctx, 31, 0x2172E0u);
-    ctx->pc = 0x2172DCu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2172D8u;
     // 0x2172dc: 0x24a565b0  addiu       $a1, $a1, 0x65B0 (Delay Slot)

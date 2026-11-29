@@ -37,7 +37,6 @@ void InitPools_1FDFA8_0x1fdfa8(uint8_t* __restrict rdram, R5900Context* __restri
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1fdfb4: 0xc07f862  jal         func_1FE188
     SET_GPR_U32(ctx, 31, 0x1FDFBCu);
-    ctx->pc = 0x1FDFB8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FDFB4u;
     // 0x1fdfb8: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -49,7 +48,6 @@ void InitPools_1FDFA8_0x1fdfa8(uint8_t* __restrict rdram, R5900Context* __restri
 label_1fdfbc:
     // 0x1fdfbc: 0xc07f8ae  jal         func_1FE2B8
     SET_GPR_U32(ctx, 31, 0x1FDFC4u);
-    ctx->pc = 0x1FDFC0u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1FDFBCu;
     // 0x1fdfc0: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

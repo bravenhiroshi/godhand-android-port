@@ -127,7 +127,6 @@ label_349f24:
     // 0x349f24: 0x1440000f  bnez        $v0, . + 4 + (0xF << 2)
 label_349f28:
     if (ctx->pc == 0x349F28u) {
-        ctx->pc = 0x349F28u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x349F24u;
         // 0x349f28: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -226,7 +225,6 @@ label_349f50:
     // 0x349f50: 0x14400004  bnez        $v0, . + 4 + (0x4 << 2)
 label_349f54:
     if (ctx->pc == 0x349F54u) {
-        ctx->pc = 0x349F54u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x349F50u;
         // 0x349f54: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)
@@ -257,7 +255,6 @@ label_349f5c:
         ctx->pc = 0x349F60u;
         goto label_349f60;
     }
-    ctx->pc = 0x349F58u;
     SET_GPR_U32(ctx, 31, 0x349F60u);
     if (!runtime->callDirectStatic(rdram, ctx, &func_0034AA20_0x34aa20, 0x34aa20u, 0x349f60u)) {
         return;
@@ -285,7 +282,6 @@ label_349f74:
     // 0x349f74: 0x3e00008  jr          $ra
 label_349f78:
     if (ctx->pc == 0x349F78u) {
-        ctx->pc = 0x349F78u;
         ctx->in_delay_slot = true;
         ctx->branch_pc = 0x349F74u;
         // 0x349f78: 0x27bd0030  addiu       $sp, $sp, 0x30 (Delay Slot)

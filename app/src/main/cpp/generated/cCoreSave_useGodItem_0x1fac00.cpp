@@ -31,7 +31,6 @@ void cCoreSave_useGodItem_0x1fac00(uint8_t* __restrict rdram, R5900Context* __re
     // 0x1fac04: 0x3c050008  lui         $a1, 0x8
     SET_GPR_S32(ctx, 5, (int32_t)((uint32_t)8 << 16));
     // 0x1fac08: 0x8c437a2c  lw          $v1, 0x7A2C($v0)
-    ctx->pc = 0x1fac08u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A2Cu));
     // 0x1fac0c: 0x651824  and         $v1, $v1, $a1
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 5));

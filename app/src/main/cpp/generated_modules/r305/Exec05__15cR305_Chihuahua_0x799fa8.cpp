@@ -92,7 +92,6 @@ void Exec05__15cR305_Chihuahua_0x799fa8(uint8_t* __restrict rdram, R5900Context*
     }
     // 0x799fd8: 0xc0c73be  jal         func_31CEF8
     SET_GPR_U32(ctx, 31, 0x799FE0u);
-    ctx->pc = 0x31CEF8u;
     if (!runtime->callDirectStatic(rdram, ctx, &Rnd_0x31cef8, 0x31CEF8u, 0x799FE0u)) {
         return;
     }
@@ -116,7 +115,6 @@ label_799fe0:
     // 0x799ff8: 0xae02000c  sw          $v0, 0xC($s0) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 16), 12), GPR_U32(ctx, 2));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x1B2018u;
     if (!runtime->callDirectStatic(rdram, ctx, &cOm71_SetMotion010_0x1b2018, 0x1B2018u, 0x799FFCu)) {
         return;
     }

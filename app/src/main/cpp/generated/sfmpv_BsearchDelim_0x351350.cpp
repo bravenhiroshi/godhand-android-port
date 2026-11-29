@@ -93,7 +93,6 @@ void sfmpv_BsearchDelim_0x351350(uint8_t* __restrict rdram, R5900Context* __rest
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 21) + (uint64_t)GPR_U64(ctx, 0));
     // 0x351398: 0xc0da49c  jal         func_369270
     SET_GPR_U32(ctx, 31, 0x3513A0u);
-    ctx->pc = 0x35139Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x351398u;
     // 0x35139c: 0x822021  addu        $a0, $a0, $v0 (Delay Slot)
@@ -188,7 +187,6 @@ label_3513d0:
     SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 19) + (uint64_t)GPR_U64(ctx, 0));
     // 0x351400: 0xc0e9452  jal         func_3A5148
     SET_GPR_U32(ctx, 31, 0x351408u);
-    ctx->pc = 0x351404u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x351400u;
     // 0x351404: 0xb32823  subu        $a1, $a1, $s3 (Delay Slot)
@@ -209,7 +207,6 @@ label_351408:
     SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 29), GPR_U32(ctx, 19)));
     // 0x351418: 0xc0e9452  jal         func_3A5148
     SET_GPR_U32(ctx, 31, 0x351420u);
-    ctx->pc = 0x35141Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x351418u;
     // 0x35141c: 0x2610fffd  addiu       $s0, $s0, -0x3 (Delay Slot)
@@ -241,7 +238,6 @@ label_351420:
 label_351430:
     // 0x351430: 0xc0da476  jal         func_3691D8
     SET_GPR_U32(ctx, 31, 0x351438u);
-    ctx->pc = 0x351434u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x351430u;
     // 0x351434: 0x3b42021  addu        $a0, $sp, $s4 (Delay Slot)
@@ -303,7 +299,6 @@ label_35145c:
     SET_GPR_U64(ctx, 5, (uint64_t)GPR_U64(ctx, 2) + (uint64_t)GPR_U64(ctx, 0));
     // 0x351468: 0xc0da49c  jal         func_369270
     SET_GPR_U32(ctx, 31, 0x351470u);
-    ctx->pc = 0x35146Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x351468u;
     // 0x35146c: 0x822021  addu        $a0, $a0, $v0 (Delay Slot)
@@ -333,7 +328,6 @@ label_351470:
 label_35147c:
     // 0x35147c: 0xc0da476  jal         func_3691D8
     SET_GPR_U32(ctx, 31, 0x351484u);
-    ctx->pc = 0x351480u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35147Cu;
     // 0x351480: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

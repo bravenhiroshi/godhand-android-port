@@ -100,7 +100,6 @@ label_1fa8b4:
     // 0x1fa8b8: 0x3c040200  lui         $a0, 0x200
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)512 << 16));
     // 0x1fa8bc: 0x8c437a34  lw          $v1, 0x7A34($v0)
-    ctx->pc = 0x1fa8bcu;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A34u));
     // 0x1fa8c0: 0x641824  and         $v1, $v1, $a0
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 4));

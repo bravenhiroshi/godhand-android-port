@@ -64,7 +64,6 @@ label_3b2918:
     // 0x3b2918: 0x3c030040  lui         $v1, 0x40
     SET_GPR_S32(ctx, 3, (int32_t)((uint32_t)64 << 16));
     // 0x3b291c: 0x8c62ae54  lw          $v0, -0x51AC($v1)
-    ctx->pc = 0x3b291cu;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3FAE54u));
     // 0x3b2920: 0x10400007  beqz        $v0, . + 4 + (0x7 << 2)
     ctx->pc = 0x3B2920u;
@@ -124,7 +123,6 @@ label_3b2948:
     }
 label_3b2950:
     // 0x3b2950: 0xc0ed8e8  jal         func_3B63A0
-    ctx->pc = 0x3B2950u;
     SET_GPR_U32(ctx, 31, 0x3B2958u);
     if (!runtime->callDirectStatic(rdram, ctx, &DIntr_0x3b63a0, 0x3b63a0u, 0x3b2958u)) {
         return;
@@ -267,7 +265,6 @@ label_3b29fc:
     }
 label_3b2a14:
     // 0x3b2a14: 0xc0ed8fc  jal         func_3B63F0
-    ctx->pc = 0x3B2A14u;
     SET_GPR_U32(ctx, 31, 0x3B2A1Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &EIntr_0x3b63f0, 0x3b63f0u, 0x3b2a1cu)) {
         return;

@@ -63,7 +63,6 @@ label_35fea8:
     WRITE64(ADD32(GPR_U32(ctx, 29), 8), GPR_U64(ctx, 31));
     // 0x35fec4: 0xc0e94bc  jal         func_3A52F0
     SET_GPR_U32(ctx, 31, 0x35FECCu);
-    ctx->pc = 0x35FEC8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x35FEC4u;
     // 0x35fec8: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

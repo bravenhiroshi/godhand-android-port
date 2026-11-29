@@ -85,7 +85,6 @@ void cDataManager_getReadyKind_0x28fed8(uint8_t* __restrict rdram, R5900Context*
 label_28ff20:
     // 0x28ff20: 0xc07fc8e  jal         func_1FF238
     SET_GPR_U32(ctx, 31, 0x28FF28u);
-    ctx->pc = 0x28FF24u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28FF20u;
     // 0x28ff24: 0x200202d  daddu       $a0, $s0, $zero (Delay Slot)

@@ -184,7 +184,6 @@ label_399d28:
     ctx->pc = 0x399d44u;
     { uint32_t addr = ADD32(GPR_U32(ctx, 17), 0); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint32_t shift = offset << 3; uint64_t mask = 0xFFFFFFFFFFFFFFFFull << shift; uint64_t old_data = READ64(aligned_addr); uint64_t val = GPR_U64(ctx, 4); uint64_t new_data = (old_data & ~mask) | ((val << shift) & mask); WRITE64(aligned_addr, new_data); }
     // 0x399d48: 0x8ca4866c  lw          $a0, -0x7994($a1)
-    ctx->pc = 0x399d48u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3F866Cu));
     // 0x399d4c: 0xc0ebf30  jal         func_3AFCC0
     SET_GPR_U32(ctx, 31, 0x399D54u);

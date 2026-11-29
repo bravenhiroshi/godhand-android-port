@@ -52,7 +52,6 @@ void InitTwoIdWorks_0x13e380(uint8_t* __restrict rdram, R5900Context* __restrict
     SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 17), 156));
     // 0x13e3a4: 0xc0aa7a8  jal         func_2A9EA0
     SET_GPR_U32(ctx, 31, 0x13E3ACu);
-    ctx->pc = 0x13E3A8u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13E3A4u;
     // 0x13e3a8: 0x802d  daddu       $s0, $zero, $zero (Delay Slot)
@@ -67,7 +66,6 @@ label_13e3ac:
 label_13e3b0:
     // 0x13e3b0: 0xc0aa904  jal         func_2AA410
     SET_GPR_U32(ctx, 31, 0x13E3B8u);
-    ctx->pc = 0x13E3B4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x13E3B0u;
     // 0x13e3b4: 0x220202d  daddu       $a0, $s1, $zero (Delay Slot)

@@ -93,7 +93,6 @@ label_291830:
 label_29183c:
     // 0x29183c: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x291844u);
-    ctx->pc = 0x291840u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x29183Cu;
     // 0x291840: 0x46000586  mov.s       $f22, $f0 (Delay Slot)
@@ -128,7 +127,6 @@ label_291844:
     {
         const bool branch_taken_0x291864 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x291864) {
-            ctx->pc = 0x291868u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x291864u;
             // 0x291868: 0x4600ad47  neg.s       $f21, $f21 (Delay Slot)
@@ -271,7 +269,6 @@ label_2918a8:
         }
     }
     // 0x2918cc: 0xc0b6dac  jal         func_2DB6B0
-    ctx->pc = 0x2918CCu;
     SET_GPR_U32(ctx, 31, 0x2918D4u);
     if (!runtime->callDirectStatic(rdram, ctx, &Getplayer_0x2db6b0, 0x2db6b0u, 0x2918d4u)) {
         return;
@@ -294,7 +291,6 @@ label_2918d4:
 label_2918e0:
     // 0x2918e0: 0xc0b6dac  jal         func_2DB6B0
     SET_GPR_U32(ctx, 31, 0x2918E8u);
-    ctx->pc = 0x2918E4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x2918E0u;
     // 0x2918e4: 0x46000506  mov.s       $f20, $f0 (Delay Slot)
@@ -327,7 +323,6 @@ label_2918e8:
     {
         const bool branch_taken_0x291904 = ((ctx->fcr31 & 0x800000));
         if (branch_taken_0x291904) {
-            ctx->pc = 0x291908u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x291904u;
             // 0x291908: 0x46000847  neg.s       $f1, $f1 (Delay Slot)
@@ -366,7 +361,6 @@ label_29190c:
     {
         const bool branch_taken_0x291930 = (!(ctx->fcr31 & 0x800000));
         if (branch_taken_0x291930) {
-            ctx->pc = 0x291934u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x291930u;
             // 0x291934: 0x26520001  addiu       $s2, $s2, 0x1 (Delay Slot)

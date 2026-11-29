@@ -202,7 +202,6 @@ label_1e5490:
     ctx->pc = 0x1e551cu;
     { uint32_t addr = ADD32(GPR_U32(ctx, 29), 48); uint32_t aligned_addr = addr & ~7u; uint32_t offset = addr & 7u; uint32_t shift = offset << 3; uint64_t mask = 0xFFFFFFFFFFFFFFFFull << shift; uint64_t old_data = READ64(aligned_addr); uint64_t val = GPR_U64(ctx, 4); uint64_t new_data = (old_data & ~mask) | ((val << shift) & mask); WRITE64(aligned_addr, new_data); }
     // 0x1e5520: 0x8ca20018  lw          $v0, 0x18($a1)
-    ctx->pc = 0x1e5520u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x42B950u));
     // 0x1e5524: 0xafa20038  sw          $v0, 0x38($sp)
     ctx->pc = 0x1e5524u;
@@ -216,7 +215,6 @@ label_1e5528:
     // 0x1e5530: 0x44806000  mtc1        $zero, $f12
     { uint32_t bits = GPR_U32(ctx, 0); std::memcpy(&ctx->f[12], &bits, sizeof(bits)); }
     // 0x1e5534: 0xc0c7414  jal         func_31D050
-    ctx->pc = 0x1E5534u;
     SET_GPR_U32(ctx, 31, 0x1E553Cu);
     if (!runtime->callDirectStatic(rdram, ctx, &frand_0x31d050, 0x31d050u, 0x1e553cu)) {
         return;
@@ -231,7 +229,6 @@ label_1e553c:
     {
         const bool branch_taken_0x1e5544 = (GPR_U64(ctx, 2) != GPR_U64(ctx, 0));
         if (branch_taken_0x1e5544) {
-            ctx->pc = 0x1E5548u;
             ctx->in_delay_slot = true;
             ctx->branch_pc = 0x1E5544u;
             // 0x1e5548: 0x26520001  addiu       $s2, $s2, 0x1 (Delay Slot)
@@ -273,8 +270,7 @@ label_1e553c:
 label_1e5564:
     // 0x1e5564: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x1E556Cu);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x1E5564u, 0x1E556Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x1E556Cu)) {
         return;
     }
 label_1e556c:
@@ -295,8 +291,7 @@ label_1e556c:
 label_1e5584:
     // 0x1e5584: 0xc0c73f8  jal         func_31CFE0
     SET_GPR_U32(ctx, 31, 0x1E558Cu);
-    ctx->pc = 0x31CFE0u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x31CFE0u, 0x1E5584u, 0x1E558Cu, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &irand_0x31cfe0, 0x31CFE0u, 0x1E558Cu)) {
         return;
     }
     ctx->pc = 0x1E558Cu;
@@ -1159,7 +1154,6 @@ label_1e5830:
     SET_GPR_S32(ctx, 5, (int32_t)READ32(ADD32(GPR_U32(ctx, 17), 1004)));
     // 0x1e5870: 0xc0b2ee8  jal         func_2CBBA0
     SET_GPR_U32(ctx, 31, 0x1E5878u);
-    ctx->pc = 0x1E5874u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x1E5870u;
     // 0x1e5874: 0x2484ee00  addiu       $a0, $a0, -0x1200 (Delay Slot)

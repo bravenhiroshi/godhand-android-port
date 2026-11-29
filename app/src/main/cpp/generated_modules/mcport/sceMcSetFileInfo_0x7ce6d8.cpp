@@ -76,7 +76,6 @@ void sceMcSetFileInfo_0x7ce6d8(uint8_t* __restrict rdram, R5900Context* __restri
     ctx->pc = 0x7ce714u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 16), GPR_U64(ctx, 16));
     // 0x7ce718: 0x8ee20024  lw          $v0, 0x24($s7)
-    ctx->pc = 0x7ce718u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x7D19A4u));
     // 0x7ce71c: 0x14400003  bnez        $v0, . + 4 + (0x3 << 2)
     ctx->pc = 0x7CE71Cu;
@@ -119,7 +118,6 @@ label_7ce72c:
     // 0x7ce734: 0x8ea407b4  lw          $a0, 0x7B4($s5) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 21), 1972)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3AFCF0u;
     if (!runtime->callDirectStatic(rdram, ctx, &PollSema_0x3afcf0, 0x3AFCF0u, 0x7CE738u)) {
         return;
     }
@@ -175,7 +173,6 @@ label_7ce754:
     // 0x7ce758: 0x8ea407b4  lw          $a0, 0x7B4($s5) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 21), 1972)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3AFCC0u;
     if (!runtime->callDirectStatic(rdram, ctx, &SignalSema_0x3afcc0, 0x3AFCC0u, 0x7CE75Cu)) {
         return;
     }
@@ -325,7 +322,6 @@ label_7ce764:
     // 0x7ce814: 0xae030010  sw          $v1, 0x10($s0) (Delay Slot)
     WRITE32(ADD32(GPR_U32(ctx, 16), 16), GPR_U32(ctx, 3));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3A5DA0u;
     if (!runtime->callDirectStatic(rdram, ctx, &strncpy_0x3a5da0, 0x3A5DA0u, 0x7CE818u)) {
         return;
     }
@@ -340,7 +336,6 @@ label_7ce818:
     // 0x7ce820: 0x202d  daddu       $a0, $zero, $zero (Delay Slot)
     SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 0) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3AFF20u;
     if (!runtime->callDirectStatic(rdram, ctx, &FlushCache_0x3aff20, 0x3AFF20u, 0x7CE824u)) {
         return;
     }
@@ -401,7 +396,6 @@ label_7ce854:
     // 0x7ce860: 0x8ea407b4  lw          $a0, 0x7B4($s5) (Delay Slot)
     SET_GPR_S32(ctx, 4, (int32_t)READ32(ADD32(GPR_U32(ctx, 21), 1972)));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x3AFCC0u;
     if (!runtime->callDirectStatic(rdram, ctx, &SignalSema_0x3afcc0, 0x3AFCC0u, 0x7CE864u)) {
         return;
     }

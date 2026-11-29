@@ -53,7 +53,6 @@ void Quaternion_SetRotationAxis_0x159fc8(uint8_t* __restrict rdram, R5900Context
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x159ff0: 0xc0e867e  jal         func_3A19F8
     SET_GPR_U32(ctx, 31, 0x159FF8u);
-    ctx->pc = 0x159FF4u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x159FF0u;
     // 0x159ff4: 0x4600a306  mov.s       $f12, $f20 (Delay Slot)

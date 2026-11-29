@@ -37,7 +37,6 @@ void cEmWrap_release_0x295b38(uint8_t* __restrict rdram, R5900Context* __restric
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x295b44: 0xc0a565e  jal         func_295978
     SET_GPR_U32(ctx, 31, 0x295B4Cu);
-    ctx->pc = 0x295B48u;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295B44u;
     // 0x295b48: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
@@ -98,7 +97,6 @@ label_295b4c:
 label_295b68:
     // 0x295b68: 0xc0a41dc  jal         func_290770
     SET_GPR_U32(ctx, 31, 0x295B70u);
-    ctx->pc = 0x295B6Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x295B68u;
     // 0x295b6c: 0x248464f0  addiu       $a0, $a0, 0x64F0 (Delay Slot)

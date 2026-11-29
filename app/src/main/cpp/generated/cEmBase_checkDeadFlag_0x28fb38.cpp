@@ -69,7 +69,6 @@ void cEmBase_checkDeadFlag_0x28fb38(uint8_t* __restrict rdram, R5900Context* __r
 label_28fb58:
     // 0x28fb58: 0xc0afbd8  jal         func_2BEF60
     SET_GPR_U32(ctx, 31, 0x28FB60u);
-    ctx->pc = 0x28FB5Cu;
     ctx->in_delay_slot = true;
     ctx->branch_pc = 0x28FB58u;
     // 0x28fb5c: 0x24848658  addiu       $a0, $a0, -0x79A8 (Delay Slot)

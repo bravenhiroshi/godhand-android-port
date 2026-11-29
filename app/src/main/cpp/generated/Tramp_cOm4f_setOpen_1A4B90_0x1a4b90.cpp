@@ -32,7 +32,6 @@ void Tramp_cOm4f_setOpen_1A4B90_0x1a4b90(uint8_t* __restrict rdram, R5900Context
     ctx->pc = 0x1a4b94u;
     WRITE64(ADD32(GPR_U32(ctx, 29), 0), GPR_U64(ctx, 31));
     // 0x1a4b98: 0xc069352  jal         func_1A4D48
-    ctx->pc = 0x1A4B98u;
     SET_GPR_U32(ctx, 31, 0x1A4BA0u);
     if (!runtime->callDirectStatic(rdram, ctx, &cOm4f_setOpen_0x1a4d48, 0x1a4d48u, 0x1a4ba0u)) {
         return;

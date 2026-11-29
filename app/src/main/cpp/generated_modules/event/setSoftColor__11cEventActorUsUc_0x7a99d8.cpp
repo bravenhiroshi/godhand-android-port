@@ -1,6 +1,7 @@
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
+#include <ps2_recompiled_functions.h>
 #include "event_functions.h"
 
 #include "ps2_syscalls.h"
@@ -47,8 +48,7 @@ void setSoftColor__11cEventActorUsUc_0x7a99d8(uint8_t* __restrict rdram, R5900Co
     // 0x7a99f0: 0x80802d  daddu       $s0, $a0, $zero (Delay Slot)
     SET_GPR_U64(ctx, 16, (uint64_t)GPR_U64(ctx, 4) + (uint64_t)GPR_U64(ctx, 0));
     ctx->in_delay_slot = false;
-    ctx->pc = 0x7A9668u;
-    if (!runtime->dispatchGuestBranch(rdram, ctx, 0x7A9668u, 0x7A99ECu, 0x7A99F4u, PS2Runtime::GuestBranchKind::DirectCall, "JAL")) {
+    if (!runtime->callDirectStatic(rdram, ctx, &getObjIndex__C11cEventActorUsUc_0x7a9668, 0x7A9668u, 0x7A99F4u)) {
         return;
     }
 label_7a99f4:

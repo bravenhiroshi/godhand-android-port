@@ -283,7 +283,6 @@ label_2d8918:
     // 0x2d891c: 0x3c042000  lui         $a0, 0x2000
     SET_GPR_S32(ctx, 4, (int32_t)((uint32_t)8192 << 16));
     // 0x2d8920: 0x8c437a84  lw          $v1, 0x7A84($v0)
-    ctx->pc = 0x2d8920u;
     SET_GPR_S32(ctx, 3, (int32_t)FAST_READ32(0x747A84u));
     // 0x2d8924: 0x641824  and         $v1, $v1, $a0
     SET_GPR_U64(ctx, 3, GPR_U64(ctx, 3) & GPR_U64(ctx, 4));

@@ -31,7 +31,6 @@ void ps2___malloc_unlock_0x3a80a8(uint8_t* __restrict rdram, R5900Context* __res
     // 0x3a80ac: 0x27bdfff0  addiu       $sp, $sp, -0x10
     SET_GPR_S32(ctx, 29, (int32_t)ADD32(GPR_U32(ctx, 29), 4294967280));
     // 0x3a80b0: 0x8c62a994  lw          $v0, -0x566C($v1)
-    ctx->pc = 0x3a80b0u;
     SET_GPR_S32(ctx, 2, (int32_t)FAST_READ32(0x3FA994u));
     // 0x3a80b4: 0xffbf0000  sd          $ra, 0x0($sp)
     ctx->pc = 0x3a80b4u;
@@ -60,7 +59,6 @@ void ps2___malloc_unlock_0x3a80a8(uint8_t* __restrict rdram, R5900Context* __res
     // 0x3a80cc: 0x2403ffff  addiu       $v1, $zero, -0x1
     SET_GPR_S32(ctx, 3, (int32_t)ADD32(GPR_U32(ctx, 0), 4294967295));
     // 0x3a80d0: 0x8c44af18  lw          $a0, -0x50E8($v0)
-    ctx->pc = 0x3a80d0u;
     SET_GPR_S32(ctx, 4, (int32_t)FAST_READ32(0x3FAF18u));
     // 0x3a80d4: 0xc0ebf30  jal         func_3AFCC0
     SET_GPR_U32(ctx, 31, 0x3A80DCu);
