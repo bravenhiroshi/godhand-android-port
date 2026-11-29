@@ -6845,7 +6845,7 @@ pc_11F0:
 seg_0000:
         if (cyc + 28u > budget) goto pc_0000;
     {
-        uint64_t s0000_0 = 0u, s0000_1 = 0u, s0000_2 = 0u, s0000_3 = 0u, s0000_4 = 0u, s0000_5 = 0u, s0000_6 = 0u, s0000_7 = 0u, s0000_8 = 0u, s0000_9 = 0u, s0000_10 = 0u, s0000_11 = 0u, s0000_12 = 0u, s0000_13 = 0u, s0000_14 = 0u, s0000_15 = 0u, s0000_16 = 0u, s0000_17 = 0u, s0000_18 = 0u, s0000_19 = 0u, s0000_20 = 0u, s0000_21 = 0u, s0000_22 = 0u, s0000_23 = 0u, s0000_24 = 0u;
+        uint64_t s0000_22 = 0u;
         __m128 vr1 = _mm_loadu_ps(vu.m_state.vf[1]); __m128 vn1 = _mm_load_ps(ctx.norm[1]);
         __m128 vr2 = _mm_loadu_ps(vu.m_state.vf[2]); __m128 vn2 = _mm_load_ps(ctx.norm[2]);
         __m128 vr3 = _mm_loadu_ps(vu.m_state.vf[3]); __m128 vn3 = _mm_load_ps(ctx.norm[3]);
@@ -6866,154 +6866,111 @@ seg_0000:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi14 = vu.m_state.vi[14];
         // pc_0000
-        s0000_0 = cyc;
-        const int32_t bk0000_0 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_0008
-        s0000_1 = cyc;
-        const int32_t bk0000_1 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[1], lv); vn1 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr1 = lv; vn1 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0010
-        s0000_2 = cyc;
-        const int32_t bk0000_2 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[2], lv); vn2 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr2 = lv; vn2 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0018
-        s0000_3 = cyc;
-        const int32_t bk0000_3 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[3], lv); vn3 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr3 = lv; vn3 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0020
-        s0000_4 = cyc;
-        const int32_t bk0000_4 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[4], lv); vn4 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr4 = lv; vn4 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0028
-        s0000_5 = cyc;
-        const int32_t bk0000_5 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[9], lv); vn9 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr9 = lv; vn9 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0030
-        s0000_6 = cyc;
-        const int32_t bk0000_6 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[10], lv); vn10 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr10 = lv; vn10 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0038
-        s0000_7 = cyc;
-        const int32_t bk0000_7 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[11], lv); vn11 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr11 = lv; vn11 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0040
-        s0000_8 = cyc;
-        const int32_t bk0000_8 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[12], lv); vn12 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr12 = lv; vn12 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0048
-        s0000_9 = cyc;
-        const int32_t bk0000_9 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[15], lv); vn15 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr15 = lv; vn15 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0050
-        s0000_10 = cyc;
-        const int32_t bk0000_10 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[16], lv); vn16 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr16 = lv; vn16 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0058
-        s0000_11 = cyc;
-        const int32_t bk0000_11 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[17], lv); vn17 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr17 = lv; vn17 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0060
-        s0000_12 = cyc;
-        const int32_t bk0000_12 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr21 = lv; vn21 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0068
-        s0000_13 = cyc;
-        const int32_t bk0000_13 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr21 = lv; vn21 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0070
-        s0000_14 = cyc;
-        const int32_t bk0000_14 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr21 = lv; vn21 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0078
-        s0000_15 = cyc;
-        const int32_t bk0000_15 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[26], lv); vn26 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr26 = lv; vn26 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0080
-        s0000_16 = cyc;
-        const int32_t bk0000_16 = vi10;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi10, 0)); vr21 = lv; vn21 = vnorm(lv); }vi10 = static_cast<int16_t>(vi10 + 1);
         }
         ++cyc;
         // pc_0088
-        s0000_17 = cyc;
         {
             vi9 = static_cast<int16_t>(ldw(mem, qaddr(0, 20) + 0u) & 0xFFFFu);
         }
         ++cyc;
         // pc_0090
-        s0000_18 = cyc;
-        const int32_t bk0000_18 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 16384);
         }
         ++cyc;
         // pc_0098
-        s0000_19 = cyc;
-        const int32_t bk0000_19 = vi6;
         {
             vi6 = static_cast<int16_t>(vi6 + 16384);
         }
         ++cyc;
         // pc_00A0
-        s0000_20 = cyc;
-        const int32_t bk0000_20 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 32767);
         }
         ++cyc;
         // pc_00A8
-        s0000_21 = cyc;
-        const int32_t bk0000_21 = vi14;
         {
             vi14 = static_cast<int16_t>(0 + 1024);
         }
@@ -7025,27 +6982,25 @@ seg_0000:
         }
         ++cyc;
         // pc_00B8
-        s0000_23 = cyc;
         {
         }
         ++cyc;
-        s0000_24 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[1], vn1);
- _mm_store_ps(ctx.norm[2], vn2);
- _mm_store_ps(ctx.norm[3], vn3);
- _mm_store_ps(ctx.norm[4], vn4);
- _mm_store_ps(ctx.norm[9], vn9);
- _mm_store_ps(ctx.norm[10], vn10);
- _mm_store_ps(ctx.norm[11], vn11);
- _mm_store_ps(ctx.norm[12], vn12);
- _mm_store_ps(ctx.norm[15], vn15);
- _mm_store_ps(ctx.norm[16], vn16);
- _mm_store_ps(ctx.norm[17], vn17);
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[26], vn26);
+        _mm_storeu_ps(vu.m_state.vf[1], vr1); _mm_store_ps(ctx.norm[1], vn1);
+        _mm_storeu_ps(vu.m_state.vf[2], vr2); _mm_store_ps(ctx.norm[2], vn2);
+        _mm_storeu_ps(vu.m_state.vf[3], vr3); _mm_store_ps(ctx.norm[3], vn3);
+        _mm_storeu_ps(vu.m_state.vf[4], vr4); _mm_store_ps(ctx.norm[4], vn4);
+        _mm_storeu_ps(vu.m_state.vf[9], vr9); _mm_store_ps(ctx.norm[9], vn9);
+        _mm_storeu_ps(vu.m_state.vf[10], vr10); _mm_store_ps(ctx.norm[10], vn10);
+        _mm_storeu_ps(vu.m_state.vf[11], vr11); _mm_store_ps(ctx.norm[11], vn11);
+        _mm_storeu_ps(vu.m_state.vf[12], vr12); _mm_store_ps(ctx.norm[12], vn12);
+        _mm_storeu_ps(vu.m_state.vf[15], vr15); _mm_store_ps(ctx.norm[15], vn15);
+        _mm_storeu_ps(vu.m_state.vf[16], vr16); _mm_store_ps(ctx.norm[16], vn16);
+        _mm_storeu_ps(vu.m_state.vf[17], vr17); _mm_store_ps(ctx.norm[17], vn17);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[26], vr26); _mm_store_ps(ctx.norm[26], vn26);
         _mm_storeu_ps(vu.m_state.vf[31], vn31); _mm_store_ps(ctx.norm[31], vn31);
         vu.m_state.vi[6] = vi6;
         vu.m_state.vi[8] = vi8;
@@ -7060,7 +7015,7 @@ seg_00C0:
         if (cyc + 48u > budget) goto pc_00C0;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 30u) goto pc_00C0;
     {
-        uint64_t s00C0_0 = 0u, s00C0_1 = 0u, s00C0_2 = 0u, s00C0_3 = 0u, s00C0_4 = 0u, s00C0_5 = 0u, s00C0_6 = 0u, s00C0_7 = 0u, s00C0_8 = 0u, s00C0_9 = 0u, s00C0_10 = 0u, s00C0_11 = 0u, s00C0_12 = 0u, s00C0_13 = 0u, s00C0_14 = 0u, s00C0_15 = 0u, s00C0_16 = 0u, s00C0_17 = 0u, s00C0_18 = 0u, s00C0_19 = 0u, s00C0_20 = 0u, s00C0_21 = 0u, s00C0_22 = 0u, s00C0_23 = 0u, s00C0_24 = 0u, s00C0_25 = 0u, s00C0_26 = 0u, s00C0_27 = 0u, s00C0_28 = 0u, s00C0_29 = 0u, s00C0_30 = 0u, s00C0_31 = 0u, s00C0_32 = 0u, s00C0_33 = 0u, s00C0_34 = 0u, s00C0_35 = 0u, s00C0_36 = 0u;
+        uint64_t s00C0_2 = 0u, s00C0_5 = 0u, s00C0_8 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr1 = _mm_loadu_ps(vu.m_state.vf[1]); __m128 vn1 = _mm_load_ps(ctx.norm[1]);
         __m128 vr2 = _mm_loadu_ps(vu.m_state.vf[2]); __m128 vn2 = _mm_load_ps(ctx.norm[2]);
@@ -7086,12 +7041,10 @@ seg_00C0:
         int32_t vi12 = vu.m_state.vi[12];
         int32_t vi13 = vu.m_state.vi[13];
         // pc_00C0
-        s00C0_0 = cyc;
         {
         }
         ++cyc;
         // pc_00C8
-        s00C0_1 = cyc;
         {
             vi4 = static_cast<int16_t>(vu.m_state.top & 0x3FFu);
         }
@@ -7099,39 +7052,33 @@ seg_00C0:
         // pc_00D0
         s00C0_2 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 0)); _mm_storeu_ps(vu.m_state.vf[30], lv); vn30 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 0)); vr30 = lv; vn30 = vnorm(lv); }
         }
         ++cyc;
         // pc_00D8
-        s00C0_3 = cyc;
-        const int32_t bk00C0_3 = vi5;
         {
             vi5 = static_cast<int16_t>(vi4 + 208);
         }
         ++cyc;
         // pc_00E0
         { uint64_t r = cyc; r = rmax(r, s00C0_2 + 4u); r = rmax(r, s00C0_2 + 4u); r = rmax(r, s00C0_2 + 4u); r = rmax(r, s00C0_2 + 4u); cyc = r; }
-        s00C0_4 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi5, 0), _mm_loadu_ps(vu.m_state.vf[30]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi5, 0), vr30, 0xFu);
         }
         ++cyc;
         // pc_00E8
         s00C0_5 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 1)); _mm_storeu_ps(vu.m_state.vf[30], lv); vn30 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 1)); vr30 = lv; vn30 = vnorm(lv); }
         }
         ++cyc;
         // pc_00F0
         { uint64_t r = cyc; r = rmax(r, s00C0_5 + 4u); r = rmax(r, s00C0_5 + 4u); r = rmax(r, s00C0_5 + 4u); r = rmax(r, s00C0_5 + 4u); cyc = r; }
-        s00C0_6 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(0, 30), _mm_loadu_ps(vu.m_state.vf[30]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(0, 30), vr30, 0xFu);
         }
         ++cyc;
         // pc_00F8
-        s00C0_7 = cyc;
-        const int32_t bk00C0_7 = vi3;
         {
             vi3 = static_cast<int16_t>(vi5 + 1);
         }
@@ -7144,170 +7091,137 @@ seg_00C0:
         ++cyc;
         // pc_0108
         { uint64_t r = cyc; r = rmax(r, s00C0_8 + 4u); cyc = r; }
-        s00C0_9 = cyc;
-        const int32_t bk00C0_9 = vi7;
         {
             vi7 = static_cast<int16_t>(vi8 & vi7);
         }
         ++cyc;
         // pc_0110
-        s00C0_10 = cyc;
-        const int32_t bk00C0_10 = vi4;
         {
             vi4 = static_cast<int16_t>(vi4 + 2);
         }
         ++cyc;
         // pc_0118
-        s00C0_11 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 0)); _mm_storeu_ps(vu.m_state.vf[5], lv); vn5 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 0)); vr5 = lv; vn5 = vnorm(lv); }
         }
         ++cyc;
         // pc_0120
-        s00C0_12 = cyc;
         {
         }
         ++cyc;
         // pc_0128
-        s00C0_13 = cyc;
         {
         }
         ++cyc;
         // pc_0130
-        s00C0_14 = cyc;
         {
         }
         ++cyc;
         // pc_0138
-        s00C0_15 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[5])); vr5 = blendDest(_mm_loadu_ps(vu.m_state.vf[5]), uv, 0xEu); vn5 = blendDest(vn5, uv, 0xEu); }
+            { const __m128 uv = itof<0u>(vr5); vr5 = blendDest(vr5, uv, 0xEu); vn5 = blendDest(vn5, uv, 0xEu); }
         }
         ++cyc;
         // pc_0140
-        s00C0_16 = cyc;
         {
         }
         ++cyc;
         // pc_0148
-        s00C0_17 = cyc;
         {
         }
         ++cyc;
         // pc_0150
-        s00C0_18 = cyc;
         {
             vu.m_state.i = std::bit_cast<float>(0x3C23D70Au);
         }
         ++cyc;
         // pc_0158
-        s00C0_19 = cyc;
         {
             { __m128 un; const __m128 uv = fmacFastN<FK::Mul>(vu, ctx, cyc, 0xEu, vn5, iN(vu), _mm_setzero_ps(), un); vr5 = blendDest(vr5, uv, 0xEu); vn5 = blendDest(vn5, uv, 0xEu); }
         }
         ++cyc;
         // pc_0160
-        s00C0_20 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 1)); _mm_storeu_ps(vu.m_state.vf[7], lv); vn7 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 1)); vr7 = lv; vn7 = vnorm(lv); }
         }
         ++cyc;
         // pc_0168
-        s00C0_21 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 8)); _mm_storeu_ps(vu.m_state.vf[27], lv); vn27 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 8)); vr27 = lv; vn27 = vnorm(lv); }
         }
         ++cyc;
         // pc_0170
-        s00C0_22 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 9)); _mm_storeu_ps(vu.m_state.vf[28], lv); vn28 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 9)); vr28 = lv; vn28 = vnorm(lv); }
         }
         ++cyc;
         // pc_0178
-        s00C0_23 = cyc;
-        const int32_t bk00C0_23 = vi11;
         {
             { __m128 un; const __m128 uv = fmacFastN<FK::Mul>(vu, ctx, cyc, 0xFu, vn1, bcast<0u>(vn5), _mm_setzero_ps(), un); vn32 = uv; }
             vi11 = static_cast<int16_t>(0 + -2);
         }
         ++cyc;
         // pc_0180
-        s00C0_24 = cyc;
-        const int32_t bk00C0_24 = vi12;
         {
             { __m128 un; const __m128 uv = fmacFastN<FK::Madd>(vu, ctx, cyc, 0xFu, vn2, bcast<1u>(vn5), vn32, un); vn32 = uv; }
             vi12 = static_cast<int16_t>(0 + -2);
         }
         ++cyc;
         // pc_0188
-        s00C0_25 = cyc;
-        const int32_t bk00C0_25 = vi13;
         {
             { __m128 un; const __m128 uv = fmacFastN<FK::Madd>(vu, ctx, cyc, 0xFu, vn3, bcast<2u>(vn5), vn32, un); vn32 = uv; }
             vi13 = static_cast<int16_t>(0 + -2);
         }
         ++cyc;
         // pc_0190
-        s00C0_26 = cyc;
         {
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Madd>(vu, ctx, cyc, 0xFu, vn4, bcast<3u>(kVf0()), vn32, un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn23 = uv; }
             vn24 = kVf0();
         }
         ++cyc;
         // pc_0198
-        s00C0_27 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[7])); vn7 = uv; }
+            { const __m128 uv = itof<0u>(vr7); vn7 = uv; }
             vn25 = kVf0();
         }
         ++cyc;
         // pc_01A0
-        s00C0_28 = cyc;
         {
             { const __m128 mr = kVf0(); const __m128 mn = kVf0(); vr14 = blendDest(vr14, _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1)), 0x2u); vn14 = blendDest(vn14, _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)), 0x2u); }
         }
         ++cyc;
         // pc_01A8
-        s00C0_29 = cyc;
         {
             vn13 = kVf0();
         }
         ++cyc;
         // pc_01B0
-        s00C0_30 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vn23));
         }
         ++cyc;
         // pc_01B8
-        s00C0_31 = cyc;
         {
         }
         ++cyc;
         // pc_01C0
-        s00C0_32 = cyc;
         {
             { const __m128 lv = ldq(mem, qaddr(vi4, 2)); vr14 = blendDest(vr14, lv, 0xCu); vn14 = blendDest(vn14, vnorm(lv), 0xCu); }
         }
         ++cyc;
         // pc_01C8
-        s00C0_33 = cyc;
         {
         }
         ++cyc;
         // pc_01D0
-        s00C0_34 = cyc;
         {
         }
         ++cyc;
         // pc_01D8
-        s00C0_35 = cyc;
         {
         }
         ++cyc;
         // pc_01E0
-        s00C0_36 = cyc;
         {
             vu.m_state.i = std::bit_cast<float>(0x437F0000u);
         }
@@ -7319,9 +7233,9 @@ seg_00C0:
         _mm_storeu_ps(vu.m_state.vf[23], vn23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[24], vn24); _mm_store_ps(ctx.norm[24], vn24);
         _mm_storeu_ps(vu.m_state.vf[25], vn25); _mm_store_ps(ctx.norm[25], vn25);
- _mm_store_ps(ctx.norm[27], vn27);
- _mm_store_ps(ctx.norm[28], vn28);
- _mm_store_ps(ctx.norm[30], vn30);
+        _mm_storeu_ps(vu.m_state.vf[27], vr27); _mm_store_ps(ctx.norm[27], vn27);
+        _mm_storeu_ps(vu.m_state.vf[28], vr28); _mm_store_ps(ctx.norm[28], vn28);
+        _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         _mm_storeu_ps(vu.m_state.acc, vn32); _mm_store_ps(ctx.norm[32], vn32);
         vu.m_state.vi[3] = vi3;
         vu.m_state.vi[4] = vi4;
@@ -7337,7 +7251,7 @@ seg_00C8:
         if (cyc + 47u > budget) goto pc_00C8;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 29u) goto pc_00C8;
     {
-        uint64_t s00C8_0 = 0u, s00C8_1 = 0u, s00C8_2 = 0u, s00C8_3 = 0u, s00C8_4 = 0u, s00C8_5 = 0u, s00C8_6 = 0u, s00C8_7 = 0u, s00C8_8 = 0u, s00C8_9 = 0u, s00C8_10 = 0u, s00C8_11 = 0u, s00C8_12 = 0u, s00C8_13 = 0u, s00C8_14 = 0u, s00C8_15 = 0u, s00C8_16 = 0u, s00C8_17 = 0u, s00C8_18 = 0u, s00C8_19 = 0u, s00C8_20 = 0u, s00C8_21 = 0u, s00C8_22 = 0u, s00C8_23 = 0u, s00C8_24 = 0u, s00C8_25 = 0u, s00C8_26 = 0u, s00C8_27 = 0u, s00C8_28 = 0u, s00C8_29 = 0u, s00C8_30 = 0u, s00C8_31 = 0u, s00C8_32 = 0u, s00C8_33 = 0u, s00C8_34 = 0u, s00C8_35 = 0u;
+        uint64_t s00C8_1 = 0u, s00C8_4 = 0u, s00C8_7 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr1 = _mm_loadu_ps(vu.m_state.vf[1]); __m128 vn1 = _mm_load_ps(ctx.norm[1]);
         __m128 vr2 = _mm_loadu_ps(vu.m_state.vf[2]); __m128 vn2 = _mm_load_ps(ctx.norm[2]);
@@ -7363,7 +7277,6 @@ seg_00C8:
         int32_t vi12 = vu.m_state.vi[12];
         int32_t vi13 = vu.m_state.vi[13];
         // pc_00C8
-        s00C8_0 = cyc;
         {
             vi4 = static_cast<int16_t>(vu.m_state.top & 0x3FFu);
         }
@@ -7371,39 +7284,33 @@ seg_00C8:
         // pc_00D0
         s00C8_1 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 0)); _mm_storeu_ps(vu.m_state.vf[30], lv); vn30 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 0)); vr30 = lv; vn30 = vnorm(lv); }
         }
         ++cyc;
         // pc_00D8
-        s00C8_2 = cyc;
-        const int32_t bk00C8_2 = vi5;
         {
             vi5 = static_cast<int16_t>(vi4 + 208);
         }
         ++cyc;
         // pc_00E0
         { uint64_t r = cyc; r = rmax(r, s00C8_1 + 4u); r = rmax(r, s00C8_1 + 4u); r = rmax(r, s00C8_1 + 4u); r = rmax(r, s00C8_1 + 4u); cyc = r; }
-        s00C8_3 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi5, 0), _mm_loadu_ps(vu.m_state.vf[30]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi5, 0), vr30, 0xFu);
         }
         ++cyc;
         // pc_00E8
         s00C8_4 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 1)); _mm_storeu_ps(vu.m_state.vf[30], lv); vn30 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 1)); vr30 = lv; vn30 = vnorm(lv); }
         }
         ++cyc;
         // pc_00F0
         { uint64_t r = cyc; r = rmax(r, s00C8_4 + 4u); r = rmax(r, s00C8_4 + 4u); r = rmax(r, s00C8_4 + 4u); r = rmax(r, s00C8_4 + 4u); cyc = r; }
-        s00C8_5 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(0, 30), _mm_loadu_ps(vu.m_state.vf[30]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(0, 30), vr30, 0xFu);
         }
         ++cyc;
         // pc_00F8
-        s00C8_6 = cyc;
-        const int32_t bk00C8_6 = vi3;
         {
             vi3 = static_cast<int16_t>(vi5 + 1);
         }
@@ -7416,170 +7323,137 @@ seg_00C8:
         ++cyc;
         // pc_0108
         { uint64_t r = cyc; r = rmax(r, s00C8_7 + 4u); cyc = r; }
-        s00C8_8 = cyc;
-        const int32_t bk00C8_8 = vi7;
         {
             vi7 = static_cast<int16_t>(vi8 & vi7);
         }
         ++cyc;
         // pc_0110
-        s00C8_9 = cyc;
-        const int32_t bk00C8_9 = vi4;
         {
             vi4 = static_cast<int16_t>(vi4 + 2);
         }
         ++cyc;
         // pc_0118
-        s00C8_10 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 0)); _mm_storeu_ps(vu.m_state.vf[5], lv); vn5 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 0)); vr5 = lv; vn5 = vnorm(lv); }
         }
         ++cyc;
         // pc_0120
-        s00C8_11 = cyc;
         {
         }
         ++cyc;
         // pc_0128
-        s00C8_12 = cyc;
         {
         }
         ++cyc;
         // pc_0130
-        s00C8_13 = cyc;
         {
         }
         ++cyc;
         // pc_0138
-        s00C8_14 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[5])); vr5 = blendDest(_mm_loadu_ps(vu.m_state.vf[5]), uv, 0xEu); vn5 = blendDest(vn5, uv, 0xEu); }
+            { const __m128 uv = itof<0u>(vr5); vr5 = blendDest(vr5, uv, 0xEu); vn5 = blendDest(vn5, uv, 0xEu); }
         }
         ++cyc;
         // pc_0140
-        s00C8_15 = cyc;
         {
         }
         ++cyc;
         // pc_0148
-        s00C8_16 = cyc;
         {
         }
         ++cyc;
         // pc_0150
-        s00C8_17 = cyc;
         {
             vu.m_state.i = std::bit_cast<float>(0x3C23D70Au);
         }
         ++cyc;
         // pc_0158
-        s00C8_18 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xEu, vn5, iN(vu), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr5 = blendDest(vr5, uv, 0xEu); vn5 = blendDest(vn5, uv, 0xEu); }
         }
         ++cyc;
         // pc_0160
-        s00C8_19 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 1)); _mm_storeu_ps(vu.m_state.vf[7], lv); vn7 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 1)); vr7 = lv; vn7 = vnorm(lv); }
         }
         ++cyc;
         // pc_0168
-        s00C8_20 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 8)); _mm_storeu_ps(vu.m_state.vf[27], lv); vn27 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 8)); vr27 = lv; vn27 = vnorm(lv); }
         }
         ++cyc;
         // pc_0170
-        s00C8_21 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 9)); _mm_storeu_ps(vu.m_state.vf[28], lv); vn28 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 9)); vr28 = lv; vn28 = vnorm(lv); }
         }
         ++cyc;
         // pc_0178
-        s00C8_22 = cyc;
-        const int32_t bk00C8_22 = vi11;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xFu, vn1, bcast<0u>(vn5), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
             vi11 = static_cast<int16_t>(0 + -2);
         }
         ++cyc;
         // pc_0180
-        s00C8_23 = cyc;
-        const int32_t bk00C8_23 = vi12;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0xFu, vn2, bcast<1u>(vn5), vn32, un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
             vi12 = static_cast<int16_t>(0 + -2);
         }
         ++cyc;
         // pc_0188
-        s00C8_24 = cyc;
-        const int32_t bk00C8_24 = vi13;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0xFu, vn3, bcast<2u>(vn5), vn32, un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
             vi13 = static_cast<int16_t>(0 + -2);
         }
         ++cyc;
         // pc_0190
-        s00C8_25 = cyc;
         {
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Madd>(vu, ctx, cyc, 0xFu, vn4, bcast<3u>(kVf0()), vn32, un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn23 = uv; }
             vn24 = kVf0();
         }
         ++cyc;
         // pc_0198
-        s00C8_26 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[7])); vn7 = uv; }
+            { const __m128 uv = itof<0u>(vr7); vn7 = uv; }
             vn25 = kVf0();
         }
         ++cyc;
         // pc_01A0
-        s00C8_27 = cyc;
         {
             { const __m128 mr = kVf0(); const __m128 mn = kVf0(); vr14 = blendDest(vr14, _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1)), 0x2u); vn14 = blendDest(vn14, _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)), 0x2u); }
         }
         ++cyc;
         // pc_01A8
-        s00C8_28 = cyc;
         {
             vn13 = kVf0();
         }
         ++cyc;
         // pc_01B0
-        s00C8_29 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vn23));
         }
         ++cyc;
         // pc_01B8
-        s00C8_30 = cyc;
         {
         }
         ++cyc;
         // pc_01C0
-        s00C8_31 = cyc;
         {
             { const __m128 lv = ldq(mem, qaddr(vi4, 2)); vr14 = blendDest(vr14, lv, 0xCu); vn14 = blendDest(vn14, vnorm(lv), 0xCu); }
         }
         ++cyc;
         // pc_01C8
-        s00C8_32 = cyc;
         {
         }
         ++cyc;
         // pc_01D0
-        s00C8_33 = cyc;
         {
         }
         ++cyc;
         // pc_01D8
-        s00C8_34 = cyc;
         {
         }
         ++cyc;
         // pc_01E0
-        s00C8_35 = cyc;
         {
             vu.m_state.i = std::bit_cast<float>(0x437F0000u);
         }
@@ -7591,9 +7465,9 @@ seg_00C8:
         _mm_storeu_ps(vu.m_state.vf[23], vn23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[24], vn24); _mm_store_ps(ctx.norm[24], vn24);
         _mm_storeu_ps(vu.m_state.vf[25], vn25); _mm_store_ps(ctx.norm[25], vn25);
- _mm_store_ps(ctx.norm[27], vn27);
- _mm_store_ps(ctx.norm[28], vn28);
- _mm_store_ps(ctx.norm[30], vn30);
+        _mm_storeu_ps(vu.m_state.vf[27], vr27); _mm_store_ps(ctx.norm[27], vn27);
+        _mm_storeu_ps(vu.m_state.vf[28], vr28); _mm_store_ps(ctx.norm[28], vn28);
+        _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         _mm_storeu_ps(vu.m_state.acc, vn32); _mm_store_ps(ctx.norm[32], vn32);
         vu.m_state.vi[3] = vi3;
         vu.m_state.vi[4] = vi4;
@@ -7608,7 +7482,7 @@ seg_00C8:
 seg_01E8:
         if (cyc + 25u > budget) goto pc_01E8;
     {
-        uint64_t s01E8_0 = 0u, s01E8_1 = 0u, s01E8_2 = 0u, s01E8_3 = 0u, s01E8_4 = 0u, s01E8_5 = 0u, s01E8_6 = 0u, s01E8_7 = 0u, s01E8_8 = 0u, s01E8_9 = 0u, s01E8_10 = 0u, s01E8_11 = 0u, s01E8_12 = 0u, s01E8_13 = 0u, s01E8_14 = 0u, s01E8_15 = 0u, s01E8_16 = 0u, s01E8_17 = 0u, s01E8_18 = 0u, s01E8_19 = 0u, s01E8_20 = 0u, s01E8_21 = 0u;
+        uint64_t s01E8_20 = 0u, s01E8_21 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr5 = _mm_loadu_ps(vu.m_state.vf[5]); __m128 vn5 = _mm_load_ps(ctx.norm[5]);
         __m128 vr6 = _mm_loadu_ps(vu.m_state.vf[6]); __m128 vn6 = _mm_load_ps(ctx.norm[6]);
@@ -7644,119 +7518,98 @@ seg_01E8:
         int32_t vi15 = vu.m_state.vi[15];
         // pc_01E8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[23][0]); r = rmax(r, vu.m_vfReady[23][1]); r = rmax(r, vu.m_vfReady[23][2]); r = rmax(r, vu.m_vfReady[23][3]); cyc = r; }
-        s01E8_0 = cyc;
         {
             syncQ(vu, ctx, cyc);
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xFu, vn23, qN(vu), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn8 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(0, 20)); _mm_storeu_ps(vu.m_state.vf[18], lv); vn18 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 20)); vr18 = lv; vn18 = vnorm(lv); }
         }
         ++cyc;
         // pc_01F0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[14][0]); r = rmax(r, vu.m_vfReady[14][1]); r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[25][3]); cyc = r; }
-        s01E8_1 = cyc;
         {
             { const __m128 uv = itof<12u>(vr14); vr14 = blendDest(vr14, uv, 0xCu); vn14 = blendDest(vn14, uv, 0xCu); }
-            _mm_storeu_ps(vu.m_state.vf[24], vr25); vn24 = vn25;
+            vr24 = vr25; vn24 = vn25;
         }
         ++cyc;
         // pc_01F8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[7][0]); r = rmax(r, vu.m_vfReady[7][1]); r = rmax(r, vu.m_vfReady[7][2]); r = rmax(r, vu.m_vfReady[7][3]); r = rmax(r, vu.m_vfReady[21][0]); r = rmax(r, vu.m_vfReady[21][1]); r = rmax(r, vu.m_vfReady[21][2]); r = rmax(r, vu.m_vfReady[21][3]); cyc = r; }
-        s01E8_2 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xFu, vn7, vn21, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn7 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(0, 21)); _mm_storeu_ps(vu.m_state.vf[19], lv); vn19 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 21)); vr19 = lv; vn19 = vnorm(lv); }
         }
         ++cyc;
         // pc_0200
-        s01E8_3 = cyc;
-        const int32_t bk01E8_3 = vi7;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0x1u, vn27, kVf0(), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr32 = blendDest(vr32, uv, 0x1u); vn32 = blendDest(vn32, uv, 0x1u); }
             vi7 = static_cast<int16_t>(vi7 + -1);
         }
         ++cyc;
         // pc_0208
-        s01E8_4 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Sub>(vu, ctx, cyc, 0xEu, vn8, vn18, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr22 = blendDest(vr22, uv, 0xEu); vn22 = blendDest(vn22, uv, 0xEu); }
             stq(vu, ctx, cyc, qaddr(0, 20), vn8, 0xFu);
         }
         ++cyc;
         // pc_0210
-        s01E8_5 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Add>(vu, ctx, cyc, 0xFu, vn14, vn26, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn6 = uv; }
-            _mm_storeu_ps(vu.m_state.vf[25], vr13); vn25 = vn13;
+            vr25 = vr13; vn25 = vn13;
         }
         ++cyc;
         // pc_0218
-        s01E8_6 = cyc;
         {
             { const __m128 uv = _mm_min_ps(vn7, iN(vu)); vn7 = uv; }
-            stq(vu, ctx, cyc, qaddr(0, 21), _mm_loadu_ps(vu.m_state.vf[18]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(0, 21), vr18, 0xFu);
         }
         ++cyc;
         // pc_0220
-        s01E8_7 = cyc;
-        const int32_t bk01E8_7 = vi11;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Sub>(vu, ctx, cyc, 0xEu, vn19, vn18, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr20 = blendDest(vr20, uv, 0xEu); vn20 = blendDest(vn20, uv, 0xEu); }
             vi11 = static_cast<int16_t>(0 + vi12);
         }
         ++cyc;
         // pc_0228
-        s01E8_8 = cyc;
-        const int32_t bk01E8_8 = vi12;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0x1u, vn28, vn23, vn32, un, fAccZ, fAccS, fAccScalar); vn8 = blendDest(vn8, uv, 0x1u); }
             vi12 = static_cast<int16_t>(0 + vi13);
         }
         ++cyc;
         // pc_0230
-        s01E8_9 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xFu, vn9, bcast<0u>(vn5), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
             stq(vu, ctx, cyc, qaddr(vi4, 2), vn6, 0xCu);
         }
         ++cyc;
         // pc_0238
-        s01E8_10 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0xFu, vn10, bcast<1u>(vn5), vn32, un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
             vi14 = static_cast<int16_t>(ldw(mem, qaddr(vi4, 0) + 12u) & 0xFFFFu);
         }
         ++cyc;
         // pc_0240
-        s01E8_11 = cyc;
-        const int32_t bk01E8_11 = vi11;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0xFu, vn11, bcast<2u>(vn5), vn32, un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
             vi11 = static_cast<int16_t>(vi11 + vi12);
         }
         ++cyc;
         // pc_0248
-        s01E8_12 = cyc;
         {
             { const __m128 uv = _mm_min_ps(vn8, iN(vu)); vn8 = blendDest(vn8, uv, 0x1u); }
-            { const __m128 lv = ldq(mem, qaddr(vi4, 3)); _mm_storeu_ps(vu.m_state.vf[5], lv); vn5 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 3)); vr5 = lv; vn5 = vnorm(lv); }
         }
         ++cyc;
         // pc_0250
-        s01E8_13 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0xFu, vn12, bcast<3u>(kVf0()), vn32, un, fAccZ, fAccS, fAccScalar); vn13 = uv; }
             { const __m128 lv = ldq(mem, qaddr(vi4, 5)); vr14 = blendDest(vr14, lv, 0xCu); vn14 = blendDest(vn14, vnorm(lv), 0xCu); }
         }
         ++cyc;
         // pc_0258
-        s01E8_14 = cyc;
         {
-            { const __m128 uv = ftoi<0u>(vn7); _mm_storeu_ps(vu.m_state.vf[7], uv); vn7 = vnorm(uv); }
+            { const __m128 uv = ftoi<0u>(vn7); vr7 = uv; vn7 = vnorm(uv); }
         }
         ++cyc;
         // pc_0260
-        s01E8_15 = cyc;
-        const int32_t bk01E8_15 = vi2;
         {
             syncQ(vu, ctx, cyc);
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Mul>(vu, ctx, cyc, 0xEu, vn6, qN(vu), _mm_setzero_ps(), un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn6 = blendDest(vn6, uv, 0xEu); }
@@ -7764,29 +7617,24 @@ seg_01E8:
         }
         ++cyc;
         // pc_0268
-        s01E8_16 = cyc;
-        const int32_t bk01E8_16 = vi15;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[5])); vr5 = blendDest(_mm_loadu_ps(vu.m_state.vf[5]), uv, 0xEu); vn5 = blendDest(vn5, uv, 0xEu); }
+            { const __m128 uv = itof<0u>(vr5); vr5 = blendDest(vr5, uv, 0xEu); vn5 = blendDest(vn5, uv, 0xEu); }
             vi15 = static_cast<int16_t>(0 + 32);
         }
         ++cyc;
         // pc_0270
-        s01E8_17 = cyc;
         {
             { const __m128 uv = _mm_max_ps(vn8, bcast<0u>(kVf0())); vn8 = blendDest(vn8, uv, 0x1u); }
             vu.m_state.i = std::bit_cast<float>(0x3C23D70Au);
         }
         ++cyc;
         // pc_0278
-        s01E8_18 = cyc;
         {
             clipOp(vu, ctx, cyc, vn13, vn13);
-            stq(vu, ctx, cyc, qaddr(vi3, 1), _mm_loadu_ps(vu.m_state.vf[7]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi3, 1), vr7, 0xFu);
         }
         ++cyc;
         // pc_0280
-        s01E8_19 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi3, 0), vn6, 0xFu);
         }
@@ -7800,22 +7648,22 @@ seg_01E8:
         ++cyc;
         s01E8_21 = cyc;
         {
-            { const __m128 uv = ftoi<4u>(vn8); _mm_storeu_ps(vu.m_state.vf[8], uv); vn8 = vnorm(uv); }
+            { const __m128 uv = ftoi<4u>(vn8); vr8 = uv; vn8 = vnorm(uv); }
             vu.m_state.i = std::bit_cast<float>(0x437F0000u);
         }
         ++cyc;
         _mm_storeu_ps(vu.m_state.vf[5], vr5); _mm_store_ps(ctx.norm[5], vn5);
         _mm_storeu_ps(vu.m_state.vf[6], vn6); _mm_store_ps(ctx.norm[6], vn6);
- _mm_store_ps(ctx.norm[7], vn7);
- _mm_store_ps(ctx.norm[8], vn8);
+        _mm_storeu_ps(vu.m_state.vf[7], vr7); _mm_store_ps(ctx.norm[7], vn7);
+        _mm_storeu_ps(vu.m_state.vf[8], vr8); _mm_store_ps(ctx.norm[8], vn8);
         _mm_storeu_ps(vu.m_state.vf[13], vn13); _mm_store_ps(ctx.norm[13], vn13);
         _mm_storeu_ps(vu.m_state.vf[14], vr14); _mm_store_ps(ctx.norm[14], vn14);
- _mm_store_ps(ctx.norm[18], vn18);
- _mm_store_ps(ctx.norm[19], vn19);
+        _mm_storeu_ps(vu.m_state.vf[18], vr18); _mm_store_ps(ctx.norm[18], vn18);
+        _mm_storeu_ps(vu.m_state.vf[19], vr19); _mm_store_ps(ctx.norm[19], vn19);
         _mm_storeu_ps(vu.m_state.vf[20], vr20); _mm_store_ps(ctx.norm[20], vn20);
         _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[24], vn24);
- _mm_store_ps(ctx.norm[25], vn25);
+        _mm_storeu_ps(vu.m_state.vf[24], vr24); _mm_store_ps(ctx.norm[24], vn24);
+        _mm_storeu_ps(vu.m_state.vf[25], vr25); _mm_store_ps(ctx.norm[25], vn25);
         _mm_storeu_ps(vu.m_state.acc, vn32); _mm_store_ps(ctx.norm[32], vn32);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[7] = vi7;
@@ -7834,7 +7682,7 @@ seg_01E8:
 seg_0290:
         if (cyc + 7u > budget) goto pc_0290;
     {
-        uint64_t s0290_0 = 0u, s0290_1 = 0u, s0290_2 = 0u, s0290_3 = 0u;
+        uint64_t s0290_1 = 0u, s0290_3 = 0u;
         __m128 vr8 = _mm_loadu_ps(vu.m_state.vf[8]); __m128 vn8 = _mm_load_ps(ctx.norm[8]);
         __m128 vr20 = _mm_loadu_ps(vu.m_state.vf[20]); __m128 vn20 = _mm_load_ps(ctx.norm[20]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
@@ -7843,9 +7691,8 @@ seg_0290:
         int32_t vi13 = vu.m_state.vi[13];
         // pc_0290
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[8][0]); r = rmax(r, vu.m_vfReady[8][1]); r = rmax(r, vu.m_vfReady[8][2]); r = rmax(r, vu.m_vfReady[8][3]); cyc = r; }
-        s0290_0 = cyc;
         {
-            { const __m128 uv = ftoi<4u>(vn8); _mm_storeu_ps(vu.m_state.vf[8], uv); vn8 = vnorm(uv); }
+            { const __m128 uv = ftoi<4u>(vn8); vr8 = uv; vn8 = vnorm(uv); }
             vu.m_state.i = std::bit_cast<float>(0x437F0000u);
         }
         ++cyc;
@@ -7859,7 +7706,6 @@ seg_0290:
         ++cyc;
         // pc_02A0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[20][0]); r = rmax(r, vu.m_vfReady[20][1]); r = rmax(r, vu.m_vfReady[20][2]); r = rmax(r, vu.m_vfReady[22][0]); r = rmax(r, vu.m_vfReady[22][1]); r = rmax(r, vu.m_vfReady[22][2]); cyc = r; }
-        s0290_2 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Opmsub>(vu, ctx, cyc, 0xEu, vn22, vn20, vn32, un);  }
         }
@@ -7870,7 +7716,7 @@ seg_0290:
             vi13 = static_cast<int16_t>(0 + vi1);
         }
         ++cyc;
- _mm_store_ps(ctx.norm[8], vn8);
+        _mm_storeu_ps(vu.m_state.vf[8], vr8); _mm_store_ps(ctx.norm[8], vn8);
         _mm_storeu_ps(vu.m_state.acc, vr32); _mm_store_ps(ctx.norm[32], vn32);
         vu.m_state.vi[1] = vi1;
         vu.m_state.vi[13] = vi13;
@@ -7882,7 +7728,7 @@ seg_0290:
 seg_0298:
         if (cyc + 6u > budget) goto pc_0298;
     {
-        uint64_t s0298_0 = 0u, s0298_1 = 0u, s0298_2 = 0u;
+        uint64_t s0298_0 = 0u, s0298_2 = 0u;
         __m128 vr20 = _mm_loadu_ps(vu.m_state.vf[20]); __m128 vn20 = _mm_load_ps(ctx.norm[20]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr32 = _mm_loadu_ps(vu.m_state.acc); __m128 vn32 = _mm_load_ps(ctx.norm[32]);
@@ -7898,7 +7744,6 @@ seg_0298:
         ++cyc;
         // pc_02A0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[20][0]); r = rmax(r, vu.m_vfReady[20][1]); r = rmax(r, vu.m_vfReady[20][2]); r = rmax(r, vu.m_vfReady[22][0]); r = rmax(r, vu.m_vfReady[22][1]); r = rmax(r, vu.m_vfReady[22][2]); cyc = r; }
-        s0298_1 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Opmsub>(vu, ctx, cyc, 0xEu, vn22, vn20, vn32, un);  }
         }
@@ -7921,7 +7766,7 @@ seg_02A8:
         if (cyc + 15u > budget) goto pc_02A8;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 11u) goto pc_02A8;
     {
-        uint64_t s02A8_0 = 0u, s02A8_1 = 0u, s02A8_2 = 0u, s02A8_3 = 0u, s02A8_4 = 0u, s02A8_5 = 0u, s02A8_6 = 0u, s02A8_7 = 0u, s02A8_8 = 0u, s02A8_9 = 0u, s02A8_10 = 0u, s02A8_11 = 0u;
+        uint64_t s02A8_9 = 0u;
         __m128 vr1 = _mm_loadu_ps(vu.m_state.vf[1]); __m128 vn1 = _mm_load_ps(ctx.norm[1]);
         __m128 vr2 = _mm_loadu_ps(vu.m_state.vf[2]); __m128 vn2 = _mm_load_ps(ctx.norm[2]);
         __m128 vr3 = _mm_loadu_ps(vu.m_state.vf[3]); __m128 vn3 = _mm_load_ps(ctx.norm[3]);
@@ -7948,15 +7793,12 @@ seg_02A8:
         int32_t vi15 = vu.m_state.vi[15];
         // pc_02A8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[1]); cyc = r; }
-        s02A8_0 = cyc;
-        const int32_t bk02A8_0 = vi13;
         {
             vi13 = static_cast<int16_t>(0 + vi1);
         }
         ++cyc;
         // pc_02B0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[20][0]); r = rmax(r, vu.m_vfReady[20][1]); r = rmax(r, vu.m_vfReady[20][2]); r = rmax(r, vu.m_vfReady[22][0]); r = rmax(r, vu.m_vfReady[22][1]); r = rmax(r, vu.m_vfReady[22][2]); cyc = r; }
-        s02A8_1 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Opmula>(vu, ctx, cyc, 0xEu, vn22, vn20, _mm_setzero_ps(), un); vr32 = blendDest(vr32, uv, 0xEu); vn32 = blendDest(vn32, uv, 0xEu); }
             commitClip(vu, ctx, cyc); vi1 = (vu.m_state.clip & 0x3Fu) != 0u ? 1 : 0;
@@ -7964,51 +7806,40 @@ seg_02A8:
         ++cyc;
         // pc_02B8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[20][0]); r = rmax(r, vu.m_vfReady[20][1]); r = rmax(r, vu.m_vfReady[20][2]); r = rmax(r, vu.m_vfReady[22][0]); r = rmax(r, vu.m_vfReady[22][1]); r = rmax(r, vu.m_vfReady[22][2]); cyc = r; }
-        s02A8_2 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Opmsub>(vu, ctx, cyc, 0xEu, vn20, vn22, vn32, un);  }
         }
         ++cyc;
         // pc_02C0
-        s02A8_3 = cyc;
-        const int32_t bk02A8_3 = vi13;
         {
             vi13 = static_cast<int16_t>(0 + vi1);
         }
         ++cyc;
         // pc_02C8
-        s02A8_4 = cyc;
-        const int32_t bk02A8_4 = vi11;
         {
             { __m128 un; const __m128 uv = fmac<FK::Mul>(vu, ctx, cyc, 0xFu, vn1, bcast<0u>(vn5), _mm_setzero_ps(), un); vn32 = uv; }
             vi11 = static_cast<int16_t>(vi11 + vi13);
         }
         ++cyc;
         // pc_02D0
-        s02A8_5 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn2, bcast<1u>(vn5), vn32, un); vn32 = uv; }
             stq(vu, ctx, cyc, qaddr(vi3, 2), vr8, 0xFu);
         }
         ++cyc;
         // pc_02D8
-        s02A8_6 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn3, bcast<2u>(vn5), vn32, un); vn32 = uv; }
             commitStatus(vu, ctx, cyc); vi15 = static_cast<int16_t>(vu.m_state.mac & static_cast<uint32_t>(static_cast<uint16_t>(vi15)));
         }
         ++cyc;
         // pc_02E0
-        s02A8_7 = cyc;
-        const int32_t bk02A8_7 = vi9;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn4, bcast<3u>(kVf0()), vn32, un); vn23 = uv; }
             vi9 = static_cast<int16_t>(static_cast<uint32_t>(_mm_extract_ps(vr8, 3)) & 0xFFFFu);
         }
         ++cyc;
         // pc_02E8
-        s02A8_8 = cyc;
-        const int32_t bk02A8_8 = vi2;
         {
             clipOp(vu, ctx, cyc, vr24, vr24);
             vi2 = static_cast<int16_t>(vi14 & vi6);
@@ -8018,22 +7849,20 @@ seg_02A8:
         s02A8_9 = cyc;
         {
             clipOp(vu, ctx, cyc, vr25, vr25);
-            { const __m128 lv = ldq(mem, qaddr(vi4, 4)); _mm_storeu_ps(vu.m_state.vf[7], lv); vn7 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 4)); vr7 = lv; vn7 = vnorm(lv); }
         }
         ++cyc;
         // pc_02F8
-        s02A8_10 = cyc;
         {
             clipOp(vu, ctx, cyc, vr13, vr13);
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi2);
         }
         ++cyc;
-        s02A8_11 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vn23));
         }
         ++cyc;
- _mm_store_ps(ctx.norm[7], vn7);
+        _mm_storeu_ps(vu.m_state.vf[7], vr7); _mm_store_ps(ctx.norm[7], vn7);
         _mm_storeu_ps(vu.m_state.vf[23], vn23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.acc, vn32); _mm_store_ps(ctx.norm[32], vn32);
         vu.m_state.vi[1] = vi1;
@@ -8051,7 +7880,7 @@ seg_02B0:
         if (cyc + 14u > budget) goto pc_02B0;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 10u) goto pc_02B0;
     {
-        uint64_t s02B0_0 = 0u, s02B0_1 = 0u, s02B0_2 = 0u, s02B0_3 = 0u, s02B0_4 = 0u, s02B0_5 = 0u, s02B0_6 = 0u, s02B0_7 = 0u, s02B0_8 = 0u, s02B0_9 = 0u, s02B0_10 = 0u;
+        uint64_t s02B0_8 = 0u;
         __m128 vr1 = _mm_loadu_ps(vu.m_state.vf[1]); __m128 vn1 = _mm_load_ps(ctx.norm[1]);
         __m128 vr2 = _mm_loadu_ps(vu.m_state.vf[2]); __m128 vn2 = _mm_load_ps(ctx.norm[2]);
         __m128 vr3 = _mm_loadu_ps(vu.m_state.vf[3]); __m128 vn3 = _mm_load_ps(ctx.norm[3]);
@@ -8078,7 +7907,6 @@ seg_02B0:
         int32_t vi15 = vu.m_state.vi[15];
         // pc_02B0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[20][0]); r = rmax(r, vu.m_vfReady[20][1]); r = rmax(r, vu.m_vfReady[20][2]); r = rmax(r, vu.m_vfReady[22][0]); r = rmax(r, vu.m_vfReady[22][1]); r = rmax(r, vu.m_vfReady[22][2]); cyc = r; }
-        s02B0_0 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Opmula>(vu, ctx, cyc, 0xEu, vn22, vn20, _mm_setzero_ps(), un); vr32 = blendDest(vr32, uv, 0xEu); vn32 = blendDest(vn32, uv, 0xEu); }
             commitClip(vu, ctx, cyc); vi1 = (vu.m_state.clip & 0x3Fu) != 0u ? 1 : 0;
@@ -8086,51 +7914,40 @@ seg_02B0:
         ++cyc;
         // pc_02B8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[20][0]); r = rmax(r, vu.m_vfReady[20][1]); r = rmax(r, vu.m_vfReady[20][2]); r = rmax(r, vu.m_vfReady[22][0]); r = rmax(r, vu.m_vfReady[22][1]); r = rmax(r, vu.m_vfReady[22][2]); cyc = r; }
-        s02B0_1 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Opmsub>(vu, ctx, cyc, 0xEu, vn20, vn22, vn32, un);  }
         }
         ++cyc;
         // pc_02C0
-        s02B0_2 = cyc;
-        const int32_t bk02B0_2 = vi13;
         {
             vi13 = static_cast<int16_t>(0 + vi1);
         }
         ++cyc;
         // pc_02C8
-        s02B0_3 = cyc;
-        const int32_t bk02B0_3 = vi11;
         {
             { __m128 un; const __m128 uv = fmac<FK::Mul>(vu, ctx, cyc, 0xFu, vn1, bcast<0u>(vn5), _mm_setzero_ps(), un); vn32 = uv; }
             vi11 = static_cast<int16_t>(vi11 + vi13);
         }
         ++cyc;
         // pc_02D0
-        s02B0_4 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn2, bcast<1u>(vn5), vn32, un); vn32 = uv; }
             stq(vu, ctx, cyc, qaddr(vi3, 2), vr8, 0xFu);
         }
         ++cyc;
         // pc_02D8
-        s02B0_5 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn3, bcast<2u>(vn5), vn32, un); vn32 = uv; }
             commitStatus(vu, ctx, cyc); vi15 = static_cast<int16_t>(vu.m_state.mac & static_cast<uint32_t>(static_cast<uint16_t>(vi15)));
         }
         ++cyc;
         // pc_02E0
-        s02B0_6 = cyc;
-        const int32_t bk02B0_6 = vi9;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn4, bcast<3u>(kVf0()), vn32, un); vn23 = uv; }
             vi9 = static_cast<int16_t>(static_cast<uint32_t>(_mm_extract_ps(vr8, 3)) & 0xFFFFu);
         }
         ++cyc;
         // pc_02E8
-        s02B0_7 = cyc;
-        const int32_t bk02B0_7 = vi2;
         {
             clipOp(vu, ctx, cyc, vr24, vr24);
             vi2 = static_cast<int16_t>(vi14 & vi6);
@@ -8140,22 +7957,20 @@ seg_02B0:
         s02B0_8 = cyc;
         {
             clipOp(vu, ctx, cyc, vr25, vr25);
-            { const __m128 lv = ldq(mem, qaddr(vi4, 4)); _mm_storeu_ps(vu.m_state.vf[7], lv); vn7 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 4)); vr7 = lv; vn7 = vnorm(lv); }
         }
         ++cyc;
         // pc_02F8
-        s02B0_9 = cyc;
         {
             clipOp(vu, ctx, cyc, vr13, vr13);
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi2);
         }
         ++cyc;
-        s02B0_10 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vn23));
         }
         ++cyc;
- _mm_store_ps(ctx.norm[7], vn7);
+        _mm_storeu_ps(vu.m_state.vf[7], vr7); _mm_store_ps(ctx.norm[7], vn7);
         _mm_storeu_ps(vu.m_state.vf[23], vn23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.acc, vn32); _mm_store_ps(ctx.norm[32], vn32);
         vu.m_state.vi[1] = vi1;
@@ -8173,7 +7988,7 @@ seg_02C8:
         if (cyc + 11u > budget) goto pc_02C8;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 7u) goto pc_02C8;
     {
-        uint64_t s02C8_0 = 0u, s02C8_1 = 0u, s02C8_2 = 0u, s02C8_3 = 0u, s02C8_4 = 0u, s02C8_5 = 0u, s02C8_6 = 0u, s02C8_7 = 0u;
+        uint64_t s02C8_5 = 0u;
         __m128 vr1 = _mm_loadu_ps(vu.m_state.vf[1]); __m128 vn1 = _mm_load_ps(ctx.norm[1]);
         __m128 vr2 = _mm_loadu_ps(vu.m_state.vf[2]); __m128 vn2 = _mm_load_ps(ctx.norm[2]);
         __m128 vr3 = _mm_loadu_ps(vu.m_state.vf[3]); __m128 vn3 = _mm_load_ps(ctx.norm[3]);
@@ -8197,8 +8012,6 @@ seg_02C8:
         int32_t vi15 = vu.m_state.vi[15];
         // pc_02C8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[1][0]); r = rmax(r, vu.m_vfReady[1][1]); r = rmax(r, vu.m_vfReady[1][2]); r = rmax(r, vu.m_vfReady[1][3]); r = rmax(r, vu.m_vfReady[5][0]); r = rmax(r, vu.m_viReady[11]); r = rmax(r, vu.m_viReady[13]); cyc = r; }
-        s02C8_0 = cyc;
-        const int32_t bk02C8_0 = vi11;
         {
             { __m128 un; const __m128 uv = fmac<FK::Mul>(vu, ctx, cyc, 0xFu, vn1, bcast<0u>(vn5), _mm_setzero_ps(), un); vn32 = uv; }
             vi11 = static_cast<int16_t>(vi11 + vi13);
@@ -8206,7 +8019,6 @@ seg_02C8:
         ++cyc;
         // pc_02D0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[2][0]); r = rmax(r, vu.m_vfReady[2][1]); r = rmax(r, vu.m_vfReady[2][2]); r = rmax(r, vu.m_vfReady[2][3]); r = rmax(r, vu.m_vfReady[5][1]); r = rmax(r, vu.m_vfReady[8][0]); r = rmax(r, vu.m_vfReady[8][1]); r = rmax(r, vu.m_vfReady[8][2]); r = rmax(r, vu.m_vfReady[8][3]); r = rmax(r, vu.m_viReady[3]); cyc = r; }
-        s02C8_1 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn2, bcast<1u>(vn5), vn32, un); vn32 = uv; }
             stq(vu, ctx, cyc, qaddr(vi3, 2), vr8, 0xFu);
@@ -8214,23 +8026,18 @@ seg_02C8:
         ++cyc;
         // pc_02D8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[3][0]); r = rmax(r, vu.m_vfReady[3][1]); r = rmax(r, vu.m_vfReady[3][2]); r = rmax(r, vu.m_vfReady[3][3]); r = rmax(r, vu.m_vfReady[5][2]); r = rmax(r, vu.m_viReady[15]); cyc = r; }
-        s02C8_2 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn3, bcast<2u>(vn5), vn32, un); vn32 = uv; }
             commitStatus(vu, ctx, cyc); vi15 = static_cast<int16_t>(vu.m_state.mac & static_cast<uint32_t>(static_cast<uint16_t>(vi15)));
         }
         ++cyc;
         // pc_02E0
-        s02C8_3 = cyc;
-        const int32_t bk02C8_3 = vi9;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn4, bcast<3u>(kVf0()), vn32, un); vn23 = uv; }
             vi9 = static_cast<int16_t>(static_cast<uint32_t>(_mm_extract_ps(vr8, 3)) & 0xFFFFu);
         }
         ++cyc;
         // pc_02E8
-        s02C8_4 = cyc;
-        const int32_t bk02C8_4 = vi2;
         {
             clipOp(vu, ctx, cyc, vr24, vr24);
             vi2 = static_cast<int16_t>(vi14 & vi6);
@@ -8240,22 +8047,20 @@ seg_02C8:
         s02C8_5 = cyc;
         {
             clipOp(vu, ctx, cyc, vr25, vr25);
-            { const __m128 lv = ldq(mem, qaddr(vi4, 4)); _mm_storeu_ps(vu.m_state.vf[7], lv); vn7 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 4)); vr7 = lv; vn7 = vnorm(lv); }
         }
         ++cyc;
         // pc_02F8
-        s02C8_6 = cyc;
         {
             clipOp(vu, ctx, cyc, vr13, vr13);
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi2);
         }
         ++cyc;
-        s02C8_7 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vn23));
         }
         ++cyc;
- _mm_store_ps(ctx.norm[7], vn7);
+        _mm_storeu_ps(vu.m_state.vf[7], vr7); _mm_store_ps(ctx.norm[7], vn7);
         _mm_storeu_ps(vu.m_state.vf[23], vn23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.acc, vn32); _mm_store_ps(ctx.norm[32], vn32);
         vu.m_state.vi[2] = vi2;
@@ -8271,24 +8076,20 @@ seg_0300:
         if (cyc + 6u > budget) goto pc_0300;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 0u) goto pc_0300;
     {
-        uint64_t s0300_0 = 0u, s0300_1 = 0u, s0300_2 = 0u;
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0300
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[23][3]); cyc = r; }
-        s0300_0 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vr23));
         }
         ++cyc;
         // pc_0308
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s0300_1 = cyc;
         {
             tk = static_cast<int16_t>(vi11) > 0;
         }
         ++cyc;
-        s0300_2 = cyc;
         {
         }
         ++cyc;
@@ -8299,15 +8100,12 @@ seg_0300:
 seg_0308:
         if (cyc + 5u > budget) goto pc_0308;
     {
-        uint64_t s0308_0 = 0u, s0308_1 = 0u;
         // pc_0308
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s0308_0 = cyc;
         {
             tk = static_cast<int16_t>(vu.readBranchVi(11u)) > 0;
         }
         ++cyc;
-        s0308_1 = cyc;
         {
         }
         ++cyc;
@@ -8318,21 +8116,17 @@ seg_0308:
 seg_0310:
         if (cyc + 6u > budget) goto pc_0310;
     {
-        uint64_t s0310_0 = 0u, s0310_1 = 0u, s0310_2 = 0u;
         int32_t vi15 = vu.m_state.vi[15];
         // pc_0310
-        s0310_0 = cyc;
         {
         }
         ++cyc;
         // pc_0318
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[15]); cyc = r; }
-        s0310_1 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi15);
         }
         ++cyc;
-        s0310_2 = cyc;
         {
         }
         ++cyc;
@@ -8343,15 +8137,12 @@ seg_0310:
 seg_0318:
         if (cyc + 5u > budget) goto pc_0318;
     {
-        uint64_t s0318_0 = 0u, s0318_1 = 0u;
         // pc_0318
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[15]); cyc = r; }
-        s0318_0 = cyc;
         {
             tk = static_cast<int16_t>(vu.readBranchVi(0u)) != static_cast<int16_t>(vu.readBranchVi(15u));
         }
         ++cyc;
-        s0318_1 = cyc;
         {
         }
         ++cyc;
@@ -8362,20 +8153,18 @@ seg_0318:
 seg_0320:
         if (cyc + 7u > budget) goto pc_0320;
     {
-        uint64_t s0320_0 = 0u, s0320_1 = 0u, s0320_2 = 0u, s0320_3 = 0u;
+        uint64_t s0320_1 = 0u, s0320_3 = 0u;
         __m128 vr7 = _mm_loadu_ps(vu.m_state.vf[7]); __m128 vn7 = _mm_load_ps(ctx.norm[7]);
         int32_t vi3 = vu.m_state.vi[3];
         int32_t vi4 = vu.m_state.vi[4];
         int32_t vi7 = vu.m_state.vi[7];
         // pc_0320
-        s0320_0 = cyc;
         {
         }
         ++cyc;
         // pc_0328
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[7][0]); r = rmax(r, vu.m_vfReady[7][1]); r = rmax(r, vu.m_vfReady[7][2]); r = rmax(r, vu.m_vfReady[7][3]); r = rmax(r, vu.m_viReady[4]); cyc = r; }
         s0320_1 = cyc;
-        const int32_t bk0320_1 = vi4;
         {
             { const __m128 uv = itof<0u>(vr7); vn7 = uv; }
             vi4 = static_cast<int16_t>(vi4 + 3);
@@ -8383,7 +8172,6 @@ seg_0320:
         ++cyc;
         // pc_0330
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[7]); cyc = r; }
-        s0320_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi7);
         }
@@ -8407,7 +8195,7 @@ seg_0320:
 seg_0328:
         if (cyc + 6u > budget) goto pc_0328;
     {
-        uint64_t s0328_0 = 0u, s0328_1 = 0u, s0328_2 = 0u;
+        uint64_t s0328_0 = 0u, s0328_2 = 0u;
         __m128 vr7 = _mm_loadu_ps(vu.m_state.vf[7]); __m128 vn7 = _mm_load_ps(ctx.norm[7]);
         int32_t vi3 = vu.m_state.vi[3];
         int32_t vi4 = vu.m_state.vi[4];
@@ -8415,7 +8203,6 @@ seg_0328:
         // pc_0328
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[7][0]); r = rmax(r, vu.m_vfReady[7][1]); r = rmax(r, vu.m_vfReady[7][2]); r = rmax(r, vu.m_vfReady[7][3]); r = rmax(r, vu.m_viReady[4]); cyc = r; }
         s0328_0 = cyc;
-        const int32_t bk0328_0 = vi4;
         {
             { const __m128 uv = itof<0u>(vr7); vn7 = uv; }
             vi4 = static_cast<int16_t>(vi4 + 3);
@@ -8423,7 +8210,6 @@ seg_0328:
         ++cyc;
         // pc_0330
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[7]); cyc = r; }
-        s0328_1 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi7);
         }
@@ -8466,13 +8252,10 @@ seg_0338:
 seg_0348:
         if (cyc + 5u > budget) goto pc_0348;
     {
-        uint64_t s0348_0 = 0u, s0348_1 = 0u;
         // pc_0348
-        s0348_0 = cyc;
         {
         }
         ++cyc;
-        s0348_1 = cyc;
         {
         }
         ++cyc;
@@ -8482,18 +8265,14 @@ seg_0348:
 seg_0350:
         if (cyc + 6u > budget) goto pc_0350;
     {
-        uint64_t s0350_0 = 0u, s0350_1 = 0u, s0350_2 = 0u;
         // pc_0350
-        s0350_0 = cyc;
         {
         }
         ++cyc;
         // pc_0358
-        s0350_1 = cyc;
         {
         }
         ++cyc;
-        s0350_2 = cyc;
         {
         }
         ++cyc;
@@ -8503,12 +8282,11 @@ seg_0350:
 seg_0360:
         if (cyc + 7u > budget) goto pc_0360;
     {
-        uint64_t s0360_0 = 0u, s0360_1 = 0u, s0360_2 = 0u, s0360_3 = 0u;
+        uint64_t s0360_1 = 0u, s0360_3 = 0u;
         __m128 vr31 = _mm_loadu_ps(vu.m_state.vf[31]); __m128 vn31 = _mm_load_ps(ctx.norm[31]);
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0360
-        s0360_0 = cyc;
         {
         }
         ++cyc;
@@ -8521,7 +8299,6 @@ seg_0360:
         }
         ++cyc;
         // pc_0370
-        s0360_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
@@ -8545,7 +8322,7 @@ seg_0360:
 seg_0368:
         if (cyc + 6u > budget) goto pc_0368;
     {
-        uint64_t s0368_0 = 0u, s0368_1 = 0u, s0368_2 = 0u;
+        uint64_t s0368_0 = 0u, s0368_2 = 0u;
         __m128 vr31 = _mm_loadu_ps(vu.m_state.vf[31]); __m128 vn31 = _mm_load_ps(ctx.norm[31]);
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi11 = vu.m_state.vi[11];
@@ -8558,7 +8335,6 @@ seg_0368:
         }
         ++cyc;
         // pc_0370
-        s0368_1 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
@@ -8582,14 +8358,12 @@ seg_0368:
 seg_0378:
         if (cyc + 7u > budget) goto pc_0378;
     {
-        uint64_t s0378_0 = 0u, s0378_1 = 0u, s0378_2 = 0u, s0378_3 = 0u;
+        uint64_t s0378_1 = 0u, s0378_3 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi4 = vu.m_state.vi[4];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0378
-        s0378_0 = cyc;
-        const int32_t bk0378_0 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 32767);
         }
@@ -8601,7 +8375,6 @@ seg_0378:
         }
         ++cyc;
         // pc_0388
-        s0378_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
@@ -8623,7 +8396,7 @@ seg_0378:
 seg_0380:
         if (cyc + 6u > budget) goto pc_0380;
     {
-        uint64_t s0380_0 = 0u, s0380_1 = 0u, s0380_2 = 0u;
+        uint64_t s0380_0 = 0u, s0380_2 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi4 = vu.m_state.vi[4];
@@ -8634,7 +8407,6 @@ seg_0380:
         }
         ++cyc;
         // pc_0388
-        s0380_1 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
@@ -8656,7 +8428,7 @@ seg_0380:
 seg_0390:
         if (cyc + 8u > budget) goto pc_0390;
     {
-        uint64_t s0390_0 = 0u, s0390_1 = 0u, s0390_2 = 0u, s0390_3 = 0u;
+        uint64_t s0390_0 = 0u, s0390_1 = 0u, s0390_3 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi4 = vu.m_state.vi[4];
@@ -8675,7 +8447,6 @@ seg_0390:
         }
         ++cyc;
         // pc_03A0
-        s0390_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
@@ -8698,7 +8469,7 @@ seg_0390:
 seg_0398:
         if (cyc + 6u > budget) goto pc_0398;
     {
-        uint64_t s0398_0 = 0u, s0398_1 = 0u, s0398_2 = 0u;
+        uint64_t s0398_0 = 0u, s0398_2 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi11 = vu.m_state.vi[11];
@@ -8709,7 +8480,6 @@ seg_0398:
         }
         ++cyc;
         // pc_03A0
-        s0398_1 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
@@ -8732,15 +8502,13 @@ seg_0398:
 seg_03A8:
         if (cyc + 7u > budget) goto pc_03A8;
     {
-        uint64_t s03A8_0 = 0u, s03A8_1 = 0u, s03A8_2 = 0u, s03A8_3 = 0u;
+        uint64_t s03A8_1 = 0u, s03A8_3 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi11 = vu.m_state.vi[11];
         int32_t vi14 = vu.m_state.vi[14];
         // pc_03A8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[2]); r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s03A8_0 = cyc;
-        const int32_t bk03A8_0 = vi2;
         {
             vi2 = static_cast<int16_t>(vi2 & vi11);
         }
@@ -8752,7 +8520,6 @@ seg_03A8:
         }
         ++cyc;
         // pc_03B8
-        s03A8_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
@@ -8775,7 +8542,7 @@ seg_03A8:
 seg_03B0:
         if (cyc + 6u > budget) goto pc_03B0;
     {
-        uint64_t s03B0_0 = 0u, s03B0_1 = 0u, s03B0_2 = 0u;
+        uint64_t s03B0_0 = 0u, s03B0_2 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi14 = vu.m_state.vi[14];
         // pc_03B0
@@ -8785,7 +8552,6 @@ seg_03B0:
         }
         ++cyc;
         // pc_03B8
-        s03B0_1 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
@@ -8807,12 +8573,10 @@ seg_03B0:
 seg_03C0:
         if (cyc + 7u > budget) goto pc_03C0;
     {
-        uint64_t s03C0_0 = 0u, s03C0_1 = 0u, s03C0_2 = 0u, s03C0_3 = 0u;
+        uint64_t s03C0_1 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi14 = vu.m_state.vi[14];
         // pc_03C0
-        s03C0_0 = cyc;
-        const int32_t bk03C0_0 = vi14;
         {
             vi14 = static_cast<int16_t>(0 + 1024);
         }
@@ -8824,12 +8588,10 @@ seg_03C0:
         }
         ++cyc;
         // pc_03D0
-        s03C0_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
         ++cyc;
-        s03C0_3 = cyc;
         {
         }
         ++cyc;
@@ -8843,7 +8605,7 @@ seg_03C0:
 seg_03C8:
         if (cyc + 6u > budget) goto pc_03C8;
     {
-        uint64_t s03C8_0 = 0u, s03C8_1 = 0u, s03C8_2 = 0u;
+        uint64_t s03C8_0 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         // pc_03C8
         s03C8_0 = cyc;
@@ -8852,12 +8614,10 @@ seg_03C8:
         }
         ++cyc;
         // pc_03D0
-        s03C8_1 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
         ++cyc;
-        s03C8_2 = cyc;
         {
         }
         ++cyc;
@@ -8870,10 +8630,9 @@ seg_03C8:
 seg_03D8:
         if (cyc + 7u > budget) goto pc_03D8;
     {
-        uint64_t s03D8_0 = 0u, s03D8_1 = 0u, s03D8_2 = 0u, s03D8_3 = 0u;
+        uint64_t s03D8_1 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         // pc_03D8
-        s03D8_0 = cyc;
         {
         }
         ++cyc;
@@ -8884,12 +8643,10 @@ seg_03D8:
         }
         ++cyc;
         // pc_03E8
-        s03D8_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
         ++cyc;
-        s03D8_3 = cyc;
         {
         }
         ++cyc;
@@ -8902,7 +8659,7 @@ seg_03D8:
 seg_03E0:
         if (cyc + 6u > budget) goto pc_03E0;
     {
-        uint64_t s03E0_0 = 0u, s03E0_1 = 0u, s03E0_2 = 0u;
+        uint64_t s03E0_0 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         // pc_03E0
         s03E0_0 = cyc;
@@ -8911,12 +8668,10 @@ seg_03E0:
         }
         ++cyc;
         // pc_03E8
-        s03E0_1 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi1);
         }
         ++cyc;
-        s03E0_2 = cyc;
         {
         }
         ++cyc;
@@ -8929,10 +8684,9 @@ seg_03E0:
 seg_03F0:
         if (cyc + 6u > budget) goto pc_03F0;
     {
-        uint64_t s03F0_0 = 0u, s03F0_1 = 0u, s03F0_2 = 0u;
+        uint64_t s03F0_1 = 0u;
         int32_t vi15 = vu.m_state.vi[15];
         // pc_03F0
-        s03F0_0 = cyc;
         {
         }
         ++cyc;
@@ -8942,7 +8696,6 @@ seg_03F0:
             vi15 = static_cast<int16_t>(129);
         }
         ++cyc;
-        s03F0_2 = cyc;
         {
         }
         ++cyc;
@@ -8954,7 +8707,7 @@ seg_03F0:
 seg_03F8:
         if (cyc + 5u > budget) goto pc_03F8;
     {
-        uint64_t s03F8_0 = 0u, s03F8_1 = 0u;
+        uint64_t s03F8_0 = 0u;
         int32_t vi15 = vu.m_state.vi[15];
         // pc_03F8
         s03F8_0 = cyc;
@@ -8962,7 +8715,6 @@ seg_03F8:
             vi15 = static_cast<int16_t>(129);
         }
         ++cyc;
-        s03F8_1 = cyc;
         {
         }
         ++cyc;
@@ -8974,10 +8726,9 @@ seg_03F8:
 seg_0400:
         if (cyc + 6u > budget) goto pc_0400;
     {
-        uint64_t s0400_0 = 0u, s0400_1 = 0u, s0400_2 = 0u;
+        uint64_t s0400_1 = 0u;
         int32_t vi15 = vu.m_state.vi[15];
         // pc_0400
-        s0400_0 = cyc;
         {
         }
         ++cyc;
@@ -8987,7 +8738,6 @@ seg_0400:
             vi15 = static_cast<int16_t>(131);
         }
         ++cyc;
-        s0400_2 = cyc;
         {
         }
         ++cyc;
@@ -8999,7 +8749,7 @@ seg_0400:
 seg_0408:
         if (cyc + 5u > budget) goto pc_0408;
     {
-        uint64_t s0408_0 = 0u, s0408_1 = 0u;
+        uint64_t s0408_0 = 0u;
         int32_t vi15 = vu.m_state.vi[15];
         // pc_0408
         s0408_0 = cyc;
@@ -9007,7 +8757,6 @@ seg_0408:
             vi15 = static_cast<int16_t>(131);
         }
         ++cyc;
-        s0408_1 = cyc;
         {
         }
         ++cyc;
@@ -9019,10 +8768,9 @@ seg_0408:
 seg_0410:
         if (cyc + 6u > budget) goto pc_0410;
     {
-        uint64_t s0410_0 = 0u, s0410_1 = 0u, s0410_2 = 0u;
+        uint64_t s0410_1 = 0u;
         int32_t vi15 = vu.m_state.vi[15];
         // pc_0410
-        s0410_0 = cyc;
         {
         }
         ++cyc;
@@ -9032,7 +8780,6 @@ seg_0410:
             vi15 = static_cast<int16_t>(133);
         }
         ++cyc;
-        s0410_2 = cyc;
         {
         }
         ++cyc;
@@ -9044,7 +8791,7 @@ seg_0410:
 seg_0418:
         if (cyc + 5u > budget) goto pc_0418;
     {
-        uint64_t s0418_0 = 0u, s0418_1 = 0u;
+        uint64_t s0418_0 = 0u;
         int32_t vi15 = vu.m_state.vi[15];
         // pc_0418
         s0418_0 = cyc;
@@ -9052,7 +8799,6 @@ seg_0418:
             vi15 = static_cast<int16_t>(133);
         }
         ++cyc;
-        s0418_1 = cyc;
         {
         }
         ++cyc;
@@ -9065,19 +8811,17 @@ seg_0420:
         if (cyc + 8u > budget) goto pc_0420;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 1u) goto pc_0420;
     {
-        uint64_t s0420_0 = 0u, s0420_1 = 0u, s0420_2 = 0u, s0420_3 = 0u, s0420_4 = 0u;
+        uint64_t s0420_2 = 0u;
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
         int32_t vi3 = vu.m_state.vi[3];
         int32_t vi6 = vu.m_state.vi[6];
         int32_t vi9 = vu.m_state.vi[9];
         // pc_0420
-        s0420_0 = cyc;
         {
         }
         ++cyc;
         // pc_0428
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[23][3]); cyc = r; }
-        s0420_1 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vr23));
         }
@@ -9085,17 +8829,14 @@ seg_0420:
         // pc_0430
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[6]); r = rmax(r, vu.m_viReady[9]); cyc = r; }
         s0420_2 = cyc;
-        const int32_t bk0420_2 = vi9;
         {
             vi9 = static_cast<int16_t>(vi9 + vi6);
         }
         ++cyc;
         // pc_0438
-        s0420_3 = cyc;
         {
         }
         ++cyc;
-        s0420_4 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi3, 2), vi9, 0x1u);
         }
@@ -9109,14 +8850,13 @@ seg_0428:
         if (cyc + 7u > budget) goto pc_0428;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 0u) goto pc_0428;
     {
-        uint64_t s0428_0 = 0u, s0428_1 = 0u, s0428_2 = 0u, s0428_3 = 0u;
+        uint64_t s0428_1 = 0u;
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
         int32_t vi3 = vu.m_state.vi[3];
         int32_t vi6 = vu.m_state.vi[6];
         int32_t vi9 = vu.m_state.vi[9];
         // pc_0428
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[23][3]); cyc = r; }
-        s0428_0 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vr23));
         }
@@ -9124,17 +8864,14 @@ seg_0428:
         // pc_0430
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[6]); r = rmax(r, vu.m_viReady[9]); cyc = r; }
         s0428_1 = cyc;
-        const int32_t bk0428_1 = vi9;
         {
             vi9 = static_cast<int16_t>(vi9 + vi6);
         }
         ++cyc;
         // pc_0438
-        s0428_2 = cyc;
         {
         }
         ++cyc;
-        s0428_3 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi3, 2), vi9, 0x1u);
         }
@@ -9147,25 +8884,22 @@ seg_0428:
 seg_0430:
         if (cyc + 6u > budget) goto pc_0430;
     {
-        uint64_t s0430_0 = 0u, s0430_1 = 0u, s0430_2 = 0u;
+        uint64_t s0430_0 = 0u;
         int32_t vi3 = vu.m_state.vi[3];
         int32_t vi6 = vu.m_state.vi[6];
         int32_t vi9 = vu.m_state.vi[9];
         // pc_0430
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[6]); r = rmax(r, vu.m_viReady[9]); cyc = r; }
         s0430_0 = cyc;
-        const int32_t bk0430_0 = vi9;
         {
             vi9 = static_cast<int16_t>(vi9 + vi6);
         }
         ++cyc;
         // pc_0438
-        s0430_1 = cyc;
         {
         }
         ++cyc;
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[3]); cyc = r; }
-        s0430_2 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi3, 2), vi9, 0x1u);
         }
@@ -9178,7 +8912,7 @@ seg_0430:
 seg_0440:
         if (cyc + 8u > budget) goto pc_0440;
     {
-        uint64_t s0440_0 = 0u, s0440_1 = 0u, s0440_2 = 0u, s0440_3 = 0u, s0440_4 = 0u;
+        uint64_t s0440_2 = 0u;
         __m128 vr13 = _mm_loadu_ps(vu.m_state.vf[13]); __m128 vn13 = _mm_load_ps(ctx.norm[13]);
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi3 = vu.m_state.vi[3];
@@ -9186,32 +8920,26 @@ seg_0440:
         int32_t vi9 = vu.m_state.vi[9];
         // pc_0440
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[3]); r = rmax(r, vu.m_viReady[9]); cyc = r; }
-        s0440_0 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi3, 2), vi9, 0x1u);
         }
         ++cyc;
         // pc_0448
-        s0440_1 = cyc;
-        const int32_t bk0440_1 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_0450
         s0440_2 = cyc;
-        const int32_t bk0440_2 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_0458
-        s0440_3 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi2);
         }
         ++cyc;
-        s0440_4 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 6), vr13, 0xFu);
         }
@@ -9226,33 +8954,28 @@ seg_0440:
 seg_0448:
         if (cyc + 7u > budget) goto pc_0448;
     {
-        uint64_t s0448_0 = 0u, s0448_1 = 0u, s0448_2 = 0u, s0448_3 = 0u;
+        uint64_t s0448_1 = 0u;
         __m128 vr13 = _mm_loadu_ps(vu.m_state.vf[13]); __m128 vn13 = _mm_load_ps(ctx.norm[13]);
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         int32_t vi9 = vu.m_state.vi[9];
         // pc_0448
-        s0448_0 = cyc;
-        const int32_t bk0448_0 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_0450
         s0448_1 = cyc;
-        const int32_t bk0448_1 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_0458
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[2]); cyc = r; }
-        s0448_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi2);
         }
         ++cyc;
-        s0448_3 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 6), vr13, 0xFu);
         }
@@ -9267,7 +8990,7 @@ seg_0448:
 seg_0460:
         if (cyc + 39u > budget) goto pc_0460;
     {
-        uint64_t s0460_0 = 0u, s0460_1 = 0u, s0460_2 = 0u, s0460_3 = 0u, s0460_4 = 0u, s0460_5 = 0u, s0460_6 = 0u, s0460_7 = 0u, s0460_8 = 0u, s0460_9 = 0u, s0460_10 = 0u, s0460_11 = 0u, s0460_12 = 0u, s0460_13 = 0u, s0460_14 = 0u, s0460_15 = 0u, s0460_16 = 0u, s0460_17 = 0u, s0460_18 = 0u, s0460_19 = 0u;
+        uint64_t s0460_4 = 0u, s0460_5 = 0u, s0460_6 = 0u, s0460_11 = 0u, s0460_12 = 0u, s0460_13 = 0u, s0460_14 = 0u;
         __m128 vr13 = _mm_loadu_ps(vu.m_state.vf[13]); __m128 vn13 = _mm_load_ps(ctx.norm[13]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -9278,27 +9001,23 @@ seg_0460:
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0460
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[13][0]); r = rmax(r, vu.m_vfReady[13][1]); r = rmax(r, vu.m_vfReady[13][2]); r = rmax(r, vu.m_vfReady[13][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0460_0 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 6), vr13, 0xFu);
         }
         ++cyc;
         // pc_0468
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[25][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0460_1 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 0), vr25, 0xFu);
         }
         ++cyc;
         // pc_0470
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[24][0]); r = rmax(r, vu.m_vfReady[24][1]); r = rmax(r, vu.m_vfReady[24][2]); r = rmax(r, vu.m_vfReady[24][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0460_2 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 3), vr24, 0xFu);
         }
         ++cyc;
         // pc_0478
-        s0460_3 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 9), vr25, 0xFu);
         }
@@ -9306,104 +9025,95 @@ seg_0460:
         // pc_0480
         s0460_4 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, -1)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, -1)); vr22 = lv; vn22 = vnorm(lv); }
         }
         ++cyc;
         // pc_0488
         s0460_5 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, -4)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, -4)); vr23 = lv; vn23 = vnorm(lv); }
         }
         ++cyc;
         // pc_0490
         s0460_6 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 2)); _mm_storeu_ps(vu.m_state.vf[24], lv); vn24 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 2)); vr24 = lv; vn24 = vnorm(lv); }
         }
         ++cyc;
         // pc_0498
         { uint64_t r = cyc; r = rmax(r, s0460_4 + 4u); r = rmax(r, s0460_4 + 4u); r = rmax(r, s0460_4 + 4u); r = rmax(r, s0460_4 + 4u); cyc = r; }
-        s0460_7 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 2), _mm_loadu_ps(vu.m_state.vf[22]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 2), vr22, 0xFu);
         }
         ++cyc;
         // pc_04A0
         { uint64_t r = cyc; r = rmax(r, s0460_5 + 4u); r = rmax(r, s0460_5 + 4u); r = rmax(r, s0460_5 + 4u); r = rmax(r, s0460_5 + 4u); cyc = r; }
-        s0460_8 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 5), _mm_loadu_ps(vu.m_state.vf[23]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 5), vr23, 0xFu);
         }
         ++cyc;
         // pc_04A8
         { uint64_t r = cyc; r = rmax(r, s0460_6 + 4u); r = rmax(r, s0460_6 + 4u); r = rmax(r, s0460_6 + 4u); r = rmax(r, s0460_6 + 4u); cyc = r; }
-        s0460_9 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 8), _mm_loadu_ps(vu.m_state.vf[24]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 8), vr24, 0xFu);
         }
         ++cyc;
         // pc_04B0
-        s0460_10 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 11), _mm_loadu_ps(vu.m_state.vf[22]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 11), vr22, 0xFu);
         }
         ++cyc;
         // pc_04B8
         s0460_11 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi3, -2)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, -2)); vr22 = lv; vn22 = vnorm(lv); }
         }
         ++cyc;
         // pc_04C0
         { uint64_t r = cyc; r = rmax(r, s0460_11 + 4u); r = rmax(r, s0460_11 + 4u); r = rmax(r, s0460_11 + 4u); r = rmax(r, s0460_11 + 4u); cyc = r; }
         s0460_12 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[22])); vn22 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi3, -5)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }
+            { const __m128 uv = itof<0u>(vr22); vn22 = uv; }
+            { const __m128 lv = ldq(mem, qaddr(vi3, -5)); vr23 = lv; vn23 = vnorm(lv); }
         }
         ++cyc;
         // pc_04C8
         { uint64_t r = cyc; r = rmax(r, s0460_12 + 4u); r = rmax(r, s0460_12 + 4u); r = rmax(r, s0460_12 + 4u); r = rmax(r, s0460_12 + 4u); cyc = r; }
         s0460_13 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[23])); vn23 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); _mm_storeu_ps(vu.m_state.vf[24], lv); vn24 = vnorm(lv); }
+            { const __m128 uv = itof<0u>(vr23); vn23 = uv; }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); vr24 = lv; vn24 = vnorm(lv); }
         }
         ++cyc;
         // pc_04D0
         { uint64_t r = cyc; r = rmax(r, s0460_12 + 4u); r = rmax(r, s0460_12 + 4u); r = rmax(r, s0460_12 + 4u); r = rmax(r, s0460_12 + 4u); r = rmax(r, s0460_13 + 4u); r = rmax(r, s0460_13 + 4u); r = rmax(r, s0460_13 + 4u); r = rmax(r, s0460_13 + 4u); cyc = r; }
         s0460_14 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[24])); vn24 = uv; }
+            { const __m128 uv = itof<0u>(vr24); vn24 = uv; }
             stq(vu, ctx, cyc, qaddr(vi8, 1), vn22, 0xFu);
         }
         ++cyc;
         // pc_04D8
         { uint64_t r = cyc; r = rmax(r, s0460_13 + 4u); r = rmax(r, s0460_13 + 4u); r = rmax(r, s0460_13 + 4u); r = rmax(r, s0460_13 + 4u); cyc = r; }
-        s0460_15 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 4), vn23, 0xFu);
         }
         ++cyc;
         // pc_04E0
         { uint64_t r = cyc; r = rmax(r, s0460_14 + 4u); r = rmax(r, s0460_14 + 4u); r = rmax(r, s0460_14 + 4u); r = rmax(r, s0460_14 + 4u); cyc = r; }
-        s0460_16 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 7), vn24, 0xFu);
         }
         ++cyc;
         // pc_04E8
-        s0460_17 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 10), vn22, 0xFu);
         }
         ++cyc;
         // pc_04F0
-        s0460_18 = cyc;
         {
         }
         ++cyc;
-        s0460_19 = cyc;
         {
         }
         ++cyc;
@@ -9416,7 +9126,7 @@ seg_0460:
 seg_0468:
         if (cyc + 38u > budget) goto pc_0468;
     {
-        uint64_t s0468_0 = 0u, s0468_1 = 0u, s0468_2 = 0u, s0468_3 = 0u, s0468_4 = 0u, s0468_5 = 0u, s0468_6 = 0u, s0468_7 = 0u, s0468_8 = 0u, s0468_9 = 0u, s0468_10 = 0u, s0468_11 = 0u, s0468_12 = 0u, s0468_13 = 0u, s0468_14 = 0u, s0468_15 = 0u, s0468_16 = 0u, s0468_17 = 0u, s0468_18 = 0u;
+        uint64_t s0468_3 = 0u, s0468_4 = 0u, s0468_5 = 0u, s0468_10 = 0u, s0468_11 = 0u, s0468_12 = 0u, s0468_13 = 0u;
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
         __m128 vr24 = _mm_loadu_ps(vu.m_state.vf[24]); __m128 vn24 = _mm_load_ps(ctx.norm[24]);
@@ -9426,21 +9136,18 @@ seg_0468:
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0468
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[25][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0468_0 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 0), vr25, 0xFu);
         }
         ++cyc;
         // pc_0470
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[24][0]); r = rmax(r, vu.m_vfReady[24][1]); r = rmax(r, vu.m_vfReady[24][2]); r = rmax(r, vu.m_vfReady[24][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0468_1 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 3), vr24, 0xFu);
         }
         ++cyc;
         // pc_0478
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[25][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0468_2 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 9), vr25, 0xFu);
         }
@@ -9448,104 +9155,95 @@ seg_0468:
         // pc_0480
         s0468_3 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, -1)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, -1)); vr22 = lv; vn22 = vnorm(lv); }
         }
         ++cyc;
         // pc_0488
         s0468_4 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, -4)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, -4)); vr23 = lv; vn23 = vnorm(lv); }
         }
         ++cyc;
         // pc_0490
         s0468_5 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 2)); _mm_storeu_ps(vu.m_state.vf[24], lv); vn24 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 2)); vr24 = lv; vn24 = vnorm(lv); }
         }
         ++cyc;
         // pc_0498
         { uint64_t r = cyc; r = rmax(r, s0468_3 + 4u); r = rmax(r, s0468_3 + 4u); r = rmax(r, s0468_3 + 4u); r = rmax(r, s0468_3 + 4u); cyc = r; }
-        s0468_6 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 2), _mm_loadu_ps(vu.m_state.vf[22]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 2), vr22, 0xFu);
         }
         ++cyc;
         // pc_04A0
         { uint64_t r = cyc; r = rmax(r, s0468_4 + 4u); r = rmax(r, s0468_4 + 4u); r = rmax(r, s0468_4 + 4u); r = rmax(r, s0468_4 + 4u); cyc = r; }
-        s0468_7 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 5), _mm_loadu_ps(vu.m_state.vf[23]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 5), vr23, 0xFu);
         }
         ++cyc;
         // pc_04A8
         { uint64_t r = cyc; r = rmax(r, s0468_5 + 4u); r = rmax(r, s0468_5 + 4u); r = rmax(r, s0468_5 + 4u); r = rmax(r, s0468_5 + 4u); cyc = r; }
-        s0468_8 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 8), _mm_loadu_ps(vu.m_state.vf[24]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 8), vr24, 0xFu);
         }
         ++cyc;
         // pc_04B0
-        s0468_9 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 11), _mm_loadu_ps(vu.m_state.vf[22]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 11), vr22, 0xFu);
         }
         ++cyc;
         // pc_04B8
         s0468_10 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi3, -2)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, -2)); vr22 = lv; vn22 = vnorm(lv); }
         }
         ++cyc;
         // pc_04C0
         { uint64_t r = cyc; r = rmax(r, s0468_10 + 4u); r = rmax(r, s0468_10 + 4u); r = rmax(r, s0468_10 + 4u); r = rmax(r, s0468_10 + 4u); cyc = r; }
         s0468_11 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[22])); vn22 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi3, -5)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }
+            { const __m128 uv = itof<0u>(vr22); vn22 = uv; }
+            { const __m128 lv = ldq(mem, qaddr(vi3, -5)); vr23 = lv; vn23 = vnorm(lv); }
         }
         ++cyc;
         // pc_04C8
         { uint64_t r = cyc; r = rmax(r, s0468_11 + 4u); r = rmax(r, s0468_11 + 4u); r = rmax(r, s0468_11 + 4u); r = rmax(r, s0468_11 + 4u); cyc = r; }
         s0468_12 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[23])); vn23 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); _mm_storeu_ps(vu.m_state.vf[24], lv); vn24 = vnorm(lv); }
+            { const __m128 uv = itof<0u>(vr23); vn23 = uv; }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); vr24 = lv; vn24 = vnorm(lv); }
         }
         ++cyc;
         // pc_04D0
         { uint64_t r = cyc; r = rmax(r, s0468_11 + 4u); r = rmax(r, s0468_11 + 4u); r = rmax(r, s0468_11 + 4u); r = rmax(r, s0468_11 + 4u); r = rmax(r, s0468_12 + 4u); r = rmax(r, s0468_12 + 4u); r = rmax(r, s0468_12 + 4u); r = rmax(r, s0468_12 + 4u); cyc = r; }
         s0468_13 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[24])); vn24 = uv; }
+            { const __m128 uv = itof<0u>(vr24); vn24 = uv; }
             stq(vu, ctx, cyc, qaddr(vi8, 1), vn22, 0xFu);
         }
         ++cyc;
         // pc_04D8
         { uint64_t r = cyc; r = rmax(r, s0468_12 + 4u); r = rmax(r, s0468_12 + 4u); r = rmax(r, s0468_12 + 4u); r = rmax(r, s0468_12 + 4u); cyc = r; }
-        s0468_14 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 4), vn23, 0xFu);
         }
         ++cyc;
         // pc_04E0
         { uint64_t r = cyc; r = rmax(r, s0468_13 + 4u); r = rmax(r, s0468_13 + 4u); r = rmax(r, s0468_13 + 4u); r = rmax(r, s0468_13 + 4u); cyc = r; }
-        s0468_15 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 7), vn24, 0xFu);
         }
         ++cyc;
         // pc_04E8
-        s0468_16 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 10), vn22, 0xFu);
         }
         ++cyc;
         // pc_04F0
-        s0468_17 = cyc;
         {
         }
         ++cyc;
-        s0468_18 = cyc;
         {
         }
         ++cyc;
@@ -9558,7 +9256,7 @@ seg_0468:
 seg_04F8:
         if (cyc + 48u > budget) goto pc_04F8;
     {
-        uint64_t s04F8_0 = 0u, s04F8_1 = 0u, s04F8_2 = 0u, s04F8_3 = 0u, s04F8_4 = 0u, s04F8_5 = 0u, s04F8_6 = 0u, s04F8_7 = 0u, s04F8_8 = 0u, s04F8_9 = 0u, s04F8_10 = 0u, s04F8_11 = 0u, s04F8_12 = 0u, s04F8_13 = 0u, s04F8_14 = 0u, s04F8_15 = 0u, s04F8_16 = 0u, s04F8_17 = 0u, s04F8_18 = 0u, s04F8_19 = 0u, s04F8_20 = 0u, s04F8_21 = 0u, s04F8_22 = 0u, s04F8_23 = 0u, s04F8_24 = 0u, s04F8_25 = 0u, s04F8_26 = 0u, s04F8_27 = 0u, s04F8_28 = 0u;
+        uint64_t s04F8_4 = 0u, s04F8_5 = 0u, s04F8_6 = 0u, s04F8_11 = 0u, s04F8_12 = 0u, s04F8_13 = 0u, s04F8_14 = 0u, s04F8_26 = 0u, s04F8_27 = 0u, s04F8_28 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -9575,26 +9273,22 @@ seg_04F8:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_04F8
-        s04F8_0 = cyc;
         {
         }
         ++cyc;
         // pc_0500
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[24][0]); r = rmax(r, vu.m_vfReady[24][1]); r = rmax(r, vu.m_vfReady[24][2]); r = rmax(r, vu.m_vfReady[24][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s04F8_1 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 0), vr24, 0xFu);
         }
         ++cyc;
         // pc_0508
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[25][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s04F8_2 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 3), vr25, 0xFu);
         }
         ++cyc;
         // pc_0510
-        s04F8_3 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 9), vr24, 0xFu);
         }
@@ -9602,177 +9296,153 @@ seg_04F8:
         // pc_0518
         s04F8_4 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, -4)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, -4)); vr22 = lv; vn22 = vnorm(lv); }
         }
         ++cyc;
         // pc_0520
         s04F8_5 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, -1)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, -1)); vr23 = lv; vn23 = vnorm(lv); }
         }
         ++cyc;
         // pc_0528
         s04F8_6 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 2)); _mm_storeu_ps(vu.m_state.vf[24], lv); vn24 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 2)); vr24 = lv; vn24 = vnorm(lv); }
         }
         ++cyc;
         // pc_0530
         { uint64_t r = cyc; r = rmax(r, s04F8_4 + 4u); r = rmax(r, s04F8_4 + 4u); r = rmax(r, s04F8_4 + 4u); r = rmax(r, s04F8_4 + 4u); cyc = r; }
-        s04F8_7 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 2), _mm_loadu_ps(vu.m_state.vf[22]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 2), vr22, 0xFu);
         }
         ++cyc;
         // pc_0538
         { uint64_t r = cyc; r = rmax(r, s04F8_5 + 4u); r = rmax(r, s04F8_5 + 4u); r = rmax(r, s04F8_5 + 4u); r = rmax(r, s04F8_5 + 4u); cyc = r; }
-        s04F8_8 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 5), _mm_loadu_ps(vu.m_state.vf[23]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 5), vr23, 0xFu);
         }
         ++cyc;
         // pc_0540
         { uint64_t r = cyc; r = rmax(r, s04F8_6 + 4u); r = rmax(r, s04F8_6 + 4u); r = rmax(r, s04F8_6 + 4u); r = rmax(r, s04F8_6 + 4u); cyc = r; }
-        s04F8_9 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 8), _mm_loadu_ps(vu.m_state.vf[24]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 8), vr24, 0xFu);
         }
         ++cyc;
         // pc_0548
-        s04F8_10 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 11), _mm_loadu_ps(vu.m_state.vf[22]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 11), vr22, 0xFu);
         }
         ++cyc;
         // pc_0550
         s04F8_11 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi3, -5)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, -5)); vr22 = lv; vn22 = vnorm(lv); }
         }
         ++cyc;
         // pc_0558
         { uint64_t r = cyc; r = rmax(r, s04F8_11 + 4u); r = rmax(r, s04F8_11 + 4u); r = rmax(r, s04F8_11 + 4u); r = rmax(r, s04F8_11 + 4u); cyc = r; }
         s04F8_12 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[22])); vn22 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi3, -2)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }
+            { const __m128 uv = itof<0u>(vr22); vn22 = uv; }
+            { const __m128 lv = ldq(mem, qaddr(vi3, -2)); vr23 = lv; vn23 = vnorm(lv); }
         }
         ++cyc;
         // pc_0560
         { uint64_t r = cyc; r = rmax(r, s04F8_12 + 4u); r = rmax(r, s04F8_12 + 4u); r = rmax(r, s04F8_12 + 4u); r = rmax(r, s04F8_12 + 4u); cyc = r; }
         s04F8_13 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[23])); vn23 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); _mm_storeu_ps(vu.m_state.vf[24], lv); vn24 = vnorm(lv); }
+            { const __m128 uv = itof<0u>(vr23); vn23 = uv; }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); vr24 = lv; vn24 = vnorm(lv); }
         }
         ++cyc;
         // pc_0568
         { uint64_t r = cyc; r = rmax(r, s04F8_12 + 4u); r = rmax(r, s04F8_12 + 4u); r = rmax(r, s04F8_12 + 4u); r = rmax(r, s04F8_12 + 4u); r = rmax(r, s04F8_13 + 4u); r = rmax(r, s04F8_13 + 4u); r = rmax(r, s04F8_13 + 4u); r = rmax(r, s04F8_13 + 4u); cyc = r; }
         s04F8_14 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[24])); vn24 = uv; }
+            { const __m128 uv = itof<0u>(vr24); vn24 = uv; }
             stq(vu, ctx, cyc, qaddr(vi8, 1), vn22, 0xFu);
         }
         ++cyc;
         // pc_0570
         { uint64_t r = cyc; r = rmax(r, s04F8_13 + 4u); r = rmax(r, s04F8_13 + 4u); r = rmax(r, s04F8_13 + 4u); r = rmax(r, s04F8_13 + 4u); cyc = r; }
-        s04F8_15 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 4), vn23, 0xFu);
         }
         ++cyc;
         // pc_0578
         { uint64_t r = cyc; r = rmax(r, s04F8_14 + 4u); r = rmax(r, s04F8_14 + 4u); r = rmax(r, s04F8_14 + 4u); r = rmax(r, s04F8_14 + 4u); cyc = r; }
-        s04F8_16 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 7), vn24, 0xFu);
         }
         ++cyc;
         // pc_0580
-        s04F8_17 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 10), vn22, 0xFu);
         }
         ++cyc;
         // pc_0588
-        s04F8_18 = cyc;
-        const int32_t bk04F8_18 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 2048);
         }
         ++cyc;
         // pc_0590
-        s04F8_19 = cyc;
-        const int32_t bk04F8_19 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 32);
         }
         ++cyc;
         // pc_0598
-        s04F8_20 = cyc;
-        const int32_t bk04F8_20 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 2);
         }
         ++cyc;
         // pc_05A0
-        s04F8_21 = cyc;
-        const int32_t bk04F8_21 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_05A8
-        s04F8_22 = cyc;
-        const int32_t bk04F8_22 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_05B0
-        s04F8_23 = cyc;
-        const int32_t bk04F8_23 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + 3);
         }
         ++cyc;
         // pc_05B8
-        s04F8_24 = cyc;
-        const int32_t bk04F8_24 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_05C0
-        s04F8_25 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Sub>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_05C8
         s04F8_26 = cyc;
-        const int32_t bk04F8_26 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_05D0
         s04F8_27 = cyc;
-        const int32_t bk04F8_27 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_05D8
         s04F8_28 = cyc;
         const int32_t bk04F8_28 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[24], vn24); _mm_store_ps(ctx.norm[24], vn24);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[5] = vi5;
@@ -9792,7 +9462,7 @@ seg_04F8:
 seg_0500:
         if (cyc + 47u > budget) goto pc_0500;
     {
-        uint64_t s0500_0 = 0u, s0500_1 = 0u, s0500_2 = 0u, s0500_3 = 0u, s0500_4 = 0u, s0500_5 = 0u, s0500_6 = 0u, s0500_7 = 0u, s0500_8 = 0u, s0500_9 = 0u, s0500_10 = 0u, s0500_11 = 0u, s0500_12 = 0u, s0500_13 = 0u, s0500_14 = 0u, s0500_15 = 0u, s0500_16 = 0u, s0500_17 = 0u, s0500_18 = 0u, s0500_19 = 0u, s0500_20 = 0u, s0500_21 = 0u, s0500_22 = 0u, s0500_23 = 0u, s0500_24 = 0u, s0500_25 = 0u, s0500_26 = 0u, s0500_27 = 0u;
+        uint64_t s0500_3 = 0u, s0500_4 = 0u, s0500_5 = 0u, s0500_10 = 0u, s0500_11 = 0u, s0500_12 = 0u, s0500_13 = 0u, s0500_25 = 0u, s0500_26 = 0u, s0500_27 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -9810,21 +9480,18 @@ seg_0500:
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0500
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[24][0]); r = rmax(r, vu.m_vfReady[24][1]); r = rmax(r, vu.m_vfReady[24][2]); r = rmax(r, vu.m_vfReady[24][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0500_0 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 0), vr24, 0xFu);
         }
         ++cyc;
         // pc_0508
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[25][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0500_1 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 3), vr25, 0xFu);
         }
         ++cyc;
         // pc_0510
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[24][0]); r = rmax(r, vu.m_vfReady[24][1]); r = rmax(r, vu.m_vfReady[24][2]); r = rmax(r, vu.m_vfReady[24][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0500_2 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 9), vr24, 0xFu);
         }
@@ -9832,177 +9499,153 @@ seg_0500:
         // pc_0518
         s0500_3 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, -4)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, -4)); vr22 = lv; vn22 = vnorm(lv); }
         }
         ++cyc;
         // pc_0520
         s0500_4 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, -1)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, -1)); vr23 = lv; vn23 = vnorm(lv); }
         }
         ++cyc;
         // pc_0528
         s0500_5 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi4, 2)); _mm_storeu_ps(vu.m_state.vf[24], lv); vn24 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi4, 2)); vr24 = lv; vn24 = vnorm(lv); }
         }
         ++cyc;
         // pc_0530
         { uint64_t r = cyc; r = rmax(r, s0500_3 + 4u); r = rmax(r, s0500_3 + 4u); r = rmax(r, s0500_3 + 4u); r = rmax(r, s0500_3 + 4u); cyc = r; }
-        s0500_6 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 2), _mm_loadu_ps(vu.m_state.vf[22]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 2), vr22, 0xFu);
         }
         ++cyc;
         // pc_0538
         { uint64_t r = cyc; r = rmax(r, s0500_4 + 4u); r = rmax(r, s0500_4 + 4u); r = rmax(r, s0500_4 + 4u); r = rmax(r, s0500_4 + 4u); cyc = r; }
-        s0500_7 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 5), _mm_loadu_ps(vu.m_state.vf[23]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 5), vr23, 0xFu);
         }
         ++cyc;
         // pc_0540
         { uint64_t r = cyc; r = rmax(r, s0500_5 + 4u); r = rmax(r, s0500_5 + 4u); r = rmax(r, s0500_5 + 4u); r = rmax(r, s0500_5 + 4u); cyc = r; }
-        s0500_8 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 8), _mm_loadu_ps(vu.m_state.vf[24]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 8), vr24, 0xFu);
         }
         ++cyc;
         // pc_0548
-        s0500_9 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi8, 11), _mm_loadu_ps(vu.m_state.vf[22]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi8, 11), vr22, 0xFu);
         }
         ++cyc;
         // pc_0550
         s0500_10 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi3, -5)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, -5)); vr22 = lv; vn22 = vnorm(lv); }
         }
         ++cyc;
         // pc_0558
         { uint64_t r = cyc; r = rmax(r, s0500_10 + 4u); r = rmax(r, s0500_10 + 4u); r = rmax(r, s0500_10 + 4u); r = rmax(r, s0500_10 + 4u); cyc = r; }
         s0500_11 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[22])); vn22 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi3, -2)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }
+            { const __m128 uv = itof<0u>(vr22); vn22 = uv; }
+            { const __m128 lv = ldq(mem, qaddr(vi3, -2)); vr23 = lv; vn23 = vnorm(lv); }
         }
         ++cyc;
         // pc_0560
         { uint64_t r = cyc; r = rmax(r, s0500_11 + 4u); r = rmax(r, s0500_11 + 4u); r = rmax(r, s0500_11 + 4u); r = rmax(r, s0500_11 + 4u); cyc = r; }
         s0500_12 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[23])); vn23 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); _mm_storeu_ps(vu.m_state.vf[24], lv); vn24 = vnorm(lv); }
+            { const __m128 uv = itof<0u>(vr23); vn23 = uv; }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); vr24 = lv; vn24 = vnorm(lv); }
         }
         ++cyc;
         // pc_0568
         { uint64_t r = cyc; r = rmax(r, s0500_11 + 4u); r = rmax(r, s0500_11 + 4u); r = rmax(r, s0500_11 + 4u); r = rmax(r, s0500_11 + 4u); r = rmax(r, s0500_12 + 4u); r = rmax(r, s0500_12 + 4u); r = rmax(r, s0500_12 + 4u); r = rmax(r, s0500_12 + 4u); cyc = r; }
         s0500_13 = cyc;
         {
-            { const __m128 uv = itof<0u>(_mm_loadu_ps(vu.m_state.vf[24])); vn24 = uv; }
+            { const __m128 uv = itof<0u>(vr24); vn24 = uv; }
             stq(vu, ctx, cyc, qaddr(vi8, 1), vn22, 0xFu);
         }
         ++cyc;
         // pc_0570
         { uint64_t r = cyc; r = rmax(r, s0500_12 + 4u); r = rmax(r, s0500_12 + 4u); r = rmax(r, s0500_12 + 4u); r = rmax(r, s0500_12 + 4u); cyc = r; }
-        s0500_14 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 4), vn23, 0xFu);
         }
         ++cyc;
         // pc_0578
         { uint64_t r = cyc; r = rmax(r, s0500_13 + 4u); r = rmax(r, s0500_13 + 4u); r = rmax(r, s0500_13 + 4u); r = rmax(r, s0500_13 + 4u); cyc = r; }
-        s0500_15 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 7), vn24, 0xFu);
         }
         ++cyc;
         // pc_0580
-        s0500_16 = cyc;
         {
             stq(vu, ctx, cyc, qaddr(vi8, 10), vn22, 0xFu);
         }
         ++cyc;
         // pc_0588
-        s0500_17 = cyc;
-        const int32_t bk0500_17 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 2048);
         }
         ++cyc;
         // pc_0590
-        s0500_18 = cyc;
-        const int32_t bk0500_18 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 32);
         }
         ++cyc;
         // pc_0598
-        s0500_19 = cyc;
-        const int32_t bk0500_19 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 2);
         }
         ++cyc;
         // pc_05A0
-        s0500_20 = cyc;
-        const int32_t bk0500_20 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_05A8
-        s0500_21 = cyc;
-        const int32_t bk0500_21 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_05B0
-        s0500_22 = cyc;
-        const int32_t bk0500_22 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + 3);
         }
         ++cyc;
         // pc_05B8
-        s0500_23 = cyc;
-        const int32_t bk0500_23 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_05C0
-        s0500_24 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Sub>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_05C8
         s0500_25 = cyc;
-        const int32_t bk0500_25 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_05D0
         s0500_26 = cyc;
-        const int32_t bk0500_26 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_05D8
         s0500_27 = cyc;
         const int32_t bk0500_27 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[24], vn24); _mm_store_ps(ctx.norm[24], vn24);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[5] = vi5;
@@ -10022,7 +9665,7 @@ seg_0500:
 seg_0588:
         if (cyc + 16u > budget) goto pc_0588;
     {
-        uint64_t s0588_0 = 0u, s0588_1 = 0u, s0588_2 = 0u, s0588_3 = 0u, s0588_4 = 0u, s0588_5 = 0u, s0588_6 = 0u, s0588_7 = 0u, s0588_8 = 0u, s0588_9 = 0u, s0588_10 = 0u, s0588_11 = 0u, s0588_12 = 0u;
+        uint64_t s0588_10 = 0u, s0588_11 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -10036,79 +9679,59 @@ seg_0588:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0588
-        s0588_0 = cyc;
-        const int32_t bk0588_0 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 2048);
         }
         ++cyc;
         // pc_0590
-        s0588_1 = cyc;
-        const int32_t bk0588_1 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 32);
         }
         ++cyc;
         // pc_0598
-        s0588_2 = cyc;
-        const int32_t bk0588_2 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 2);
         }
         ++cyc;
         // pc_05A0
-        s0588_3 = cyc;
-        const int32_t bk0588_3 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_05A8
-        s0588_4 = cyc;
-        const int32_t bk0588_4 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_05B0
-        s0588_5 = cyc;
-        const int32_t bk0588_5 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + 3);
         }
         ++cyc;
         // pc_05B8
-        s0588_6 = cyc;
-        const int32_t bk0588_6 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_05C0
-        s0588_7 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Sub>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_05C8
-        s0588_8 = cyc;
-        const int32_t bk0588_8 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_05D0
-        s0588_9 = cyc;
-        const int32_t bk0588_9 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_05D8
         s0588_10 = cyc;
-        const int32_t bk0588_10 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_05E0
@@ -10117,13 +9740,12 @@ seg_0588:
             vi2 = static_cast<int16_t>(190);
         }
         ++cyc;
-        s0588_12 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[5] = vi5;
@@ -10142,7 +9764,7 @@ seg_0588:
 seg_05E0:
         if (cyc + 5u > budget) goto pc_05E0;
     {
-        uint64_t s05E0_0 = 0u, s05E0_1 = 0u;
+        uint64_t s05E0_0 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         // pc_05E0
         s05E0_0 = cyc;
@@ -10150,7 +9772,6 @@ seg_05E0:
             vi2 = static_cast<int16_t>(190);
         }
         ++cyc;
-        s05E0_1 = cyc;
         {
         }
         ++cyc;
@@ -10162,33 +9783,26 @@ seg_05E0:
 seg_05E8:
         if (cyc + 8u > budget) goto pc_05E8;
     {
-        uint64_t s05E8_0 = 0u, s05E8_1 = 0u, s05E8_2 = 0u, s05E8_3 = 0u, s05E8_4 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_05E8
-        s05E8_0 = cyc;
         {
         }
         ++cyc;
         // pc_05F0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s05E8_1 = cyc;
-        const int32_t bk05E8_1 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_05F8
-        s05E8_2 = cyc;
         {
         }
         ++cyc;
         // pc_0600
-        s05E8_3 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s05E8_4 = cyc;
         {
         }
         ++cyc;
@@ -10200,28 +9814,22 @@ seg_05E8:
 seg_05F0:
         if (cyc + 7u > budget) goto pc_05F0;
     {
-        uint64_t s05F0_0 = 0u, s05F0_1 = 0u, s05F0_2 = 0u, s05F0_3 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_05F0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s05F0_0 = cyc;
-        const int32_t bk05F0_0 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_05F8
-        s05F0_1 = cyc;
         {
         }
         ++cyc;
         // pc_0600
-        s05F0_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s05F0_3 = cyc;
         {
         }
         ++cyc;
@@ -10233,17 +9841,15 @@ seg_05F0:
 seg_0608:
         if (cyc + 7u > budget) goto pc_0608;
     {
-        uint64_t s0608_0 = 0u, s0608_1 = 0u, s0608_2 = 0u, s0608_3 = 0u;
+        uint64_t s0608_1 = 0u, s0608_2 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0608
-        s0608_0 = cyc;
         {
         }
         ++cyc;
         // pc_0610
         s0608_1 = cyc;
-        const int32_t bk0608_1 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
@@ -10254,7 +9860,6 @@ seg_0608:
             vi2 = static_cast<int16_t>(197);
         }
         ++cyc;
-        s0608_3 = cyc;
         {
         }
         ++cyc;
@@ -10268,12 +9873,11 @@ seg_0608:
 seg_0610:
         if (cyc + 6u > budget) goto pc_0610;
     {
-        uint64_t s0610_0 = 0u, s0610_1 = 0u, s0610_2 = 0u;
+        uint64_t s0610_0 = 0u, s0610_1 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0610
         s0610_0 = cyc;
-        const int32_t bk0610_0 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
@@ -10284,7 +9888,6 @@ seg_0610:
             vi2 = static_cast<int16_t>(197);
         }
         ++cyc;
-        s0610_2 = cyc;
         {
         }
         ++cyc;
@@ -10298,21 +9901,17 @@ seg_0610:
 seg_0620:
         if (cyc + 6u > budget) goto pc_0620;
     {
-        uint64_t s0620_0 = 0u, s0620_1 = 0u, s0620_2 = 0u;
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0620
-        s0620_0 = cyc;
         {
         }
         ++cyc;
         // pc_0628
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s0620_1 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi11);
         }
         ++cyc;
-        s0620_2 = cyc;
         {
         }
         ++cyc;
@@ -10323,15 +9922,12 @@ seg_0620:
 seg_0628:
         if (cyc + 5u > budget) goto pc_0628;
     {
-        uint64_t s0628_0 = 0u, s0628_1 = 0u;
         // pc_0628
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s0628_0 = cyc;
         {
             tk = static_cast<int16_t>(vu.readBranchVi(0u)) == static_cast<int16_t>(vu.readBranchVi(11u));
         }
         ++cyc;
-        s0628_1 = cyc;
         {
         }
         ++cyc;
@@ -10342,7 +9938,7 @@ seg_0628:
 seg_0630:
         if (cyc + 17u > budget) goto pc_0630;
     {
-        uint64_t s0630_0 = 0u, s0630_1 = 0u, s0630_2 = 0u, s0630_3 = 0u, s0630_4 = 0u, s0630_5 = 0u, s0630_6 = 0u, s0630_7 = 0u, s0630_8 = 0u, s0630_9 = 0u, s0630_10 = 0u, s0630_11 = 0u, s0630_12 = 0u, s0630_13 = 0u;
+        uint64_t s0630_11 = 0u, s0630_12 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -10356,84 +9952,63 @@ seg_0630:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0630
-        s0630_0 = cyc;
         {
         }
         ++cyc;
         // pc_0638
-        s0630_1 = cyc;
-        const int32_t bk0630_1 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 1024);
         }
         ++cyc;
         // pc_0640
-        s0630_2 = cyc;
-        const int32_t bk0630_2 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 16);
         }
         ++cyc;
         // pc_0648
-        s0630_3 = cyc;
-        const int32_t bk0630_3 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 2);
         }
         ++cyc;
         // pc_0650
-        s0630_4 = cyc;
-        const int32_t bk0630_4 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_0658
-        s0630_5 = cyc;
-        const int32_t bk0630_5 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_0660
-        s0630_6 = cyc;
-        const int32_t bk0630_6 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_0668
-        s0630_7 = cyc;
-        const int32_t bk0630_7 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_0670
-        s0630_8 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Add>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_0678
-        s0630_9 = cyc;
-        const int32_t bk0630_9 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0680
-        s0630_10 = cyc;
-        const int32_t bk0630_10 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0688
         s0630_11 = cyc;
-        const int32_t bk0630_11 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0690
@@ -10442,13 +10017,12 @@ seg_0630:
             vi2 = static_cast<int16_t>(212);
         }
         ++cyc;
-        s0630_13 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[5] = vi5;
@@ -10467,7 +10041,7 @@ seg_0630:
 seg_0638:
         if (cyc + 16u > budget) goto pc_0638;
     {
-        uint64_t s0638_0 = 0u, s0638_1 = 0u, s0638_2 = 0u, s0638_3 = 0u, s0638_4 = 0u, s0638_5 = 0u, s0638_6 = 0u, s0638_7 = 0u, s0638_8 = 0u, s0638_9 = 0u, s0638_10 = 0u, s0638_11 = 0u, s0638_12 = 0u;
+        uint64_t s0638_10 = 0u, s0638_11 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -10481,79 +10055,59 @@ seg_0638:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0638
-        s0638_0 = cyc;
-        const int32_t bk0638_0 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 1024);
         }
         ++cyc;
         // pc_0640
-        s0638_1 = cyc;
-        const int32_t bk0638_1 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 16);
         }
         ++cyc;
         // pc_0648
-        s0638_2 = cyc;
-        const int32_t bk0638_2 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 2);
         }
         ++cyc;
         // pc_0650
-        s0638_3 = cyc;
-        const int32_t bk0638_3 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_0658
-        s0638_4 = cyc;
-        const int32_t bk0638_4 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_0660
-        s0638_5 = cyc;
-        const int32_t bk0638_5 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_0668
-        s0638_6 = cyc;
-        const int32_t bk0638_6 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_0670
-        s0638_7 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Add>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_0678
-        s0638_8 = cyc;
-        const int32_t bk0638_8 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0680
-        s0638_9 = cyc;
-        const int32_t bk0638_9 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0688
         s0638_10 = cyc;
-        const int32_t bk0638_10 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0690
@@ -10562,13 +10116,12 @@ seg_0638:
             vi2 = static_cast<int16_t>(212);
         }
         ++cyc;
-        s0638_12 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[5] = vi5;
@@ -10587,7 +10140,7 @@ seg_0638:
 seg_0690:
         if (cyc + 5u > budget) goto pc_0690;
     {
-        uint64_t s0690_0 = 0u, s0690_1 = 0u;
+        uint64_t s0690_0 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         // pc_0690
         s0690_0 = cyc;
@@ -10595,7 +10148,6 @@ seg_0690:
             vi2 = static_cast<int16_t>(212);
         }
         ++cyc;
-        s0690_1 = cyc;
         {
         }
         ++cyc;
@@ -10607,33 +10159,26 @@ seg_0690:
 seg_0698:
         if (cyc + 8u > budget) goto pc_0698;
     {
-        uint64_t s0698_0 = 0u, s0698_1 = 0u, s0698_2 = 0u, s0698_3 = 0u, s0698_4 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_0698
-        s0698_0 = cyc;
         {
         }
         ++cyc;
         // pc_06A0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s0698_1 = cyc;
-        const int32_t bk0698_1 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_06A8
-        s0698_2 = cyc;
         {
         }
         ++cyc;
         // pc_06B0
-        s0698_3 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s0698_4 = cyc;
         {
         }
         ++cyc;
@@ -10645,28 +10190,22 @@ seg_0698:
 seg_06A0:
         if (cyc + 7u > budget) goto pc_06A0;
     {
-        uint64_t s06A0_0 = 0u, s06A0_1 = 0u, s06A0_2 = 0u, s06A0_3 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_06A0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s06A0_0 = cyc;
-        const int32_t bk06A0_0 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_06A8
-        s06A0_1 = cyc;
         {
         }
         ++cyc;
         // pc_06B0
-        s06A0_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s06A0_3 = cyc;
         {
         }
         ++cyc;
@@ -10678,17 +10217,15 @@ seg_06A0:
 seg_06B8:
         if (cyc + 7u > budget) goto pc_06B8;
     {
-        uint64_t s06B8_0 = 0u, s06B8_1 = 0u, s06B8_2 = 0u, s06B8_3 = 0u;
+        uint64_t s06B8_1 = 0u, s06B8_2 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_06B8
-        s06B8_0 = cyc;
         {
         }
         ++cyc;
         // pc_06C0
         s06B8_1 = cyc;
-        const int32_t bk06B8_1 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
@@ -10699,7 +10236,6 @@ seg_06B8:
             vi2 = static_cast<int16_t>(219);
         }
         ++cyc;
-        s06B8_3 = cyc;
         {
         }
         ++cyc;
@@ -10713,12 +10249,11 @@ seg_06B8:
 seg_06C0:
         if (cyc + 6u > budget) goto pc_06C0;
     {
-        uint64_t s06C0_0 = 0u, s06C0_1 = 0u, s06C0_2 = 0u;
+        uint64_t s06C0_0 = 0u, s06C0_1 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_06C0
         s06C0_0 = cyc;
-        const int32_t bk06C0_0 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
@@ -10729,7 +10264,6 @@ seg_06C0:
             vi2 = static_cast<int16_t>(219);
         }
         ++cyc;
-        s06C0_2 = cyc;
         {
         }
         ++cyc;
@@ -10743,21 +10277,17 @@ seg_06C0:
 seg_06D0:
         if (cyc + 6u > budget) goto pc_06D0;
     {
-        uint64_t s06D0_0 = 0u, s06D0_1 = 0u, s06D0_2 = 0u;
         int32_t vi11 = vu.m_state.vi[11];
         // pc_06D0
-        s06D0_0 = cyc;
         {
         }
         ++cyc;
         // pc_06D8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s06D0_1 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi11);
         }
         ++cyc;
-        s06D0_2 = cyc;
         {
         }
         ++cyc;
@@ -10768,15 +10298,12 @@ seg_06D0:
 seg_06D8:
         if (cyc + 5u > budget) goto pc_06D8;
     {
-        uint64_t s06D8_0 = 0u, s06D8_1 = 0u;
         // pc_06D8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s06D8_0 = cyc;
         {
             tk = static_cast<int16_t>(vu.readBranchVi(0u)) == static_cast<int16_t>(vu.readBranchVi(11u));
         }
         ++cyc;
-        s06D8_1 = cyc;
         {
         }
         ++cyc;
@@ -10787,7 +10314,7 @@ seg_06D8:
 seg_06E0:
         if (cyc + 17u > budget) goto pc_06E0;
     {
-        uint64_t s06E0_0 = 0u, s06E0_1 = 0u, s06E0_2 = 0u, s06E0_3 = 0u, s06E0_4 = 0u, s06E0_5 = 0u, s06E0_6 = 0u, s06E0_7 = 0u, s06E0_8 = 0u, s06E0_9 = 0u, s06E0_10 = 0u, s06E0_11 = 0u, s06E0_12 = 0u, s06E0_13 = 0u;
+        uint64_t s06E0_11 = 0u, s06E0_12 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -10801,84 +10328,63 @@ seg_06E0:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_06E0
-        s06E0_0 = cyc;
         {
         }
         ++cyc;
         // pc_06E8
-        s06E0_1 = cyc;
-        const int32_t bk06E0_1 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 128);
         }
         ++cyc;
         // pc_06F0
-        s06E0_2 = cyc;
-        const int32_t bk06E0_2 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 2);
         }
         ++cyc;
         // pc_06F8
-        s06E0_3 = cyc;
-        const int32_t bk06E0_3 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_0700
-        s06E0_4 = cyc;
-        const int32_t bk06E0_4 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_0708
-        s06E0_5 = cyc;
-        const int32_t bk06E0_5 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_0710
-        s06E0_6 = cyc;
-        const int32_t bk06E0_6 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_0718
-        s06E0_7 = cyc;
-        const int32_t bk06E0_7 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_0720
-        s06E0_8 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Sub>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_0728
-        s06E0_9 = cyc;
-        const int32_t bk06E0_9 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0730
-        s06E0_10 = cyc;
-        const int32_t bk06E0_10 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0738
         s06E0_11 = cyc;
-        const int32_t bk06E0_11 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0740
@@ -10887,13 +10393,12 @@ seg_06E0:
             vi2 = static_cast<int16_t>(234);
         }
         ++cyc;
-        s06E0_13 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[5] = vi5;
@@ -10912,7 +10417,7 @@ seg_06E0:
 seg_06E8:
         if (cyc + 16u > budget) goto pc_06E8;
     {
-        uint64_t s06E8_0 = 0u, s06E8_1 = 0u, s06E8_2 = 0u, s06E8_3 = 0u, s06E8_4 = 0u, s06E8_5 = 0u, s06E8_6 = 0u, s06E8_7 = 0u, s06E8_8 = 0u, s06E8_9 = 0u, s06E8_10 = 0u, s06E8_11 = 0u, s06E8_12 = 0u;
+        uint64_t s06E8_10 = 0u, s06E8_11 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -10926,79 +10431,59 @@ seg_06E8:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_06E8
-        s06E8_0 = cyc;
-        const int32_t bk06E8_0 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 128);
         }
         ++cyc;
         // pc_06F0
-        s06E8_1 = cyc;
-        const int32_t bk06E8_1 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 2);
         }
         ++cyc;
         // pc_06F8
-        s06E8_2 = cyc;
-        const int32_t bk06E8_2 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_0700
-        s06E8_3 = cyc;
-        const int32_t bk06E8_3 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_0708
-        s06E8_4 = cyc;
-        const int32_t bk06E8_4 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_0710
-        s06E8_5 = cyc;
-        const int32_t bk06E8_5 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_0718
-        s06E8_6 = cyc;
-        const int32_t bk06E8_6 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_0720
-        s06E8_7 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Sub>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_0728
-        s06E8_8 = cyc;
-        const int32_t bk06E8_8 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0730
-        s06E8_9 = cyc;
-        const int32_t bk06E8_9 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0738
         s06E8_10 = cyc;
-        const int32_t bk06E8_10 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0740
@@ -11007,13 +10492,12 @@ seg_06E8:
             vi2 = static_cast<int16_t>(234);
         }
         ++cyc;
-        s06E8_12 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[5] = vi5;
@@ -11032,7 +10516,7 @@ seg_06E8:
 seg_0740:
         if (cyc + 5u > budget) goto pc_0740;
     {
-        uint64_t s0740_0 = 0u, s0740_1 = 0u;
+        uint64_t s0740_0 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         // pc_0740
         s0740_0 = cyc;
@@ -11040,7 +10524,6 @@ seg_0740:
             vi2 = static_cast<int16_t>(234);
         }
         ++cyc;
-        s0740_1 = cyc;
         {
         }
         ++cyc;
@@ -11052,33 +10535,26 @@ seg_0740:
 seg_0748:
         if (cyc + 8u > budget) goto pc_0748;
     {
-        uint64_t s0748_0 = 0u, s0748_1 = 0u, s0748_2 = 0u, s0748_3 = 0u, s0748_4 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_0748
-        s0748_0 = cyc;
         {
         }
         ++cyc;
         // pc_0750
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s0748_1 = cyc;
-        const int32_t bk0748_1 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_0758
-        s0748_2 = cyc;
         {
         }
         ++cyc;
         // pc_0760
-        s0748_3 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s0748_4 = cyc;
         {
         }
         ++cyc;
@@ -11090,28 +10566,22 @@ seg_0748:
 seg_0750:
         if (cyc + 7u > budget) goto pc_0750;
     {
-        uint64_t s0750_0 = 0u, s0750_1 = 0u, s0750_2 = 0u, s0750_3 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_0750
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s0750_0 = cyc;
-        const int32_t bk0750_0 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_0758
-        s0750_1 = cyc;
         {
         }
         ++cyc;
         // pc_0760
-        s0750_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s0750_3 = cyc;
         {
         }
         ++cyc;
@@ -11123,17 +10593,15 @@ seg_0750:
 seg_0768:
         if (cyc + 7u > budget) goto pc_0768;
     {
-        uint64_t s0768_0 = 0u, s0768_1 = 0u, s0768_2 = 0u, s0768_3 = 0u;
+        uint64_t s0768_1 = 0u, s0768_2 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0768
-        s0768_0 = cyc;
         {
         }
         ++cyc;
         // pc_0770
         s0768_1 = cyc;
-        const int32_t bk0768_1 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
@@ -11144,7 +10612,6 @@ seg_0768:
             vi2 = static_cast<int16_t>(241);
         }
         ++cyc;
-        s0768_3 = cyc;
         {
         }
         ++cyc;
@@ -11158,12 +10625,11 @@ seg_0768:
 seg_0770:
         if (cyc + 6u > budget) goto pc_0770;
     {
-        uint64_t s0770_0 = 0u, s0770_1 = 0u, s0770_2 = 0u;
+        uint64_t s0770_0 = 0u, s0770_1 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0770
         s0770_0 = cyc;
-        const int32_t bk0770_0 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
@@ -11174,7 +10640,6 @@ seg_0770:
             vi2 = static_cast<int16_t>(241);
         }
         ++cyc;
-        s0770_2 = cyc;
         {
         }
         ++cyc;
@@ -11188,21 +10653,17 @@ seg_0770:
 seg_0780:
         if (cyc + 6u > budget) goto pc_0780;
     {
-        uint64_t s0780_0 = 0u, s0780_1 = 0u, s0780_2 = 0u;
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0780
-        s0780_0 = cyc;
         {
         }
         ++cyc;
         // pc_0788
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s0780_1 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi11);
         }
         ++cyc;
-        s0780_2 = cyc;
         {
         }
         ++cyc;
@@ -11213,15 +10674,12 @@ seg_0780:
 seg_0788:
         if (cyc + 5u > budget) goto pc_0788;
     {
-        uint64_t s0788_0 = 0u, s0788_1 = 0u;
         // pc_0788
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s0788_0 = cyc;
         {
             tk = static_cast<int16_t>(vu.readBranchVi(0u)) == static_cast<int16_t>(vu.readBranchVi(11u));
         }
         ++cyc;
-        s0788_1 = cyc;
         {
         }
         ++cyc;
@@ -11232,7 +10690,7 @@ seg_0788:
 seg_0790:
         if (cyc + 17u > budget) goto pc_0790;
     {
-        uint64_t s0790_0 = 0u, s0790_1 = 0u, s0790_2 = 0u, s0790_3 = 0u, s0790_4 = 0u, s0790_5 = 0u, s0790_6 = 0u, s0790_7 = 0u, s0790_8 = 0u, s0790_9 = 0u, s0790_10 = 0u, s0790_11 = 0u, s0790_12 = 0u, s0790_13 = 0u;
+        uint64_t s0790_11 = 0u, s0790_12 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -11246,84 +10704,63 @@ seg_0790:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0790
-        s0790_0 = cyc;
         {
         }
         ++cyc;
         // pc_0798
-        s0790_1 = cyc;
-        const int32_t bk0790_1 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 64);
         }
         ++cyc;
         // pc_07A0
-        s0790_2 = cyc;
-        const int32_t bk0790_2 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 1);
         }
         ++cyc;
         // pc_07A8
-        s0790_3 = cyc;
-        const int32_t bk0790_3 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_07B0
-        s0790_4 = cyc;
-        const int32_t bk0790_4 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_07B8
-        s0790_5 = cyc;
-        const int32_t bk0790_5 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_07C0
-        s0790_6 = cyc;
-        const int32_t bk0790_6 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_07C8
-        s0790_7 = cyc;
-        const int32_t bk0790_7 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_07D0
-        s0790_8 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Add>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_07D8
-        s0790_9 = cyc;
-        const int32_t bk0790_9 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_07E0
-        s0790_10 = cyc;
-        const int32_t bk0790_10 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_07E8
         s0790_11 = cyc;
-        const int32_t bk0790_11 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_07F0
@@ -11332,13 +10769,12 @@ seg_0790:
             vi2 = static_cast<int16_t>(256);
         }
         ++cyc;
-        s0790_13 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[5] = vi5;
@@ -11357,7 +10793,7 @@ seg_0790:
 seg_0798:
         if (cyc + 16u > budget) goto pc_0798;
     {
-        uint64_t s0798_0 = 0u, s0798_1 = 0u, s0798_2 = 0u, s0798_3 = 0u, s0798_4 = 0u, s0798_5 = 0u, s0798_6 = 0u, s0798_7 = 0u, s0798_8 = 0u, s0798_9 = 0u, s0798_10 = 0u, s0798_11 = 0u, s0798_12 = 0u;
+        uint64_t s0798_10 = 0u, s0798_11 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -11371,79 +10807,59 @@ seg_0798:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0798
-        s0798_0 = cyc;
-        const int32_t bk0798_0 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 64);
         }
         ++cyc;
         // pc_07A0
-        s0798_1 = cyc;
-        const int32_t bk0798_1 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 1);
         }
         ++cyc;
         // pc_07A8
-        s0798_2 = cyc;
-        const int32_t bk0798_2 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_07B0
-        s0798_3 = cyc;
-        const int32_t bk0798_3 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_07B8
-        s0798_4 = cyc;
-        const int32_t bk0798_4 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_07C0
-        s0798_5 = cyc;
-        const int32_t bk0798_5 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_07C8
-        s0798_6 = cyc;
-        const int32_t bk0798_6 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_07D0
-        s0798_7 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Add>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_07D8
-        s0798_8 = cyc;
-        const int32_t bk0798_8 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_07E0
-        s0798_9 = cyc;
-        const int32_t bk0798_9 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_07E8
         s0798_10 = cyc;
-        const int32_t bk0798_10 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_07F0
@@ -11452,13 +10868,12 @@ seg_0798:
             vi2 = static_cast<int16_t>(256);
         }
         ++cyc;
-        s0798_12 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[5] = vi5;
@@ -11477,7 +10892,7 @@ seg_0798:
 seg_07F0:
         if (cyc + 5u > budget) goto pc_07F0;
     {
-        uint64_t s07F0_0 = 0u, s07F0_1 = 0u;
+        uint64_t s07F0_0 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         // pc_07F0
         s07F0_0 = cyc;
@@ -11485,7 +10900,6 @@ seg_07F0:
             vi2 = static_cast<int16_t>(256);
         }
         ++cyc;
-        s07F0_1 = cyc;
         {
         }
         ++cyc;
@@ -11497,33 +10911,26 @@ seg_07F0:
 seg_07F8:
         if (cyc + 8u > budget) goto pc_07F8;
     {
-        uint64_t s07F8_0 = 0u, s07F8_1 = 0u, s07F8_2 = 0u, s07F8_3 = 0u, s07F8_4 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_07F8
-        s07F8_0 = cyc;
         {
         }
         ++cyc;
         // pc_0800
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s07F8_1 = cyc;
-        const int32_t bk07F8_1 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_0808
-        s07F8_2 = cyc;
         {
         }
         ++cyc;
         // pc_0810
-        s07F8_3 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s07F8_4 = cyc;
         {
         }
         ++cyc;
@@ -11535,28 +10942,22 @@ seg_07F8:
 seg_0800:
         if (cyc + 7u > budget) goto pc_0800;
     {
-        uint64_t s0800_0 = 0u, s0800_1 = 0u, s0800_2 = 0u, s0800_3 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_0800
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s0800_0 = cyc;
-        const int32_t bk0800_0 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_0808
-        s0800_1 = cyc;
         {
         }
         ++cyc;
         // pc_0810
-        s0800_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s0800_3 = cyc;
         {
         }
         ++cyc;
@@ -11568,17 +10969,15 @@ seg_0800:
 seg_0818:
         if (cyc + 7u > budget) goto pc_0818;
     {
-        uint64_t s0818_0 = 0u, s0818_1 = 0u, s0818_2 = 0u, s0818_3 = 0u;
+        uint64_t s0818_1 = 0u, s0818_2 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0818
-        s0818_0 = cyc;
         {
         }
         ++cyc;
         // pc_0820
         s0818_1 = cyc;
-        const int32_t bk0818_1 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
@@ -11589,7 +10988,6 @@ seg_0818:
             vi2 = static_cast<int16_t>(263);
         }
         ++cyc;
-        s0818_3 = cyc;
         {
         }
         ++cyc;
@@ -11603,12 +11001,11 @@ seg_0818:
 seg_0820:
         if (cyc + 6u > budget) goto pc_0820;
     {
-        uint64_t s0820_0 = 0u, s0820_1 = 0u, s0820_2 = 0u;
+        uint64_t s0820_0 = 0u, s0820_1 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0820
         s0820_0 = cyc;
-        const int32_t bk0820_0 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
@@ -11619,7 +11016,6 @@ seg_0820:
             vi2 = static_cast<int16_t>(263);
         }
         ++cyc;
-        s0820_2 = cyc;
         {
         }
         ++cyc;
@@ -11633,21 +11029,17 @@ seg_0820:
 seg_0830:
         if (cyc + 6u > budget) goto pc_0830;
     {
-        uint64_t s0830_0 = 0u, s0830_1 = 0u, s0830_2 = 0u;
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0830
-        s0830_0 = cyc;
         {
         }
         ++cyc;
         // pc_0838
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s0830_1 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi11);
         }
         ++cyc;
-        s0830_2 = cyc;
         {
         }
         ++cyc;
@@ -11658,15 +11050,12 @@ seg_0830:
 seg_0838:
         if (cyc + 5u > budget) goto pc_0838;
     {
-        uint64_t s0838_0 = 0u, s0838_1 = 0u;
         // pc_0838
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s0838_0 = cyc;
         {
             tk = static_cast<int16_t>(vu.readBranchVi(0u)) == static_cast<int16_t>(vu.readBranchVi(11u));
         }
         ++cyc;
-        s0838_1 = cyc;
         {
         }
         ++cyc;
@@ -11677,7 +11066,7 @@ seg_0838:
 seg_0840:
         if (cyc + 17u > budget) goto pc_0840;
     {
-        uint64_t s0840_0 = 0u, s0840_1 = 0u, s0840_2 = 0u, s0840_3 = 0u, s0840_4 = 0u, s0840_5 = 0u, s0840_6 = 0u, s0840_7 = 0u, s0840_8 = 0u, s0840_9 = 0u, s0840_10 = 0u, s0840_11 = 0u, s0840_12 = 0u, s0840_13 = 0u;
+        uint64_t s0840_11 = 0u, s0840_12 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -11691,84 +11080,63 @@ seg_0840:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0840
-        s0840_0 = cyc;
         {
         }
         ++cyc;
         // pc_0848
-        s0840_1 = cyc;
-        const int32_t bk0840_1 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 512);
         }
         ++cyc;
         // pc_0850
-        s0840_2 = cyc;
-        const int32_t bk0840_2 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 8);
         }
         ++cyc;
         // pc_0858
-        s0840_3 = cyc;
-        const int32_t bk0840_3 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 1);
         }
         ++cyc;
         // pc_0860
-        s0840_4 = cyc;
-        const int32_t bk0840_4 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_0868
-        s0840_5 = cyc;
-        const int32_t bk0840_5 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_0870
-        s0840_6 = cyc;
-        const int32_t bk0840_6 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_0878
-        s0840_7 = cyc;
-        const int32_t bk0840_7 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_0880
-        s0840_8 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Sub>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_0888
-        s0840_9 = cyc;
-        const int32_t bk0840_9 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0890
-        s0840_10 = cyc;
-        const int32_t bk0840_10 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0898
         s0840_11 = cyc;
-        const int32_t bk0840_11 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_08A0
@@ -11777,13 +11145,12 @@ seg_0840:
             vi2 = static_cast<int16_t>(278);
         }
         ++cyc;
-        s0840_13 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[5] = vi5;
@@ -11802,7 +11169,7 @@ seg_0840:
 seg_0848:
         if (cyc + 16u > budget) goto pc_0848;
     {
-        uint64_t s0848_0 = 0u, s0848_1 = 0u, s0848_2 = 0u, s0848_3 = 0u, s0848_4 = 0u, s0848_5 = 0u, s0848_6 = 0u, s0848_7 = 0u, s0848_8 = 0u, s0848_9 = 0u, s0848_10 = 0u, s0848_11 = 0u, s0848_12 = 0u;
+        uint64_t s0848_10 = 0u, s0848_11 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -11816,79 +11183,59 @@ seg_0848:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0848
-        s0848_0 = cyc;
-        const int32_t bk0848_0 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 512);
         }
         ++cyc;
         // pc_0850
-        s0848_1 = cyc;
-        const int32_t bk0848_1 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 8);
         }
         ++cyc;
         // pc_0858
-        s0848_2 = cyc;
-        const int32_t bk0848_2 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 1);
         }
         ++cyc;
         // pc_0860
-        s0848_3 = cyc;
-        const int32_t bk0848_3 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_0868
-        s0848_4 = cyc;
-        const int32_t bk0848_4 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_0870
-        s0848_5 = cyc;
-        const int32_t bk0848_5 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_0878
-        s0848_6 = cyc;
-        const int32_t bk0848_6 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_0880
-        s0848_7 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Sub>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_0888
-        s0848_8 = cyc;
-        const int32_t bk0848_8 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0890
-        s0848_9 = cyc;
-        const int32_t bk0848_9 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0898
         s0848_10 = cyc;
-        const int32_t bk0848_10 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_08A0
@@ -11897,13 +11244,12 @@ seg_0848:
             vi2 = static_cast<int16_t>(278);
         }
         ++cyc;
-        s0848_12 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[5] = vi5;
@@ -11922,7 +11268,7 @@ seg_0848:
 seg_08A0:
         if (cyc + 5u > budget) goto pc_08A0;
     {
-        uint64_t s08A0_0 = 0u, s08A0_1 = 0u;
+        uint64_t s08A0_0 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         // pc_08A0
         s08A0_0 = cyc;
@@ -11930,7 +11276,6 @@ seg_08A0:
             vi2 = static_cast<int16_t>(278);
         }
         ++cyc;
-        s08A0_1 = cyc;
         {
         }
         ++cyc;
@@ -11942,33 +11287,26 @@ seg_08A0:
 seg_08A8:
         if (cyc + 8u > budget) goto pc_08A8;
     {
-        uint64_t s08A8_0 = 0u, s08A8_1 = 0u, s08A8_2 = 0u, s08A8_3 = 0u, s08A8_4 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_08A8
-        s08A8_0 = cyc;
         {
         }
         ++cyc;
         // pc_08B0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s08A8_1 = cyc;
-        const int32_t bk08A8_1 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_08B8
-        s08A8_2 = cyc;
         {
         }
         ++cyc;
         // pc_08C0
-        s08A8_3 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s08A8_4 = cyc;
         {
         }
         ++cyc;
@@ -11980,28 +11318,22 @@ seg_08A8:
 seg_08B0:
         if (cyc + 7u > budget) goto pc_08B0;
     {
-        uint64_t s08B0_0 = 0u, s08B0_1 = 0u, s08B0_2 = 0u, s08B0_3 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_08B0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s08B0_0 = cyc;
-        const int32_t bk08B0_0 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_08B8
-        s08B0_1 = cyc;
         {
         }
         ++cyc;
         // pc_08C0
-        s08B0_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s08B0_3 = cyc;
         {
         }
         ++cyc;
@@ -12013,17 +11345,15 @@ seg_08B0:
 seg_08C8:
         if (cyc + 7u > budget) goto pc_08C8;
     {
-        uint64_t s08C8_0 = 0u, s08C8_1 = 0u, s08C8_2 = 0u, s08C8_3 = 0u;
+        uint64_t s08C8_1 = 0u, s08C8_2 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_08C8
-        s08C8_0 = cyc;
         {
         }
         ++cyc;
         // pc_08D0
         s08C8_1 = cyc;
-        const int32_t bk08C8_1 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
@@ -12034,7 +11364,6 @@ seg_08C8:
             vi2 = static_cast<int16_t>(285);
         }
         ++cyc;
-        s08C8_3 = cyc;
         {
         }
         ++cyc;
@@ -12048,12 +11377,11 @@ seg_08C8:
 seg_08D0:
         if (cyc + 6u > budget) goto pc_08D0;
     {
-        uint64_t s08D0_0 = 0u, s08D0_1 = 0u, s08D0_2 = 0u;
+        uint64_t s08D0_0 = 0u, s08D0_1 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_08D0
         s08D0_0 = cyc;
-        const int32_t bk08D0_0 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
@@ -12064,7 +11392,6 @@ seg_08D0:
             vi2 = static_cast<int16_t>(285);
         }
         ++cyc;
-        s08D0_2 = cyc;
         {
         }
         ++cyc;
@@ -12078,21 +11405,17 @@ seg_08D0:
 seg_08E0:
         if (cyc + 6u > budget) goto pc_08E0;
     {
-        uint64_t s08E0_0 = 0u, s08E0_1 = 0u, s08E0_2 = 0u;
         int32_t vi11 = vu.m_state.vi[11];
         // pc_08E0
-        s08E0_0 = cyc;
         {
         }
         ++cyc;
         // pc_08E8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s08E0_1 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi11);
         }
         ++cyc;
-        s08E0_2 = cyc;
         {
         }
         ++cyc;
@@ -12103,15 +11426,12 @@ seg_08E0:
 seg_08E8:
         if (cyc + 5u > budget) goto pc_08E8;
     {
-        uint64_t s08E8_0 = 0u, s08E8_1 = 0u;
         // pc_08E8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s08E8_0 = cyc;
         {
             tk = static_cast<int16_t>(vu.readBranchVi(0u)) == static_cast<int16_t>(vu.readBranchVi(11u));
         }
         ++cyc;
-        s08E8_1 = cyc;
         {
         }
         ++cyc;
@@ -12122,7 +11442,7 @@ seg_08E8:
 seg_08F0:
         if (cyc + 17u > budget) goto pc_08F0;
     {
-        uint64_t s08F0_0 = 0u, s08F0_1 = 0u, s08F0_2 = 0u, s08F0_3 = 0u, s08F0_4 = 0u, s08F0_5 = 0u, s08F0_6 = 0u, s08F0_7 = 0u, s08F0_8 = 0u, s08F0_9 = 0u, s08F0_10 = 0u, s08F0_11 = 0u, s08F0_12 = 0u, s08F0_13 = 0u;
+        uint64_t s08F0_11 = 0u, s08F0_12 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -12136,84 +11456,63 @@ seg_08F0:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_08F0
-        s08F0_0 = cyc;
         {
         }
         ++cyc;
         // pc_08F8
-        s08F0_1 = cyc;
-        const int32_t bk08F0_1 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 256);
         }
         ++cyc;
         // pc_0900
-        s08F0_2 = cyc;
-        const int32_t bk08F0_2 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 4);
         }
         ++cyc;
         // pc_0908
-        s08F0_3 = cyc;
-        const int32_t bk08F0_3 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 1);
         }
         ++cyc;
         // pc_0910
-        s08F0_4 = cyc;
-        const int32_t bk08F0_4 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_0918
-        s08F0_5 = cyc;
-        const int32_t bk08F0_5 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_0920
-        s08F0_6 = cyc;
-        const int32_t bk08F0_6 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_0928
-        s08F0_7 = cyc;
-        const int32_t bk08F0_7 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_0930
-        s08F0_8 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Add>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_0938
-        s08F0_9 = cyc;
-        const int32_t bk08F0_9 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0940
-        s08F0_10 = cyc;
-        const int32_t bk08F0_10 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0948
         s08F0_11 = cyc;
-        const int32_t bk08F0_11 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0950
@@ -12222,13 +11521,12 @@ seg_08F0:
             vi2 = static_cast<int16_t>(300);
         }
         ++cyc;
-        s08F0_13 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[5] = vi5;
@@ -12247,7 +11545,7 @@ seg_08F0:
 seg_08F8:
         if (cyc + 16u > budget) goto pc_08F8;
     {
-        uint64_t s08F8_0 = 0u, s08F8_1 = 0u, s08F8_2 = 0u, s08F8_3 = 0u, s08F8_4 = 0u, s08F8_5 = 0u, s08F8_6 = 0u, s08F8_7 = 0u, s08F8_8 = 0u, s08F8_9 = 0u, s08F8_10 = 0u, s08F8_11 = 0u, s08F8_12 = 0u;
+        uint64_t s08F8_10 = 0u, s08F8_11 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -12261,79 +11559,59 @@ seg_08F8:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_08F8
-        s08F8_0 = cyc;
-        const int32_t bk08F8_0 = vi5;
         {
             vi5 = static_cast<int16_t>(0 + 256);
         }
         ++cyc;
         // pc_0900
-        s08F8_1 = cyc;
-        const int32_t bk08F8_1 = vi6;
         {
             vi6 = static_cast<int16_t>(0 + 4);
         }
         ++cyc;
         // pc_0908
-        s08F8_2 = cyc;
-        const int32_t bk08F8_2 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 1);
         }
         ++cyc;
         // pc_0910
-        s08F8_3 = cyc;
-        const int32_t bk08F8_3 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_0918
-        s08F8_4 = cyc;
-        const int32_t bk08F8_4 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_0920
-        s08F8_5 = cyc;
-        const int32_t bk08F8_5 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_0928
-        s08F8_6 = cyc;
-        const int32_t bk08F8_6 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
         ++cyc;
         // pc_0930
-        s08F8_7 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Add>(vu, ctx, cyc, 0x8u, kVf0(), bcast<3u>(kVf0()), _mm_setzero_ps(), un); vr30 = blendDest(vr30, uv, 0x8u); vn30 = blendDest(vn30, uv, 0x8u); }
         }
         ++cyc;
         // pc_0938
-        s08F8_8 = cyc;
-        const int32_t bk08F8_8 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0940
-        s08F8_9 = cyc;
-        const int32_t bk08F8_9 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0948
         s08F8_10 = cyc;
-        const int32_t bk08F8_10 = vi8;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0950
@@ -12342,13 +11620,12 @@ seg_08F8:
             vi2 = static_cast<int16_t>(300);
         }
         ++cyc;
-        s08F8_12 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[5] = vi5;
@@ -12367,7 +11644,7 @@ seg_08F8:
 seg_0950:
         if (cyc + 5u > budget) goto pc_0950;
     {
-        uint64_t s0950_0 = 0u, s0950_1 = 0u;
+        uint64_t s0950_0 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         // pc_0950
         s0950_0 = cyc;
@@ -12375,7 +11652,6 @@ seg_0950:
             vi2 = static_cast<int16_t>(300);
         }
         ++cyc;
-        s0950_1 = cyc;
         {
         }
         ++cyc;
@@ -12387,33 +11663,26 @@ seg_0950:
 seg_0958:
         if (cyc + 8u > budget) goto pc_0958;
     {
-        uint64_t s0958_0 = 0u, s0958_1 = 0u, s0958_2 = 0u, s0958_3 = 0u, s0958_4 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_0958
-        s0958_0 = cyc;
         {
         }
         ++cyc;
         // pc_0960
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s0958_1 = cyc;
-        const int32_t bk0958_1 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_0968
-        s0958_2 = cyc;
         {
         }
         ++cyc;
         // pc_0970
-        s0958_3 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s0958_4 = cyc;
         {
         }
         ++cyc;
@@ -12425,28 +11694,22 @@ seg_0958:
 seg_0960:
         if (cyc + 7u > budget) goto pc_0960;
     {
-        uint64_t s0960_0 = 0u, s0960_1 = 0u, s0960_2 = 0u, s0960_3 = 0u;
         int32_t vi10 = vu.m_state.vi[10];
         // pc_0960
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s0960_0 = cyc;
-        const int32_t bk0960_0 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 - 1);
         }
         ++cyc;
         // pc_0968
-        s0960_1 = cyc;
         {
         }
         ++cyc;
         // pc_0970
-        s0960_2 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s0960_3 = cyc;
         {
         }
         ++cyc;
@@ -12458,17 +11721,15 @@ seg_0960:
 seg_0978:
         if (cyc + 7u > budget) goto pc_0978;
     {
-        uint64_t s0978_0 = 0u, s0978_1 = 0u, s0978_2 = 0u, s0978_3 = 0u;
+        uint64_t s0978_1 = 0u, s0978_2 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0978
-        s0978_0 = cyc;
         {
         }
         ++cyc;
         // pc_0980
         s0978_1 = cyc;
-        const int32_t bk0978_1 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
@@ -12479,7 +11740,6 @@ seg_0978:
             vi2 = static_cast<int16_t>(307);
         }
         ++cyc;
-        s0978_3 = cyc;
         {
         }
         ++cyc;
@@ -12493,12 +11753,11 @@ seg_0978:
 seg_0980:
         if (cyc + 6u > budget) goto pc_0980;
     {
-        uint64_t s0980_0 = 0u, s0980_1 = 0u, s0980_2 = 0u;
+        uint64_t s0980_0 = 0u, s0980_1 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0980
         s0980_0 = cyc;
-        const int32_t bk0980_0 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
@@ -12509,7 +11768,6 @@ seg_0980:
             vi2 = static_cast<int16_t>(307);
         }
         ++cyc;
-        s0980_2 = cyc;
         {
         }
         ++cyc;
@@ -12523,21 +11781,17 @@ seg_0980:
 seg_0990:
         if (cyc + 6u > budget) goto pc_0990;
     {
-        uint64_t s0990_0 = 0u, s0990_1 = 0u, s0990_2 = 0u;
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0990
-        s0990_0 = cyc;
         {
         }
         ++cyc;
         // pc_0998
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s0990_1 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi11);
         }
         ++cyc;
-        s0990_2 = cyc;
         {
         }
         ++cyc;
@@ -12548,15 +11802,12 @@ seg_0990:
 seg_0998:
         if (cyc + 5u > budget) goto pc_0998;
     {
-        uint64_t s0998_0 = 0u, s0998_1 = 0u;
         // pc_0998
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s0998_0 = cyc;
         {
             tk = static_cast<int16_t>(vu.readBranchVi(0u)) == static_cast<int16_t>(vu.readBranchVi(11u));
         }
         ++cyc;
-        s0998_1 = cyc;
         {
         }
         ++cyc;
@@ -12567,41 +11818,33 @@ seg_0998:
 seg_09A0:
         if (cyc + 10u > budget) goto pc_09A0;
     {
-        uint64_t s09A0_0 = 0u, s09A0_1 = 0u, s09A0_2 = 0u, s09A0_3 = 0u, s09A0_4 = 0u, s09A0_5 = 0u, s09A0_6 = 0u;
+        uint64_t s09A0_4 = 0u, s09A0_5 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi8 = vu.m_state.vi[8];
         int32_t vi9 = vu.m_state.vi[9];
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_09A0
-        s09A0_0 = cyc;
         {
         }
         ++cyc;
         // pc_09A8
-        s09A0_1 = cyc;
-        const int32_t bk09A0_1 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_09B0
-        s09A0_2 = cyc;
-        const int32_t bk09A0_2 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_09B8
-        s09A0_3 = cyc;
-        const int32_t bk09A0_3 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_09C0
         s09A0_4 = cyc;
-        const int32_t bk09A0_4 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
@@ -12612,7 +11855,6 @@ seg_09A0:
             vi1 = static_cast<int16_t>(315);
         }
         ++cyc;
-        s09A0_6 = cyc;
         {
         }
         ++cyc;
@@ -12629,37 +11871,30 @@ seg_09A0:
 seg_09A8:
         if (cyc + 9u > budget) goto pc_09A8;
     {
-        uint64_t s09A8_0 = 0u, s09A8_1 = 0u, s09A8_2 = 0u, s09A8_3 = 0u, s09A8_4 = 0u, s09A8_5 = 0u;
+        uint64_t s09A8_3 = 0u, s09A8_4 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi8 = vu.m_state.vi[8];
         int32_t vi9 = vu.m_state.vi[9];
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_09A8
-        s09A8_0 = cyc;
-        const int32_t bk09A8_0 = vi8;
         {
             vi8 = static_cast<int16_t>(0 + 61);
         }
         ++cyc;
         // pc_09B0
-        s09A8_1 = cyc;
-        const int32_t bk09A8_1 = vi9;
         {
             vi9 = static_cast<int16_t>(0 + 101);
         }
         ++cyc;
         // pc_09B8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[11]); cyc = r; }
-        s09A8_2 = cyc;
-        const int32_t bk09A8_2 = vi10;
         {
             vi10 = static_cast<int16_t>(0 + vi11);
         }
         ++cyc;
         // pc_09C0
         s09A8_3 = cyc;
-        const int32_t bk09A8_3 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 0);
         }
@@ -12670,7 +11905,6 @@ seg_09A8:
             vi1 = static_cast<int16_t>(315);
         }
         ++cyc;
-        s09A8_5 = cyc;
         {
         }
         ++cyc;
@@ -12687,21 +11921,17 @@ seg_09A8:
 seg_09D0:
         if (cyc + 6u > budget) goto pc_09D0;
     {
-        uint64_t s09D0_0 = 0u, s09D0_1 = 0u, s09D0_2 = 0u;
         int32_t vi15 = vu.m_state.vi[15];
         // pc_09D0
-        s09D0_0 = cyc;
         {
         }
         ++cyc;
         // pc_09D8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[15]); cyc = r; }
-        s09D0_1 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi15)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s09D0_2 = cyc;
         {
         }
         ++cyc;
@@ -12712,15 +11942,12 @@ seg_09D0:
 seg_09D8:
         if (cyc + 5u > budget) goto pc_09D8;
     {
-        uint64_t s09D8_0 = 0u, s09D8_1 = 0u;
         // pc_09D8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[15]); cyc = r; }
-        s09D8_0 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vu.readBranchVi(15u))) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s09D8_1 = cyc;
         {
         }
         ++cyc;
@@ -12731,7 +11958,7 @@ seg_09D8:
 seg_09E0:
         if (cyc + 15u > budget) goto pc_09E0;
     {
-        uint64_t s09E0_0 = 0u, s09E0_1 = 0u, s09E0_2 = 0u, s09E0_3 = 0u, s09E0_4 = 0u, s09E0_5 = 0u, s09E0_6 = 0u, s09E0_7 = 0u, s09E0_8 = 0u;
+        uint64_t s09E0_1 = 0u, s09E0_2 = 0u, s09E0_3 = 0u, s09E0_6 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -12739,7 +11966,6 @@ seg_09E0:
         int32_t vi8 = vu.m_state.vi[8];
         int32_t vi9 = vu.m_state.vi[9];
         // pc_09E0
-        s09E0_0 = cyc;
         {
         }
         ++cyc;
@@ -12747,59 +11973,52 @@ seg_09E0:
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[8]); cyc = r; }
         s09E0_1 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }
         }
         ++cyc;
         // pc_09F0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[8]); cyc = r; }
         s09E0_2 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 1)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi8, 1)); vr22 = lv; vn22 = vnorm(lv); }
         }
         ++cyc;
         // pc_09F8
         s09E0_3 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 2)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi8, 2)); vr23 = lv; vn23 = vnorm(lv); }
         }
         ++cyc;
         // pc_0A00
         { uint64_t r = cyc; r = rmax(r, s09E0_1 + 4u); r = rmax(r, s09E0_1 + 4u); r = rmax(r, s09E0_1 + 4u); r = rmax(r, s09E0_1 + 4u); cyc = r; }
-        s09E0_4 = cyc;
-        const int32_t bk09E0_4 = vi9;
         {
-            stq(vu, ctx, cyc, qaddr(vi9, 0), _mm_loadu_ps(vu.m_state.vf[21]), 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
+            stq(vu, ctx, cyc, qaddr(vi9, 0), vr21, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0A08
         { uint64_t r = cyc; r = rmax(r, s09E0_2 + 4u); r = rmax(r, s09E0_2 + 4u); r = rmax(r, s09E0_2 + 4u); r = rmax(r, s09E0_2 + 4u); cyc = r; }
-        s09E0_5 = cyc;
-        const int32_t bk09E0_5 = vi9;
         {
-            stq(vu, ctx, cyc, qaddr(vi9, 0), _mm_loadu_ps(vu.m_state.vf[22]), 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
+            stq(vu, ctx, cyc, qaddr(vi9, 0), vr22, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0A10
         { uint64_t r = cyc; r = rmax(r, s09E0_3 + 4u); r = rmax(r, s09E0_3 + 4u); r = rmax(r, s09E0_3 + 4u); r = rmax(r, s09E0_3 + 4u); cyc = r; }
         s09E0_6 = cyc;
-        const int32_t bk09E0_6 = vi9;
         {
-            stq(vu, ctx, cyc, qaddr(vi9, 0), _mm_loadu_ps(vu.m_state.vf[23]), 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
+            stq(vu, ctx, cyc, qaddr(vi9, 0), vr23, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0A18
-        s09E0_7 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi2)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s09E0_8 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         vu.m_state.vi[9] = vi9;
         vu.m_viReady[9] = s09E0_6 + 1u;
         vu.m_viBranchBackupValid = false;
@@ -12809,7 +12028,7 @@ seg_09E0:
 seg_09E8:
         if (cyc + 14u > budget) goto pc_09E8;
     {
-        uint64_t s09E8_0 = 0u, s09E8_1 = 0u, s09E8_2 = 0u, s09E8_3 = 0u, s09E8_4 = 0u, s09E8_5 = 0u, s09E8_6 = 0u, s09E8_7 = 0u;
+        uint64_t s09E8_0 = 0u, s09E8_1 = 0u, s09E8_2 = 0u, s09E8_5 = 0u;
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
         __m128 vr22 = _mm_loadu_ps(vu.m_state.vf[22]); __m128 vn22 = _mm_load_ps(ctx.norm[22]);
         __m128 vr23 = _mm_loadu_ps(vu.m_state.vf[23]); __m128 vn23 = _mm_load_ps(ctx.norm[23]);
@@ -12820,60 +12039,53 @@ seg_09E8:
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[8]); cyc = r; }
         s09E8_0 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }
         }
         ++cyc;
         // pc_09F0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[8]); cyc = r; }
         s09E8_1 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 1)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi8, 1)); vr22 = lv; vn22 = vnorm(lv); }
         }
         ++cyc;
         // pc_09F8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[8]); cyc = r; }
         s09E8_2 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi8, 2)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi8, 2)); vr23 = lv; vn23 = vnorm(lv); }
         }
         ++cyc;
         // pc_0A00
         { uint64_t r = cyc; r = rmax(r, s09E8_0 + 4u); r = rmax(r, s09E8_0 + 4u); r = rmax(r, s09E8_0 + 4u); r = rmax(r, s09E8_0 + 4u); cyc = r; }
-        s09E8_3 = cyc;
-        const int32_t bk09E8_3 = vi9;
         {
-            stq(vu, ctx, cyc, qaddr(vi9, 0), _mm_loadu_ps(vu.m_state.vf[21]), 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
+            stq(vu, ctx, cyc, qaddr(vi9, 0), vr21, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0A08
         { uint64_t r = cyc; r = rmax(r, s09E8_1 + 4u); r = rmax(r, s09E8_1 + 4u); r = rmax(r, s09E8_1 + 4u); r = rmax(r, s09E8_1 + 4u); cyc = r; }
-        s09E8_4 = cyc;
-        const int32_t bk09E8_4 = vi9;
         {
-            stq(vu, ctx, cyc, qaddr(vi9, 0), _mm_loadu_ps(vu.m_state.vf[22]), 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
+            stq(vu, ctx, cyc, qaddr(vi9, 0), vr22, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0A10
         { uint64_t r = cyc; r = rmax(r, s09E8_2 + 4u); r = rmax(r, s09E8_2 + 4u); r = rmax(r, s09E8_2 + 4u); r = rmax(r, s09E8_2 + 4u); cyc = r; }
         s09E8_5 = cyc;
-        const int32_t bk09E8_5 = vi9;
         {
-            stq(vu, ctx, cyc, qaddr(vi9, 0), _mm_loadu_ps(vu.m_state.vf[23]), 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
+            stq(vu, ctx, cyc, qaddr(vi9, 0), vr23, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0A18
-        s09E8_6 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi2)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s09E8_7 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         vu.m_state.vi[9] = vi9;
         vu.m_viReady[9] = s09E8_5 + 1u;
         vu.m_viBranchBackupValid = false;
@@ -12883,7 +12095,6 @@ seg_09E8:
 seg_0A20:
         if (cyc + 18u > budget) goto pc_0A20;
     {
-        uint64_t s0A20_0 = 0u, s0A20_1 = 0u, s0A20_2 = 0u, s0A20_3 = 0u, s0A20_4 = 0u, s0A20_5 = 0u, s0A20_6 = 0u, s0A20_7 = 0u, s0A20_8 = 0u, s0A20_9 = 0u, s0A20_10 = 0u, s0A20_11 = 0u, s0A20_12 = 0u, s0A20_13 = 0u, s0A20_14 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr18 = _mm_loadu_ps(vu.m_state.vf[18]); __m128 vn18 = _mm_load_ps(ctx.norm[18]);
@@ -12897,102 +12108,83 @@ seg_0A20:
         int32_t vi5 = vu.m_state.vi[5];
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0A20
-        s0A20_0 = cyc;
         {
         }
         ++cyc;
         // pc_0A28
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[21][0]); r = rmax(r, vu.m_vfReady[21][1]); r = rmax(r, vu.m_vfReady[21][2]); r = rmax(r, vu.m_vfReady[21][3]); r = rmax(r, vu.m_vfReady[31][0]); r = rmax(r, vu.m_vfReady[31][1]); r = rmax(r, vu.m_vfReady[31][2]); r = rmax(r, vu.m_vfReady[31][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0A20_1 = cyc;
-        const int32_t bk0A20_1 = vi8;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Add>(vu, ctx, cyc, 0xFu, vn31, vn21, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn17 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0A30
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[22][0]); r = rmax(r, vu.m_vfReady[22][1]); r = rmax(r, vu.m_vfReady[22][2]); r = rmax(r, vu.m_vfReady[22][3]); r = rmax(r, vu.m_vfReady[31][0]); r = rmax(r, vu.m_vfReady[31][1]); r = rmax(r, vu.m_vfReady[31][2]); r = rmax(r, vu.m_vfReady[31][3]); cyc = r; }
-        s0A20_2 = cyc;
-        const int32_t bk0A20_2 = vi8;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Add>(vu, ctx, cyc, 0xFu, vn31, vn22, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn18 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0A38
-        s0A20_3 = cyc;
-        const int32_t bk0A20_3 = vi8;
         {
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Add>(vu, ctx, cyc, 0xFu, vn31, vn23, _mm_setzero_ps(), un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn19 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0A40
-        s0A20_4 = cyc;
         {
         }
         ++cyc;
         // pc_0A48
-        s0A20_5 = cyc;
         {
             clipOp(vu, ctx, cyc, vn17, vn17);
         }
         ++cyc;
         // pc_0A50
-        s0A20_6 = cyc;
         {
-            clipOp(vu, ctx, cyc, _mm_loadu_ps(vu.m_state.vf[21]), _mm_loadu_ps(vu.m_state.vf[21]));
+            clipOp(vu, ctx, cyc, vr21, vr21);
         }
         ++cyc;
         // pc_0A58
-        s0A20_7 = cyc;
         {
         }
         ++cyc;
         // pc_0A60
-        s0A20_8 = cyc;
         {
         }
         ++cyc;
         // pc_0A68
-        s0A20_9 = cyc;
         {
         }
         ++cyc;
         // pc_0A70
-        s0A20_10 = cyc;
         {
             commitClip(vu, ctx, cyc); vi1 = static_cast<int16_t>(vu.m_state.clip & 0x0FFFu);
         }
         ++cyc;
         // pc_0A78
-        s0A20_11 = cyc;
-        const int32_t bk0A20_11 = vi4;
         {
             vi4 = static_cast<int16_t>(vi1 & vi5);
         }
         ++cyc;
         // pc_0A80
-        s0A20_12 = cyc;
         {
         }
         ++cyc;
         // pc_0A88
-        s0A20_13 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi4);
         }
         ++cyc;
-        s0A20_14 = cyc;
         {
         }
         ++cyc;
         _mm_storeu_ps(vu.m_state.vf[17], vn17); _mm_store_ps(ctx.norm[17], vn17);
         _mm_storeu_ps(vu.m_state.vf[18], vn18); _mm_store_ps(ctx.norm[18], vn18);
         _mm_storeu_ps(vu.m_state.vf[19], vn19); _mm_store_ps(ctx.norm[19], vn19);
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         vu.m_state.vi[1] = vi1;
         vu.m_state.vi[4] = vi4;
         vu.m_state.vi[8] = vi8;
@@ -13003,7 +12195,6 @@ seg_0A20:
 seg_0A28:
         if (cyc + 17u > budget) goto pc_0A28;
     {
-        uint64_t s0A28_0 = 0u, s0A28_1 = 0u, s0A28_2 = 0u, s0A28_3 = 0u, s0A28_4 = 0u, s0A28_5 = 0u, s0A28_6 = 0u, s0A28_7 = 0u, s0A28_8 = 0u, s0A28_9 = 0u, s0A28_10 = 0u, s0A28_11 = 0u, s0A28_12 = 0u, s0A28_13 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr18 = _mm_loadu_ps(vu.m_state.vf[18]); __m128 vn18 = _mm_load_ps(ctx.norm[18]);
@@ -13018,97 +12209,79 @@ seg_0A28:
         int32_t vi8 = vu.m_state.vi[8];
         // pc_0A28
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[21][0]); r = rmax(r, vu.m_vfReady[21][1]); r = rmax(r, vu.m_vfReady[21][2]); r = rmax(r, vu.m_vfReady[21][3]); r = rmax(r, vu.m_vfReady[31][0]); r = rmax(r, vu.m_vfReady[31][1]); r = rmax(r, vu.m_vfReady[31][2]); r = rmax(r, vu.m_vfReady[31][3]); r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0A28_0 = cyc;
-        const int32_t bk0A28_0 = vi8;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Add>(vu, ctx, cyc, 0xFu, vn31, vn21, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn17 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr21 = lv; vn21 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0A30
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[22][0]); r = rmax(r, vu.m_vfReady[22][1]); r = rmax(r, vu.m_vfReady[22][2]); r = rmax(r, vu.m_vfReady[22][3]); r = rmax(r, vu.m_vfReady[31][0]); r = rmax(r, vu.m_vfReady[31][1]); r = rmax(r, vu.m_vfReady[31][2]); r = rmax(r, vu.m_vfReady[31][3]); cyc = r; }
-        s0A28_1 = cyc;
-        const int32_t bk0A28_1 = vi8;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Add>(vu, ctx, cyc, 0xFu, vn31, vn22, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn18 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[22], lv); vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr22 = lv; vn22 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0A38
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[23][0]); r = rmax(r, vu.m_vfReady[23][1]); r = rmax(r, vu.m_vfReady[23][2]); r = rmax(r, vu.m_vfReady[23][3]); r = rmax(r, vu.m_vfReady[31][0]); r = rmax(r, vu.m_vfReady[31][1]); r = rmax(r, vu.m_vfReady[31][2]); r = rmax(r, vu.m_vfReady[31][3]); cyc = r; }
-        s0A28_2 = cyc;
-        const int32_t bk0A28_2 = vi8;
         {
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Add>(vu, ctx, cyc, 0xFu, vn31, vn23, _mm_setzero_ps(), un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn19 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi8, 0)); vr23 = lv; vn23 = vnorm(lv); }vi8 = static_cast<int16_t>(vi8 + 1);
         }
         ++cyc;
         // pc_0A40
-        s0A28_3 = cyc;
         {
         }
         ++cyc;
         // pc_0A48
-        s0A28_4 = cyc;
         {
             clipOp(vu, ctx, cyc, vn17, vn17);
         }
         ++cyc;
         // pc_0A50
-        s0A28_5 = cyc;
         {
-            clipOp(vu, ctx, cyc, _mm_loadu_ps(vu.m_state.vf[21]), _mm_loadu_ps(vu.m_state.vf[21]));
+            clipOp(vu, ctx, cyc, vr21, vr21);
         }
         ++cyc;
         // pc_0A58
-        s0A28_6 = cyc;
         {
         }
         ++cyc;
         // pc_0A60
-        s0A28_7 = cyc;
         {
         }
         ++cyc;
         // pc_0A68
-        s0A28_8 = cyc;
         {
         }
         ++cyc;
         // pc_0A70
-        s0A28_9 = cyc;
         {
             commitClip(vu, ctx, cyc); vi1 = static_cast<int16_t>(vu.m_state.clip & 0x0FFFu);
         }
         ++cyc;
         // pc_0A78
-        s0A28_10 = cyc;
-        const int32_t bk0A28_10 = vi4;
         {
             vi4 = static_cast<int16_t>(vi1 & vi5);
         }
         ++cyc;
         // pc_0A80
-        s0A28_11 = cyc;
         {
         }
         ++cyc;
         // pc_0A88
-        s0A28_12 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi4);
         }
         ++cyc;
-        s0A28_13 = cyc;
         {
         }
         ++cyc;
         _mm_storeu_ps(vu.m_state.vf[17], vn17); _mm_store_ps(ctx.norm[17], vn17);
         _mm_storeu_ps(vu.m_state.vf[18], vn18); _mm_store_ps(ctx.norm[18], vn18);
         _mm_storeu_ps(vu.m_state.vf[19], vn19); _mm_store_ps(ctx.norm[19], vn19);
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[22], vn22);
- _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[22], vr22); _mm_store_ps(ctx.norm[22], vn22);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
         vu.m_state.vi[1] = vi1;
         vu.m_state.vi[4] = vi4;
         vu.m_state.vi[8] = vi8;
@@ -13119,35 +12292,28 @@ seg_0A28:
 seg_0A90:
         if (cyc + 8u > budget) goto pc_0A90;
     {
-        uint64_t s0A90_0 = 0u, s0A90_1 = 0u, s0A90_2 = 0u, s0A90_3 = 0u, s0A90_4 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi4 = vu.m_state.vi[4];
         int32_t vi6 = vu.m_state.vi[6];
         // pc_0A90
-        s0A90_0 = cyc;
         {
         }
         ++cyc;
         // pc_0A98
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[1]); r = rmax(r, vu.m_viReady[6]); cyc = r; }
-        s0A90_1 = cyc;
-        const int32_t bk0A90_1 = vi4;
         {
             vi4 = static_cast<int16_t>(vi1 & vi6);
         }
         ++cyc;
         // pc_0AA0
-        s0A90_2 = cyc;
         {
         }
         ++cyc;
         // pc_0AA8
-        s0A90_3 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi4);
         }
         ++cyc;
-        s0A90_4 = cyc;
         {
         }
         ++cyc;
@@ -13159,30 +12325,24 @@ seg_0A90:
 seg_0A98:
         if (cyc + 7u > budget) goto pc_0A98;
     {
-        uint64_t s0A98_0 = 0u, s0A98_1 = 0u, s0A98_2 = 0u, s0A98_3 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi4 = vu.m_state.vi[4];
         int32_t vi6 = vu.m_state.vi[6];
         // pc_0A98
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[1]); r = rmax(r, vu.m_viReady[6]); cyc = r; }
-        s0A98_0 = cyc;
-        const int32_t bk0A98_0 = vi4;
         {
             vi4 = static_cast<int16_t>(vi1 & vi6);
         }
         ++cyc;
         // pc_0AA0
-        s0A98_1 = cyc;
         {
         }
         ++cyc;
         // pc_0AA8
-        s0A98_2 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi4);
         }
         ++cyc;
-        s0A98_3 = cyc;
         {
         }
         ++cyc;
@@ -13194,18 +12354,14 @@ seg_0A98:
 seg_0AB0:
         if (cyc + 6u > budget) goto pc_0AB0;
     {
-        uint64_t s0AB0_0 = 0u, s0AB0_1 = 0u, s0AB0_2 = 0u;
         // pc_0AB0
-        s0AB0_0 = cyc;
         {
         }
         ++cyc;
         // pc_0AB8
-        s0AB0_1 = cyc;
         {
         }
         ++cyc;
-        s0AB0_2 = cyc;
         {
         }
         ++cyc;
@@ -13215,13 +12371,10 @@ seg_0AB0:
 seg_0AB8:
         if (cyc + 5u > budget) goto pc_0AB8;
     {
-        uint64_t s0AB8_0 = 0u, s0AB8_1 = 0u;
         // pc_0AB8
-        s0AB8_0 = cyc;
         {
         }
         ++cyc;
-        s0AB8_1 = cyc;
         {
         }
         ++cyc;
@@ -13231,10 +12384,9 @@ seg_0AB8:
 seg_0AC0:
         if (cyc + 6u > budget) goto pc_0AC0;
     {
-        uint64_t s0AC0_0 = 0u, s0AC0_1 = 0u, s0AC0_2 = 0u;
+        uint64_t s0AC0_1 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         // pc_0AC0
-        s0AC0_0 = cyc;
         {
         }
         ++cyc;
@@ -13244,7 +12396,6 @@ seg_0AC0:
             vi1 = static_cast<int16_t>(347);
         }
         ++cyc;
-        s0AC0_2 = cyc;
         {
         }
         ++cyc;
@@ -13256,7 +12407,7 @@ seg_0AC0:
 seg_0AC8:
         if (cyc + 5u > budget) goto pc_0AC8;
     {
-        uint64_t s0AC8_0 = 0u, s0AC8_1 = 0u;
+        uint64_t s0AC8_0 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         // pc_0AC8
         s0AC8_0 = cyc;
@@ -13264,7 +12415,6 @@ seg_0AC8:
             vi1 = static_cast<int16_t>(347);
         }
         ++cyc;
-        s0AC8_1 = cyc;
         {
         }
         ++cyc;
@@ -13276,53 +12426,43 @@ seg_0AC8:
 seg_0AD0:
         if (cyc + 10u > budget) goto pc_0AD0;
     {
-        uint64_t s0AD0_0 = 0u, s0AD0_1 = 0u, s0AD0_2 = 0u, s0AD0_3 = 0u, s0AD0_4 = 0u, s0AD0_5 = 0u, s0AD0_6 = 0u;
+        uint64_t s0AD0_4 = 0u;
         __m128 vr25 = _mm_loadu_ps(vu.m_state.vf[25]); __m128 vn25 = _mm_load_ps(ctx.norm[25]);
         __m128 vr26 = _mm_loadu_ps(vu.m_state.vf[26]); __m128 vn26 = _mm_load_ps(ctx.norm[26]);
         __m128 vr27 = _mm_loadu_ps(vu.m_state.vf[27]); __m128 vn27 = _mm_load_ps(ctx.norm[27]);
         int32_t vi9 = vu.m_state.vi[9];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0AD0
-        s0AD0_0 = cyc;
         {
         }
         ++cyc;
         // pc_0AD8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[25][3]); r = rmax(r, vu.m_viReady[9]); cyc = r; }
-        s0AD0_1 = cyc;
-        const int32_t bk0AD0_1 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr25, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0AE0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[26][0]); r = rmax(r, vu.m_vfReady[26][1]); r = rmax(r, vu.m_vfReady[26][2]); r = rmax(r, vu.m_vfReady[26][3]); cyc = r; }
-        s0AD0_2 = cyc;
-        const int32_t bk0AD0_2 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr26, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0AE8
-        s0AD0_3 = cyc;
-        const int32_t bk0AD0_3 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr27, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0AF0
         s0AD0_4 = cyc;
-        const int32_t bk0AD0_4 = vi11;
         {
             vi11 = static_cast<int16_t>(vi11 + 1);
         }
         ++cyc;
         // pc_0AF8
-        s0AD0_5 = cyc;
         {
         }
         ++cyc;
-        s0AD0_6 = cyc;
         {
         }
         ++cyc;
@@ -13335,7 +12475,7 @@ seg_0AD0:
 seg_0AD8:
         if (cyc + 9u > budget) goto pc_0AD8;
     {
-        uint64_t s0AD8_0 = 0u, s0AD8_1 = 0u, s0AD8_2 = 0u, s0AD8_3 = 0u, s0AD8_4 = 0u, s0AD8_5 = 0u;
+        uint64_t s0AD8_3 = 0u;
         __m128 vr25 = _mm_loadu_ps(vu.m_state.vf[25]); __m128 vn25 = _mm_load_ps(ctx.norm[25]);
         __m128 vr26 = _mm_loadu_ps(vu.m_state.vf[26]); __m128 vn26 = _mm_load_ps(ctx.norm[26]);
         __m128 vr27 = _mm_loadu_ps(vu.m_state.vf[27]); __m128 vn27 = _mm_load_ps(ctx.norm[27]);
@@ -13343,41 +12483,32 @@ seg_0AD8:
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0AD8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[25][3]); r = rmax(r, vu.m_viReady[9]); cyc = r; }
-        s0AD8_0 = cyc;
-        const int32_t bk0AD8_0 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr25, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0AE0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[26][0]); r = rmax(r, vu.m_vfReady[26][1]); r = rmax(r, vu.m_vfReady[26][2]); r = rmax(r, vu.m_vfReady[26][3]); cyc = r; }
-        s0AD8_1 = cyc;
-        const int32_t bk0AD8_1 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr26, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0AE8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[27][0]); r = rmax(r, vu.m_vfReady[27][1]); r = rmax(r, vu.m_vfReady[27][2]); r = rmax(r, vu.m_vfReady[27][3]); cyc = r; }
-        s0AD8_2 = cyc;
-        const int32_t bk0AD8_2 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr27, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0AF0
         s0AD8_3 = cyc;
-        const int32_t bk0AD8_3 = vi11;
         {
             vi11 = static_cast<int16_t>(vi11 + 1);
         }
         ++cyc;
         // pc_0AF8
-        s0AD8_4 = cyc;
         {
         }
         ++cyc;
-        s0AD8_5 = cyc;
         {
         }
         ++cyc;
@@ -13390,35 +12521,28 @@ seg_0AD8:
 seg_0B00:
         if (cyc + 8u > budget) goto pc_0B00;
     {
-        uint64_t s0B00_0 = 0u, s0B00_1 = 0u, s0B00_2 = 0u, s0B00_3 = 0u, s0B00_4 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi4 = vu.m_state.vi[4];
         int32_t vi6 = vu.m_state.vi[6];
         // pc_0B00
-        s0B00_0 = cyc;
         {
         }
         ++cyc;
         // pc_0B08
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[1]); r = rmax(r, vu.m_viReady[6]); cyc = r; }
-        s0B00_1 = cyc;
-        const int32_t bk0B00_1 = vi4;
         {
             vi4 = static_cast<int16_t>(vi1 & vi6);
         }
         ++cyc;
         // pc_0B10
-        s0B00_2 = cyc;
         {
         }
         ++cyc;
         // pc_0B18
-        s0B00_3 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi4);
         }
         ++cyc;
-        s0B00_4 = cyc;
         {
         }
         ++cyc;
@@ -13430,30 +12554,24 @@ seg_0B00:
 seg_0B08:
         if (cyc + 7u > budget) goto pc_0B08;
     {
-        uint64_t s0B08_0 = 0u, s0B08_1 = 0u, s0B08_2 = 0u, s0B08_3 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         int32_t vi4 = vu.m_state.vi[4];
         int32_t vi6 = vu.m_state.vi[6];
         // pc_0B08
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[1]); r = rmax(r, vu.m_viReady[6]); cyc = r; }
-        s0B08_0 = cyc;
-        const int32_t bk0B08_0 = vi4;
         {
             vi4 = static_cast<int16_t>(vi1 & vi6);
         }
         ++cyc;
         // pc_0B10
-        s0B08_1 = cyc;
         {
         }
         ++cyc;
         // pc_0B18
-        s0B08_2 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi4);
         }
         ++cyc;
-        s0B08_3 = cyc;
         {
         }
         ++cyc;
@@ -13465,10 +12583,9 @@ seg_0B08:
 seg_0B20:
         if (cyc + 6u > budget) goto pc_0B20;
     {
-        uint64_t s0B20_0 = 0u, s0B20_1 = 0u, s0B20_2 = 0u;
+        uint64_t s0B20_1 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         // pc_0B20
-        s0B20_0 = cyc;
         {
         }
         ++cyc;
@@ -13478,7 +12595,6 @@ seg_0B20:
             vi1 = static_cast<int16_t>(359);
         }
         ++cyc;
-        s0B20_2 = cyc;
         {
         }
         ++cyc;
@@ -13490,7 +12606,7 @@ seg_0B20:
 seg_0B28:
         if (cyc + 5u > budget) goto pc_0B28;
     {
-        uint64_t s0B28_0 = 0u, s0B28_1 = 0u;
+        uint64_t s0B28_0 = 0u;
         int32_t vi1 = vu.m_state.vi[1];
         // pc_0B28
         s0B28_0 = cyc;
@@ -13498,7 +12614,6 @@ seg_0B28:
             vi1 = static_cast<int16_t>(359);
         }
         ++cyc;
-        s0B28_1 = cyc;
         {
         }
         ++cyc;
@@ -13510,7 +12625,7 @@ seg_0B28:
 seg_0B30:
         if (cyc + 13u > budget) goto pc_0B30;
     {
-        uint64_t s0B30_0 = 0u, s0B30_1 = 0u, s0B30_2 = 0u, s0B30_3 = 0u, s0B30_4 = 0u, s0B30_5 = 0u, s0B30_6 = 0u, s0B30_7 = 0u, s0B30_8 = 0u, s0B30_9 = 0u;
+        uint64_t s0B30_7 = 0u;
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr18 = _mm_loadu_ps(vu.m_state.vf[18]); __m128 vn18 = _mm_load_ps(ctx.norm[18]);
         __m128 vr19 = _mm_loadu_ps(vu.m_state.vf[19]); __m128 vn19 = _mm_load_ps(ctx.norm[19]);
@@ -13520,67 +12635,51 @@ seg_0B30:
         int32_t vi9 = vu.m_state.vi[9];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0B30
-        s0B30_0 = cyc;
         {
         }
         ++cyc;
         // pc_0B38
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[17][0]); r = rmax(r, vu.m_vfReady[17][1]); r = rmax(r, vu.m_vfReady[17][2]); r = rmax(r, vu.m_vfReady[17][3]); r = rmax(r, vu.m_viReady[9]); cyc = r; }
-        s0B30_1 = cyc;
-        const int32_t bk0B30_1 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr17, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B40
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[18][0]); r = rmax(r, vu.m_vfReady[18][1]); r = rmax(r, vu.m_vfReady[18][2]); r = rmax(r, vu.m_vfReady[18][3]); cyc = r; }
-        s0B30_2 = cyc;
-        const int32_t bk0B30_2 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr18, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B48
-        s0B30_3 = cyc;
-        const int32_t bk0B30_3 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr19, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B50
-        s0B30_4 = cyc;
-        const int32_t bk0B30_4 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr25, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B58
-        s0B30_5 = cyc;
-        const int32_t bk0B30_5 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr26, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B60
-        s0B30_6 = cyc;
-        const int32_t bk0B30_6 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr27, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B68
         s0B30_7 = cyc;
-        const int32_t bk0B30_7 = vi11;
         {
             vi11 = static_cast<int16_t>(vi11 + 2);
         }
         ++cyc;
         // pc_0B70
-        s0B30_8 = cyc;
         {
         }
         ++cyc;
-        s0B30_9 = cyc;
         {
         }
         ++cyc;
@@ -13593,7 +12692,7 @@ seg_0B30:
 seg_0B38:
         if (cyc + 12u > budget) goto pc_0B38;
     {
-        uint64_t s0B38_0 = 0u, s0B38_1 = 0u, s0B38_2 = 0u, s0B38_3 = 0u, s0B38_4 = 0u, s0B38_5 = 0u, s0B38_6 = 0u, s0B38_7 = 0u, s0B38_8 = 0u;
+        uint64_t s0B38_6 = 0u;
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr18 = _mm_loadu_ps(vu.m_state.vf[18]); __m128 vn18 = _mm_load_ps(ctx.norm[18]);
         __m128 vr19 = _mm_loadu_ps(vu.m_state.vf[19]); __m128 vn19 = _mm_load_ps(ctx.norm[19]);
@@ -13604,62 +12703,47 @@ seg_0B38:
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0B38
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[17][0]); r = rmax(r, vu.m_vfReady[17][1]); r = rmax(r, vu.m_vfReady[17][2]); r = rmax(r, vu.m_vfReady[17][3]); r = rmax(r, vu.m_viReady[9]); cyc = r; }
-        s0B38_0 = cyc;
-        const int32_t bk0B38_0 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr17, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B40
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[18][0]); r = rmax(r, vu.m_vfReady[18][1]); r = rmax(r, vu.m_vfReady[18][2]); r = rmax(r, vu.m_vfReady[18][3]); cyc = r; }
-        s0B38_1 = cyc;
-        const int32_t bk0B38_1 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr18, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B48
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[19][0]); r = rmax(r, vu.m_vfReady[19][1]); r = rmax(r, vu.m_vfReady[19][2]); r = rmax(r, vu.m_vfReady[19][3]); cyc = r; }
-        s0B38_2 = cyc;
-        const int32_t bk0B38_2 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr19, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B50
-        s0B38_3 = cyc;
-        const int32_t bk0B38_3 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr25, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B58
-        s0B38_4 = cyc;
-        const int32_t bk0B38_4 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr26, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B60
-        s0B38_5 = cyc;
-        const int32_t bk0B38_5 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr27, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B68
         s0B38_6 = cyc;
-        const int32_t bk0B38_6 = vi11;
         {
             vi11 = static_cast<int16_t>(vi11 + 2);
         }
         ++cyc;
         // pc_0B70
-        s0B38_7 = cyc;
         {
         }
         ++cyc;
-        s0B38_8 = cyc;
         {
         }
         ++cyc;
@@ -13672,7 +12756,7 @@ seg_0B38:
 seg_0B78:
         if (cyc + 10u > budget) goto pc_0B78;
     {
-        uint64_t s0B78_0 = 0u, s0B78_1 = 0u, s0B78_2 = 0u, s0B78_3 = 0u, s0B78_4 = 0u, s0B78_5 = 0u, s0B78_6 = 0u;
+        uint64_t s0B78_4 = 0u;
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr18 = _mm_loadu_ps(vu.m_state.vf[18]); __m128 vn18 = _mm_load_ps(ctx.norm[18]);
         __m128 vr19 = _mm_loadu_ps(vu.m_state.vf[19]); __m128 vn19 = _mm_load_ps(ctx.norm[19]);
@@ -13680,47 +12764,37 @@ seg_0B78:
         int32_t vi9 = vu.m_state.vi[9];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0B78
-        s0B78_0 = cyc;
         {
         }
         ++cyc;
         // pc_0B80
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[17][0]); r = rmax(r, vu.m_vfReady[17][1]); r = rmax(r, vu.m_vfReady[17][2]); r = rmax(r, vu.m_vfReady[17][3]); r = rmax(r, vu.m_viReady[9]); cyc = r; }
-        s0B78_1 = cyc;
-        const int32_t bk0B78_1 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr17, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B88
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[18][0]); r = rmax(r, vu.m_vfReady[18][1]); r = rmax(r, vu.m_vfReady[18][2]); r = rmax(r, vu.m_vfReady[18][3]); cyc = r; }
-        s0B78_2 = cyc;
-        const int32_t bk0B78_2 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr18, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B90
-        s0B78_3 = cyc;
-        const int32_t bk0B78_3 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr19, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B98
         s0B78_4 = cyc;
-        const int32_t bk0B78_4 = vi11;
         {
             vi11 = static_cast<int16_t>(vi11 + 1);
         }
         ++cyc;
         // pc_0BA0
-        s0B78_5 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi2)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s0B78_6 = cyc;
         {
         }
         ++cyc;
@@ -13734,7 +12808,7 @@ seg_0B78:
 seg_0B80:
         if (cyc + 9u > budget) goto pc_0B80;
     {
-        uint64_t s0B80_0 = 0u, s0B80_1 = 0u, s0B80_2 = 0u, s0B80_3 = 0u, s0B80_4 = 0u, s0B80_5 = 0u;
+        uint64_t s0B80_3 = 0u;
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr18 = _mm_loadu_ps(vu.m_state.vf[18]); __m128 vn18 = _mm_load_ps(ctx.norm[18]);
         __m128 vr19 = _mm_loadu_ps(vu.m_state.vf[19]); __m128 vn19 = _mm_load_ps(ctx.norm[19]);
@@ -13743,42 +12817,33 @@ seg_0B80:
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0B80
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[17][0]); r = rmax(r, vu.m_vfReady[17][1]); r = rmax(r, vu.m_vfReady[17][2]); r = rmax(r, vu.m_vfReady[17][3]); r = rmax(r, vu.m_viReady[9]); cyc = r; }
-        s0B80_0 = cyc;
-        const int32_t bk0B80_0 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr17, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B88
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[18][0]); r = rmax(r, vu.m_vfReady[18][1]); r = rmax(r, vu.m_vfReady[18][2]); r = rmax(r, vu.m_vfReady[18][3]); cyc = r; }
-        s0B80_1 = cyc;
-        const int32_t bk0B80_1 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr18, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B90
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[19][0]); r = rmax(r, vu.m_vfReady[19][1]); r = rmax(r, vu.m_vfReady[19][2]); r = rmax(r, vu.m_vfReady[19][3]); cyc = r; }
-        s0B80_2 = cyc;
-        const int32_t bk0B80_2 = vi9;
         {
             stq(vu, ctx, cyc, qaddr(vi9, 0), vr19, 0xFu);vi9 = static_cast<int16_t>(vi9 + 1);
         }
         ++cyc;
         // pc_0B98
         s0B80_3 = cyc;
-        const int32_t bk0B80_3 = vi11;
         {
             vi11 = static_cast<int16_t>(vi11 + 1);
         }
         ++cyc;
         // pc_0BA0
-        s0B80_4 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi2)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s0B80_5 = cyc;
         {
         }
         ++cyc;
@@ -13792,15 +12857,12 @@ seg_0B80:
 seg_0BA0:
         if (cyc + 5u > budget) goto pc_0BA0;
     {
-        uint64_t s0BA0_0 = 0u, s0BA0_1 = 0u;
         // pc_0BA0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[2]); cyc = r; }
-        s0BA0_0 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vu.readBranchVi(2u))) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s0BA0_1 = cyc;
         {
         }
         ++cyc;
@@ -13811,7 +12873,7 @@ seg_0BA0:
 seg_0BA8:
         if (cyc + 14u > budget) goto pc_0BA8;
     {
-        uint64_t s0BA8_0 = 0u, s0BA8_1 = 0u, s0BA8_2 = 0u, s0BA8_3 = 0u, s0BA8_4 = 0u, s0BA8_5 = 0u, s0BA8_6 = 0u, s0BA8_7 = 0u, s0BA8_8 = 0u;
+        uint64_t s0BA8_1 = 0u, s0BA8_2 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
@@ -13821,7 +12883,6 @@ seg_0BA8:
         int32_t vi7 = vu.m_state.vi[7];
         int32_t vi12 = vu.m_state.vi[12];
         // pc_0BA8
-        s0BA8_0 = cyc;
         {
         }
         ++cyc;
@@ -13840,38 +12901,31 @@ seg_0BA8:
         }
         ++cyc;
         // pc_0BC0
-        s0BA8_3 = cyc;
-        const int32_t bk0BA8_3 = vi12;
         {
             vi12 = static_cast<int16_t>(0 + vi7);
         }
         ++cyc;
         // pc_0BC8
         { uint64_t r = cyc; r = rmax(r, s0BA8_1 + 4u); cyc = r; }
-        s0BA8_4 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Sub>(vu, ctx, cyc, 0xFu, vn17, bcast<3u>(vn25), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn25 = uv; }
         }
         ++cyc;
         // pc_0BD0
         { uint64_t r = cyc; r = rmax(r, s0BA8_2 + 4u); cyc = r; }
-        s0BA8_5 = cyc;
         {
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Sub>(vu, ctx, cyc, 0xFu, vn21, bcast<3u>(vn26), _mm_setzero_ps(), un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn26 = uv; }
         }
         ++cyc;
         // pc_0BD8
-        s0BA8_6 = cyc;
         {
         }
         ++cyc;
         // pc_0BE0
-        s0BA8_7 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi12);
         }
         ++cyc;
-        s0BA8_8 = cyc;
         {
         }
         ++cyc;
@@ -13885,7 +12939,7 @@ seg_0BA8:
 seg_0BB0:
         if (cyc + 13u > budget) goto pc_0BB0;
     {
-        uint64_t s0BB0_0 = 0u, s0BB0_1 = 0u, s0BB0_2 = 0u, s0BB0_3 = 0u, s0BB0_4 = 0u, s0BB0_5 = 0u, s0BB0_6 = 0u, s0BB0_7 = 0u;
+        uint64_t s0BB0_0 = 0u, s0BB0_1 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
@@ -13910,38 +12964,31 @@ seg_0BB0:
         ++cyc;
         // pc_0BC0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[7]); cyc = r; }
-        s0BB0_2 = cyc;
-        const int32_t bk0BB0_2 = vi12;
         {
             vi12 = static_cast<int16_t>(0 + vi7);
         }
         ++cyc;
         // pc_0BC8
         { uint64_t r = cyc; r = rmax(r, s0BB0_0 + 4u); cyc = r; }
-        s0BB0_3 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Sub>(vu, ctx, cyc, 0xFu, vn17, bcast<3u>(vn25), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn25 = uv; }
         }
         ++cyc;
         // pc_0BD0
         { uint64_t r = cyc; r = rmax(r, s0BB0_1 + 4u); cyc = r; }
-        s0BB0_4 = cyc;
         {
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Sub>(vu, ctx, cyc, 0xFu, vn21, bcast<3u>(vn26), _mm_setzero_ps(), un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn26 = uv; }
         }
         ++cyc;
         // pc_0BD8
-        s0BB0_5 = cyc;
         {
         }
         ++cyc;
         // pc_0BE0
-        s0BB0_6 = cyc;
         {
             tk = static_cast<int16_t>(0) == static_cast<int16_t>(vi12);
         }
         ++cyc;
-        s0BB0_7 = cyc;
         {
         }
         ++cyc;
@@ -13955,15 +13002,12 @@ seg_0BB0:
 seg_0BE0:
         if (cyc + 5u > budget) goto pc_0BE0;
     {
-        uint64_t s0BE0_0 = 0u, s0BE0_1 = 0u;
         // pc_0BE0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[12]); cyc = r; }
-        s0BE0_0 = cyc;
         {
             tk = static_cast<int16_t>(vu.readBranchVi(0u)) == static_cast<int16_t>(vu.readBranchVi(12u));
         }
         ++cyc;
-        s0BE0_1 = cyc;
         {
         }
         ++cyc;
@@ -13974,52 +13018,43 @@ seg_0BE0:
 seg_0BE8:
         if (cyc + 10u > budget) goto pc_0BE8;
     {
-        uint64_t s0BE8_0 = 0u, s0BE8_1 = 0u, s0BE8_2 = 0u, s0BE8_3 = 0u, s0BE8_4 = 0u, s0BE8_5 = 0u, s0BE8_6 = 0u;
         __m128 vr25 = _mm_loadu_ps(vu.m_state.vf[25]); __m128 vn25 = _mm_load_ps(ctx.norm[25]);
         __m128 vr26 = _mm_loadu_ps(vu.m_state.vf[26]); __m128 vn26 = _mm_load_ps(ctx.norm[26]);
         int32_t vi12 = vu.m_state.vi[12];
         // pc_0BE8
-        s0BE8_0 = cyc;
         {
         }
         ++cyc;
         // pc_0BF0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[25][3]); cyc = r; }
-        s0BE8_1 = cyc;
         {
-            { const __m128 mr = vr25; const __m128 mn = vn25; _mm_storeu_ps(vu.m_state.vf[25], _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1))); vn25 = _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)); }
+            { const __m128 mr = vr25; const __m128 mn = vn25; vr25 = _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1)); vn25 = _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)); }
         }
         ++cyc;
         // pc_0BF8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[26][0]); r = rmax(r, vu.m_vfReady[26][1]); r = rmax(r, vu.m_vfReady[26][2]); r = rmax(r, vu.m_vfReady[26][3]); cyc = r; }
-        s0BE8_2 = cyc;
         {
-            { const __m128 mr = vr26; const __m128 mn = vn26; _mm_storeu_ps(vu.m_state.vf[26], _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1))); vn26 = _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)); }
+            { const __m128 mr = vr26; const __m128 mn = vn26; vr26 = _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1)); vn26 = _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)); }
         }
         ++cyc;
         // pc_0C00
-        s0BE8_3 = cyc;
-        const int32_t bk0BE8_3 = vi12;
         {
             vi12 = static_cast<int16_t>(vi12 - 1);
         }
         ++cyc;
         // pc_0C08
-        s0BE8_4 = cyc;
         {
         }
         ++cyc;
         // pc_0C10
-        s0BE8_5 = cyc;
         {
         }
         ++cyc;
-        s0BE8_6 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[25], vn25);
- _mm_store_ps(ctx.norm[26], vn26);
+        _mm_storeu_ps(vu.m_state.vf[25], vr25); _mm_store_ps(ctx.norm[25], vn25);
+        _mm_storeu_ps(vu.m_state.vf[26], vr26); _mm_store_ps(ctx.norm[26], vn26);
         vu.m_state.vi[12] = vi12;
         vu.m_viBranchBackupValid = false;
         goto seg_0BE0;
@@ -14027,48 +13062,40 @@ seg_0BE8:
 seg_0BF0:
         if (cyc + 9u > budget) goto pc_0BF0;
     {
-        uint64_t s0BF0_0 = 0u, s0BF0_1 = 0u, s0BF0_2 = 0u, s0BF0_3 = 0u, s0BF0_4 = 0u, s0BF0_5 = 0u;
         __m128 vr25 = _mm_loadu_ps(vu.m_state.vf[25]); __m128 vn25 = _mm_load_ps(ctx.norm[25]);
         __m128 vr26 = _mm_loadu_ps(vu.m_state.vf[26]); __m128 vn26 = _mm_load_ps(ctx.norm[26]);
         int32_t vi12 = vu.m_state.vi[12];
         // pc_0BF0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[25][3]); cyc = r; }
-        s0BF0_0 = cyc;
         {
-            { const __m128 mr = vr25; const __m128 mn = vn25; _mm_storeu_ps(vu.m_state.vf[25], _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1))); vn25 = _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)); }
+            { const __m128 mr = vr25; const __m128 mn = vn25; vr25 = _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1)); vn25 = _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)); }
         }
         ++cyc;
         // pc_0BF8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[26][0]); r = rmax(r, vu.m_vfReady[26][1]); r = rmax(r, vu.m_vfReady[26][2]); r = rmax(r, vu.m_vfReady[26][3]); cyc = r; }
-        s0BF0_1 = cyc;
         {
-            { const __m128 mr = vr26; const __m128 mn = vn26; _mm_storeu_ps(vu.m_state.vf[26], _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1))); vn26 = _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)); }
+            { const __m128 mr = vr26; const __m128 mn = vn26; vr26 = _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1)); vn26 = _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)); }
         }
         ++cyc;
         // pc_0C00
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[12]); cyc = r; }
-        s0BF0_2 = cyc;
-        const int32_t bk0BF0_2 = vi12;
         {
             vi12 = static_cast<int16_t>(vi12 - 1);
         }
         ++cyc;
         // pc_0C08
-        s0BF0_3 = cyc;
         {
         }
         ++cyc;
         // pc_0C10
-        s0BF0_4 = cyc;
         {
         }
         ++cyc;
-        s0BF0_5 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[25], vn25);
- _mm_store_ps(ctx.norm[26], vn26);
+        _mm_storeu_ps(vu.m_state.vf[25], vr25); _mm_store_ps(ctx.norm[25], vn25);
+        _mm_storeu_ps(vu.m_state.vf[26], vr26); _mm_store_ps(ctx.norm[26], vn26);
         vu.m_state.vi[12] = vi12;
         vu.m_viBranchBackupValid = false;
         goto seg_0BE0;
@@ -14077,7 +13104,7 @@ seg_0C18:
         if (cyc + 38u > budget) goto pc_0C18;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 5u) goto pc_0C18;
     {
-        uint64_t s0C18_0 = 0u, s0C18_1 = 0u, s0C18_2 = 0u, s0C18_3 = 0u, s0C18_4 = 0u, s0C18_5 = 0u, s0C18_6 = 0u, s0C18_7 = 0u, s0C18_8 = 0u, s0C18_9 = 0u, s0C18_10 = 0u, s0C18_11 = 0u, s0C18_12 = 0u, s0C18_13 = 0u, s0C18_14 = 0u, s0C18_15 = 0u, s0C18_16 = 0u, s0C18_17 = 0u, s0C18_18 = 0u, s0C18_19 = 0u;
+        uint64_t s0C18_5 = 0u, s0C18_7 = 0u, s0C18_9 = 0u, s0C18_10 = 0u, s0C18_11 = 0u, s0C18_12 = 0u, s0C18_13 = 0u, s0C18_14 = 0u, s0C18_17 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr18 = _mm_loadu_ps(vu.m_state.vf[18]); __m128 vn18 = _mm_load_ps(ctx.norm[18]);
@@ -14091,29 +13118,24 @@ seg_0C18:
         __m128 vr29 = _mm_loadu_ps(vu.m_state.vf[29]); __m128 vn29 = _mm_load_ps(ctx.norm[29]);
         int32_t vi1 = vu.m_state.vi[1];
         // pc_0C18
-        s0C18_0 = cyc;
         {
         }
         ++cyc;
         // pc_0C20
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[26][0]); r = rmax(r, vu.m_vfReady[26][1]); r = rmax(r, vu.m_vfReady[26][2]); cyc = r; }
-        s0C18_1 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Sub>(vu, ctx, cyc, 0xEu, vn26, vn25, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr27 = blendDest(vr27, uv, 0xEu); vn27 = blendDest(vn27, uv, 0xEu); }
         }
         ++cyc;
         // pc_0C28
-        s0C18_2 = cyc;
         {
         }
         ++cyc;
         // pc_0C30
-        s0C18_3 = cyc;
         {
         }
         ++cyc;
         // pc_0C38
-        s0C18_4 = cyc;
         {
         }
         ++cyc;
@@ -14125,7 +13147,6 @@ seg_0C18:
         ++cyc;
         // pc_0C48
         { uint64_t r = cyc; r = rmax(r, s0C18_5 + 7u); cyc = r; }
-        s0C18_6 = cyc;
         {
         }
         ++cyc;
@@ -14138,7 +13159,6 @@ seg_0C18:
         ++cyc;
         // pc_0C58
         { uint64_t r = cyc; r = rmax(r, s0C18_7 + 4u); cyc = r; }
-        s0C18_8 = cyc;
         {
             { const __m128 uv = absN(vn29); vr29 = blendDest(vr29, uv, 0x8u); vn29 = blendDest(vn29, uv, 0x8u); }
         }
@@ -14184,14 +13204,12 @@ seg_0C18:
         ++cyc;
         // pc_0C90
         { uint64_t r = cyc; r = rmax(r, s0C18_12 + 4u); r = rmax(r, s0C18_12 + 4u); r = rmax(r, s0C18_12 + 4u); r = rmax(r, s0C18_12 + 4u); cyc = r; }
-        s0C18_15 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Add>(vu, ctx, cyc, 0xFu, vn25, vn17, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn25 = uv; }
         }
         ++cyc;
         // pc_0C98
         { uint64_t r = cyc; r = rmax(r, s0C18_13 + 4u); r = rmax(r, s0C18_13 + 4u); r = rmax(r, s0C18_13 + 4u); r = rmax(r, s0C18_13 + 4u); cyc = r; }
-        s0C18_16 = cyc;
         {
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Add>(vu, ctx, cyc, 0xFu, vn26, vn18, _mm_setzero_ps(), un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn26 = uv; }
         }
@@ -14204,12 +13222,10 @@ seg_0C18:
         }
         ++cyc;
         // pc_0CA8
-        s0C18_18 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi1)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s0C18_19 = cyc;
         {
         }
         ++cyc;
@@ -14226,7 +13242,7 @@ seg_0C20:
         if (cyc + 37u > budget) goto pc_0C20;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 4u) goto pc_0C20;
     {
-        uint64_t s0C20_0 = 0u, s0C20_1 = 0u, s0C20_2 = 0u, s0C20_3 = 0u, s0C20_4 = 0u, s0C20_5 = 0u, s0C20_6 = 0u, s0C20_7 = 0u, s0C20_8 = 0u, s0C20_9 = 0u, s0C20_10 = 0u, s0C20_11 = 0u, s0C20_12 = 0u, s0C20_13 = 0u, s0C20_14 = 0u, s0C20_15 = 0u, s0C20_16 = 0u, s0C20_17 = 0u, s0C20_18 = 0u;
+        uint64_t s0C20_4 = 0u, s0C20_6 = 0u, s0C20_8 = 0u, s0C20_9 = 0u, s0C20_10 = 0u, s0C20_11 = 0u, s0C20_12 = 0u, s0C20_13 = 0u, s0C20_16 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr18 = _mm_loadu_ps(vu.m_state.vf[18]); __m128 vn18 = _mm_load_ps(ctx.norm[18]);
@@ -14241,23 +13257,19 @@ seg_0C20:
         int32_t vi1 = vu.m_state.vi[1];
         // pc_0C20
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[25][0]); r = rmax(r, vu.m_vfReady[25][1]); r = rmax(r, vu.m_vfReady[25][2]); r = rmax(r, vu.m_vfReady[26][0]); r = rmax(r, vu.m_vfReady[26][1]); r = rmax(r, vu.m_vfReady[26][2]); cyc = r; }
-        s0C20_0 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Sub>(vu, ctx, cyc, 0xEu, vn26, vn25, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr27 = blendDest(vr27, uv, 0xEu); vn27 = blendDest(vn27, uv, 0xEu); }
         }
         ++cyc;
         // pc_0C28
-        s0C20_1 = cyc;
         {
         }
         ++cyc;
         // pc_0C30
-        s0C20_2 = cyc;
         {
         }
         ++cyc;
         // pc_0C38
-        s0C20_3 = cyc;
         {
         }
         ++cyc;
@@ -14269,7 +13281,6 @@ seg_0C20:
         ++cyc;
         // pc_0C48
         { uint64_t r = cyc; r = rmax(r, s0C20_4 + 7u); cyc = r; }
-        s0C20_5 = cyc;
         {
         }
         ++cyc;
@@ -14282,7 +13293,6 @@ seg_0C20:
         ++cyc;
         // pc_0C58
         { uint64_t r = cyc; r = rmax(r, s0C20_6 + 4u); cyc = r; }
-        s0C20_7 = cyc;
         {
             { const __m128 uv = absN(vn29); vr29 = blendDest(vr29, uv, 0x8u); vn29 = blendDest(vn29, uv, 0x8u); }
         }
@@ -14328,14 +13338,12 @@ seg_0C20:
         ++cyc;
         // pc_0C90
         { uint64_t r = cyc; r = rmax(r, s0C20_11 + 4u); r = rmax(r, s0C20_11 + 4u); r = rmax(r, s0C20_11 + 4u); r = rmax(r, s0C20_11 + 4u); cyc = r; }
-        s0C20_14 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Add>(vu, ctx, cyc, 0xFu, vn25, vn17, _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn25 = uv; }
         }
         ++cyc;
         // pc_0C98
         { uint64_t r = cyc; r = rmax(r, s0C20_12 + 4u); r = rmax(r, s0C20_12 + 4u); r = rmax(r, s0C20_12 + 4u); r = rmax(r, s0C20_12 + 4u); cyc = r; }
-        s0C20_15 = cyc;
         {
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Add>(vu, ctx, cyc, 0xFu, vn26, vn18, _mm_setzero_ps(), un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn26 = uv; }
         }
@@ -14348,12 +13356,10 @@ seg_0C20:
         }
         ++cyc;
         // pc_0CA8
-        s0C20_17 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi1)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s0C20_18 = cyc;
         {
         }
         ++cyc;
@@ -14369,47 +13375,38 @@ seg_0C20:
 seg_0CB0:
         if (cyc + 9u > budget) goto pc_0CB0;
     {
-        uint64_t s0CB0_0 = 0u, s0CB0_1 = 0u, s0CB0_2 = 0u, s0CB0_3 = 0u, s0CB0_4 = 0u, s0CB0_5 = 0u;
+        uint64_t s0CB0_4 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi3 = vu.m_state.vi[3];
         int32_t vi8 = vu.m_state.vi[8];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0CB0
-        s0CB0_0 = cyc;
         {
         }
         ++cyc;
         // pc_0CB8
-        s0CB0_1 = cyc;
-        const int32_t bk0CB0_1 = vi2;
         {
             vi2 = static_cast<int16_t>(0 + 30);
         }
         ++cyc;
         // pc_0CC0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0CB0_2 = cyc;
-        const int32_t bk0CB0_2 = vi3;
         {
             vi3 = static_cast<int16_t>(0 + vi8);
         }
         ++cyc;
         // pc_0CC8
-        s0CB0_3 = cyc;
-        const int32_t bk0CB0_3 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 32767);
         }
         ++cyc;
         // pc_0CD0
         s0CB0_4 = cyc;
-        const int32_t bk0CB0_4 = vi11;
         {
             vi11 = static_cast<int16_t>(vi11 + 1);
         }
         ++cyc;
         // pc_0CD8
-        s0CB0_5 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi2, 0), vi11, 0x8u);
         }
@@ -14424,42 +13421,34 @@ seg_0CB0:
 seg_0CB8:
         if (cyc + 8u > budget) goto pc_0CB8;
     {
-        uint64_t s0CB8_0 = 0u, s0CB8_1 = 0u, s0CB8_2 = 0u, s0CB8_3 = 0u, s0CB8_4 = 0u;
+        uint64_t s0CB8_3 = 0u;
         int32_t vi2 = vu.m_state.vi[2];
         int32_t vi3 = vu.m_state.vi[3];
         int32_t vi8 = vu.m_state.vi[8];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0CB8
-        s0CB8_0 = cyc;
-        const int32_t bk0CB8_0 = vi2;
         {
             vi2 = static_cast<int16_t>(0 + 30);
         }
         ++cyc;
         // pc_0CC0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[8]); cyc = r; }
-        s0CB8_1 = cyc;
-        const int32_t bk0CB8_1 = vi3;
         {
             vi3 = static_cast<int16_t>(0 + vi8);
         }
         ++cyc;
         // pc_0CC8
-        s0CB8_2 = cyc;
-        const int32_t bk0CB8_2 = vi11;
         {
             vi11 = static_cast<int16_t>(0 + 32767);
         }
         ++cyc;
         // pc_0CD0
         s0CB8_3 = cyc;
-        const int32_t bk0CB8_3 = vi11;
         {
             vi11 = static_cast<int16_t>(vi11 + 1);
         }
         ++cyc;
         // pc_0CD8
-        s0CB8_4 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi2, 0), vi11, 0x8u);
         }
@@ -14475,7 +13464,7 @@ seg_0CE8:
         if (cyc + 53u > budget) goto pc_0CE8;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 12u) goto pc_0CE8;
     {
-        uint64_t s0CE8_0 = 0u, s0CE8_1 = 0u, s0CE8_2 = 0u, s0CE8_3 = 0u, s0CE8_4 = 0u, s0CE8_5 = 0u, s0CE8_6 = 0u, s0CE8_7 = 0u, s0CE8_8 = 0u, s0CE8_9 = 0u, s0CE8_10 = 0u, s0CE8_11 = 0u, s0CE8_12 = 0u, s0CE8_13 = 0u, s0CE8_14 = 0u, s0CE8_15 = 0u, s0CE8_16 = 0u, s0CE8_17 = 0u, s0CE8_18 = 0u, s0CE8_19 = 0u, s0CE8_20 = 0u, s0CE8_21 = 0u, s0CE8_22 = 0u, s0CE8_23 = 0u, s0CE8_24 = 0u, s0CE8_25 = 0u, s0CE8_26 = 0u, s0CE8_27 = 0u, s0CE8_28 = 0u, s0CE8_29 = 0u, s0CE8_30 = 0u, s0CE8_31 = 0u, s0CE8_32 = 0u, s0CE8_33 = 0u, s0CE8_34 = 0u, s0CE8_35 = 0u, s0CE8_36 = 0u, s0CE8_37 = 0u, s0CE8_38 = 0u, s0CE8_39 = 0u, s0CE8_40 = 0u, s0CE8_41 = 0u, s0CE8_42 = 0u, s0CE8_43 = 0u, s0CE8_44 = 0u, s0CE8_45 = 0u, s0CE8_46 = 0u, s0CE8_47 = 0u, s0CE8_48 = 0u, s0CE8_49 = 0u;
+        uint64_t s0CE8_47 = 0u;
         __m128 vr1 = _mm_loadu_ps(vu.m_state.vf[1]); __m128 vn1 = _mm_load_ps(ctx.norm[1]);
         __m128 vr2 = _mm_loadu_ps(vu.m_state.vf[2]); __m128 vn2 = _mm_load_ps(ctx.norm[2]);
         __m128 vr3 = _mm_loadu_ps(vu.m_state.vf[3]); __m128 vn3 = _mm_load_ps(ctx.norm[3]);
@@ -14489,122 +13478,102 @@ seg_0CE8:
         int32_t vi7 = vu.m_state.vi[7];
         // pc_0CE8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[3]); cyc = r; }
-        s0CE8_0 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi3, 0)); _mm_storeu_ps(vu.m_state.vf[20], lv); vn20 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 0)); vr20 = lv; vn20 = vnorm(lv); }
         }
         ++cyc;
         // pc_0CF0
-        s0CE8_1 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 16)); _mm_storeu_ps(vu.m_state.vf[1], lv); vn1 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 16)); vr1 = lv; vn1 = vnorm(lv); }
         }
         ++cyc;
         // pc_0CF8
-        s0CE8_2 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 17)); _mm_storeu_ps(vu.m_state.vf[2], lv); vn2 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 17)); vr2 = lv; vn2 = vnorm(lv); }
         }
         ++cyc;
         // pc_0D00
-        s0CE8_3 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 18)); _mm_storeu_ps(vu.m_state.vf[3], lv); vn3 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 18)); vr3 = lv; vn3 = vnorm(lv); }
         }
         ++cyc;
         // pc_0D08
-        s0CE8_4 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 19)); _mm_storeu_ps(vu.m_state.vf[4], lv); vn4 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 19)); vr4 = lv; vn4 = vnorm(lv); }
         }
         ++cyc;
         // pc_0D10
-        s0CE8_5 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Mul>(vu, ctx, cyc, 0xFu, vn1, bcast<0u>(vn20), _mm_setzero_ps(), un); vn32 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi3, 3)); _mm_storeu_ps(vu.m_state.vf[6], lv); vn6 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 3)); vr6 = lv; vn6 = vnorm(lv); }
         }
         ++cyc;
         // pc_0D18
-        s0CE8_6 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn2, bcast<1u>(vn20), vn32, un); vn32 = uv; }
-            { const __m128 lv = ldq(mem, qaddr(vi3, 6)); _mm_storeu_ps(vu.m_state.vf[5], lv); vn5 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 6)); vr5 = lv; vn5 = vnorm(lv); }
         }
         ++cyc;
         // pc_0D20
-        s0CE8_7 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn3, bcast<2u>(vn20), vn32, un); vn32 = uv; }
         }
         ++cyc;
         // pc_0D28
-        s0CE8_8 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn4, bcast<3u>(vn20), vn32, un); vn25 = uv; }
         }
         ++cyc;
         // pc_0D30
-        s0CE8_9 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Mul>(vu, ctx, cyc, 0xFu, vn1, bcast<0u>(vn6), _mm_setzero_ps(), un); vn32 = uv; }
         }
         ++cyc;
         // pc_0D38
-        s0CE8_10 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn2, bcast<1u>(vn6), vn32, un); vn32 = uv; }
         }
         ++cyc;
         // pc_0D40
-        s0CE8_11 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn3, bcast<2u>(vn6), vn32, un); vn32 = uv; }
         }
         ++cyc;
         // pc_0D48
-        s0CE8_12 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn4, bcast<3u>(vn6), vn32, un); vn6 = uv; }
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vn25));
         }
         ++cyc;
         // pc_0D50
-        s0CE8_13 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Mul>(vu, ctx, cyc, 0xFu, vn1, bcast<0u>(vn5), _mm_setzero_ps(), un); vn32 = uv; }
         }
         ++cyc;
         // pc_0D58
-        s0CE8_14 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn2, bcast<1u>(vn5), vn32, un); vn32 = uv; }
         }
         ++cyc;
         // pc_0D60
-        s0CE8_15 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn3, bcast<2u>(vn5), vn32, un); vn32 = uv; }
         }
         ++cyc;
         // pc_0D68
-        s0CE8_16 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Madd>(vu, ctx, cyc, 0xFu, vn4, bcast<3u>(vn5), vn32, un); vn5 = uv; }
         }
         ++cyc;
         // pc_0D70
-        s0CE8_17 = cyc;
         {
         }
         ++cyc;
         // pc_0D78
-        s0CE8_18 = cyc;
         {
         }
         ++cyc;
         // pc_0D80
-        s0CE8_19 = cyc;
         {
             syncQ(vu, ctx, cyc);
             { __m128 un; const __m128 uv = fmac<FK::Mul>(vu, ctx, cyc, 0xFu, vn25, qN(vu), _mm_setzero_ps(), un); vn20 = uv; }
@@ -14612,37 +13581,30 @@ seg_0CE8:
         }
         ++cyc;
         // pc_0D88
-        s0CE8_20 = cyc;
         {
         }
         ++cyc;
         // pc_0D90
-        s0CE8_21 = cyc;
         {
         }
         ++cyc;
         // pc_0D98
-        s0CE8_22 = cyc;
         {
         }
         ++cyc;
         // pc_0DA0
-        s0CE8_23 = cyc;
         {
         }
         ++cyc;
         // pc_0DA8
-        s0CE8_24 = cyc;
         {
         }
         ++cyc;
         // pc_0DB0
-        s0CE8_25 = cyc;
         {
         }
         ++cyc;
         // pc_0DB8
-        s0CE8_26 = cyc;
         {
             syncQ(vu, ctx, cyc);
             { __m128 un; const __m128 uv = fmac<FK::Mul>(vu, ctx, cyc, 0xFu, vn6, qN(vu), _mm_setzero_ps(), un); vn6 = uv; }
@@ -14650,109 +13612,88 @@ seg_0CE8:
         }
         ++cyc;
         // pc_0DC0
-        s0CE8_27 = cyc;
         {
         }
         ++cyc;
         // pc_0DC8
-        s0CE8_28 = cyc;
         {
         }
         ++cyc;
         // pc_0DD0
-        s0CE8_29 = cyc;
         {
         }
         ++cyc;
         // pc_0DD8
-        s0CE8_30 = cyc;
         {
         }
         ++cyc;
         // pc_0DE0
-        s0CE8_31 = cyc;
         {
         }
         ++cyc;
         // pc_0DE8
-        s0CE8_32 = cyc;
         {
         }
         ++cyc;
         // pc_0DF0
-        s0CE8_33 = cyc;
         {
             syncQ(vu, ctx, cyc);
             { __m128 un; const __m128 uv = fmac<FK::Mul>(vu, ctx, cyc, 0xFu, vn5, qN(vu), _mm_setzero_ps(), un); vn5 = uv; }
         }
         ++cyc;
         // pc_0DF8
-        s0CE8_34 = cyc;
         {
         }
         ++cyc;
         // pc_0E00
-        s0CE8_35 = cyc;
         {
         }
         ++cyc;
         // pc_0E08
-        s0CE8_36 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Sub>(vu, ctx, cyc, 0xEu, vn20, vn6, _mm_setzero_ps(), un); vn20 = blendDest(vn20, uv, 0xEu); }
         }
         ++cyc;
         // pc_0E10
-        s0CE8_37 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Sub>(vu, ctx, cyc, 0xEu, vn5, vn6, _mm_setzero_ps(), un); vn5 = blendDest(vn5, uv, 0xEu); }
         }
         ++cyc;
         // pc_0E18
-        s0CE8_38 = cyc;
         {
         }
         ++cyc;
         // pc_0E20
-        s0CE8_39 = cyc;
         {
         }
         ++cyc;
         // pc_0E28
-        s0CE8_40 = cyc;
         {
         }
         ++cyc;
         // pc_0E30
-        s0CE8_41 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Opmula>(vu, ctx, cyc, 0xEu, vn5, vn20, _mm_setzero_ps(), un); vn32 = blendDest(vn32, uv, 0xEu); }
         }
         ++cyc;
         // pc_0E38
-        s0CE8_42 = cyc;
         {
             { __m128 un; const __m128 uv = fmac<FK::Opmsub>(vu, ctx, cyc, 0xEu, vn20, vn5, vn32, un);  }
         }
         ++cyc;
         // pc_0E40
-        s0CE8_43 = cyc;
         {
         }
         ++cyc;
         // pc_0E48
-        s0CE8_44 = cyc;
         {
         }
         ++cyc;
         // pc_0E50
-        s0CE8_45 = cyc;
         {
         }
         ++cyc;
         // pc_0E58
-        s0CE8_46 = cyc;
-        const int32_t bk0CE8_46 = vi7;
         {
             vi7 = static_cast<int16_t>(0 + 32);
         }
@@ -14764,19 +13705,17 @@ seg_0CE8:
         }
         ++cyc;
         // pc_0E68
-        s0CE8_48 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi7);
         }
         ++cyc;
-        s0CE8_49 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[1], vn1);
- _mm_store_ps(ctx.norm[2], vn2);
- _mm_store_ps(ctx.norm[3], vn3);
- _mm_store_ps(ctx.norm[4], vn4);
+        _mm_storeu_ps(vu.m_state.vf[1], vr1); _mm_store_ps(ctx.norm[1], vn1);
+        _mm_storeu_ps(vu.m_state.vf[2], vr2); _mm_store_ps(ctx.norm[2], vn2);
+        _mm_storeu_ps(vu.m_state.vf[3], vr3); _mm_store_ps(ctx.norm[3], vn3);
+        _mm_storeu_ps(vu.m_state.vf[4], vr4); _mm_store_ps(ctx.norm[4], vn4);
         _mm_storeu_ps(vu.m_state.vf[5], vn5); _mm_store_ps(ctx.norm[5], vn5);
         _mm_storeu_ps(vu.m_state.vf[6], vn6); _mm_store_ps(ctx.norm[6], vn6);
         _mm_storeu_ps(vu.m_state.vf[20], vn20); _mm_store_ps(ctx.norm[20], vn20);
@@ -14792,7 +13731,6 @@ seg_0E70:
         if (cyc + 39u > budget) goto pc_0E70;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 8u) goto pc_0E70;
     {
-        uint64_t s0E70_0 = 0u, s0E70_1 = 0u, s0E70_2 = 0u, s0E70_3 = 0u, s0E70_4 = 0u, s0E70_5 = 0u, s0E70_6 = 0u, s0E70_7 = 0u, s0E70_8 = 0u, s0E70_9 = 0u, s0E70_10 = 0u, s0E70_11 = 0u, s0E70_12 = 0u, s0E70_13 = 0u, s0E70_14 = 0u, s0E70_15 = 0u, s0E70_16 = 0u, s0E70_17 = 0u, s0E70_18 = 0u, s0E70_19 = 0u, s0E70_20 = 0u, s0E70_21 = 0u, s0E70_22 = 0u, s0E70_23 = 0u, s0E70_24 = 0u, s0E70_25 = 0u, s0E70_26 = 0u, s0E70_27 = 0u, s0E70_28 = 0u, s0E70_29 = 0u, s0E70_30 = 0u, s0E70_31 = 0u, s0E70_32 = 0u, s0E70_33 = 0u, s0E70_34 = 0u, s0E70_35 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr1 = _mm_loadu_ps(vu.m_state.vf[1]); __m128 vn1 = _mm_load_ps(ctx.norm[1]);
         __m128 vr2 = _mm_loadu_ps(vu.m_state.vf[2]); __m128 vn2 = _mm_load_ps(ctx.norm[2]);
@@ -14814,234 +13752,192 @@ seg_0E70:
         int32_t vi10 = vu.m_state.vi[10];
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0E70
-        s0E70_0 = cyc;
         {
         }
         ++cyc;
         // pc_0E78
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[2]); cyc = r; }
-        s0E70_1 = cyc;
-        const int32_t bk0E70_1 = vi7;
         {
             vi7 = static_cast<int16_t>(vi2 + 2);
         }
         ++cyc;
         // pc_0E80
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s0E70_2 = cyc;
-        const int32_t bk0E70_2 = vi11;
         {
             vi11 = static_cast<int16_t>(vi10 + 32767);
         }
         ++cyc;
         // pc_0E88
-        s0E70_3 = cyc;
-        const int32_t bk0E70_3 = vi11;
         {
             vi11 = static_cast<int16_t>(vi11 + 1);
         }
         ++cyc;
         // pc_0E90
-        s0E70_4 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi2, 0), vi11, 0x8u);
         }
         ++cyc;
         // pc_0E98
-        s0E70_5 = cyc;
         {
             { const __m128 mr = kVf0(); const __m128 mn = kVf0(); vr21 = blendDest(vr21, _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1)), 0x2u); vn21 = blendDest(vn21, _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)), 0x2u); }
         }
         ++cyc;
         // pc_0EA0
-        s0E70_6 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 8)); _mm_storeu_ps(vu.m_state.vf[5], lv); vn5 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 8)); vr5 = lv; vn5 = vnorm(lv); }
         }
         ++cyc;
         // pc_0EA8
-        s0E70_7 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 9)); _mm_storeu_ps(vu.m_state.vf[6], lv); vn6 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 9)); vr6 = lv; vn6 = vnorm(lv); }
         }
         ++cyc;
         // pc_0EB0
-        s0E70_8 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vr25));
         }
         ++cyc;
         // pc_0EB8
-        s0E70_9 = cyc;
         {
         }
         ++cyc;
         // pc_0EC0
-        s0E70_10 = cyc;
         {
         }
         ++cyc;
         // pc_0EC8
-        s0E70_11 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); _mm_storeu_ps(vu.m_state.vf[27], lv); vn27 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); vr27 = lv; vn27 = vnorm(lv); }
         }
         ++cyc;
         // pc_0ED0
-        s0E70_12 = cyc;
         {
             { const __m128 lv = ldq(mem, qaddr(vi3, 2)); vr21 = blendDest(vr21, lv, 0xCu); vn21 = blendDest(vn21, vnorm(lv), 0xCu); }
         }
         ++cyc;
         // pc_0ED8
-        s0E70_13 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0x1u, vn5, kVf0(), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr32 = blendDest(vr32, uv, 0x1u); vn32 = blendDest(vn32, uv, 0x1u); }
-            { const __m128 lv = ldq(mem, qaddr(vi3, 3)); _mm_storeu_ps(vu.m_state.vf[20], lv); vn20 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 3)); vr20 = lv; vn20 = vnorm(lv); }
         }
         ++cyc;
         // pc_0EE0
-        s0E70_14 = cyc;
-        const int32_t bk0E70_14 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 + -1);
         }
         ++cyc;
         // pc_0EE8
-        s0E70_15 = cyc;
         {
             syncQ(vu, ctx, cyc);
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xEu, vn25, qN(vu), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr26 = blendDest(vr26, uv, 0xEu); vn26 = blendDest(vn26, uv, 0xEu); }
         }
         ++cyc;
         // pc_0EF0
-        s0E70_16 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0x1u, vn6, vn25, vn32, un, fAccZ, fAccS, fAccScalar); vr26 = blendDest(vr26, uv, 0x1u); vn26 = blendDest(vn26, uv, 0x1u); }
         }
         ++cyc;
         // pc_0EF8
-        s0E70_17 = cyc;
         {
-            { const __m128 uv = ftoi<0u>(vn27); _mm_storeu_ps(vu.m_state.vf[29], uv); vn29 = vnorm(uv); }
+            { const __m128 uv = ftoi<0u>(vn27); vr29 = uv; vn29 = vnorm(uv); }
         }
         ++cyc;
         // pc_0F00
-        s0E70_18 = cyc;
         {
             syncQ(vu, ctx, cyc);
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xEu, vn21, qN(vu), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr28 = blendDest(vr28, uv, 0xEu); vn28 = blendDest(vn28, uv, 0xEu); }
         }
         ++cyc;
         // pc_0F08
-        s0E70_19 = cyc;
         {
         }
         ++cyc;
         // pc_0F10
-        s0E70_20 = cyc;
         {
             { const __m128 uv = _mm_min_ps(vn26, iN(vu)); vr26 = blendDest(vr26, uv, 0x1u); vn26 = blendDest(vn26, uv, 0x1u); }
         }
         ++cyc;
         // pc_0F18
-        s0E70_21 = cyc;
         {
         }
         ++cyc;
         // pc_0F20
-        s0E70_22 = cyc;
         {
         }
         ++cyc;
         // pc_0F28
-        s0E70_23 = cyc;
         {
         }
         ++cyc;
         // pc_0F30
-        s0E70_24 = cyc;
         {
             { const __m128 uv = _mm_max_ps(vn26, bcast<0u>(kVf0())); vr26 = blendDest(vr26, uv, 0x1u); vn26 = blendDest(vn26, uv, 0x1u); }
         }
         ++cyc;
         // pc_0F38
-        s0E70_25 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xFu, vn1, bcast<0u>(vn20), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
         }
         ++cyc;
         // pc_0F40
-        s0E70_26 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0xFu, vn2, bcast<1u>(vn20), vn32, un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
         }
         ++cyc;
         // pc_0F48
-        s0E70_27 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0xFu, vn3, bcast<2u>(vn20), vn32, un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
-            stq(vu, ctx, cyc, qaddr(vi7, 0), _mm_loadu_ps(vu.m_state.vf[29]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi7, 0), vr29, 0xFu);
         }
         ++cyc;
         // pc_0F50
-        s0E70_28 = cyc;
         {
-            { const __m128 uv = ftoi<4u>(vn26); _mm_storeu_ps(vu.m_state.vf[26], uv); vn26 = vnorm(uv); }
+            { const __m128 uv = ftoi<4u>(vn26); vr26 = uv; vn26 = vnorm(uv); }
         }
         ++cyc;
         // pc_0F58
-        s0E70_29 = cyc;
         {
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Madd>(vu, ctx, cyc, 0xFu, vn4, bcast<3u>(vn20), vn32, un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn25 = uv; }
             stq(vu, ctx, cyc, qaddr(vi7, -1), vr28, 0xFu);
         }
         ++cyc;
         // pc_0F60
-        s0E70_30 = cyc;
-        const int32_t bk0E70_30 = vi7;
         {
             vi7 = static_cast<int16_t>(vi7 + 3);
         }
         ++cyc;
         // pc_0F68
-        s0E70_31 = cyc;
-        const int32_t bk0E70_31 = vi3;
         {
             vi3 = static_cast<int16_t>(vi3 + 3);
         }
         ++cyc;
         // pc_0F70
-        s0E70_32 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi7, -2), _mm_loadu_ps(vu.m_state.vf[26]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi7, -2), vr26, 0xFu);
         }
         ++cyc;
         // pc_0F78
-        s0E70_33 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vn25));
         }
         ++cyc;
         // pc_0F80
-        s0E70_34 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s0E70_35 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[5], vn5);
- _mm_store_ps(ctx.norm[6], vn6);
- _mm_store_ps(ctx.norm[20], vn20);
+        _mm_storeu_ps(vu.m_state.vf[5], vr5); _mm_store_ps(ctx.norm[5], vn5);
+        _mm_storeu_ps(vu.m_state.vf[6], vr6); _mm_store_ps(ctx.norm[6], vn6);
+        _mm_storeu_ps(vu.m_state.vf[20], vr20); _mm_store_ps(ctx.norm[20], vn20);
         _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
         _mm_storeu_ps(vu.m_state.vf[25], vn25); _mm_store_ps(ctx.norm[25], vn25);
- _mm_store_ps(ctx.norm[26], vn26);
- _mm_store_ps(ctx.norm[27], vn27);
+        _mm_storeu_ps(vu.m_state.vf[26], vr26); _mm_store_ps(ctx.norm[26], vn26);
+        _mm_storeu_ps(vu.m_state.vf[27], vr27); _mm_store_ps(ctx.norm[27], vn27);
         _mm_storeu_ps(vu.m_state.vf[28], vr28); _mm_store_ps(ctx.norm[28], vn28);
- _mm_store_ps(ctx.norm[29], vn29);
+        _mm_storeu_ps(vu.m_state.vf[29], vr29); _mm_store_ps(ctx.norm[29], vn29);
         _mm_storeu_ps(vu.m_state.acc, vn32); _mm_store_ps(ctx.norm[32], vn32);
         vu.m_state.vi[3] = vi3;
         vu.m_state.vi[7] = vi7;
@@ -15055,7 +13951,6 @@ seg_0E78:
         if (cyc + 38u > budget) goto pc_0E78;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 7u) goto pc_0E78;
     {
-        uint64_t s0E78_0 = 0u, s0E78_1 = 0u, s0E78_2 = 0u, s0E78_3 = 0u, s0E78_4 = 0u, s0E78_5 = 0u, s0E78_6 = 0u, s0E78_7 = 0u, s0E78_8 = 0u, s0E78_9 = 0u, s0E78_10 = 0u, s0E78_11 = 0u, s0E78_12 = 0u, s0E78_13 = 0u, s0E78_14 = 0u, s0E78_15 = 0u, s0E78_16 = 0u, s0E78_17 = 0u, s0E78_18 = 0u, s0E78_19 = 0u, s0E78_20 = 0u, s0E78_21 = 0u, s0E78_22 = 0u, s0E78_23 = 0u, s0E78_24 = 0u, s0E78_25 = 0u, s0E78_26 = 0u, s0E78_27 = 0u, s0E78_28 = 0u, s0E78_29 = 0u, s0E78_30 = 0u, s0E78_31 = 0u, s0E78_32 = 0u, s0E78_33 = 0u, s0E78_34 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr1 = _mm_loadu_ps(vu.m_state.vf[1]); __m128 vn1 = _mm_load_ps(ctx.norm[1]);
         __m128 vr2 = _mm_loadu_ps(vu.m_state.vf[2]); __m128 vn2 = _mm_load_ps(ctx.norm[2]);
@@ -15078,228 +13973,187 @@ seg_0E78:
         int32_t vi11 = vu.m_state.vi[11];
         // pc_0E78
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[2]); cyc = r; }
-        s0E78_0 = cyc;
-        const int32_t bk0E78_0 = vi7;
         {
             vi7 = static_cast<int16_t>(vi2 + 2);
         }
         ++cyc;
         // pc_0E80
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[10]); cyc = r; }
-        s0E78_1 = cyc;
-        const int32_t bk0E78_1 = vi11;
         {
             vi11 = static_cast<int16_t>(vi10 + 32767);
         }
         ++cyc;
         // pc_0E88
-        s0E78_2 = cyc;
-        const int32_t bk0E78_2 = vi11;
         {
             vi11 = static_cast<int16_t>(vi11 + 1);
         }
         ++cyc;
         // pc_0E90
-        s0E78_3 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi2, 0), vi11, 0x8u);
         }
         ++cyc;
         // pc_0E98
-        s0E78_4 = cyc;
         {
             { const __m128 mr = kVf0(); const __m128 mn = kVf0(); vr21 = blendDest(vr21, _mm_shuffle_ps(mr, mr, _MM_SHUFFLE(0, 3, 2, 1)), 0x2u); vn21 = blendDest(vn21, _mm_shuffle_ps(mn, mn, _MM_SHUFFLE(0, 3, 2, 1)), 0x2u); }
         }
         ++cyc;
         // pc_0EA0
-        s0E78_5 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 8)); _mm_storeu_ps(vu.m_state.vf[5], lv); vn5 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 8)); vr5 = lv; vn5 = vnorm(lv); }
         }
         ++cyc;
         // pc_0EA8
-        s0E78_6 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 9)); _mm_storeu_ps(vu.m_state.vf[6], lv); vn6 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 9)); vr6 = lv; vn6 = vnorm(lv); }
         }
         ++cyc;
         // pc_0EB0
-        s0E78_7 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vr25));
         }
         ++cyc;
         // pc_0EB8
-        s0E78_8 = cyc;
         {
         }
         ++cyc;
         // pc_0EC0
-        s0E78_9 = cyc;
         {
         }
         ++cyc;
         // pc_0EC8
-        s0E78_10 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); _mm_storeu_ps(vu.m_state.vf[27], lv); vn27 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); vr27 = lv; vn27 = vnorm(lv); }
         }
         ++cyc;
         // pc_0ED0
-        s0E78_11 = cyc;
         {
             { const __m128 lv = ldq(mem, qaddr(vi3, 2)); vr21 = blendDest(vr21, lv, 0xCu); vn21 = blendDest(vn21, vnorm(lv), 0xCu); }
         }
         ++cyc;
         // pc_0ED8
-        s0E78_12 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0x1u, vn5, kVf0(), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr32 = blendDest(vr32, uv, 0x1u); vn32 = blendDest(vn32, uv, 0x1u); }
-            { const __m128 lv = ldq(mem, qaddr(vi3, 3)); _mm_storeu_ps(vu.m_state.vf[20], lv); vn20 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 3)); vr20 = lv; vn20 = vnorm(lv); }
         }
         ++cyc;
         // pc_0EE0
-        s0E78_13 = cyc;
-        const int32_t bk0E78_13 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 + -1);
         }
         ++cyc;
         // pc_0EE8
-        s0E78_14 = cyc;
         {
             syncQ(vu, ctx, cyc);
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xEu, vn25, qN(vu), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr26 = blendDest(vr26, uv, 0xEu); vn26 = blendDest(vn26, uv, 0xEu); }
         }
         ++cyc;
         // pc_0EF0
-        s0E78_15 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0x1u, vn6, vn25, vn32, un, fAccZ, fAccS, fAccScalar); vr26 = blendDest(vr26, uv, 0x1u); vn26 = blendDest(vn26, uv, 0x1u); }
         }
         ++cyc;
         // pc_0EF8
-        s0E78_16 = cyc;
         {
-            { const __m128 uv = ftoi<0u>(vn27); _mm_storeu_ps(vu.m_state.vf[29], uv); vn29 = vnorm(uv); }
+            { const __m128 uv = ftoi<0u>(vn27); vr29 = uv; vn29 = vnorm(uv); }
         }
         ++cyc;
         // pc_0F00
-        s0E78_17 = cyc;
         {
             syncQ(vu, ctx, cyc);
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xEu, vn21, qN(vu), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr28 = blendDest(vr28, uv, 0xEu); vn28 = blendDest(vn28, uv, 0xEu); }
         }
         ++cyc;
         // pc_0F08
-        s0E78_18 = cyc;
         {
         }
         ++cyc;
         // pc_0F10
-        s0E78_19 = cyc;
         {
             { const __m128 uv = _mm_min_ps(vn26, iN(vu)); vr26 = blendDest(vr26, uv, 0x1u); vn26 = blendDest(vn26, uv, 0x1u); }
         }
         ++cyc;
         // pc_0F18
-        s0E78_20 = cyc;
         {
         }
         ++cyc;
         // pc_0F20
-        s0E78_21 = cyc;
         {
         }
         ++cyc;
         // pc_0F28
-        s0E78_22 = cyc;
         {
         }
         ++cyc;
         // pc_0F30
-        s0E78_23 = cyc;
         {
             { const __m128 uv = _mm_max_ps(vn26, bcast<0u>(kVf0())); vr26 = blendDest(vr26, uv, 0x1u); vn26 = blendDest(vn26, uv, 0x1u); }
         }
         ++cyc;
         // pc_0F38
-        s0E78_24 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xFu, vn1, bcast<0u>(vn20), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
         }
         ++cyc;
         // pc_0F40
-        s0E78_25 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0xFu, vn2, bcast<1u>(vn20), vn32, un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
         }
         ++cyc;
         // pc_0F48
-        s0E78_26 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0xFu, vn3, bcast<2u>(vn20), vn32, un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
-            stq(vu, ctx, cyc, qaddr(vi7, 0), _mm_loadu_ps(vu.m_state.vf[29]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi7, 0), vr29, 0xFu);
         }
         ++cyc;
         // pc_0F50
-        s0E78_27 = cyc;
         {
-            { const __m128 uv = ftoi<4u>(vn26); _mm_storeu_ps(vu.m_state.vf[26], uv); vn26 = vnorm(uv); }
+            { const __m128 uv = ftoi<4u>(vn26); vr26 = uv; vn26 = vnorm(uv); }
         }
         ++cyc;
         // pc_0F58
-        s0E78_28 = cyc;
         {
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Madd>(vu, ctx, cyc, 0xFu, vn4, bcast<3u>(vn20), vn32, un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn25 = uv; }
             stq(vu, ctx, cyc, qaddr(vi7, -1), vr28, 0xFu);
         }
         ++cyc;
         // pc_0F60
-        s0E78_29 = cyc;
-        const int32_t bk0E78_29 = vi7;
         {
             vi7 = static_cast<int16_t>(vi7 + 3);
         }
         ++cyc;
         // pc_0F68
-        s0E78_30 = cyc;
-        const int32_t bk0E78_30 = vi3;
         {
             vi3 = static_cast<int16_t>(vi3 + 3);
         }
         ++cyc;
         // pc_0F70
-        s0E78_31 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi7, -2), _mm_loadu_ps(vu.m_state.vf[26]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi7, -2), vr26, 0xFu);
         }
         ++cyc;
         // pc_0F78
-        s0E78_32 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vn25));
         }
         ++cyc;
         // pc_0F80
-        s0E78_33 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s0E78_34 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[5], vn5);
- _mm_store_ps(ctx.norm[6], vn6);
- _mm_store_ps(ctx.norm[20], vn20);
+        _mm_storeu_ps(vu.m_state.vf[5], vr5); _mm_store_ps(ctx.norm[5], vn5);
+        _mm_storeu_ps(vu.m_state.vf[6], vr6); _mm_store_ps(ctx.norm[6], vn6);
+        _mm_storeu_ps(vu.m_state.vf[20], vr20); _mm_store_ps(ctx.norm[20], vn20);
         _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
         _mm_storeu_ps(vu.m_state.vf[25], vn25); _mm_store_ps(ctx.norm[25], vn25);
- _mm_store_ps(ctx.norm[26], vn26);
- _mm_store_ps(ctx.norm[27], vn27);
+        _mm_storeu_ps(vu.m_state.vf[26], vr26); _mm_store_ps(ctx.norm[26], vn26);
+        _mm_storeu_ps(vu.m_state.vf[27], vr27); _mm_store_ps(ctx.norm[27], vn27);
         _mm_storeu_ps(vu.m_state.vf[28], vr28); _mm_store_ps(ctx.norm[28], vn28);
- _mm_store_ps(ctx.norm[29], vn29);
+        _mm_storeu_ps(vu.m_state.vf[29], vr29); _mm_store_ps(ctx.norm[29], vn29);
         _mm_storeu_ps(vu.m_state.acc, vn32); _mm_store_ps(ctx.norm[32], vn32);
         vu.m_state.vi[3] = vi3;
         vu.m_state.vi[7] = vi7;
@@ -15313,7 +14167,6 @@ seg_0EC8:
         if (cyc + 28u > budget) goto pc_0EC8;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 22u) goto pc_0EC8;
     {
-        uint64_t s0EC8_0 = 0u, s0EC8_1 = 0u, s0EC8_2 = 0u, s0EC8_3 = 0u, s0EC8_4 = 0u, s0EC8_5 = 0u, s0EC8_6 = 0u, s0EC8_7 = 0u, s0EC8_8 = 0u, s0EC8_9 = 0u, s0EC8_10 = 0u, s0EC8_11 = 0u, s0EC8_12 = 0u, s0EC8_13 = 0u, s0EC8_14 = 0u, s0EC8_15 = 0u, s0EC8_16 = 0u, s0EC8_17 = 0u, s0EC8_18 = 0u, s0EC8_19 = 0u, s0EC8_20 = 0u, s0EC8_21 = 0u, s0EC8_22 = 0u, s0EC8_23 = 0u, s0EC8_24 = 0u;
         __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;
         __m128 vr1 = _mm_loadu_ps(vu.m_state.vf[1]); __m128 vn1 = _mm_load_ps(ctx.norm[1]);
         __m128 vr2 = _mm_loadu_ps(vu.m_state.vf[2]); __m128 vn2 = _mm_load_ps(ctx.norm[2]);
@@ -15335,166 +14188,138 @@ seg_0EC8:
 segb_0EC8:
         // pc_0EC8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[3]); cyc = r; }
-        s0EC8_0 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); _mm_storeu_ps(vu.m_state.vf[27], lv); vn27 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 1)); vr27 = lv; vn27 = vnorm(lv); }
         }
         ++cyc;
         // pc_0ED0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[3]); cyc = r; }
-        s0EC8_1 = cyc;
         {
             { const __m128 lv = ldq(mem, qaddr(vi3, 2)); vr21 = blendDest(vr21, lv, 0xCu); vn21 = blendDest(vn21, vnorm(lv), 0xCu); }
         }
         ++cyc;
         // pc_0ED8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[5][3]); r = rmax(r, vu.m_viReady[3]); cyc = r; }
-        s0EC8_2 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0x1u, vn5, kVf0(), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr32 = blendDest(vr32, uv, 0x1u); vn32 = blendDest(vn32, uv, 0x1u); }
-            { const __m128 lv = ldq(mem, qaddr(vi3, 3)); _mm_storeu_ps(vu.m_state.vf[20], lv); vn20 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(vi3, 3)); vr20 = lv; vn20 = vnorm(lv); }
         }
         ++cyc;
         // pc_0EE0
-        s0EC8_3 = cyc;
-        const int32_t bk0EC8_3 = vi10;
         {
             vi10 = static_cast<int16_t>(vi10 + -1);
         }
         ++cyc;
         // pc_0EE8
-        s0EC8_4 = cyc;
         {
             syncQ(vu, ctx, cyc);
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xEu, vn25, qN(vu), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr26 = blendDest(vr26, uv, 0xEu); vn26 = blendDest(vn26, uv, 0xEu); }
         }
         ++cyc;
         // pc_0EF0
-        s0EC8_5 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0x1u, vn6, vn25, vn32, un, fAccZ, fAccS, fAccScalar); vr26 = blendDest(vr26, uv, 0x1u); vn26 = blendDest(vn26, uv, 0x1u); }
         }
         ++cyc;
         // pc_0EF8
-        s0EC8_6 = cyc;
         {
-            { const __m128 uv = ftoi<0u>(vn27); _mm_storeu_ps(vu.m_state.vf[29], uv); vn29 = vnorm(uv); }
+            { const __m128 uv = ftoi<0u>(vn27); vr29 = uv; vn29 = vnorm(uv); }
         }
         ++cyc;
         // pc_0F00
-        s0EC8_7 = cyc;
         {
             syncQ(vu, ctx, cyc);
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xEu, vn21, qN(vu), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vr28 = blendDest(vr28, uv, 0xEu); vn28 = blendDest(vn28, uv, 0xEu); }
         }
         ++cyc;
         // pc_0F08
-        s0EC8_8 = cyc;
         {
         }
         ++cyc;
         // pc_0F10
-        s0EC8_9 = cyc;
         {
             { const __m128 uv = _mm_min_ps(vn26, iN(vu)); vr26 = blendDest(vr26, uv, 0x1u); vn26 = blendDest(vn26, uv, 0x1u); }
         }
         ++cyc;
         // pc_0F18
-        s0EC8_10 = cyc;
         {
         }
         ++cyc;
         // pc_0F20
-        s0EC8_11 = cyc;
         {
         }
         ++cyc;
         // pc_0F28
-        s0EC8_12 = cyc;
         {
         }
         ++cyc;
         // pc_0F30
-        s0EC8_13 = cyc;
         {
             { const __m128 uv = _mm_max_ps(vn26, bcast<0u>(kVf0())); vr26 = blendDest(vr26, uv, 0x1u); vn26 = blendDest(vn26, uv, 0x1u); }
         }
         ++cyc;
         // pc_0F38
-        s0EC8_14 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Mul>(vu, ctx, cyc, 0xFu, vn1, bcast<0u>(vn20), _mm_setzero_ps(), un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
         }
         ++cyc;
         // pc_0F40
-        s0EC8_15 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0xFu, vn2, bcast<1u>(vn20), vn32, un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
         }
         ++cyc;
         // pc_0F48
-        s0EC8_16 = cyc;
         {
             { __m128 un; const __m128 uv = fmacV<FK::Madd>(vu, ctx, cyc, 0xFu, vn3, bcast<2u>(vn20), vn32, un, fAccZ, fAccS, fAccScalar); vn32 = uv; }
-            stq(vu, ctx, cyc, qaddr(vi7, 0), _mm_loadu_ps(vu.m_state.vf[29]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi7, 0), vr29, 0xFu);
         }
         ++cyc;
         // pc_0F50
-        s0EC8_17 = cyc;
         {
-            { const __m128 uv = ftoi<4u>(vn26); _mm_storeu_ps(vu.m_state.vf[26], uv); vn26 = vnorm(uv); }
+            { const __m128 uv = ftoi<4u>(vn26); vr26 = uv; vn26 = vnorm(uv); }
         }
         ++cyc;
         // pc_0F58
-        s0EC8_18 = cyc;
         {
             { __m128 un; FmacFlags fl; const __m128 uv = fmacF<FK::Madd>(vu, ctx, cyc, 0xFu, vn4, bcast<3u>(vn20), vn32, un, fl); pushFmacFlags(vu, ctx, cyc, fl.mac, fl.status, fl.status | fl.extra | fAccScalar | stickyOf(fAccZ, fAccS)); vn25 = uv; }
             stq(vu, ctx, cyc, qaddr(vi7, -1), vr28, 0xFu);
         }
         ++cyc;
         // pc_0F60
-        s0EC8_19 = cyc;
-        const int32_t bk0EC8_19 = vi7;
         {
             vi7 = static_cast<int16_t>(vi7 + 3);
         }
         ++cyc;
         // pc_0F68
-        s0EC8_20 = cyc;
-        const int32_t bk0EC8_20 = vi3;
         {
             vi3 = static_cast<int16_t>(vi3 + 3);
         }
         ++cyc;
         // pc_0F70
-        s0EC8_21 = cyc;
         {
-            stq(vu, ctx, cyc, qaddr(vi7, -2), _mm_loadu_ps(vu.m_state.vf[26]), 0xFu);
+            stq(vu, ctx, cyc, qaddr(vi7, -2), vr26, 0xFu);
         }
         ++cyc;
         // pc_0F78
-        s0EC8_22 = cyc;
         {
             divOp(vu, ctx, cyc, laneF<3u>(kVf0()), laneF<3u>(vn25));
         }
         ++cyc;
         // pc_0F80
-        s0EC8_23 = cyc;
         {
             tk = static_cast<int16_t>(0) != static_cast<int16_t>(vi10);
         }
         ++cyc;
-        s0EC8_24 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[20], vn20);
+        _mm_storeu_ps(vu.m_state.vf[20], vr20); _mm_store_ps(ctx.norm[20], vn20);
         _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
         _mm_storeu_ps(vu.m_state.vf[25], vn25); _mm_store_ps(ctx.norm[25], vn25);
- _mm_store_ps(ctx.norm[26], vn26);
- _mm_store_ps(ctx.norm[27], vn27);
+        _mm_storeu_ps(vu.m_state.vf[26], vr26); _mm_store_ps(ctx.norm[26], vn26);
+        _mm_storeu_ps(vu.m_state.vf[27], vr27); _mm_store_ps(ctx.norm[27], vn27);
         _mm_storeu_ps(vu.m_state.vf[28], vr28); _mm_store_ps(ctx.norm[28], vn28);
- _mm_store_ps(ctx.norm[29], vn29);
+        _mm_storeu_ps(vu.m_state.vf[29], vr29); _mm_store_ps(ctx.norm[29], vn29);
         _mm_storeu_ps(vu.m_state.acc, vn32); _mm_store_ps(ctx.norm[32], vn32);
         vu.m_state.vi[3] = vi3;
         vu.m_state.vi[7] = vi7;
@@ -15503,11 +14328,7 @@ segb_0EC8:
         if (tk) {
         if (cyc + 28u > budget) goto pc_0EC8;
         if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + 22u) goto pc_0EC8;
-        vr20 = _mm_loadu_ps(vu.m_state.vf[20]);
         vr25 = vn25;
-        vr26 = _mm_loadu_ps(vu.m_state.vf[26]);
-        vr27 = _mm_loadu_ps(vu.m_state.vf[27]);
-        vr29 = _mm_loadu_ps(vu.m_state.vf[29]);
         vr32 = vn32;
         fAccZ = _mm_setzero_ps(); fAccS = _mm_setzero_ps(); fAccScalar = 0u;
         goto segb_0EC8;
@@ -15517,9 +14338,7 @@ segb_0EC8:
 seg_0F88:
         if (cyc + 4u > budget) goto pc_0F88;
     {
-        uint64_t s0F88_0 = 0u;
         // pc_0F88
-        s0F88_0 = cyc;
         {
         }
         ++cyc;
@@ -15529,55 +14348,47 @@ seg_0F88:
 seg_0F98:
         if (cyc + 10u > budget) goto pc_0F98;
     {
-        uint64_t s0F98_0 = 0u, s0F98_1 = 0u, s0F98_2 = 0u, s0F98_3 = 0u, s0F98_4 = 0u, s0F98_5 = 0u, s0F98_6 = 0u;
         __m128 vr1 = _mm_loadu_ps(vu.m_state.vf[1]); __m128 vn1 = _mm_load_ps(ctx.norm[1]);
         __m128 vr2 = _mm_loadu_ps(vu.m_state.vf[2]); __m128 vn2 = _mm_load_ps(ctx.norm[2]);
         __m128 vr3 = _mm_loadu_ps(vu.m_state.vf[3]); __m128 vn3 = _mm_load_ps(ctx.norm[3]);
         __m128 vr4 = _mm_loadu_ps(vu.m_state.vf[4]); __m128 vn4 = _mm_load_ps(ctx.norm[4]);
         int32_t vi1 = vu.m_state.vi[1];
         // pc_0F98
-        s0F98_0 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 0)); _mm_storeu_ps(vu.m_state.vf[1], lv); vn1 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 0)); vr1 = lv; vn1 = vnorm(lv); }
         }
         ++cyc;
         // pc_0FA0
-        s0F98_1 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 1)); _mm_storeu_ps(vu.m_state.vf[2], lv); vn2 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 1)); vr2 = lv; vn2 = vnorm(lv); }
         }
         ++cyc;
         // pc_0FA8
-        s0F98_2 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 2)); _mm_storeu_ps(vu.m_state.vf[3], lv); vn3 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 2)); vr3 = lv; vn3 = vnorm(lv); }
         }
         ++cyc;
         // pc_0FB0
-        s0F98_3 = cyc;
         {
-            { const __m128 lv = ldq(mem, qaddr(0, 3)); _mm_storeu_ps(vu.m_state.vf[4], lv); vn4 = vnorm(lv); }
+            { const __m128 lv = ldq(mem, qaddr(0, 3)); vr4 = lv; vn4 = vnorm(lv); }
         }
         ++cyc;
         // pc_0FB8
-        s0F98_4 = cyc;
         {
         }
         ++cyc;
         // pc_0FC0
-        s0F98_5 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi1)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s0F98_6 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[1], vn1);
- _mm_store_ps(ctx.norm[2], vn2);
- _mm_store_ps(ctx.norm[3], vn3);
- _mm_store_ps(ctx.norm[4], vn4);
+        _mm_storeu_ps(vu.m_state.vf[1], vr1); _mm_store_ps(ctx.norm[1], vn1);
+        _mm_storeu_ps(vu.m_state.vf[2], vr2); _mm_store_ps(ctx.norm[2], vn2);
+        _mm_storeu_ps(vu.m_state.vf[3], vr3); _mm_store_ps(ctx.norm[3], vn3);
+        _mm_storeu_ps(vu.m_state.vf[4], vr4); _mm_store_ps(ctx.norm[4], vn4);
         vu.m_viBranchBackupValid = false;
         if (__builtin_expect((jt & 7u) == 0u && jt < 0x11F8u && !vu.m_stopRequested, 1)) { vu.m_state.pc = jt; goto dispatch_local; }
         { epc = jt; goto exit_continue; }
@@ -15585,7 +14396,6 @@ seg_0F98:
 seg_0FC8:
         if (cyc + 37u > budget) goto pc_0FC8;
     {
-        uint64_t s0FC8_0 = 0u, s0FC8_1 = 0u, s0FC8_2 = 0u, s0FC8_3 = 0u, s0FC8_4 = 0u, s0FC8_5 = 0u, s0FC8_6 = 0u, s0FC8_7 = 0u, s0FC8_8 = 0u, s0FC8_9 = 0u, s0FC8_10 = 0u, s0FC8_11 = 0u, s0FC8_12 = 0u, s0FC8_13 = 0u, s0FC8_14 = 0u, s0FC8_15 = 0u, s0FC8_16 = 0u, s0FC8_17 = 0u, s0FC8_18 = 0u, s0FC8_19 = 0u, s0FC8_20 = 0u, s0FC8_21 = 0u, s0FC8_22 = 0u, s0FC8_23 = 0u, s0FC8_24 = 0u, s0FC8_25 = 0u, s0FC8_26 = 0u, s0FC8_27 = 0u, s0FC8_28 = 0u, s0FC8_29 = 0u, s0FC8_30 = 0u, s0FC8_31 = 0u, s0FC8_32 = 0u, s0FC8_33 = 0u;
         __m128 vr5 = _mm_loadu_ps(vu.m_state.vf[5]); __m128 vn5 = _mm_load_ps(ctx.norm[5]);
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
@@ -15613,220 +14423,170 @@ seg_0FC8:
         int32_t vi14 = vu.m_state.vi[14];
         int32_t vi15 = vu.m_state.vi[15];
         // pc_0FC8
-        s0FC8_0 = cyc;
         {
         }
         ++cyc;
         // pc_0FD0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[5][0]); r = rmax(r, vu.m_vfReady[5][1]); r = rmax(r, vu.m_vfReady[5][2]); r = rmax(r, vu.m_vfReady[5][3]); r = rmax(r, vu.m_viReady[14]); cyc = r; }
-        s0FC8_1 = cyc;
-        const int32_t bk0FC8_1 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr5, 0xFu);
         }
         ++cyc;
         // pc_0FD8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[17][0]); r = rmax(r, vu.m_vfReady[17][1]); r = rmax(r, vu.m_vfReady[17][2]); r = rmax(r, vu.m_vfReady[17][3]); cyc = r; }
-        s0FC8_2 = cyc;
-        const int32_t bk0FC8_2 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr17, 0xFu);
         }
         ++cyc;
         // pc_0FE0
-        s0FC8_3 = cyc;
-        const int32_t bk0FC8_3 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr21, 0xFu);
         }
         ++cyc;
         // pc_0FE8
-        s0FC8_4 = cyc;
-        const int32_t bk0FC8_4 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr23, 0xFu);
         }
         ++cyc;
         // pc_0FF0
-        s0FC8_5 = cyc;
-        const int32_t bk0FC8_5 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr24, 0xFu);
         }
         ++cyc;
         // pc_0FF8
-        s0FC8_6 = cyc;
-        const int32_t bk0FC8_6 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr25, 0xFu);
         }
         ++cyc;
         // pc_1000
-        s0FC8_7 = cyc;
-        const int32_t bk0FC8_7 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr26, 0xFu);
         }
         ++cyc;
         // pc_1008
-        s0FC8_8 = cyc;
-        const int32_t bk0FC8_8 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr27, 0xFu);
         }
         ++cyc;
         // pc_1010
-        s0FC8_9 = cyc;
-        const int32_t bk0FC8_9 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr28, 0xFu);
         }
         ++cyc;
         // pc_1018
-        s0FC8_10 = cyc;
-        const int32_t bk0FC8_10 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr29, 0xFu);
         }
         ++cyc;
         // pc_1020
-        s0FC8_11 = cyc;
-        const int32_t bk0FC8_11 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr30, 0xFu);
         }
         ++cyc;
         // pc_1028
-        s0FC8_12 = cyc;
-        const int32_t bk0FC8_12 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr31, 0xFu);
         }
         ++cyc;
         // pc_1030
-        s0FC8_13 = cyc;
-        const int32_t bk0FC8_13 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);
         }
         ++cyc;
         // pc_1038
-        s0FC8_14 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi2, 0x8u);
         }
         ++cyc;
         // pc_1040
-        s0FC8_15 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi3, 0x4u);
         }
         ++cyc;
         // pc_1048
-        s0FC8_16 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi4, 0x2u);
         }
         ++cyc;
         // pc_1050
-        s0FC8_17 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi5, 0x1u);
         }
         ++cyc;
         // pc_1058
-        s0FC8_18 = cyc;
-        const int32_t bk0FC8_18 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);
         }
         ++cyc;
         // pc_1060
-        s0FC8_19 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi6, 0x8u);
         }
         ++cyc;
         // pc_1068
-        s0FC8_20 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi7, 0x4u);
         }
         ++cyc;
         // pc_1070
-        s0FC8_21 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi8, 0x2u);
         }
         ++cyc;
         // pc_1078
-        s0FC8_22 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi9, 0x1u);
         }
         ++cyc;
         // pc_1080
-        s0FC8_23 = cyc;
-        const int32_t bk0FC8_23 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);
         }
         ++cyc;
         // pc_1088
-        s0FC8_24 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi10, 0x8u);
         }
         ++cyc;
         // pc_1090
-        s0FC8_25 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi11, 0x4u);
         }
         ++cyc;
         // pc_1098
-        s0FC8_26 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi12, 0x2u);
         }
         ++cyc;
         // pc_10A0
-        s0FC8_27 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi13, 0x1u);
         }
         ++cyc;
         // pc_10A8
-        s0FC8_28 = cyc;
-        const int32_t bk0FC8_28 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);
         }
         ++cyc;
         // pc_10B0
-        s0FC8_29 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi14, 0x8u);
         }
         ++cyc;
         // pc_10B8
-        s0FC8_30 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi15, 0x4u);
         }
         ++cyc;
         // pc_10C0
-        s0FC8_31 = cyc;
         {
         }
         ++cyc;
         // pc_10C8
-        s0FC8_32 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi15)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s0FC8_33 = cyc;
         {
         }
         ++cyc;
@@ -15838,7 +14598,6 @@ seg_0FC8:
 seg_0FD0:
         if (cyc + 36u > budget) goto pc_0FD0;
     {
-        uint64_t s0FD0_0 = 0u, s0FD0_1 = 0u, s0FD0_2 = 0u, s0FD0_3 = 0u, s0FD0_4 = 0u, s0FD0_5 = 0u, s0FD0_6 = 0u, s0FD0_7 = 0u, s0FD0_8 = 0u, s0FD0_9 = 0u, s0FD0_10 = 0u, s0FD0_11 = 0u, s0FD0_12 = 0u, s0FD0_13 = 0u, s0FD0_14 = 0u, s0FD0_15 = 0u, s0FD0_16 = 0u, s0FD0_17 = 0u, s0FD0_18 = 0u, s0FD0_19 = 0u, s0FD0_20 = 0u, s0FD0_21 = 0u, s0FD0_22 = 0u, s0FD0_23 = 0u, s0FD0_24 = 0u, s0FD0_25 = 0u, s0FD0_26 = 0u, s0FD0_27 = 0u, s0FD0_28 = 0u, s0FD0_29 = 0u, s0FD0_30 = 0u, s0FD0_31 = 0u, s0FD0_32 = 0u;
         __m128 vr5 = _mm_loadu_ps(vu.m_state.vf[5]); __m128 vn5 = _mm_load_ps(ctx.norm[5]);
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
@@ -15867,215 +14626,166 @@ seg_0FD0:
         int32_t vi15 = vu.m_state.vi[15];
         // pc_0FD0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[5][0]); r = rmax(r, vu.m_vfReady[5][1]); r = rmax(r, vu.m_vfReady[5][2]); r = rmax(r, vu.m_vfReady[5][3]); r = rmax(r, vu.m_viReady[14]); cyc = r; }
-        s0FD0_0 = cyc;
-        const int32_t bk0FD0_0 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr5, 0xFu);
         }
         ++cyc;
         // pc_0FD8
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[17][0]); r = rmax(r, vu.m_vfReady[17][1]); r = rmax(r, vu.m_vfReady[17][2]); r = rmax(r, vu.m_vfReady[17][3]); cyc = r; }
-        s0FD0_1 = cyc;
-        const int32_t bk0FD0_1 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr17, 0xFu);
         }
         ++cyc;
         // pc_0FE0
         { uint64_t r = cyc; r = rmax(r, vu.m_vfReady[21][0]); r = rmax(r, vu.m_vfReady[21][1]); r = rmax(r, vu.m_vfReady[21][2]); r = rmax(r, vu.m_vfReady[21][3]); cyc = r; }
-        s0FD0_2 = cyc;
-        const int32_t bk0FD0_2 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr21, 0xFu);
         }
         ++cyc;
         // pc_0FE8
-        s0FD0_3 = cyc;
-        const int32_t bk0FD0_3 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr23, 0xFu);
         }
         ++cyc;
         // pc_0FF0
-        s0FD0_4 = cyc;
-        const int32_t bk0FD0_4 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr24, 0xFu);
         }
         ++cyc;
         // pc_0FF8
-        s0FD0_5 = cyc;
-        const int32_t bk0FD0_5 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr25, 0xFu);
         }
         ++cyc;
         // pc_1000
-        s0FD0_6 = cyc;
-        const int32_t bk0FD0_6 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr26, 0xFu);
         }
         ++cyc;
         // pc_1008
-        s0FD0_7 = cyc;
-        const int32_t bk0FD0_7 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr27, 0xFu);
         }
         ++cyc;
         // pc_1010
-        s0FD0_8 = cyc;
-        const int32_t bk0FD0_8 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr28, 0xFu);
         }
         ++cyc;
         // pc_1018
-        s0FD0_9 = cyc;
-        const int32_t bk0FD0_9 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr29, 0xFu);
         }
         ++cyc;
         // pc_1020
-        s0FD0_10 = cyc;
-        const int32_t bk0FD0_10 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr30, 0xFu);
         }
         ++cyc;
         // pc_1028
-        s0FD0_11 = cyc;
-        const int32_t bk0FD0_11 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);stq(vu, ctx, cyc, qaddr(vi14, 0), vr31, 0xFu);
         }
         ++cyc;
         // pc_1030
-        s0FD0_12 = cyc;
-        const int32_t bk0FD0_12 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);
         }
         ++cyc;
         // pc_1038
-        s0FD0_13 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi2, 0x8u);
         }
         ++cyc;
         // pc_1040
-        s0FD0_14 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi3, 0x4u);
         }
         ++cyc;
         // pc_1048
-        s0FD0_15 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi4, 0x2u);
         }
         ++cyc;
         // pc_1050
-        s0FD0_16 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi5, 0x1u);
         }
         ++cyc;
         // pc_1058
-        s0FD0_17 = cyc;
-        const int32_t bk0FD0_17 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);
         }
         ++cyc;
         // pc_1060
-        s0FD0_18 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi6, 0x8u);
         }
         ++cyc;
         // pc_1068
-        s0FD0_19 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi7, 0x4u);
         }
         ++cyc;
         // pc_1070
-        s0FD0_20 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi8, 0x2u);
         }
         ++cyc;
         // pc_1078
-        s0FD0_21 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi9, 0x1u);
         }
         ++cyc;
         // pc_1080
-        s0FD0_22 = cyc;
-        const int32_t bk0FD0_22 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);
         }
         ++cyc;
         // pc_1088
-        s0FD0_23 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi10, 0x8u);
         }
         ++cyc;
         // pc_1090
-        s0FD0_24 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi11, 0x4u);
         }
         ++cyc;
         // pc_1098
-        s0FD0_25 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi12, 0x2u);
         }
         ++cyc;
         // pc_10A0
-        s0FD0_26 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi13, 0x1u);
         }
         ++cyc;
         // pc_10A8
-        s0FD0_27 = cyc;
-        const int32_t bk0FD0_27 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 - 1);
         }
         ++cyc;
         // pc_10B0
-        s0FD0_28 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi14, 0x8u);
         }
         ++cyc;
         // pc_10B8
-        s0FD0_29 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi15, 0x4u);
         }
         ++cyc;
         // pc_10C0
-        s0FD0_30 = cyc;
         {
         }
         ++cyc;
         // pc_10C8
-        s0FD0_31 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi15)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s0FD0_32 = cyc;
         {
         }
         ++cyc;
@@ -16087,7 +14797,6 @@ seg_0FD0:
 seg_10D0:
         if (cyc + 38u > budget) goto pc_10D0;
     {
-        uint64_t s10D0_0 = 0u, s10D0_1 = 0u, s10D0_2 = 0u, s10D0_3 = 0u, s10D0_4 = 0u, s10D0_5 = 0u, s10D0_6 = 0u, s10D0_7 = 0u, s10D0_8 = 0u, s10D0_9 = 0u, s10D0_10 = 0u, s10D0_11 = 0u, s10D0_12 = 0u, s10D0_13 = 0u, s10D0_14 = 0u, s10D0_15 = 0u, s10D0_16 = 0u, s10D0_17 = 0u, s10D0_18 = 0u, s10D0_19 = 0u, s10D0_20 = 0u, s10D0_21 = 0u, s10D0_22 = 0u, s10D0_23 = 0u, s10D0_24 = 0u, s10D0_25 = 0u, s10D0_26 = 0u, s10D0_27 = 0u, s10D0_28 = 0u, s10D0_29 = 0u, s10D0_30 = 0u, s10D0_31 = 0u, s10D0_32 = 0u, s10D0_33 = 0u, s10D0_34 = 0u;
         __m128 vr5 = _mm_loadu_ps(vu.m_state.vf[5]); __m128 vn5 = _mm_load_ps(ctx.norm[5]);
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
@@ -16116,242 +14825,190 @@ seg_10D0:
         int32_t vi14 = vu.m_state.vi[14];
         int32_t vi15 = vu.m_state.vi[15];
         // pc_10D0
-        s10D0_0 = cyc;
         {
         }
         ++cyc;
         // pc_10D8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[15]); cyc = r; }
-        s10D0_1 = cyc;
-        const int32_t bk10D0_1 = vi1;
         {
             vi1 = static_cast<int16_t>(0 + vi15);
         }
         ++cyc;
         // pc_10E0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[14]); cyc = r; }
-        s10D0_2 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi14, 0x8u);
         }
         ++cyc;
         // pc_10E8
-        s10D0_3 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi15, 0x4u);
         }
         ++cyc;
         // pc_10F0
-        s10D0_4 = cyc;
-        const int32_t bk10D0_4 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_10F8
-        s10D0_5 = cyc;
         {
             vi10 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 0u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1100
-        s10D0_6 = cyc;
         {
             vi11 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 4u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1108
-        s10D0_7 = cyc;
         {
             vi12 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 8u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1110
-        s10D0_8 = cyc;
         {
             vi13 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 12u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1118
-        s10D0_9 = cyc;
-        const int32_t bk10D0_9 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1120
-        s10D0_10 = cyc;
         {
             vi6 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 0u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1128
-        s10D0_11 = cyc;
         {
             vi7 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 4u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1130
-        s10D0_12 = cyc;
         {
             vi8 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 8u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1138
-        s10D0_13 = cyc;
         {
             vi9 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 12u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1140
-        s10D0_14 = cyc;
-        const int32_t bk10D0_14 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1148
-        s10D0_15 = cyc;
         {
             vi2 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 0u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1150
-        s10D0_16 = cyc;
         {
             vi3 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 4u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1158
-        s10D0_17 = cyc;
         {
             vi4 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 8u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1160
-        s10D0_18 = cyc;
         {
             vi5 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 12u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1168
-        s10D0_19 = cyc;
-        const int32_t bk10D0_19 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1170
-        s10D0_20 = cyc;
-        const int32_t bk10D0_20 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[31], lv); vn31 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr31 = lv; vn31 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1178
-        s10D0_21 = cyc;
-        const int32_t bk10D0_21 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[30], lv); vn30 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr30 = lv; vn30 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1180
-        s10D0_22 = cyc;
-        const int32_t bk10D0_22 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[29], lv); vn29 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr29 = lv; vn29 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1188
-        s10D0_23 = cyc;
-        const int32_t bk10D0_23 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[28], lv); vn28 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr28 = lv; vn28 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1190
-        s10D0_24 = cyc;
-        const int32_t bk10D0_24 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[27], lv); vn27 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr27 = lv; vn27 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1198
-        s10D0_25 = cyc;
-        const int32_t bk10D0_25 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[26], lv); vn26 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr26 = lv; vn26 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11A0
-        s10D0_26 = cyc;
-        const int32_t bk10D0_26 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[25], lv); vn25 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr25 = lv; vn25 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11A8
-        s10D0_27 = cyc;
-        const int32_t bk10D0_27 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[24], lv); vn24 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr24 = lv; vn24 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11B0
-        s10D0_28 = cyc;
-        const int32_t bk10D0_28 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr23 = lv; vn23 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11B8
-        s10D0_29 = cyc;
-        const int32_t bk10D0_29 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr21 = lv; vn21 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11C0
-        s10D0_30 = cyc;
-        const int32_t bk10D0_30 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[17], lv); vn17 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr17 = lv; vn17 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11C8
-        s10D0_31 = cyc;
-        const int32_t bk10D0_31 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[5], lv); vn5 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr5 = lv; vn5 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11D0
-        s10D0_32 = cyc;
         {
         }
         ++cyc;
         // pc_11D8
-        s10D0_33 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi1)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s10D0_34 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[5], vn5);
- _mm_store_ps(ctx.norm[17], vn17);
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[23], vn23);
- _mm_store_ps(ctx.norm[24], vn24);
- _mm_store_ps(ctx.norm[25], vn25);
- _mm_store_ps(ctx.norm[26], vn26);
- _mm_store_ps(ctx.norm[27], vn27);
- _mm_store_ps(ctx.norm[28], vn28);
- _mm_store_ps(ctx.norm[29], vn29);
- _mm_store_ps(ctx.norm[30], vn30);
- _mm_store_ps(ctx.norm[31], vn31);
+        _mm_storeu_ps(vu.m_state.vf[5], vr5); _mm_store_ps(ctx.norm[5], vn5);
+        _mm_storeu_ps(vu.m_state.vf[17], vr17); _mm_store_ps(ctx.norm[17], vn17);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[24], vr24); _mm_store_ps(ctx.norm[24], vn24);
+        _mm_storeu_ps(vu.m_state.vf[25], vr25); _mm_store_ps(ctx.norm[25], vn25);
+        _mm_storeu_ps(vu.m_state.vf[26], vr26); _mm_store_ps(ctx.norm[26], vn26);
+        _mm_storeu_ps(vu.m_state.vf[27], vr27); _mm_store_ps(ctx.norm[27], vn27);
+        _mm_storeu_ps(vu.m_state.vf[28], vr28); _mm_store_ps(ctx.norm[28], vn28);
+        _mm_storeu_ps(vu.m_state.vf[29], vr29); _mm_store_ps(ctx.norm[29], vn29);
+        _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
+        _mm_storeu_ps(vu.m_state.vf[31], vr31); _mm_store_ps(ctx.norm[31], vn31);
         vu.m_state.vi[1] = vi1;
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[3] = vi3;
@@ -16373,7 +15030,6 @@ seg_10D0:
 seg_10D8:
         if (cyc + 37u > budget) goto pc_10D8;
     {
-        uint64_t s10D8_0 = 0u, s10D8_1 = 0u, s10D8_2 = 0u, s10D8_3 = 0u, s10D8_4 = 0u, s10D8_5 = 0u, s10D8_6 = 0u, s10D8_7 = 0u, s10D8_8 = 0u, s10D8_9 = 0u, s10D8_10 = 0u, s10D8_11 = 0u, s10D8_12 = 0u, s10D8_13 = 0u, s10D8_14 = 0u, s10D8_15 = 0u, s10D8_16 = 0u, s10D8_17 = 0u, s10D8_18 = 0u, s10D8_19 = 0u, s10D8_20 = 0u, s10D8_21 = 0u, s10D8_22 = 0u, s10D8_23 = 0u, s10D8_24 = 0u, s10D8_25 = 0u, s10D8_26 = 0u, s10D8_27 = 0u, s10D8_28 = 0u, s10D8_29 = 0u, s10D8_30 = 0u, s10D8_31 = 0u, s10D8_32 = 0u, s10D8_33 = 0u;
         __m128 vr5 = _mm_loadu_ps(vu.m_state.vf[5]); __m128 vn5 = _mm_load_ps(ctx.norm[5]);
         __m128 vr17 = _mm_loadu_ps(vu.m_state.vf[17]); __m128 vn17 = _mm_load_ps(ctx.norm[17]);
         __m128 vr21 = _mm_loadu_ps(vu.m_state.vf[21]); __m128 vn21 = _mm_load_ps(ctx.norm[21]);
@@ -16403,237 +15059,186 @@ seg_10D8:
         int32_t vi15 = vu.m_state.vi[15];
         // pc_10D8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[15]); cyc = r; }
-        s10D8_0 = cyc;
-        const int32_t bk10D8_0 = vi1;
         {
             vi1 = static_cast<int16_t>(0 + vi15);
         }
         ++cyc;
         // pc_10E0
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[14]); cyc = r; }
-        s10D8_1 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi14, 0x8u);
         }
         ++cyc;
         // pc_10E8
         { uint64_t r = cyc; r = rmax(r, vu.m_viReady[14]); r = rmax(r, vu.m_viReady[15]); cyc = r; }
-        s10D8_2 = cyc;
         {
             stw(vu, ctx, cyc, qaddr(vi14, 0), vi15, 0x4u);
         }
         ++cyc;
         // pc_10F0
-        s10D8_3 = cyc;
-        const int32_t bk10D8_3 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_10F8
-        s10D8_4 = cyc;
         {
             vi10 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 0u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1100
-        s10D8_5 = cyc;
         {
             vi11 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 4u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1108
-        s10D8_6 = cyc;
         {
             vi12 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 8u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1110
-        s10D8_7 = cyc;
         {
             vi13 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 12u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1118
-        s10D8_8 = cyc;
-        const int32_t bk10D8_8 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1120
-        s10D8_9 = cyc;
         {
             vi6 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 0u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1128
-        s10D8_10 = cyc;
         {
             vi7 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 4u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1130
-        s10D8_11 = cyc;
         {
             vi8 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 8u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1138
-        s10D8_12 = cyc;
         {
             vi9 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 12u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1140
-        s10D8_13 = cyc;
-        const int32_t bk10D8_13 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1148
-        s10D8_14 = cyc;
         {
             vi2 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 0u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1150
-        s10D8_15 = cyc;
         {
             vi3 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 4u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1158
-        s10D8_16 = cyc;
         {
             vi4 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 8u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1160
-        s10D8_17 = cyc;
         {
             vi5 = static_cast<int16_t>(ldw(mem, qaddr(vi14, 0) + 12u) & 0xFFFFu);
         }
         ++cyc;
         // pc_1168
-        s10D8_18 = cyc;
-        const int32_t bk10D8_18 = vi14;
         {
             vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1170
-        s10D8_19 = cyc;
-        const int32_t bk10D8_19 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[31], lv); vn31 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr31 = lv; vn31 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1178
-        s10D8_20 = cyc;
-        const int32_t bk10D8_20 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[30], lv); vn30 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr30 = lv; vn30 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1180
-        s10D8_21 = cyc;
-        const int32_t bk10D8_21 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[29], lv); vn29 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr29 = lv; vn29 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1188
-        s10D8_22 = cyc;
-        const int32_t bk10D8_22 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[28], lv); vn28 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr28 = lv; vn28 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1190
-        s10D8_23 = cyc;
-        const int32_t bk10D8_23 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[27], lv); vn27 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr27 = lv; vn27 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_1198
-        s10D8_24 = cyc;
-        const int32_t bk10D8_24 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[26], lv); vn26 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr26 = lv; vn26 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11A0
-        s10D8_25 = cyc;
-        const int32_t bk10D8_25 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[25], lv); vn25 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr25 = lv; vn25 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11A8
-        s10D8_26 = cyc;
-        const int32_t bk10D8_26 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[24], lv); vn24 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr24 = lv; vn24 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11B0
-        s10D8_27 = cyc;
-        const int32_t bk10D8_27 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[23], lv); vn23 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr23 = lv; vn23 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11B8
-        s10D8_28 = cyc;
-        const int32_t bk10D8_28 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[21], lv); vn21 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr21 = lv; vn21 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11C0
-        s10D8_29 = cyc;
-        const int32_t bk10D8_29 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[17], lv); vn17 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr17 = lv; vn17 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11C8
-        s10D8_30 = cyc;
-        const int32_t bk10D8_30 = vi14;
         {
-            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); _mm_storeu_ps(vu.m_state.vf[5], lv); vn5 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
+            { const __m128 lv = ldq(mem, qaddr(vi14, 0)); vr5 = lv; vn5 = vnorm(lv); }vi14 = static_cast<int16_t>(vi14 + 1);
         }
         ++cyc;
         // pc_11D0
-        s10D8_31 = cyc;
         {
         }
         ++cyc;
         // pc_11D8
-        s10D8_32 = cyc;
         {
             jt = (static_cast<uint32_t>(static_cast<uint16_t>(vi1)) * 8u) & 0x3FFFu;
         }
         ++cyc;
-        s10D8_33 = cyc;
         {
         }
         ++cyc;
- _mm_store_ps(ctx.norm[5], vn5);
- _mm_store_ps(ctx.norm[17], vn17);
- _mm_store_ps(ctx.norm[21], vn21);
- _mm_store_ps(ctx.norm[23], vn23);
- _mm_store_ps(ctx.norm[24], vn24);
- _mm_store_ps(ctx.norm[25], vn25);
- _mm_store_ps(ctx.norm[26], vn26);
- _mm_store_ps(ctx.norm[27], vn27);
- _mm_store_ps(ctx.norm[28], vn28);
- _mm_store_ps(ctx.norm[29], vn29);
- _mm_store_ps(ctx.norm[30], vn30);
- _mm_store_ps(ctx.norm[31], vn31);
+        _mm_storeu_ps(vu.m_state.vf[5], vr5); _mm_store_ps(ctx.norm[5], vn5);
+        _mm_storeu_ps(vu.m_state.vf[17], vr17); _mm_store_ps(ctx.norm[17], vn17);
+        _mm_storeu_ps(vu.m_state.vf[21], vr21); _mm_store_ps(ctx.norm[21], vn21);
+        _mm_storeu_ps(vu.m_state.vf[23], vr23); _mm_store_ps(ctx.norm[23], vn23);
+        _mm_storeu_ps(vu.m_state.vf[24], vr24); _mm_store_ps(ctx.norm[24], vn24);
+        _mm_storeu_ps(vu.m_state.vf[25], vr25); _mm_store_ps(ctx.norm[25], vn25);
+        _mm_storeu_ps(vu.m_state.vf[26], vr26); _mm_store_ps(ctx.norm[26], vn26);
+        _mm_storeu_ps(vu.m_state.vf[27], vr27); _mm_store_ps(ctx.norm[27], vn27);
+        _mm_storeu_ps(vu.m_state.vf[28], vr28); _mm_store_ps(ctx.norm[28], vn28);
+        _mm_storeu_ps(vu.m_state.vf[29], vr29); _mm_store_ps(ctx.norm[29], vn29);
+        _mm_storeu_ps(vu.m_state.vf[30], vr30); _mm_store_ps(ctx.norm[30], vn30);
+        _mm_storeu_ps(vu.m_state.vf[31], vr31); _mm_store_ps(ctx.norm[31], vn31);
         vu.m_state.vi[1] = vi1;
         vu.m_state.vi[2] = vi2;
         vu.m_state.vi[3] = vi3;
@@ -16655,19 +15260,15 @@ seg_10D8:
 seg_11E0:
         if (cyc + 6u > budget) goto pc_11E0;
     {
-        uint64_t s11E0_0 = 0u, s11E0_1 = 0u, s11E0_2 = 0u;
         // pc_11E0
-        s11E0_0 = cyc;
         {
         }
         ++cyc;
         // pc_11E8
-        s11E0_1 = cyc;
         {
         }
         ++cyc;
         // pc_11F0
-        s11E0_2 = cyc;
         {
         }
         ++cyc;
@@ -16677,14 +15278,11 @@ seg_11E0:
 seg_11E8:
         if (cyc + 5u > budget) goto pc_11E8;
     {
-        uint64_t s11E8_0 = 0u, s11E8_1 = 0u;
         // pc_11E8
-        s11E8_0 = cyc;
         {
         }
         ++cyc;
         // pc_11F0
-        s11E8_1 = cyc;
         {
         }
         ++cyc;

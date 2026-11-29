@@ -6,6 +6,8 @@
 
 #include "ps2_syscalls.h"
 #include "ps2_stubs.h"
+#include "sdk_arm64_fast.h"
+#include <cstring>
 
 #ifdef PS2_FUNCTION_LOG_TRACKER
 #include "ps2_log.h"
@@ -27,6 +29,43 @@ void strncat_0x3a5a20(uint8_t* __restrict rdram, R5900Context* __restrict ctx, P
             default: break;
         }
     }
+
+#if defined(__aarch64__) || defined(_M_ARM64)
+    if (__builtin_expect(ctx->pc == 0x3a5a20u, 1)) {
+        const uint32_t dstGuest = GPR_U32(ctx, 4);
+        const uint32_t srcGuest = GPR_U32(ctx, 5);
+        const uint32_t n = GPR_U32(ctx, 6);
+        if (n == 0u) {
+            SET_GPR_U64(ctx, 2, GPR_U64(ctx, 4));
+            ps2FastReturn(rdram, ctx, runtime, 0x3A5BCCu);
+            return;
+        }
+        uint32_t availDst = 0;
+        uint8_t* const dstU8 = ps2TryFastSpan(rdram, dstGuest, 1u, &availDst);
+        uint32_t availSrc = 0;
+        const char* const src = ps2TryFastCStr(rdram, srcGuest, availSrc);
+        if (__builtin_expect(dstU8 != nullptr && src != nullptr && availDst > 16u && availSrc > 16u, 1)) {
+            const size_t dlen = ::strnlen(reinterpret_cast<const char*>(dstU8), availDst);
+            if (dlen < availDst) {
+                const size_t remainDst = availDst - dlen;
+                const size_t maxSrc = std::min<size_t>(n, availSrc);
+                const size_t slen = ::strnlen(src, maxSrc);
+                const size_t copyLen = (slen < n) ? slen : n;
+                if (copyLen < remainDst && (slen < availSrc || copyLen == n)) {
+                    const uint8_t* const srcU8 = reinterpret_cast<const uint8_t*>(src);
+                    if (dstU8 + dlen + copyLen < srcU8 || srcU8 + copyLen <= dstU8 + dlen) {
+                        if (copyLen > 0u)
+                            std::memcpy(dstU8 + dlen, srcU8, copyLen);
+                        dstU8[dlen + copyLen] = 0u;
+                        SET_GPR_U64(ctx, 2, GPR_U64(ctx, 4));
+                        ps2FastReturn(rdram, ctx, runtime, 0x3A5BCCu);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+#endif
 
 
     // 0x3a5a20: 0x80402d  daddu       $t0, $a0, $zero

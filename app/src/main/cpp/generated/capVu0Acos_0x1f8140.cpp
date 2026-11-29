@@ -1,3 +1,4 @@
+#include <cmath>
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
@@ -6,6 +7,7 @@
 
 #include "ps2_syscalls.h"
 #include "ps2_stubs.h"
+#include "sdk_arm64_fast.h"
 
 #ifdef PS2_FUNCTION_LOG_TRACKER
 #include "ps2_log.h"
@@ -24,6 +26,18 @@ void capVu0Acos_0x1f8140(uint8_t* __restrict rdram, R5900Context* __restrict ctx
             default: break;
         }
     }
+
+#if defined(__aarch64__) || defined(_M_ARM64)
+    if (__builtin_expect(ctx->pc == 0x1f8140u, 1)) {
+        const float x = ctx->f[12];
+        ctx->f[13] = x;
+        const float y = std::sqrt(std::fabs(1.0f - x * x));
+        ctx->f[12] = y;
+        ctx->f[0] = (std::fabs(x) < 1e-5f && std::fabs(y) < 1e-5f) ? 0.0f : std::atan2f(y, x);
+        ps2FastReturn(rdram, ctx, runtime, 0x1F8174u);
+        return;
+    }
+#endif
 
 
     // 0x1f8140: 0x46006346  mov.s       $f13, $f12

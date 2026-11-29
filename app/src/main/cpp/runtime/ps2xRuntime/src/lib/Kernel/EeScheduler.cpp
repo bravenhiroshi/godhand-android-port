@@ -759,6 +759,10 @@ void EeScheduler::run()
                     skipIdleCycles();
                 }
             }
+            else if (currentPc >= 0x003B0170u && currentPc <= 0x003B0188u)
+            {
+                skipIdleCycles();
+            }
         }
 
         processPendingEvents();
@@ -863,6 +867,10 @@ bool EeScheduler::checkpointDue(uint32_t cycles) noexcept
                 {
                     skipIdleCycles();
                 }
+            }
+            else if (pc >= 0x003B0170u && pc <= 0x003B0188u)
+            {
+                skipIdleCycles();
             }
             else
             {

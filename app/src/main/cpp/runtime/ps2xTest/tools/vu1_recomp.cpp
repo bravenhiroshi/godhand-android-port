@@ -259,8 +259,8 @@ namespace
         gView.vfClean.erase(reg);
         if (full)
         {
-            gView.vfRawStored.insert(reg);
-            return "_mm_storeu_ps(" + vfMem(reg) + ", " + raw + "); " + n + " = " + norm + ";";
+            gView.vfRawStored.erase(reg);
+            return r + " = " + raw + "; " + n + " = " + norm + ";";
         }
         gView.vfRawStored.erase(reg);
         const std::string oldRaw = clean ? n : (stored ? "_mm_loadu_ps(" + vfMem(reg) + ")" : r);
@@ -779,6 +779,9 @@ namespace
         bool flagsDead = false; // see Emitter::flagLive
         int backupReg = -1;
         std::string backupVar;
+        mutable std::set<uint32_t> sUsed;
+        mutable std::set<std::string> bkUsed;
+        std::vector<std::pair<std::string, std::string>> bkDecls;
     };
 
     std::string segLabel(uint32_t pc)
@@ -905,6 +908,7 @@ namespace
                 const uint32_t distance = k.pos - writerPos;
                 if (distance >= latency)
                     return;
+                k.sUsed.insert(writerPos);
                 terms.push_back("s" + k.id + "_" + num(writerPos) + " + " + num(latency) + "u");
                 extra = std::max(extra, latency - distance);
             };
@@ -1073,18 +1077,24 @@ namespace
                 if (recordBackup)
                 {
                     backupVar = "bk" + known->id + "_" + num(known->pos);
-                    out += "        const int32_t " + backupVar + " = " + vi(writtenVi) + ";\n";
+                    const std::string declLine = "        const int32_t " + backupVar + " = " + vi(writtenVi) + ";\n";
+                    out += declLine;
+                    known->bkDecls.emplace_back(backupVar, declLine);
                 }
                 if (known->backupReg >= 0)
                 {
                     const int reg = known->backupReg;
                     const std::string var = known->backupVar;
-                    branchVi = [reg, var](uint32_t r)
+                    Known *const knownPtr = known;
+                    branchVi = [reg, var, knownPtr](uint32_t r)
                     {
                         if (r == 0u)
                             return std::string("0");
                         if (static_cast<int>(r) == reg)
+                        {
+                            knownPtr->bkUsed.insert(var);
                             return var;
+                        }
                         return vi(r);
                     };
                     branchViPtr = &branchVi;
@@ -1302,6 +1312,7 @@ namespace
             std::string out;
             const auto at = [&](const std::pair<uint32_t, uint32_t> &write)
             {
+                k.sUsed.insert(write.first);
                 return "s" + k.id + "_" + num(write.first) + " + " + num(write.second) + "u";
             };
             const auto live = [&](const std::pair<uint32_t, uint32_t> &write, uint32_t maxLatency)
@@ -1343,8 +1354,11 @@ namespace
                     if (live(write, kMaxAccLatency))
                         out += "        vu.m_accReady[" + num(component) + "] = " + at(write) + ";\n";
             if (k.backupReg > 0)
+            {
+                k.bkUsed.insert(k.backupVar);
                 out += "        vu.m_viBranchBackupValue = " + k.backupVar + "; vu.m_viBranchBackupReg = " + num(k.backupReg) +
                        "u; vu.m_viBranchBackupValid = true;\n";
+            }
             else if (k.backupReg == 0)
                 out += "        vu.m_viBranchBackupValid = false;\n";
             return out;
@@ -1377,9 +1391,27 @@ namespace
                 else
                     k.lastCollapsed = *k.collapsed.rbegin();
             }
-            const auto [code, tail] = walkSegment(start, k);
+            auto [segCode, tail] = walkSegment(start, k);
             const RegView view = gView;
             gView = RegView{};
+            const std::string ready = readyStores(k);
+            for (uint32_t i = 0; i < k.pos; ++i)
+            {
+                if (k.sUsed.count(i))
+                    continue;
+                const std::string line = "        s" + k.id + "_" + num(i) + " = cyc;\n";
+                const size_t at = segCode.find(line);
+                if (at != std::string::npos)
+                    segCode.erase(at, line.size());
+            }
+            for (const auto &[bkName, declLine] : k.bkDecls)
+            {
+                if (k.bkUsed.count(bkName))
+                    continue;
+                const size_t at = segCode.find(declLine);
+                if (at != std::string::npos)
+                    segCode.erase(at, declLine.size());
+            }
             std::string out = segLabel(start * 8u) + ":\n";
             const std::string fallback = " goto " + label(start * 8u) + ";\n";
             // The entry checks (cycle budget, stalls on registers written before the segment, pending DIV). A
@@ -1395,10 +1427,18 @@ namespace
             if (k.fdivChecked)
                 checks += "        if (vu.m_fdiv.valid && vu.m_fdiv.readyCycle > cyc + " + num(k.fdivK) + "u)" + fallback;
             out += checks;
-            out += "    {\n        uint64_t ";
-            for (uint32_t i = 0; i < k.pos; ++i)
-                out += (i ? ", s" : "s") + k.id + "_" + num(i) + " = 0u";
-            out += ";\n";
+            out += "    {\n";
+            if (!k.sUsed.empty())
+            {
+                out += "        uint64_t ";
+                bool firstS = true;
+                for (const uint32_t i : k.sUsed)
+                {
+                    out += (firstS ? "s" : ", s") + k.id + "_" + num(i) + " = 0u";
+                    firstS = false;
+                }
+                out += ";\n";
+            }
             if (!k.collapsed.empty())
                 out += "        __m128 fAccZ = _mm_setzero_ps(), fAccS = _mm_setzero_ps(); uint32_t fAccScalar = 0u;\n";
             const auto memRaw = [](uint32_t reg) { return reg == 32u ? std::string("vu.m_state.acc") : vf(reg); };
@@ -1434,7 +1474,7 @@ namespace
                 out += body + ":\n";
                 ++selfLoops;
             }
-            out += code;
+            out += segCode;
             for (const uint32_t reg : view.vfWritten)
             {
                 if (!view.vfRawStored.count(reg))
@@ -1443,7 +1483,7 @@ namespace
             }
             for (const uint32_t reg : view.viWritten)
                 out += "        vu.m_state.vi[" + num(reg) + "] = vi" + num(reg) + ";\n";
-            out += readyStores(k);
+            out += ready;
             out += loopTail;
             out += "    }\n";
             return out;
