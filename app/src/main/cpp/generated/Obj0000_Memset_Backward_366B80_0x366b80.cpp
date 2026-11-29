@@ -6,6 +6,7 @@
 
 #include "ps2_syscalls.h"
 #include "ps2_stubs.h"
+#include "sdk_arm64_fast.h"
 
 #ifdef PS2_FUNCTION_LOG_TRACKER
 #include "ps2_log.h"
@@ -25,6 +26,32 @@ void Obj0000_Memset_Backward_366B80_0x366b80(uint8_t* __restrict rdram, R5900Con
             default: break;
         }
     }
+
+#if defined(__aarch64__) || defined(_M_ARM64)
+    if (__builtin_expect(ctx->pc == 0x366b80u, 1)) {
+        const uint32_t a0 = GPR_U32(ctx, 4);
+        const uint32_t n = GPR_U32(ctx, 6);
+        const int fill = static_cast<int>(GPR_U32(ctx, 5) & 0xFFu);
+        const int32_t a1Signed = static_cast<int32_t>(static_cast<int8_t>(fill));
+        if (n == 0u) {
+            SET_GPR_S32(ctx, 5, a1Signed);
+            SET_GPR_U64(ctx, 2, 0u);
+            SET_GPR_U64(ctx, 6, 0u);
+            ps2FastReturn(rdram, ctx, runtime, 0x366C48u);
+            return;
+        }
+        uint8_t* const dst = ps2TryFastSpan(rdram, a0, n);
+        if (__builtin_expect(dst != nullptr, 1)) {
+            std::memset(dst, fill, n);
+            SET_GPR_S32(ctx, 5, a1Signed);
+            SET_GPR_S32(ctx, 4, static_cast<int32_t>(a0));
+            SET_GPR_U64(ctx, 2, 0u);
+            SET_GPR_U64(ctx, 6, 0u);
+            ps2FastReturn(rdram, ctx, runtime, 0x366C48u);
+            return;
+        }
+    }
+#endif
 
 
     // 0x366b80: 0x52e00  sll         $a1, $a1, 24

@@ -156,6 +156,18 @@ namespace
     template <uint32_t Vl, uint32_t Components, bool ZeroExtend, uint32_t Mode>
     void unpackFast(uint8_t *vuData, uint32_t vuAddr, const uint8_t *src, uint32_t count, uint32_t cl, uint32_t wl, uint32_t *row)
     {
+        if constexpr (Vl == 0u && Components == 4u && Mode == 0u)
+        {
+            if (cl == wl && count <= 0x400u)
+            {
+                const uint32_t baseVec = vuAddr & 0x3FFu;
+                const uint32_t first = std::min(count, 0x400u - baseVec);
+                std::memcpy(vuData + baseVec * 16u, src, first * 16u);
+                if (first < count)
+                    std::memcpy(vuData, src + first * 16u, (count - first) * 16u);
+                return;
+            }
+        }
         if (!simdUnpackEnabled())
         {
             unpackScalarFast<Vl, Components, ZeroExtend, Mode>(vuData, vuAddr, src, count, cl, wl, row);

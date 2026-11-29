@@ -2757,6 +2757,10 @@ bool GSDeviceVK::SupportsExclusiveFullscreen() const
 void GSDeviceVK::DestroySurface()
 {
 	WaitForGPUIdle();
+#if defined(__ANDROID__)
+	if (g_vulkan_shader_cache)
+		g_vulkan_shader_cache->FlushPipelineCache();
+#endif
 	m_swap_chain.reset();
 }
 
@@ -2934,8 +2938,10 @@ void GSDeviceVK::EndPresent()
 
 #if defined(__ANDROID__)
 	static uint32_t s_flushFrameCounter = 0;
-	if ((++s_flushFrameCounter % 1800) == 0 && g_vulkan_shader_cache)
+	if (++s_flushFrameCounter == 1800 && g_vulkan_shader_cache)
 	{
+		// Flush once after initial shader warmup; periodic flushes thereafter hitch active gameplay
+		// because vkGetPipelineCacheData stalls synchronously. Shutdown/pause still flushes cleanly.
 		g_vulkan_shader_cache->FlushPipelineCache();
 	}
 #endif

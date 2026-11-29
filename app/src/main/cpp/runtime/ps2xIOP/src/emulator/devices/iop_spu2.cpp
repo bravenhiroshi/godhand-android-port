@@ -101,6 +101,21 @@ namespace ps2x::iop::detail
             return disabled;
         }
 
+        bool spu2StatusLogEnabled()
+        {
+            static const bool enabled = [] { const char *v = std::getenv("PS2X_SPU2_LOG"); return v && *v && *v != '0'; }();
+            return enabled;
+        }
+
+        bool spu2AdmaDiagEnabled()
+        {
+            static const bool enabled = [] {
+                const char *v = std::getenv("PS2X_SPU2_ADMA_DIAG");
+                return (v && *v && *v != '0') || spu2StatusLogEnabled();
+            }();
+            return enabled;
+        }
+
         int64_t envelopeRate(int32_t index)
         {
             const int32_t shift = index >> 2;
@@ -488,7 +503,8 @@ namespace ps2x::iop::detail
                 block = staged;
             std::memcpy(adma.left.data(), block, 0x200u);
             std::memcpy(adma.right.data(), block + 0x200u, 0x200u);
-            reportAdmaBlock(core & 1u, adma.left.data(), adma.right.data());
+            if (__builtin_expect(spu2AdmaDiagEnabled(), 0))
+                reportAdmaBlock(core & 1u, adma.left.data(), adma.right.data());
             // PS2X_ADMA_DUMP=<file>: every ADMA block as it is played, s16le stereo per core (core in the low bit of
             // a 4-byte header per block: 'A', core, 0, 0, then 256 left/right sample pairs).
             static std::FILE *admaDump = []() -> std::FILE *
@@ -560,37 +576,241 @@ namespace ps2x::iop::detail
             }
             return;
         }
-        static const bool statusLog = [] { const char *v = std::getenv("PS2X_SPU2_LOG"); return v && *v && *v != '0'; }();
-        for (uint64_t sample = 0; sample < samples; ++sample)
+        const bool logEnabled = spu2StatusLogEnabled();
+        static const bool reverbEnvEnabled = [] { const char *v = std::getenv("PS2X_SPU2_REVERB"); return !v || *v != '0'; }();
+        static const bool honourMute = [] { const char *v = std::getenv("PS2X_SPU2_ATTR_MUTE"); return v && *v == '1'; }();
+        constexpr uint32_t kMixChunk = 32u;
+        const auto &interpWeights = interpolationWeights();
+
+        auto mixCoreChunk = [&](uint32_t core, uint32_t count,
+                                const std::array<std::array<int32_t, 2>, kMixChunk> &external,
+                                std::array<std::array<int32_t, 2>, kMixChunk> &coreOut)
         {
-            // Every 5 s of SPU2 time (a plain sample counter: the old test on m_cycle, already advanced past the whole
-            // batch, could skip a window and fold two into the next, showing ADMA at twice its real rate).
-            static uint32_t logSamples = 0u;
-            if (statusLog && ++logSamples >= 48000u * 5u && (logSamples = 0u, true))
+            const uint32_t base = core * kCoreStride;
+            const uint32_t leftMask = reg(base + 0x188u) | (static_cast<uint32_t>(reg(base + 0x18Au)) << 16u);
+            const uint32_t leftWetMask = reg(base + 0x18Cu) | (static_cast<uint32_t>(reg(base + 0x18Eu)) << 16u);
+            const uint32_t rightMask = reg(base + 0x190u) | (static_cast<uint32_t>(reg(base + 0x192u)) << 16u);
+            const uint32_t rightWetMask = reg(base + 0x194u) | (static_cast<uint32_t>(reg(base + 0x196u)) << 16u);
+            const bool reverbOffGlobal = g_reverbDisabled.load(std::memory_order_relaxed);
+            std::array<std::array<int32_t, 2>, kMixChunk> voiceOut{};
+            std::array<std::array<int32_t, 2>, kMixChunk> voiceWet{};
+
+            for (uint32_t index = 0u; index < kVoices; ++index)
             {
-                for (uint32_t core = 0u; core < kCores; ++core)
+                Voice &voice = m_voices[core][index];
+                const uint32_t params = base + index * 0x10u;
+                const int32_t pitch = std::min<int32_t>(reg(params + kParamPitch * 2u), kMaxPitch);
+                if (voice.phase == kPhaseOff)
                 {
-                    const uint32_t base = core * kCoreStride;
-                    const uint32_t shared = kSharedBase + core * 0x28u;
-                    std::fprintf(stderr, "[spu2] core%u MMIX=%04x ATTR=%04x MVOL=%04x/%04x AVOL=%04x/%04x BVOL=%04x/%04x ADMA=%u\n",
-                                 core, reg(base + 0x198u), reg(base + 0x19Au), reg(shared), reg(shared + 2u), reg(shared + 8u),
-                                 reg(shared + 10u), reg(shared + 12u), reg(shared + 14u), autoDma(core) ? 1u : 0u);
+                    if (pitch != 0)
+                    {
+                        voice.counter += pitch * static_cast<int32_t>(count);
+                        while (voice.counter > 0)
+                        {
+                            stepAddress(core, index);
+                            voice.counter -= kPitchStep;
+                        }
+                    }
+                    continue;
                 }
-                const size_t ramNonZero =
-                    static_cast<size_t>(std::count_if(m_ram.begin(), m_ram.end(), [](uint16_t v) { return v != 0u; }));
-                std::fprintf(stderr, "[spu2] last 5 s: keyon=%u adma=%u voiceSamples!=0: %u output!=0: %u reverb!=0: %u | SPU2 RAM non-zero halfwords: %zu\n",
-                             g_statKeyOn, g_statAdma, g_statVoiceNonZero, g_statNonZero, g_statReverbNonZero, ramNonZero);
-                g_statKeyOn = g_statAdma = g_statNonZero = g_statVoiceNonZero = g_statReverbNonZero = 0u;
+                const uint16_t adsr1 = reg(params + kParamAdsr1 * 2u);
+                const uint16_t adsr2 = reg(params + kParamAdsr2 * 2u);
+                const int32_t vGainL = volume(reg(params));
+                const int32_t vGainR = volume(reg(params + 2u));
+                const uint32_t bit = 1u << index;
+                const bool toOutL = (leftMask & bit) != 0u;
+                const bool toOutR = (rightMask & bit) != 0u;
+                const bool toWetL = (leftWetMask & bit) != 0u;
+                const bool toWetR = (rightWetMask & bit) != 0u;
+                const auto &history = m_interpolation[core][index];
+
+                for (uint32_t s = 0u; s < count; ++s)
+                {
+                    if (voice.phase == kPhaseOff)
+                    {
+                        if (pitch != 0)
+                        {
+                            voice.counter += pitch * static_cast<int32_t>(count - s);
+                            while (voice.counter > 0)
+                            {
+                                stepAddress(core, index);
+                                voice.counter -= kPitchStep;
+                            }
+                        }
+                        break;
+                    }
+                    stepEnvelope(voice, adsr1, adsr2);
+                    voice.counter += pitch;
+                    while (voice.counter > 0)
+                    {
+                        stepAddress(core, index);
+                        voice.counter -= kPitchStep;
+                    }
+                    if (voice.phase == kPhaseOff || voice.envelope == 0)
+                        continue;
+                    int32_t pcm = 0;
+                    if (__builtin_expect(reverbOffGlobal, 0))
+                    {
+                        pcm = (static_cast<int32_t>(history[2]) + static_cast<int32_t>(history[3])) >> 1;
+                    }
+                    else
+                    {
+                        const int32_t fraction = voice.counter + kPitchStep;
+                        const auto &weights = interpWeights[std::min(fraction >> 4, 255)];
+                        for (size_t tap = 0u; tap < history.size(); ++tap)
+                            pcm += scale(history[tap], weights[tap]);
+                    }
+                    const int32_t sample = scale(saturate(pcm), voice.envelope >> 16);
+                    if (sample == 0)
+                        continue;
+                    if (__builtin_expect(logEnabled, 0))
+                        ++g_statVoiceNonZero;
+                    const int32_t left = scale(sample, vGainL);
+                    const int32_t right = scale(sample, vGainR);
+                    if (toOutL)
+                        voiceOut[s][0] += left;
+                    if (toOutR)
+                        voiceOut[s][1] += right;
+                    if (toWetL)
+                        voiceWet[s][0] += left;
+                    if (toWetR)
+                        voiceWet[s][1] += right;
+                }
             }
-            const auto core0 = mixCore(0u, {});
-            const auto output = mixCore(1u, core0);
-            if (output[0] != 0 || output[1] != 0)
-                ++g_statNonZero;
-            reportSilentDrop(core0, output);
-            m_audioBuffer[m_audioFrames * 2u] = static_cast<int16_t>(output[0]);
-            m_audioBuffer[m_audioFrames * 2u + 1u] = static_cast<int16_t>(output[1]);
-            if (++m_audioFrames == m_audioBuffer.size() / 2u)
-                flushAudio();
+
+            const float gain = ps2x::iop::voiceGain();
+            const bool applyVoiceGain = gain < 1.0f;
+            const uint16_t mixer = reg(base + 0x198u);
+            const uint16_t attr = reg(base + 0x19Au);
+            const uint32_t shared = kSharedBase + core * 0x28u;
+            const int16_t bvolL = static_cast<int16_t>(reg(shared + 0x0Cu));
+            const int16_t bvolR = static_cast<int16_t>(reg(shared + 0x0Eu));
+            const int16_t avolL = static_cast<int16_t>(reg(shared + 0x08u));
+            const int16_t avolR = static_cast<int16_t>(reg(shared + 0x0Au));
+            const int16_t evolL = static_cast<int16_t>(reg(shared + 0x04u));
+            const int16_t evolR = static_cast<int16_t>(reg(shared + 0x06u));
+            const int32_t masterL = volume(reg(shared));
+            const int32_t masterR = volume(reg(shared + 2u));
+            const bool reverbActive = reverbEnvEnabled && !reverbOffGlobal;
+            const bool reverbWriteOrAudible = ((attr & 0x80u) != 0u) || evolL != 0 || evolR != 0;
+
+            for (uint32_t s = 0u; s < count; ++s)
+            {
+                if (applyVoiceGain)
+                {
+                    voiceOut[s][0] = static_cast<int32_t>(static_cast<float>(voiceOut[s][0]) * gain);
+                    voiceOut[s][1] = static_cast<int32_t>(static_cast<float>(voiceOut[s][1]) * gain);
+                    voiceWet[s][0] = static_cast<int32_t>(static_cast<float>(voiceWet[s][0]) * gain);
+                    voiceWet[s][1] = static_cast<int32_t>(static_cast<float>(voiceWet[s][1]) * gain);
+                }
+                const std::array<int32_t, 2> input = admaSample(core);
+                const int32_t admaL = scale(input[0], bvolL);
+                const int32_t admaR = scale(input[1], bvolR);
+                const int32_t extL = scale(external[s][0], avolL);
+                const int32_t extR = scale(external[s][1], avolR);
+
+                int32_t dry0 = 0, dry1 = 0, wet0 = 0, wet1 = 0;
+                if (mixer & 0x800u) dry0 += saturate(voiceOut[s][0]);
+                if (mixer & 0x400u) dry1 += saturate(voiceOut[s][1]);
+                if (mixer & 0x080u) dry0 += admaL;
+                if (mixer & 0x040u) dry1 += admaR;
+                if (mixer & 0x008u) dry0 += extL;
+                if (mixer & 0x004u) dry1 += extR;
+
+                if (mixer & 0x200u) wet0 += saturate(voiceWet[s][0]);
+                if (mixer & 0x100u) wet1 += saturate(voiceWet[s][1]);
+                if (mixer & 0x020u) wet0 += admaL;
+                if (mixer & 0x010u) wet1 += admaR;
+                if (mixer & 0x002u) wet0 += extL;
+                if (mixer & 0x001u) wet1 += extR;
+
+                std::array<int32_t, 2> reverb{};
+                if (reverbActive && reverbWriteOrAudible)
+                    reverb = reverbFrame(core, {saturate(wet0), saturate(wet1)});
+                else
+                    ++m_reverb[core].frame;
+
+                if (__builtin_expect(logEnabled, 0) && (reverb[0] != 0 || reverb[1] != 0))
+                    ++g_statReverbNonZero;
+
+                const int32_t mixed0 = saturate(dry0) + scale(reverb[0], evolL);
+                const int32_t mixed1 = saturate(dry1) + scale(reverb[1], evolR);
+                int32_t out0 = scale(saturate(mixed0), masterL);
+                int32_t out1 = scale(saturate(mixed1), masterR);
+
+                if (!(attr & 0x4000u) && (out0 != 0 || out1 != 0))
+                {
+                    if (__builtin_expect(logEnabled, 0))
+                    {
+                        static uint32_t logsLeft = 6u;
+                        static uint64_t nextLog = 0u;
+                        const uint64_t now = m_cycle / 768u;
+                        if (logsLeft != 0u && now >= nextLog)
+                        {
+                            --logsLeft;
+                            nextLog = now + 48000u / 4u;
+                            std::fprintf(stderr, "[spu2] core%u ATTR=%04x has the mute bit (14) clear while sounding: %s\n",
+                                         core, attr, honourMute ? "muted (PS2X_SPU2_ATTR_MUTE=1)" : "ignored, as PCSX2 does");
+                        }
+                    }
+                    if (honourMute)
+                    {
+                        out0 = 0;
+                        out1 = 0;
+                    }
+                }
+                coreOut[s] = {out0, out1};
+            }
+        };
+
+        std::array<std::array<int32_t, 2>, kMixChunk> zeroExt{};
+        std::array<std::array<int32_t, 2>, kMixChunk> core0Chunk{};
+        std::array<std::array<int32_t, 2>, kMixChunk> finalChunk{};
+
+        uint64_t remaining = samples;
+        while (remaining > 0u)
+        {
+            const uint32_t count = static_cast<uint32_t>(std::min<uint64_t>(remaining, kMixChunk));
+            if (__builtin_expect(logEnabled, 0))
+            {
+                static uint32_t logSamples = 0u;
+                logSamples += count;
+                if (logSamples >= 48000u * 5u)
+                {
+                    logSamples -= 48000u * 5u;
+                    for (uint32_t core = 0u; core < kCores; ++core)
+                    {
+                        const uint32_t base = core * kCoreStride;
+                        const uint32_t shared = kSharedBase + core * 0x28u;
+                        std::fprintf(stderr, "[spu2] core%u MMIX=%04x ATTR=%04x MVOL=%04x/%04x AVOL=%04x/%04x BVOL=%04x/%04x ADMA=%u\n",
+                                     core, reg(base + 0x198u), reg(base + 0x19Au), reg(shared), reg(shared + 2u), reg(shared + 8u),
+                                     reg(shared + 10u), reg(shared + 12u), reg(shared + 14u), autoDma(core) ? 1u : 0u);
+                    }
+                    const size_t ramNonZero =
+                        static_cast<size_t>(std::count_if(m_ram.begin(), m_ram.end(), [](uint16_t v) { return v != 0u; }));
+                    std::fprintf(stderr, "[spu2] last 5 s: keyon=%u adma=%u voiceSamples!=0: %u output!=0: %u reverb!=0: %u | SPU2 RAM non-zero halfwords: %zu\n",
+                                 g_statKeyOn, g_statAdma, g_statVoiceNonZero, g_statNonZero, g_statReverbNonZero, ramNonZero);
+                    g_statKeyOn = g_statAdma = g_statNonZero = g_statVoiceNonZero = g_statReverbNonZero = 0u;
+                }
+            }
+
+            mixCoreChunk(0u, count, zeroExt, core0Chunk);
+            mixCoreChunk(1u, count, core0Chunk, finalChunk);
+
+            for (uint32_t s = 0u; s < count; ++s)
+            {
+                if (__builtin_expect(logEnabled, 0) && (finalChunk[s][0] != 0 || finalChunk[s][1] != 0))
+                    ++g_statNonZero;
+#if !defined(__ANDROID__)
+                if (__builtin_expect(logEnabled, 0))
+                    reportSilentDrop(core0Chunk[s], finalChunk[s]);
+#endif
+                m_audioBuffer[m_audioFrames * 2u] = static_cast<int16_t>(finalChunk[s][0]);
+                m_audioBuffer[m_audioFrames * 2u + 1u] = static_cast<int16_t>(finalChunk[s][1]);
+                if (++m_audioFrames == m_audioBuffer.size() / 2u)
+                    flushAudio();
+            }
+            remaining -= count;
         }
     }
 

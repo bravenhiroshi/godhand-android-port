@@ -442,6 +442,8 @@ static PS2_FORCEINLINE uint8_t* ps2ResolveGuestPointer(
 template <typename Byte>
 static PS2_FORCEINLINE Byte *ps2TryResolveFastPtr(Byte *__restrict rdram, uint32_t addr) noexcept
 {
+    if (__builtin_expect(addr < 0x02000000u, 1))
+        return rdram + addr;
     if (__builtin_expect((addr & 0x1FFFFFFFu) < 0x02000000u, 1))
         return rdram + (addr & PS2_RAM_MASK);
     if (__builtin_expect(((addr & 0x7FFFFFFFu) - 0x70000000u) < 0x4000u && g_ps2ScratchpadHostPtr != nullptr, 0))
@@ -748,10 +750,32 @@ static PS2_FORCEINLINE bool Ps2NeedsSlowIoPath(uint32_t addr) noexcept
 #define PS2_PCGTH(a, b) _mm_cmpgt_epi16((__m128i)(a), (__m128i)(b))
 #define PS2_PCGTB(a, b) _mm_cmpgt_epi8((__m128i)(a), (__m128i)(b))
 
+#if defined(__aarch64__)
+#include <arm_neon.h>
+
+template <typename Vec>
+static PS2_FORCEINLINE Vec ps2FromM128i(__m128i v) noexcept
+{
+    Vec out;
+    std::memcpy(&out, &v, sizeof(out));
+    return out;
+}
+
+template <typename Vec>
+static PS2_FORCEINLINE __m128i ps2ToM128i(Vec v) noexcept
+{
+    __m128i out;
+    std::memcpy(&out, &v, sizeof(out));
+    return out;
+}
+#endif
+
 // Packed Add with Signed Saturation Word (PADDSW)
 inline __m128i ps2_paddsw(__m128i a, __m128i b)
 {
-
+#if defined(__aarch64__)
+    return ps2ToM128i(vqaddq_s32(ps2FromM128i<int32x4_t>(a), ps2FromM128i<int32x4_t>(b)));
+#else
     __m128i sum = _mm_add_epi32(a, b);
     // Check for over/underflow. Clamp to either INT32_MIN/INT32_MAX.
     __m128i overflow = _mm_and_si128(_mm_xor_si128(a, sum),
@@ -772,12 +796,16 @@ inline __m128i ps2_paddsw(__m128i a, __m128i b)
     return _mm_or_si128(_mm_and_si128(overflow, sat),
                         _mm_andnot_si128(overflow, sum));
     #endif
+#endif
 }
 #define PS2_PADDSW(a, b) ps2_paddsw((__m128i)(a), (__m128i)(b))
 
 // Packed Subtract with Signed Saturation Word (PSUBSW)
 inline __m128i ps2_psubsw(__m128i a, __m128i b)
 {
+#if defined(__aarch64__)
+    return ps2ToM128i(vqsubq_s32(ps2FromM128i<int32x4_t>(a), ps2FromM128i<int32x4_t>(b)));
+#else
     __m128i diff = _mm_sub_epi32(a, b);
     // Check for over/underflow. Clamp to either INT32_MIN/INT32_MAX.
     __m128i overflow = _mm_and_si128(_mm_xor_si128(a, b),
@@ -798,7 +826,7 @@ inline __m128i ps2_psubsw(__m128i a, __m128i b)
     return _mm_or_si128(_mm_and_si128(overflow, sat),
                         _mm_andnot_si128(overflow, diff));
     #endif
-
+#endif
 }
 #define PS2_PSUBSW(a, b) ps2_psubsw((__m128i)(a), (__m128i)(b))
 
@@ -815,52 +843,85 @@ inline __m128i ps2_psubsw(__m128i a, __m128i b)
 // Packed Pack (PPAC) - Packs larger elements into smaller ones
 inline __m128i ps2_paddu32(__m128i a, __m128i b)
 {
+#if defined(__aarch64__)
+    return ps2ToM128i(vqaddq_u32(ps2FromM128i<uint32x4_t>(a), ps2FromM128i<uint32x4_t>(b)));
+#else
     __m128i sum = _mm_add_epi32(a, b);
     __m128i overflow = _mm_cmpgt_epi32(_mm_xor_si128(a, _mm_set1_epi32(INT32_MIN)),
                                        _mm_xor_si128(sum, _mm_set1_epi32(INT32_MIN)));
     return _mm_or_si128(sum, overflow); // overflow lanes become all-1s
+#endif
 }
 inline __m128i ps2_psubu32(__m128i a, __m128i b)
 {
+#if defined(__aarch64__)
+    return ps2ToM128i(vqsubq_u32(ps2FromM128i<uint32x4_t>(a), ps2FromM128i<uint32x4_t>(b)));
+#else
     __m128i diff = _mm_sub_epi32(a, b);
     // Underflow if a < b (unsigned). Clamp to 0.
     __m128i underflow = _mm_cmpgt_epi32(_mm_xor_si128(b, _mm_set1_epi32(INT32_MIN)),
                                         _mm_xor_si128(a, _mm_set1_epi32(INT32_MIN)));
     return _mm_andnot_si128(underflow, diff); // underflow lanes become 0
+#endif
 }
 
 inline __m128i ps2_ppacw(__m128i rs, __m128i rt)
 {
+#if defined(__aarch64__)
+    return ps2ToM128i(vuzp1q_s32(ps2FromM128i<int32x4_t>(rt), ps2FromM128i<int32x4_t>(rs)));
+#else
     // rs = [rs3 rs2 rs1 rs0], rt = [rt3 rt2 rt1 rt0]
     return _mm_castps_si128(_mm_shuffle_ps(_mm_castsi128_ps(rt), _mm_castsi128_ps(rs), _MM_SHUFFLE(2, 0, 2, 0)));
+#endif
 }
 #define PS2_PPACW(a, b) ps2_ppacw((__m128i)(a), (__m128i)(b))
 
 inline __m128i ps2_ppach(__m128i rs, __m128i rt)
 {
+#if defined(__aarch64__)
+    return ps2ToM128i(vuzp1q_s16(ps2FromM128i<int16x8_t>(rt), ps2FromM128i<int16x8_t>(rs)));
+#else
     const __m128i mask = _mm_setr_epi8(
         0, 1, 4, 5, 8, 9, 12, 13,  // from rt: halfwords 0,2,4,6
         0, 1, 4, 5, 8, 9, 12, 13); // from rs: halfwords 0,2,4,6
     __m128i lo = _mm_shuffle_epi8(rt, mask);
     __m128i hi = _mm_shuffle_epi8(rs, mask);
     return _mm_unpacklo_epi64(lo, hi);
+#endif
 }
 #define PS2_PPACH(a, b) ps2_ppach((__m128i)(a), (__m128i)(b))
 
 inline __m128i ps2_ppacb(__m128i rs, __m128i rt)
 {
+#if defined(__aarch64__)
+    return ps2ToM128i(vuzp1q_s8(ps2FromM128i<int8x16_t>(rt), ps2FromM128i<int8x16_t>(rs)));
+#else
     const __m128i mask = _mm_setr_epi8(
         0, 2, 4, 6, 8, 10, 12, 14,  // from rt: bytes 0,2,4,6,8,10,12,14
         0, 2, 4, 6, 8, 10, 12, 14); // from rs
     __m128i lo = _mm_shuffle_epi8(rt, mask);
     __m128i hi = _mm_shuffle_epi8(rs, mask);
     return _mm_unpacklo_epi64(lo, hi);
+#endif
 }
 #define PS2_PPACB(a, b) ps2_ppacb((__m128i)(a), (__m128i)(b))
 
 // Packed Interleave (PINT)
+#if defined(__aarch64__)
+inline __m128i ps2_pinth(__m128i a, __m128i b)
+{
+    return ps2ToM128i(vzip1q_u16(ps2FromM128i<uint16x8_t>(b), ps2FromM128i<uint16x8_t>(a)));
+}
+inline __m128i ps2_pinteh(__m128i a, __m128i b)
+{
+    return ps2ToM128i(vzip2q_u16(ps2FromM128i<uint16x8_t>(b), ps2FromM128i<uint16x8_t>(a)));
+}
+#define PS2_PINTH(a, b) ps2_pinth((__m128i)(a), (__m128i)(b))
+#define PS2_PINTEH(a, b) ps2_pinteh((__m128i)(a), (__m128i)(b))
+#else
 #define PS2_PINTH(a, b) _mm_unpacklo_epi16(_mm_shuffle_epi32((__m128i)(b), _MM_SHUFFLE(3, 2, 1, 0)), _mm_shuffle_epi32((__m128i)(a), _MM_SHUFFLE(3, 2, 1, 0)))
 #define PS2_PINTEH(a, b) _mm_unpackhi_epi16(_mm_shuffle_epi32((__m128i)(b), _MM_SHUFFLE(3, 2, 1, 0)), _mm_shuffle_epi32((__m128i)(a), _MM_SHUFFLE(3, 2, 1, 0)))
+#endif
 
 // Packed Multiply-Add (PMADD)
 #define PS2_PMADDW(a, b) _mm_add_epi32(_mm_mullo_epi32(_mm_shuffle_epi32((__m128i)(a), _MM_SHUFFLE(1, 0, 3, 2)), _mm_shuffle_epi32((__m128i)(b), _MM_SHUFFLE(1, 0, 3, 2))), _mm_mullo_epi32(_mm_shuffle_epi32((__m128i)(a), _MM_SHUFFLE(3, 2, 1, 0)), _mm_shuffle_epi32((__m128i)(b), _MM_SHUFFLE(3, 2, 1, 0))))
@@ -872,6 +933,10 @@ inline __m128i ps2_ppacb(__m128i rs, __m128i rt)
 
 inline __m128i _mm_custom_sllv_epi32(__m128i a, __m128i count)
 {
+#if defined(__aarch64__)
+    const int32x4_t sh = vandq_s32(ps2FromM128i<int32x4_t>(count), vdupq_n_s32(0x1F));
+    return ps2ToM128i(vshlq_s32(ps2FromM128i<int32x4_t>(a), sh));
+#else
     alignas(16) int32_t a_arr[4];
     alignas(16) int32_t count_arr[4];
     alignas(16) int32_t result[4];
@@ -887,10 +952,15 @@ inline __m128i _mm_custom_sllv_epi32(__m128i a, __m128i count)
     __m128i out;
     std::memcpy(&out, result, sizeof(out));
     return out;
+#endif
 }
 
 inline __m128i _mm_custom_srlv_epi32(__m128i a, __m128i count)
 {
+#if defined(__aarch64__)
+    const int32x4_t negSh = vnegq_s32(vandq_s32(ps2FromM128i<int32x4_t>(count), vdupq_n_s32(0x1F)));
+    return ps2ToM128i(vshlq_u32(ps2FromM128i<uint32x4_t>(a), negSh));
+#else
     int32_t a_arr[4], count_arr[4], result[4];
     _mm_storeu_si128((__m128i *)a_arr, a);
     _mm_storeu_si128((__m128i *)count_arr, count);
@@ -899,10 +969,15 @@ inline __m128i _mm_custom_srlv_epi32(__m128i a, __m128i count)
         result[i] = (uint32_t)a_arr[i] >> (count_arr[i] & 0x1F);
     }
     return _mm_loadu_si128((__m128i *)result);
+#endif
 }
 
 inline __m128i _mm_custom_srav_epi32(__m128i a, __m128i count)
 {
+#if defined(__aarch64__)
+    const int32x4_t negSh = vnegq_s32(vandq_s32(ps2FromM128i<int32x4_t>(count), vdupq_n_s32(0x1F)));
+    return ps2ToM128i(vshlq_s32(ps2FromM128i<int32x4_t>(a), negSh));
+#else
     int32_t a_arr[4], count_arr[4], result[4];
     _mm_storeu_si128((__m128i *)a_arr, a);
     _mm_storeu_si128((__m128i *)count_arr, count);
@@ -911,6 +986,7 @@ inline __m128i _mm_custom_srav_epi32(__m128i a, __m128i count)
         result[i] = a_arr[i] >> (count_arr[i] & 0x1F);
     }
     return _mm_loadu_si128((__m128i *)result);
+#endif
 }
 
 // PMFHL function implementations
