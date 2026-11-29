@@ -1402,7 +1402,7 @@ label_3888f0:
         SET_GPR_U64(ctx, 4, (uint64_t)GPR_U64(ctx, 18) + (uint64_t)GPR_U64(ctx, 0));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x3888ECu, 0x3888F4u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x3888ECu, 0x3888F4u, "JALR")) {
             return;
         }
     }
@@ -1588,7 +1588,7 @@ label_388940:
         SET_GPR_U64(ctx, 6, (uint64_t)GPR_U64(ctx, 22) + (uint64_t)GPR_U64(ctx, 0));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x38893Cu, 0x388944u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x38893Cu, 0x388944u, "JALR")) {
             return;
         }
     }

@@ -761,7 +761,7 @@ label_33cad8:
         SET_GPR_S32(ctx, 5, (int32_t)ADD32(GPR_U32(ctx, 29), 48));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x33CAD4u, 0x33CADCu, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x33CAD4u, 0x33CADCu, "JALR")) {
             return;
         }
     }

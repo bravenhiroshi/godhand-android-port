@@ -3217,7 +3217,7 @@ label_79aac4:
         SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 4)));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x79AAC0u, 0x79AAC8u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x79AAC0u, 0x79AAC8u, "JALR")) {
             return;
         }
     }
@@ -3315,7 +3315,7 @@ label_79ab08:
         SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 4)));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x79AB04u, 0x79AB0Cu, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x79AB04u, 0x79AB0Cu, "JALR")) {
             return;
         }
     }
@@ -3407,7 +3407,7 @@ label_79ab40:
         SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 2), GPR_U32(ctx, 4)));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x79AB3Cu, 0x79AB44u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x79AB3Cu, 0x79AB44u, "JALR")) {
             return;
         }
     }

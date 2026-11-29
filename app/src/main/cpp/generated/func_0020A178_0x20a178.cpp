@@ -1312,7 +1312,7 @@ label_20a5c4:
             case 0x20A758u: goto label_20a758;
             default: break;
         }
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x20A5DCu, 0x20A5E4u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x20A5DCu, 0x20A5E4u, "JALR")) {
             return;
         }
     }

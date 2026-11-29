@@ -133,7 +133,7 @@ label_799880:
         WRITE32(ADD32(GPR_U32(ctx, 16), 4294941056), GPR_U32(ctx, 2));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x79987Cu, 0x799884u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x79987Cu, 0x799884u, "JALR")) {
             return;
         }
     }

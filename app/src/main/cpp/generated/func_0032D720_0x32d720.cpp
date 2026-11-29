@@ -442,7 +442,7 @@ label_32d7d4:
         const uint32_t jumpTarget = GPR_U32(ctx, 2);
         SET_GPR_U32(ctx, 31, 0x32D7D8u);
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x32D7D0u, 0x32D7D8u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x32D7D0u, 0x32D7D8u, "JALR")) {
             return;
         }
     }
@@ -547,7 +547,7 @@ label_32d810:
         const uint32_t jumpTarget = GPR_U32(ctx, 2);
         SET_GPR_U32(ctx, 31, 0x32D814u);
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x32D80Cu, 0x32D814u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x32D80Cu, 0x32D814u, "JALR")) {
             return;
         }
     }

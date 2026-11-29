@@ -671,7 +671,7 @@ label_394efc:
         const uint32_t jumpTarget = GPR_U32(ctx, 4);
         SET_GPR_U32(ctx, 31, 0x394F00u);
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x394EF8u, 0x394F00u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x394EF8u, 0x394F00u, "JALR")) {
             return;
         }
     }

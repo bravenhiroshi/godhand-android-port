@@ -335,6 +335,10 @@ public:
         bool m_previous;
     };
 
+    static constexpr uint32_t kDispatchStateTransfer = 1u << 0;
+    static constexpr uint32_t kDispatchStateUnwind = 1u << 1;
+    static constexpr uint32_t kDispatchStateStop = 1u << 2;
+
     [[nodiscard]] bool transferPending() const noexcept
     {
         return m_transferPending;
@@ -353,6 +357,16 @@ public:
     [[nodiscard]] const bool *unwindingPtr() const noexcept
     {
         return &m_unwinding;
+    }
+
+    [[nodiscard]] const std::atomic<uint32_t> *dispatchStatePtr() const noexcept
+    {
+        return &m_dispatchStateMask;
+    }
+
+    void setStopDispatchFlag(bool stopped) noexcept
+    {
+        setDispatchStateBit(kDispatchStateStop, stopped);
     }
 
     int createSemaphore(int initCount, int maxCount, uint32_t attr, uint32_t option);
@@ -504,6 +518,30 @@ private:
     uint32_t m_enabledIntcMask = 0xFFFFFFFFu;
     uint32_t m_enabledDmacMask = 0xFFFFFFFFu;
     int m_currentThreadId = 0;
+    void setDispatchStateBit(uint32_t bit, bool enabled) noexcept
+    {
+        const uint32_t cur = m_dispatchStateMask.load(std::memory_order_relaxed);
+        const bool isSet = (cur & bit) != 0u;
+        if (isSet == enabled)
+            return;
+        if (enabled)
+            m_dispatchStateMask.fetch_or(bit, std::memory_order_relaxed);
+        else
+            m_dispatchStateMask.fetch_and(~bit, std::memory_order_relaxed);
+    }
+
+    void setTransferPending(bool pending) noexcept
+    {
+        m_transferPending = pending;
+        setDispatchStateBit(kDispatchStateTransfer, pending);
+    }
+
+    void setUnwinding(bool unwinding) noexcept
+    {
+        m_unwinding = unwinding;
+        setDispatchStateBit(kDispatchStateUnwind, unwinding);
+    }
+
     bool m_rescheduleRequested = false;
     bool m_unwinding = false;
     bool m_sharedVu0RandomValid = false;
@@ -520,6 +558,7 @@ private:
     std::atomic<bool> m_running{false};
     std::atomic<bool> m_guestExecuting{false};
     std::atomic<bool> m_stopRequested{false};
+    std::atomic<uint32_t> m_dispatchStateMask{0u};
     std::atomic<bool> m_checkpointPending{false};
     uint32_t m_debugPublishCountdown = 0u;
 

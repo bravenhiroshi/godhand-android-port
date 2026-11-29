@@ -90,7 +90,7 @@ label_35ef10:
         const uint32_t jumpTarget = GPR_U32(ctx, 2);
         SET_GPR_U32(ctx, 31, 0x35EF14u);
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x35EF0Cu, 0x35EF14u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x35EF0Cu, 0x35EF14u, "JALR")) {
             return;
         }
     }

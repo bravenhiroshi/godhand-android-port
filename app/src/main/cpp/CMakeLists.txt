@@ -14,6 +14,22 @@ set(GODHAND_PERF_FLAGS "-O3 -march=armv8-a+crc+simd -mtune=cortex-a53 -ffast-mat
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${GODHAND_PERF_FLAGS}")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${GODHAND_PERF_FLAGS}")
 
+set(GODHAND_PGO_MODE "OFF" CACHE STRING "Clang IRPGO mode: OFF, GEN, or USE")
+set(GODHAND_PGO_PROFILE "" CACHE FILEPATH "Merged .profdata path for GODHAND_PGO_MODE=USE")
+if(GODHAND_PGO_MODE STREQUAL "GEN")
+    message(STATUS "GodHand IRPGO: instrumentation GEN enabled (-fprofile-generate)")
+    add_compile_options(-fprofile-generate)
+    add_compile_definitions(GODHAND_PGO_GEN=1)
+    add_link_options(-fprofile-generate)
+elseif(GODHAND_PGO_MODE STREQUAL "USE")
+    if(NOT EXISTS "${GODHAND_PGO_PROFILE}")
+        message(FATAL_ERROR "GODHAND_PGO_MODE=USE requires valid -DGODHAND_PGO_PROFILE=<path.profdata>, got '${GODHAND_PGO_PROFILE}'")
+    endif()
+    message(STATUS "GodHand IRPGO: profile USE enabled (${GODHAND_PGO_PROFILE})")
+    add_compile_options(-fprofile-use=${GODHAND_PGO_PROFILE} -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date)
+    add_link_options(-fprofile-use=${GODHAND_PGO_PROFILE})
+endif()
+
 add_compile_options(
     -include ${CMAKE_CURRENT_SOURCE_DIR}/simd_arm64_compat.h
     -march=armv8-a+crc

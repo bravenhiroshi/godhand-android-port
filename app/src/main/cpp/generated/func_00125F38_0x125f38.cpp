@@ -809,7 +809,7 @@ label_125fcc:
             case 0x12674Cu: goto label_12674c;
             default: break;
         }
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x125FC8u, 0x125FD0u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x125FC8u, 0x125FD0u, "JALR")) {
             return;
         }
     }
@@ -2997,7 +2997,7 @@ label_12659c:
         SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 4)));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x126598u, 0x1265A0u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x126598u, 0x1265A0u, "JALR")) {
             return;
         }
     }
@@ -3250,7 +3250,7 @@ label_126628:
         SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 4)));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x126624u, 0x12662Cu, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x126624u, 0x12662Cu, "JALR")) {
             return;
         }
     }
@@ -3393,7 +3393,7 @@ label_126688:
         SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 4)));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x126684u, 0x12668Cu, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x126684u, 0x12668Cu, "JALR")) {
             return;
         }
     }
@@ -3588,7 +3588,7 @@ label_126718:
         SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 5), GPR_U32(ctx, 4)));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x126714u, 0x12671Cu, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x126714u, 0x12671Cu, "JALR")) {
             return;
         }
     }

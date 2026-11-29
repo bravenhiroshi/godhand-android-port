@@ -49,7 +49,7 @@ void cEvent_getObjPtr_0x297c50(uint8_t* __restrict rdram, R5900Context* __restri
         SET_GPR_U64(ctx, 6, GPR_U64(ctx, 6) & (uint64_t)(uint16_t)255);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x297C64u, 0x297C6Cu, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x297C64u, 0x297C6Cu, "JALR")) {
             return;
         }
     }

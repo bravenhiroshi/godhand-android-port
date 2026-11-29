@@ -97,7 +97,7 @@ label_37d2c4:
         SET_GPR_S32(ctx, 4, SRA32(GPR_S32(ctx, 4), 24));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x37D2C0u, 0x37D2C8u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x37D2C0u, 0x37D2C8u, "JALR")) {
             return;
         }
     }

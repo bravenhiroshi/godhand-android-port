@@ -440,6 +440,24 @@ Java_com_owaissseeee_godhand_NativeBridge_setAudioConfig(
     LOGI("NativeBridge: audio buffer size set to %d frames, scheduling=%d", bufSize, schedulingIdx);
 }
 
+#if defined(GODHAND_PGO_GEN)
+extern "C" int __llvm_profile_set_filename(const char* name) __attribute__((weak));
+extern "C" int __llvm_profile_write_file(void) __attribute__((weak));
+namespace {
+    std::mutex g_pgoMutex;
+    std::string g_pgoCacheDir;
+    void flushPgoProfileLocked() {
+        if (__llvm_profile_set_filename && !g_pgoCacheDir.empty()) {
+            const std::string outPath = g_pgoCacheDir + "/godhand_pgo_%p.profraw";
+            __llvm_profile_set_filename(outPath.c_str());
+        }
+        if (__llvm_profile_write_file) {
+            __llvm_profile_write_file();
+        }
+    }
+}
+#endif
+
 JNIEXPORT void JNICALL
 Java_com_owaissseeee_godhand_NativeBridge_setGameCacheDirectory(
     JNIEnv* env, jobject /*thiz*/, jstring pathStr)
@@ -448,6 +466,16 @@ Java_com_owaissseeee_godhand_NativeBridge_setGameCacheDirectory(
         const char* p = env->GetStringUTFChars(pathStr, nullptr);
         if (p) {
             godhand_set_explicit_cache_dir(p);
+#if defined(GODHAND_PGO_GEN)
+            {
+                std::lock_guard<std::mutex> lock(g_pgoMutex);
+                g_pgoCacheDir = p;
+                if (__llvm_profile_set_filename) {
+                    const std::string outPath = g_pgoCacheDir + "/godhand_pgo_%p.profraw";
+                    __llvm_profile_set_filename(outPath.c_str());
+                }
+            }
+#endif
             env->ReleaseStringUTFChars(pathStr, p);
         }
     }
@@ -504,6 +532,12 @@ Java_com_owaissseeee_godhand_NativeBridge_onSurfaceDestroyed(
     JNIEnv* /*env*/, jobject /*thiz*/)
 {
     LOGI("NativeBridge: onSurfaceDestroyed called");
+#if defined(GODHAND_PGO_GEN)
+    {
+        std::lock_guard<std::mutex> lock(g_pgoMutex);
+        flushPgoProfileLocked();
+    }
+#endif
     ANativeWindow* old_win = g_native_window.exchange(nullptr);
     if (old_win) {
         ANativeWindow_release(old_win);

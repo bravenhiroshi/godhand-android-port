@@ -348,6 +348,28 @@ bool convertDirectCalls(std::string& src,
     return changed;
 }
 
+bool convertIndirectCalls(std::string& src, size_t& outConverted) {
+    const std::string needle = "runtime->dispatchGuestBranch(rdram, ctx, ";
+    const std::string suffix = ", PS2Runtime::GuestBranchKind::IndirectCall, \"JALR\")";
+    size_t pos = 0;
+    bool changed = false;
+    while ((pos = src.find(needle, pos)) != std::string::npos) {
+        const size_t argStart = pos + needle.size();
+        const size_t sufPos = src.find(suffix, argStart);
+        if (sufPos == std::string::npos || sufPos - argStart > 96) {
+            pos = argStart;
+            continue;
+        }
+        const std::string args = src.substr(argStart, sufPos - argStart);
+        const std::string replacement = "runtime->callIndirectFast(rdram, ctx, " + args + ", \"JALR\")";
+        src.replace(pos, (sufPos + suffix.size()) - pos, replacement);
+        pos += replacement.size();
+        ++outConverted;
+        changed = true;
+    }
+    return changed;
+}
+
 bool isTopLevelPcAssign(const std::string& line) {
     if (line.rfind("    ctx->pc = 0x", 0) != 0) return false;
     return line.find(';') != std::string::npos;
@@ -366,8 +388,9 @@ bool hasNonFastMemOp(const std::string& line) {
     return false;
 }
 
-bool isTopLevelCallDirectStatic(const std::string& line) {
-    return line.rfind("    if (!runtime->callDirectStatic(", 0) == 0;
+bool isTopLevelFastCall(const std::string& line) {
+    return line.rfind("    if (!runtime->callDirectStatic(", 0) == 0 ||
+           line.rfind("    if (!runtime->callIndirectFast(", 0) == 0;
 }
 
 bool lineObservesPcOrControlFlow(const std::string& line) {
@@ -414,7 +437,7 @@ bool eliminateDeadPcAssignments(std::string& src, size_t& outRemoved) {
     for (size_t i = 0; i < lines.size(); ++i) {
         if (!isTopLevelPcAssign(lines[i])) continue;
         for (size_t j = i + 1; j < lines.size(); ++j) {
-            if (isTopLevelPcAssign(lines[j]) || isTopLevelCallDirectStatic(lines[j])) {
+            if (isTopLevelPcAssign(lines[j]) || isTopLevelFastCall(lines[j])) {
                 kill[i] = true;
                 ++outRemoved;
                 break;
@@ -530,6 +553,7 @@ int main(int argc, char** argv) {
     }
 
     size_t bootCallsDevirt = 0;
+    size_t bootIndirectDevirt = 0;
     auto bootFiles = collectIncludedCpps(genUnityDir, "gh_unity_batch_");
     size_t bootDeadPc = 0, bootChanged = 0;
     for (const auto& f : bootFiles) {
@@ -541,6 +565,7 @@ int main(int argc, char** argv) {
             ++bootRestrictChanged;
         }
         convertDirectCalls(cur, excluded, relocCallSites, addrToSym, nullptr, false, bootCallsDevirt);
+        convertIndirectCalls(cur, bootIndirectDevirt);
         eliminateDeadPcAssignments(cur, bootDeadPc);
         if (writeFileIfChanged(f, cur, orig, crlf)) {
             ++bootChanged;
@@ -567,7 +592,7 @@ int main(int argc, char** argv) {
     }
 
     auto modFiles = collectIncludedCpps(modUnityDir, "gh_mod_unity_");
-    size_t modChanged = 0, modSwGuarded = 0, modCallsDevirt = 0, modDeadPc = 0;
+    size_t modChanged = 0, modSwGuarded = 0, modCallsDevirt = 0, modIndirectDevirt = 0, modDeadPc = 0;
     for (const auto& f : modFiles) {
         const std::string fn = f.filename().string();
         if (fn.size() >= 9 && fn.substr(fn.size() - 9) == "_pack.cpp") continue;
@@ -583,6 +608,7 @@ int main(int argc, char** argv) {
         auto modIt = modSymsByName.find(modName);
         const auto* sameModSyms = (modIt != modSymsByName.end()) ? &modIt->second : nullptr;
         convertDirectCalls(cur, excluded, relocCallSites, addrToSym, sameModSyms, true, modCallsDevirt);
+        convertIndirectCalls(cur, modIndirectDevirt);
         eliminateDeadPcAssignments(cur, modDeadPc);
         if (writeFileIfChanged(f, cur, orig, crlf)) ++modChanged;
     }
@@ -591,12 +617,14 @@ int main(int argc, char** argv) {
               << ", modified: " << bootChanged
               << ", (__restrict): " << bootRestrictChanged
               << ", direct calls: " << bootCallsDevirt
+              << ", indirect calls: " << bootIndirectDevirt
               << ", dead ctx->pc stripped: " << bootDeadPc << "\n";
     std::cout << "Module headers modified: " << modHeaderChanged << "\n";
     std::cout << "Module files inspected: " << modFiles.size()
               << ", modified: " << modChanged
               << ", switch-guarded: " << modSwGuarded
               << ", direct calls: " << modCallsDevirt
+              << ", indirect calls: " << modIndirectDevirt
               << ", dead ctx->pc stripped: " << modDeadPc << "\n";
     return 0;
 }

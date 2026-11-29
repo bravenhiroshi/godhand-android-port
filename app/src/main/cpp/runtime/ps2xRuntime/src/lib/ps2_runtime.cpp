@@ -769,14 +769,20 @@ static void UploadFrame(Texture2D &tex, PS2Runtime *rt, uint32_t &outWidth, uint
     outHeight = s_lastHeight = height;
 }
 
+namespace
+{
+    alignas(64) PS2Runtime::RecompiledFunction g_fastJumpTable[2097152] = {};
+    std::atomic<bool> g_fastJumpTableInitialized{false};
+    void initFastJumpTable();
+}
+
 PS2Runtime::PS2Runtime()
 {
     m_iopHost = std::make_unique<PS2IopHostAdapter>(*this);
     m_iopSubsystem = std::make_unique<ps2x::iop::IopSubsystem>(*m_iopHost);
 
     m_eeScheduler = std::make_unique<EeScheduler>(*this);
-    m_schedulerTransferPtr = m_eeScheduler->transferPendingPtr();
-    m_schedulerUnwindingPtr = m_eeScheduler->unwindingPtr();
+    m_schedulerStatePtr = m_eeScheduler->dispatchStatePtr();
     m_guestJumpSerialPtr = &g_guestJumpSerial;
 
     // Assign rather than memset: R5900Context's constructor zeroes itself and
@@ -1144,9 +1150,6 @@ extern uint32_t g_ps2xEeLoopCycles;
 
 namespace
 {
-    alignas(64) PS2Runtime::RecompiledFunction g_fastJumpTable[2097152] = {};
-    std::atomic<bool> g_fastJumpTableInitialized{false};
-
     void initFastJumpTable()
     {
         bool expected = false;
@@ -1154,7 +1157,7 @@ namespace
         if (g_ps2RecompiledFunctionTableBase == 0x100000u && g_ps2RecompiledFunctionTableSlotCount <= 2097152) {
             const uint32_t baseSlot = g_ps2RecompiledFunctionTableBase >> 2;
             for (uint32_t i = 0; i < g_ps2RecompiledFunctionTableSlotCount; ++i) {
-                if (g_ps2RecompiledFunctionTable[i]) {
+                if (g_ps2RecompiledFunctionTable[i] && g_fastJumpTable[baseSlot + i] == nullptr) {
                     g_fastJumpTable[baseSlot + i] = g_ps2RecompiledFunctionTable[i];
                 }
             }
@@ -1414,6 +1417,7 @@ bool PS2Runtime::loadELF(const std::string &elfPath)
                                       elfCrc32Valid);
 
     initFastJumpTable();
+    m_fastJumpTablePtr = g_fastJumpTable;
     RUNTIME_LOG("ELF file loaded successfully. Entry point: 0x" << std::hex << m_cpuContext.pc << std::dec);
     return true;
 }
@@ -1922,7 +1926,7 @@ bool PS2Runtime::dispatchGuestBranch(uint8_t *rdram,
     pushBranchEvent(1u, targetPc, ctx->pc, ctx, fallthroughPc);
 #endif
 
-    if (__builtin_expect(m_eeScheduler->transferPending() || m_eeScheduler->unwinding() || isStopRequested() || ctx->pc == 0u, 0))
+    if (__builtin_expect(m_schedulerStatePtr->load(std::memory_order_relaxed) != 0u || ctx->pc == 0u, 0))
     {
         return false;
     }
@@ -3087,6 +3091,12 @@ void PS2Runtime::HandleIntegerOverflow(R5900Context *ctx)
 void PS2Runtime::run()
 {
     m_stopRequested.store(false, std::memory_order_relaxed);
+    if (m_eeScheduler)
+    {
+        m_eeScheduler->setStopDispatchFlag(false);
+    }
+    initFastJumpTable();
+    m_fastJumpTablePtr = g_fastJumpTable;
     ps2_stubs::resetSifState();
     resetIop();
     ps2_stubs::resetAudioStubState();

@@ -22,10 +22,14 @@ android {
         externalNativeBuild {
             cmake {
                 targets("godhand_android", "pcsx2gs")
+                val pgoMode = (project.findProperty("godhandPgoMode") as String?) ?: "OFF"
+                val pgoProfile = (project.findProperty("godhandPgoProfile") as String?) ?: ""
                 arguments += listOf(
                     "-DANDROID_STL=c++_shared",
                     "-DANDROID_ARM_NEON=TRUE",
-                    "-DCMAKE_BUILD_TYPE=Release"
+                    "-DCMAKE_BUILD_TYPE=Release",
+                    "-DGODHAND_PGO_MODE=$pgoMode",
+                    "-DGODHAND_PGO_PROFILE=$pgoProfile"
                 )
                 cppFlags += listOf(
                     "-std=c++20",

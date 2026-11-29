@@ -75,7 +75,7 @@ label_3203a0:
         WRITE32(ADD32(GPR_U32(ctx, 3), 18700), GPR_U32(ctx, 2));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x32039Cu, 0x3203A4u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x32039Cu, 0x3203A4u, "JALR")) {
             return;
         }
     }

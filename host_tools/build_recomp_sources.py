@@ -40,6 +40,10 @@ def locate_or_extract_boot_elf(source_path: Path, build_dir: Path) -> Path:
     return target_elf
 
 def generate_unity_batches(gen_dir: Path, out_unity_dir: Path, num_batches: int = 64):
+    import heapq
+    import re
+    from collections import defaultdict
+
     out_unity_dir.mkdir(parents=True, exist_ok=True)
     all_cpp = sorted(gen_dir.glob("*.cpp"))
     if not all_cpp:
@@ -49,15 +53,127 @@ def generate_unity_batches(gen_dir: Path, out_unity_dir: Path, num_batches: int 
     cpp_files = [f for f in all_cpp if f.name != "register_functions.cpp"]
     reg_file = gen_dir / "register_functions.cpp"
 
-    batch_size = (len(cpp_files) + num_batches - 1) // num_batches
-    batch_paths = []
-    for idx in range(num_batches):
-        slice_files = cpp_files[idx * batch_size : (idx + 1) * batch_size]
-        if not slice_files:
+    # Build call-graph co-location clustering across num_batches buckets
+    name_to_idx = {f.stem: i for i, f in enumerate(cpp_files)}
+    addr_to_idx = {}
+    addr_suffix_re = re.compile(r"_0x([0-9a-fA-F]+)$")
+    for i, f in enumerate(cpp_files):
+        m = addr_suffix_re.search(f.stem)
+        if m:
+            addr_to_idx[int(m.group(1), 16)] = i
+
+    static_call_re = re.compile(r"callDirectStatic\([^,]+,\s*[^,]+,\s*&([A-Za-z0-9_]+)")
+    branch_call_re = re.compile(r"(?:dispatchGuestBranch|callIndirectFast)\([^,]+,\s*[^,]+,\s*0[xX]([0-9a-fA-F]+)u?")
+
+    n = len(cpp_files)
+    adj = [defaultdict(int) for _ in range(n)]
+    sizes = [0] * n
+    weighted_deg = [0] * n
+
+    for i, cf in enumerate(cpp_files):
+        txt = cf.read_text(encoding="utf-8", errors="replace")
+        sizes[i] = max(len(txt), 1)
+        for m in static_call_re.finditer(txt):
+            j = name_to_idx.get(m.group(1))
+            if j is not None and j != i:
+                adj[i][j] += 2
+                adj[j][i] += 2
+                weighted_deg[i] += 2
+                weighted_deg[j] += 2
+        for m in branch_call_re.finditer(txt):
+            j = addr_to_idx.get(int(m.group(1), 16))
+            if j is not None and j != i:
+                adj[i][j] += 1
+                adj[j][i] += 1
+                weighted_deg[i] += 1
+                weighted_deg[j] += 1
+
+    actual_batches = min(num_batches, n)
+    total_bytes = sum(sizes)
+    target_bytes = int((total_bytes / max(actual_batches, 1)) * 1.05) + 1
+    max_files = (n + actual_batches - 1) // actual_batches + 6
+
+    buckets = [[] for _ in range(actual_batches)]
+    bucket_bytes = [0] * actual_batches
+    assigned = [-1] * n
+
+    # Rank hubs by weighted degree descending (deterministic tie-break on filename)
+    order = sorted(range(n), key=lambda i: (-weighted_deg[i], -len(adj[i]), cpp_files[i].name))
+    cursor = 0
+
+    for b in range(actual_batches):
+        while cursor < n and assigned[order[cursor]] != -1:
+            cursor += 1
+        if cursor >= n:
             break
+        seed = order[cursor]
+        assigned[seed] = b
+        buckets[b].append(cpp_files[seed])
+        bucket_bytes[b] += sizes[seed]
+
+        # Grow call-graph region greedily from current bucket's neighborhood
+        frontier_scores = defaultdict(int)
+        for nb, w in adj[seed].items():
+            if assigned[nb] == -1:
+                frontier_scores[nb] += w
+        pq = [(-w, cpp_files[nb].name, nb) for nb, w in frontier_scores.items()]
+        heapq.heapify(pq)
+
+        while pq and bucket_bytes[b] < target_bytes and len(buckets[b]) < max_files:
+            neg_w, _nm, u = heapq.heappop(pq)
+            if assigned[u] != -1:
+                continue
+            if len(buckets[b]) >= max_files:
+                break
+            if bucket_bytes[b] + sizes[u] > target_bytes and len(buckets[b]) > 0:
+                continue
+            assigned[u] = b
+            buckets[b].append(cpp_files[u])
+            bucket_bytes[b] += sizes[u]
+            for nb, w in adj[u].items():
+                if assigned[nb] == -1:
+                    frontier_scores[nb] += w
+                    heapq.heappush(pq, (-frontier_scores[nb], cpp_files[nb].name, nb))
+
+    # Assign remaining unassigned files to best connected non-full bucket or smallest bucket
+    load_heap = [(bucket_bytes[b], b) for b in range(actual_batches)]
+    heapq.heapify(load_heap)
+    for u in order:
+        if assigned[u] != -1:
+            continue
+        best_b = -1
+        best_score = 0
+        cand_scores = defaultdict(int)
+        for nb, w in adj[u].items():
+            ab = assigned[nb]
+            if ab != -1:
+                cand_scores[ab] += w
+        for ab, sc in cand_scores.items():
+            if len(buckets[ab]) < max_files + 16 and bucket_bytes[ab] < target_bytes * 1.15:
+                if sc > best_score:
+                    best_score = sc
+                    best_b = ab
+        if best_b < 0:
+            while load_heap:
+                lb, cb = heapq.heappop(load_heap)
+                if lb == bucket_bytes[cb]:
+                    best_b = cb
+                    break
+        assigned[u] = best_b
+        buckets[best_b].append(cpp_files[u])
+        bucket_bytes[best_b] += sizes[u]
+        heapq.heappush(load_heap, (bucket_bytes[best_b], best_b))
+
+    total_emitted = sum(len(b) for b in buckets)
+    assert total_emitted == n, f"Unity clustering count mismatch: {total_emitted} != {n}"
+
+    batch_paths = []
+    for idx, slice_files in enumerate(buckets):
+        if not slice_files:
+            continue
         batch_file = out_unity_dir / f"gh_unity_batch_{idx:02d}.cpp"
         with open(batch_file, "w", encoding="utf-8") as bf:
-            bf.write("// Auto-generated Unity Batch for Android NDK ARM64 compilation\n")
+            bf.write("// Auto-generated Call-Graph Clustered Unity Batch for Android NDK ARM64 compilation\n")
             bf.write('#include "simd_arm64_compat.h"\n')
             for cf in slice_files:
                 rel = os.path.relpath(cf, out_unity_dir).replace("\\", "/")
@@ -73,7 +189,7 @@ def generate_unity_batches(gen_dir: Path, out_unity_dir: Path, num_batches: int 
             bf.write(f'#include "{rel}"\n')
         batch_paths.append(reg_batch)
 
-    print(f"[OK] Created {len(batch_paths)} Unity batch files covering {len(all_cpp)} functions.")
+    print(f"[OK] Created {len(batch_paths)} Call-Graph Clustered Unity batch files covering {len(all_cpp)} functions.")
 
 def main():
     if len(sys.argv) < 2:

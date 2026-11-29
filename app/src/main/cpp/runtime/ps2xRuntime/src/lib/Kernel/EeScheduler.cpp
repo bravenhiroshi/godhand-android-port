@@ -427,12 +427,14 @@ void EeScheduler::reset(uint8_t *rdram, const R5900Context &mainContext)
     m_timeSliceExpired = false;
     m_insideInterrupt = false;
     m_deferTransfers = false;
-    m_transferPending = false;
+    setTransferPending(false);
+    setUnwinding(false);
     m_pendingEeTimerInterrupts = 0u;
     m_gsInterruptLatched = 0u;
     m_eeCycle = 0u;
     m_sliceEndCycle = kDefaultTimeSliceCycles;
     m_stopRequested.store(false, std::memory_order_release);
+    setStopDispatchFlag(false);
     m_checkpointPending.store(false, std::memory_order_release);
     m_debugPublishCountdown = 0u;
     {
@@ -705,13 +707,13 @@ void EeScheduler::run()
             ++g_guestDispatches;
             m_insideInterrupt = !running->invocations.empty() && running->invocations.back().kind == GuestInvocationKind::Interrupt;
             m_guestExecuting.store(true, std::memory_order_release);
-            m_unwinding = false;
+            setUnwinding(false);
             loadSharedVu0Random(context);
             function(m_rdram, &context, &m_runtime);
             saveSharedVu0Random(context);
             m_guestExecuting.store(false, std::memory_order_release);
             m_insideInterrupt = false;
-            m_transferPending = false;
+            setTransferPending(false);
         }
         catch (const EeDispatcherTransfer &)
         {
@@ -719,12 +721,12 @@ void EeScheduler::run()
             saveSharedVu0Random(context);
             m_guestExecuting.store(false, std::memory_order_release);
             m_insideInterrupt = false;
-            m_transferPending = false;
+            setTransferPending(false);
         }
         catch (...)
         {
             m_guestExecuting.store(false, std::memory_order_release);
-            m_transferPending = false;
+            setTransferPending(false);
             m_running.store(false, std::memory_order_release);
             publishSnapshotNow();
             throw;
@@ -775,7 +777,7 @@ void EeScheduler::run()
             ++g_loopStats.transfers;
             m_guestExecuting.store(false, std::memory_order_release);
             m_insideInterrupt = false;
-            m_transferPending = false;
+            setTransferPending(false);
         }
     }
 
@@ -788,6 +790,7 @@ void EeScheduler::run()
 void EeScheduler::requestStop()
 {
     m_stopRequested.store(true, std::memory_order_release);
+    setStopDispatchFlag(true);
     m_checkpointPending.store(true, std::memory_order_release);
     g_ps2xEeDeferBudget.store(0u, std::memory_order_relaxed);
     m_eventCv.notify_all();
@@ -876,7 +879,7 @@ bool EeScheduler::checkpointDue(uint32_t cycles) noexcept
         if (m_checkpointPending.load(std::memory_order_acquire) ||
             m_stopRequested.load(std::memory_order_acquire))
         {
-            m_unwinding = true;
+            setUnwinding(true);
             return true;
         }
 
@@ -884,7 +887,7 @@ bool EeScheduler::checkpointDue(uint32_t cycles) noexcept
         if (nextEventCycle != 0u && m_eeCycle >= nextEventCycle)
         {
             m_checkpointPending.store(true, std::memory_order_release);
-            m_unwinding = true;
+            setUnwinding(true);
             return true;
         }
 
@@ -898,7 +901,7 @@ bool EeScheduler::checkpointDue(uint32_t cycles) noexcept
         {
             m_rescheduleRequested = true;
             m_timeSliceExpired = true;
-            m_unwinding = true;
+            setUnwinding(true);
             return true;
         }
 
@@ -2546,7 +2549,7 @@ void EeScheduler::requestTransfer()
 {
     if (m_deferTransfers)
     {
-        m_transferPending = true;
+        setTransferPending(true);
         return;
     }
     throw EeDispatcherTransfer{};

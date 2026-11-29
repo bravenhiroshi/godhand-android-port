@@ -578,7 +578,7 @@ label_1391f8:
         SET_GPR_S32(ctx, 18, (int32_t)ADD32(GPR_U32(ctx, 16), 20));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x1391F4u, 0x1391FCu, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x1391F4u, 0x1391FCu, "JALR")) {
             return;
         }
     }
@@ -636,7 +636,7 @@ label_139224:
         { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 936)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x139220u, 0x139228u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x139220u, 0x139228u, "JALR")) {
             return;
         }
     }
@@ -694,7 +694,7 @@ label_139250:
         { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 936)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x13924Cu, 0x139254u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x13924Cu, 0x139254u, "JALR")) {
             return;
         }
     }
@@ -752,7 +752,7 @@ label_13927c:
         { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 936)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x139278u, 0x139280u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x139278u, 0x139280u, "JALR")) {
             return;
         }
     }
@@ -810,7 +810,7 @@ label_1392a8:
         { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 936)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x1392A4u, 0x1392ACu, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x1392A4u, 0x1392ACu, "JALR")) {
             return;
         }
     }
@@ -868,7 +868,7 @@ label_1392d4:
         { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 936)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x1392D0u, 0x1392D8u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x1392D0u, 0x1392D8u, "JALR")) {
             return;
         }
     }
@@ -926,7 +926,7 @@ label_139300:
         { uint32_t bits = READ32(ADD32(GPR_U32(ctx, 19), 936)); float f; std::memcpy(&f, &bits, sizeof(f)); ctx->f[12] = f; }
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x1392FCu, 0x139304u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x1392FCu, 0x139304u, "JALR")) {
             return;
         }
     }
@@ -980,7 +980,7 @@ label_139328:
         ctx->f[20] = FPU_MOV_S(ctx->f[0]);
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x139324u, 0x13932Cu, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x139324u, 0x13932Cu, "JALR")) {
             return;
         }
     }

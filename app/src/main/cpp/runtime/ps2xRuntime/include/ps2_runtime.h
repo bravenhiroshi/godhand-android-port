@@ -357,22 +357,41 @@ public:
         {
             return false;
         }
-        const uint64_t jumpSerial = m_guestJumpSerialPtr ? *m_guestJumpSerialPtr : 0u;
+        const uint64_t jumpSerial = *m_guestJumpSerialPtr;
         targetFn(rdram, ctx, this);
-        if (__builtin_expect((m_schedulerTransferPtr && *m_schedulerTransferPtr) ||
-                             (m_schedulerUnwindingPtr && *m_schedulerUnwindingPtr) ||
-                             isStopRequested() ||
+        if (__builtin_expect(m_schedulerStatePtr->load(std::memory_order_relaxed) != 0u ||
                              ctx->pc == 0u, 0))
         {
             return false;
         }
         if (__builtin_expect(ctx->pc == targetPc &&
-                             (!m_guestJumpSerialPtr || jumpSerial == *m_guestJumpSerialPtr), 1))
+                             jumpSerial == *m_guestJumpSerialPtr, 1))
         {
             ctx->pc = fallthroughPc;
             return true;
         }
         return ctx->pc == fallthroughPc;
+    }
+
+    PS2_FORCEINLINE bool callIndirectFast(uint8_t *rdram,
+                                          R5900Context *ctx,
+                                          uint32_t targetPc,
+                                          uint32_t sourcePc,
+                                          uint32_t fallthroughPc,
+                                          const char *debugName)
+    {
+#if defined(__ANDROID__)
+        if (__builtin_expect((targetPc & 3u) == 0u &&
+                             targetPc < 0x00800000u &&
+                             m_fastJumpTablePtr != nullptr, 1))
+        {
+            if (const RecompiledFunction fn = m_fastJumpTablePtr[targetPc >> 2])
+            {
+                return callDirectStatic(rdram, ctx, fn, targetPc, fallthroughPc);
+            }
+        }
+#endif
+        return dispatchGuestBranch(rdram, ctx, targetPc, sourcePc, fallthroughPc, GuestBranchKind::IndirectCall, debugName);
     }
     void reportMissingFunction(uint8_t *rdram,
                                R5900Context *ctx,
@@ -531,10 +550,12 @@ private:
     VU1Interpreter m_vu0{VU1Interpreter::Unit::VU0};
     VU1Interpreter m_vu1{VU1Interpreter::Unit::VU1};
     R5900Context m_cpuContext;
+    inline static const std::atomic<uint32_t> s_defaultDispatchState{0u};
+    inline static const uint64_t s_defaultGuestJumpSerial{0u};
     std::unique_ptr<EeScheduler> m_eeScheduler;
-    const bool *m_schedulerTransferPtr = nullptr;
-    const bool *m_schedulerUnwindingPtr = nullptr;
-    const uint64_t *m_guestJumpSerialPtr = nullptr;
+    const std::atomic<uint32_t> *m_schedulerStatePtr = &s_defaultDispatchState;
+    const RecompiledFunction *m_fastJumpTablePtr = nullptr;
+    const uint64_t *m_guestJumpSerialPtr = &s_defaultGuestJumpSerial;
     mutable std::mutex m_eeKernelStateMutex;
     std::unordered_map<int, std::vector<EeExitHandlerRegistration>> m_eeExitHandlers;
     std::unordered_map<uint32_t, uint32_t> m_eeSyscallOverrides;

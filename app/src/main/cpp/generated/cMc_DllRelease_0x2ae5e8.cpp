@@ -72,7 +72,7 @@ void cMc_DllRelease_0x2ae5e8(uint8_t* __restrict rdram, R5900Context* __restrict
         /* runtime-relocated */ SET_GPR_S32(ctx, 4, (int32_t)ADD32(GPR_U32(ctx, 4), ((uint32_t)(int32_t)(int16_t)(FAST_READ32(0x2AE610u) & 0xFFFFu))));
         ctx->in_delay_slot = false;
         ctx->pc = jumpTarget;
-        if (!runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x2AE60Cu, 0x2AE614u, PS2Runtime::GuestBranchKind::IndirectCall, "JALR")) {
+        if (!runtime->callIndirectFast(rdram, ctx, jumpTarget, 0x2AE60Cu, 0x2AE614u, "JALR")) {
             return;
         }
     }
