@@ -573,6 +573,7 @@ void EeScheduler::serializeMachine(Ar &ar)
             item.invocations.clear();
         }
         updateNextDeadline();
+        rebuildThreadLookup();
         std::lock_guard lock(m_snapshotMutex);
         m_snapshotDirty = true;
     }

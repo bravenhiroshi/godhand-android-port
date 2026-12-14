@@ -1,4 +1,5 @@
 #include "cheats_engine.h"
+#include "azel_character.h"
 #include "runtime/ps2_cd_image.h"
 #include <android/log.h>
 
@@ -48,6 +49,8 @@ void CheatsEngine::setCheatBool(const std::string& key, bool enabled) {
     } else if (key == "uncensor_patch") {
         m_uncensorPatch.store(enabled, std::memory_order_relaxed);
         PS2CdImage::instance().setUncensorEnabled(enabled);
+    } else if (key == "azel_dodge") {
+        AzelCharacterManager::instance().setAzelDodgeEnabled(enabled);
     }
 }
 
@@ -61,6 +64,8 @@ void CheatsEngine::setCheatInt(const std::string& key, int value) {
         m_geneCostume.store(value, std::memory_order_relaxed);
     } else if (key == "olivia_costume") {
         m_oliviaCostume.store(value, std::memory_order_relaxed);
+    } else if (key == "play_as_character") {
+        AzelCharacterManager::instance().setPlayAsCharacter(value);
     }
 }
 
@@ -81,6 +86,7 @@ bool CheatsEngine::isCheatEnabled(const std::string& key) const {
     if (key == "casino_always_win") return m_casinoAlwaysWin.load(std::memory_order_relaxed);
     if (key == "unlock_jukebox") return m_unlockJukebox.load(std::memory_order_relaxed);
     if (key == "uncensor_patch") return m_uncensorPatch.load(std::memory_order_relaxed);
+    if (key == "azel_dodge") return AzelCharacterManager::instance().isAzelDodgeEnabled();
     return false;
 }
 
@@ -89,11 +95,14 @@ int CheatsEngine::getCheatInt(const std::string& key) const {
     if (key == "damage_multiplier") return m_damageMultiplier.load(std::memory_order_relaxed);
     if (key == "gene_costume") return m_geneCostume.load(std::memory_order_relaxed);
     if (key == "olivia_costume") return m_oliviaCostume.load(std::memory_order_relaxed);
+    if (key == "play_as_character") return AzelCharacterManager::instance().getPlayAsCharacter();
     return 0;
 }
 
 void CheatsEngine::applyFrameCheats(uint8_t* rdram) {
     if (!rdram) return;
+
+    AzelCharacterManager::instance().onFrameTick(rdram, nullptr);
 
     // 1. Health & Protection
     // Read live in-game player pointer from 0x00747A94

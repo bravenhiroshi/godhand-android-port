@@ -517,6 +517,18 @@ class SettingsDialog(
         }
 
         addSwitchRow(
+            "Thermal Auto-Resolution",
+            "Automatically steps down Internal Resolution only when Android reports heavy thermal throttling (Android 11+). Never alters 30/60 FPS pacing. (Default: OFF)",
+            settings.thermalAutoResolution
+        ) { enabled ->
+            settings.thermalAutoResolution = enabled
+            if (!enabled && isMidGame) {
+                val safeRes = if (!settings.ultraPotatoMode && settings.resolutionIdx == 0) 1 else settings.resolutionIdx
+                NativeBridge.setResolutionScale(safeRes)
+            }
+        }
+
+        addSwitchRow(
             "Ultra Potato Mode (Max FPS)",
             "CPU-focused Max FPS mode: unlocks the 0.5x resolution option above, skips shadows, cloth physics, heavy emitter particles, and audio reverb, uses nearest filtering, and trims texture cache. (Default: OFF)",
             settings.ultraPotatoMode
@@ -1272,6 +1284,14 @@ class SettingsDialog(
                 NativeBridge.setCheatBool("always_run", checked)
             },
             CheatToggleItem(
+                title = "Azel Dodge (Fast Quick-Step)",
+                subtitle = "Gives Gene Azel's fast long-distance dodge (auto-active when Play As Azel)",
+                isChecked = settings.cheatAzelDodge
+            ) { checked ->
+                settings.cheatAzelDodge = checked
+                NativeBridge.setCheatBool("azel_dodge", checked)
+            },
+            CheatToggleItem(
                 title = "Freeze Roulette Timer",
                 subtitle = "Locks the Roulette wheel countdown at infinite time when enabled",
                 isChecked = settings.cheatFreezeRoulette
@@ -1313,6 +1333,18 @@ class SettingsDialog(
 
         // Section 4: Cosmetics, Casino & Unlockables
         addSectionHeader("🎭 COSMETICS, CASINO & UNLOCKS")
+
+        addSpinnerRow(
+            "Play As (Die & retry or checkpoint / cutscene to apply)",
+            listOf(
+                "Gene (Default Hero)",
+                "Azel (Rival Devil Hand - Model, Combat, Voice & Cutscenes)"
+            ),
+            settings.cheatPlayAsCharacter
+        ) { pos ->
+            settings.cheatPlayAsCharacter = pos
+            NativeBridge.setCheatInt("play_as_character", pos)
+        }
 
         addSpinnerRow(
             "Gene Costume (Die & retry or checkpoint to apply)",
@@ -1399,12 +1431,22 @@ class SettingsDialog(
         }
 
         fun fetchSessionLogs() {
-            val logs = NativeBridge.getSessionSpikeLog()
-            if (logs.isNullOrBlank()) {
-                logView.text = "[SESSION FREEZE & SPIKE LOG]\nNo performance spikes or engine freezes recorded in this session.\nGod Hand engine is running at full console speed."
-            } else {
-                logView.text = "[SESSION FREEZE & SPIKE LOG - PERSISTENT]\n" + logs
+            com.owaissseeee.godhand.GodHandCrashHelper.syncOsExitReasons(context)
+            val crashLog = try { NativeBridge.getCrashLog() } catch (_: Throwable) { null }
+            val spikeLog = try { NativeBridge.getSessionSpikeLog() } catch (_: Throwable) { null }
+
+            val sb = StringBuilder()
+            if (!crashLog.isNullOrBlank()) {
+                sb.append("[CRASH & ABNORMAL EXIT LOG]\n")
+                sb.append(crashLog.trim()).append("\n\n")
             }
+            sb.append("[SESSION FREEZE & SPIKE LOG - PERSISTENT]\n")
+            if (spikeLog.isNullOrBlank()) {
+                sb.append("No performance spikes or engine freezes recorded in this APK session.")
+            } else {
+                sb.append(spikeLog.trim())
+            }
+            logView.text = sb.toString()
         }
 
         val btnRefresh = Button(context).apply {
@@ -1431,9 +1473,9 @@ class SettingsDialog(
             setBackgroundResource(R.drawable.btn_god_hand_secondary)
             setTextColor(0xFFCBD5E1.toInt())
             setOnClickListener {
-                NativeBridge.clearSessionSpikeLog()
-                logView.text = "[SESSION SPIKE LOG CLEARED]"
-                Toast.makeText(context, "Session log cleared", Toast.LENGTH_SHORT).show()
+                com.owaissseeee.godhand.GodHandCrashHelper.clearAllLogs(context)
+                logView.text = "[SESSION & CRASH LOGS CLEARED]"
+                Toast.makeText(context, "All session & crash logs cleared", Toast.LENGTH_SHORT).show()
             }
         }
         val btnSysLogcat = Button(context).apply {

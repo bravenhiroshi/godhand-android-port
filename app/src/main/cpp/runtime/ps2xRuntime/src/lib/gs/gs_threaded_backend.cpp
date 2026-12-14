@@ -91,6 +91,9 @@ namespace
     constexpr size_t kMaxPendingChunks = 256u;
     std::atomic<bool> s_enabledByDefault{false};
     std::atomic<bool> s_gpuByDefault{false};
+    std::atomic<uint32_t> g_gsPendingVSyncs{0u};
+    std::mutex g_gsVsyncWaitMutex;
+    std::condition_variable g_gsVsyncWaitCv;
 
     bool discardDraws()
     {
@@ -139,6 +142,7 @@ GSThreadedBackend::GSThreadedBackend(std::unique_ptr<GSRasterBackend> inner)
     m_queueChunkLimit = 64u;
     if (const char *limit = std::getenv("PS2X_GS_QUEUE_CHUNKS"))
         m_queueChunkLimit = static_cast<size_t>(std::clamp(std::atoi(limit), 1, static_cast<int>(kMaxPendingChunks)));
+    g_gsPendingVSyncs.store(0u, std::memory_order_release);
     m_open.reserve(kPublishBytes + 4096u);
     m_worker = std::thread([this]
                            { WorkerLoop(); });
@@ -151,6 +155,8 @@ GSThreadedBackend::~GSThreadedBackend()
         m_stop = true;
         m_pending.clear();
     }
+    g_gsPendingVSyncs.store(0u, std::memory_order_release);
+    g_gsVsyncWaitCv.notify_all();
     m_workCv.notify_all();
     if (m_worker.joinable())
         m_worker.join();
@@ -340,7 +346,7 @@ void GSThreadedBackend::WorkerLoop()
 {
     ThreadNaming::SetCurrentThreadName("GSThread");
     ThreadPriority::RaiseCurrentThread(ThreadPriority::Level::AboveNormal);
-    godhand_set_thread_affinity_and_priority("GSThread", 6, 7, -20);
+    godhand_set_thread_affinity_and_priority("GSThread", 5, 4, -19);
     GSPrimitiveBatch draw;
     for (;;)
     {
@@ -453,6 +459,11 @@ void GSThreadedBackend::Execute(const std::vector<uint8_t> &chunk, GSPrimitiveBa
         }
         case Op::VSync:
             m_inner->VSync(readAt<GSVSyncRegs>(payload));
+            {
+                uint32_t cur = g_gsPendingVSyncs.load(std::memory_order_relaxed);
+                while (cur > 0u && !g_gsPendingVSyncs.compare_exchange_weak(cur, cur - 1u, std::memory_order_release, std::memory_order_relaxed)) {}
+            }
+            g_gsVsyncWaitCv.notify_all();
             break;
         case Op::GsReset:
             m_inner->GsReset();
@@ -603,9 +614,24 @@ void GSThreadedBackend::RawGif(const uint8_t *data, uint32_t sizeBytes)
 // The field ends: published at once, so the GS thread presents it without waiting for more GIF data.
 void GSThreadedBackend::VSync(const GSVSyncRegs &regs)
 {
+    g_gsPendingVSyncs.fetch_add(1u, std::memory_order_release);
     Enqueue(Op::VSync, &regs, sizeof(regs));
     std::lock_guard<std::mutex> lock(m_producerMutex);
     PublishLocked();
+}
+
+uint32_t GSThreadedBackend::PendingVSyncCount() noexcept
+{
+    return g_gsPendingVSyncs.load(std::memory_order_acquire);
+}
+
+void GSThreadedBackend::WaitPendingVSyncBelow(uint32_t maxPending, std::chrono::microseconds timeout) noexcept
+{
+    if (g_gsPendingVSyncs.load(std::memory_order_acquire) < maxPending)
+        return;
+    std::unique_lock<std::mutex> lock(g_gsVsyncWaitMutex);
+    g_gsVsyncWaitCv.wait_for(lock, timeout, [maxPending]
+                             { return g_gsPendingVSyncs.load(std::memory_order_acquire) < maxPending; });
 }
 
 void GSThreadedBackend::GsReset()

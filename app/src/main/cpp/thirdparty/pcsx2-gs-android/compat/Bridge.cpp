@@ -8,6 +8,7 @@
 #include "GS/Renderers/HW/GSTextureReplacements.h"
 #if defined(__ANDROID__)
 #include "GS/Renderers/Vulkan/GSDeviceVK.h"
+#include "GS/Renderers/Vulkan/VKShaderCache.h"
 #include "GS/Renderers/OpenGL/GSDeviceOGL.h"
 #include <android/log.h>
 #include <dlfcn.h>
@@ -23,6 +24,7 @@
 #include <cstring>
 #include <string>
 #include <string_view>
+#include <thread>
 #include <vector>
 
 extern Pcsx2Config EmuConfig;
@@ -602,4 +604,92 @@ extern "C" PCSX2GS_EXPORT void pcsx2gs_set_ultra_potato(int32_t enabled)
     const int32_t val = enabled ? 1 : 0;
     g_ultraPotatoEnabled.store(val, std::memory_order_release);
     g_pendingUltraPotato.store(val, std::memory_order_release);
+}
+
+extern "C" PCSX2GS_EXPORT void pcsx2gs_flush_shader_cache(int wait_for_disk)
+{
+#if defined(__ANDROID__)
+    if (g_vulkan_shader_cache)
+    {
+        g_vulkan_shader_cache->FlushPipelineCache();
+        if (wait_for_disk != 0)
+            VKShaderCache::WaitForPendingFlush();
+    }
+#else
+    (void)wait_for_disk;
+#endif
+}
+
+extern "C" PCSX2GS_EXPORT int pcsx2gs_warm_vulkan(
+    const char *resources, const char *cache,
+    void (*progress_cb)(int done, int total, void *user), void *user)
+{
+#if defined(__ANDROID__)
+    if (g_open || g_gs_device)
+        return 0;
+
+    pcsx2gs::SetFolders(resources ? resources : "", cache ? cache : "");
+    WindowInfo wi{};
+    wi.type = WindowInfo::Type::Surfaceless;
+    wi.surface_width = 1u;
+    wi.surface_height = 1u;
+    pcsx2gs::SetRenderWindow(wi);
+
+    Pcsx2Config::GSOptions options;
+    options.Renderer = GSRendererType::VK;
+    const char *scaleEnv = std::getenv("PS2X_GS_SCALE");
+    options.UpscaleMultiplier = scaleEnv ? std::clamp(static_cast<float>(std::atof(scaleEnv)), 0.25f, 8.0f) : 1.0f;
+    ApplyGameFixes(options);
+    const char *upEnv = std::getenv("PS2X_ULTRA_POTATO");
+    const bool ultraPotato = (g_ultraPotatoEnabled.load(std::memory_order_acquire) != 0) || (upEnv && *upEnv == '1');
+    if (ultraPotato)
+        ApplyUltraPotatoOverrides(options);
+    EmuConfig.GS = options;
+    GSConfig = options;
+
+    auto dev = std::make_unique<GSDeviceVK>();
+    GSDeviceVK *vkDev = dev.get();
+    g_gs_device = std::move(dev);
+
+    if (!vkDev->Create(GSVSyncMode::Disabled, false))
+    {
+        __android_log_print(ANDROID_LOG_WARN, "pcsx2-gs", "pcsx2gs_warm_vulkan: GSDeviceVK::Create(Surfaceless) failed");
+        vkDev->Destroy();
+        g_gs_device.reset();
+        return 0;
+    }
+
+    vkDev->StartWarmup(false);
+    while (vkDev->IsWarmupRunning())
+    {
+        size_t done = 0, total = 0;
+        vkDev->GetWarmupProgress(done, total);
+        if (progress_cb)
+            progress_cb(static_cast<int>(done), static_cast<int>(total), user);
+        std::this_thread::sleep_for(std::chrono::milliseconds(35));
+    }
+    vkDev->WaitForWarmup();
+    {
+        size_t done = 0, total = 0;
+        vkDev->GetWarmupProgress(done, total);
+        if (progress_cb)
+            progress_cb(static_cast<int>(done), static_cast<int>(total), user);
+    }
+
+    if (g_vulkan_shader_cache)
+    {
+        g_vulkan_shader_cache->FlushPipelineCache();
+        VKShaderCache::WaitForPendingFlush();
+    }
+
+    vkDev->Destroy();
+    g_gs_device.reset();
+    return 1;
+#else
+    (void)resources;
+    (void)cache;
+    (void)progress_cb;
+    (void)user;
+    return 0;
+#endif
 }

@@ -1,4 +1,5 @@
 #include "godhand/frame_patches.h"
+#include "godhand/frame_wait.h"
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
@@ -333,6 +334,7 @@ label_30ad98:
         return;
     }
 label_30ada0:
+    kamite::frameWaitVblankWord(rdram, ctx, runtime);
     // 0x30ada0: 0x8e223d80  lw          $v0, 0x3D80($s1)
     SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 17), 15744), 0x30ada0u));
     // 0x30ada4: 0x8e030570  lw          $v1, 0x570($s0)
@@ -395,6 +397,7 @@ label_30add8:
         return;
     }
 label_30ade0:
+    kamite::frameWaitVblank(rdram, ctx, runtime);
     // 0x30ade0: 0x92030569  lbu         $v1, 0x569($s0)
     SET_GPR_ZE32(ctx, 3, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 16), 1385), 0x30ade0u));
     // 0x30ade4: 0x8e223d80  lw          $v0, 0x3D80($s1)
@@ -489,6 +492,7 @@ label_30ae38:
         return;
     }
 label_30ae40:
+    kamite::frameWaitTimerWord(rdram, ctx, runtime);
     // 0x30ae40: 0x8e223d88  lw          $v0, 0x3D88($s1)
     SET_GPR_S32(ctx, 2, (int32_t)READ32_PC(ADD32(GPR_U32(ctx, 17), 15752), 0x30ae40u));
     // 0x30ae44: 0x8e030570  lw          $v1, 0x570($s0)
@@ -551,6 +555,7 @@ label_30ae78:
         return;
     }
 label_30ae80:
+    kamite::frameWaitTimer(rdram, ctx, runtime);
     // 0x30ae80: 0x92030569  lbu         $v1, 0x569($s0)
     SET_GPR_ZE32(ctx, 3, (uint8_t)READ8_PC(ADD32(GPR_U32(ctx, 16), 1385), 0x30ae80u));
     // 0x30ae84: 0x8e223d88  lw          $v0, 0x3D88($s1)

@@ -23,6 +23,7 @@ namespace ps2x::iop::detail
     {
     public:
         static constexpr uint32_t RamSize = 2u * 1024u * 1024u;
+        static constexpr uint32_t kNumRamPages = RamSize >> 12u; // 512 x 4KB pages
         static constexpr uint32_t ScratchBase = 0x1F800000u;
         static constexpr uint32_t ScratchSize = 0x400u;
         static constexpr uint32_t HardwareBase = 0x1F801000u;
@@ -91,6 +92,8 @@ namespace ps2x::iop::detail
             {
                 m_ram[phys] = value;
                 m_owned[phys] = 1u;
+                if (__builtin_expect(hasCodePage(phys >> 12u), 0))
+                    invalidateCodePage(phys >> 12u);
                 return;
             }
             write8Slow(address, value);
@@ -103,6 +106,10 @@ namespace ps2x::iop::detail
                 std::memcpy(m_ram.data() + phys, &value, sizeof(value));
                 constexpr uint16_t kOne16 = 0x0101u;
                 std::memcpy(m_owned.data() + phys, &kOne16, sizeof(kOne16));
+                if (__builtin_expect(hasCodePage(phys >> 12u), 0))
+                    invalidateCodePage(phys >> 12u);
+                if (__builtin_expect(hasCodePage((phys + 1u) >> 12u), 0))
+                    invalidateCodePage((phys + 1u) >> 12u);
                 return;
             }
             write16Slow(address, value);
@@ -115,6 +122,8 @@ namespace ps2x::iop::detail
                 std::memcpy(m_ram.data() + phys, &value, sizeof(value));
                 constexpr uint32_t kOne32 = 0x01010101u;
                 std::memcpy(m_owned.data() + phys, &kOne32, sizeof(kOne32));
+                if (__builtin_expect(hasCodePage(phys >> 12u), 0))
+                    invalidateCodePage(phys >> 12u);
                 return;
             }
             write32Slow(address, value);
@@ -152,6 +161,47 @@ namespace ps2x::iop::detail
         }
         [[nodiscard]] std::span<const uint8_t> ram() const noexcept { return m_ram; }
 
+        [[nodiscard]] bool hasCodePage(uint32_t page) const noexcept
+        {
+            return page < kNumRamPages && ((m_codePages[page >> 6u] >> (page & 63u)) & 1ull) != 0u;
+        }
+        [[nodiscard]] uint32_t pageGen(uint32_t page) const noexcept
+        {
+            return page < kNumRamPages ? m_pageGen[page] : 0u;
+        }
+        void markCodePage(uint32_t page) noexcept
+        {
+            if (page < kNumRamPages)
+                m_codePages[page >> 6u] |= (1ull << (page & 63u));
+        }
+        void invalidateCodePage(uint32_t page) noexcept
+        {
+            if (page < kNumRamPages)
+            {
+                ++m_pageGen[page];
+                m_codePages[page >> 6u] &= ~(1ull << (page & 63u));
+            }
+        }
+        void invalidateCodeRange(uint32_t physAddr, size_t size) noexcept
+        {
+            if (size == 0u || physAddr >= RamSize)
+                return;
+            const uint32_t end = static_cast<uint32_t>(std::min<size_t>(RamSize, static_cast<size_t>(physAddr) + size));
+            const uint32_t firstPage = physAddr >> 12u;
+            const uint32_t lastPage = (end - 1u) >> 12u;
+            for (uint32_t page = firstPage; page <= lastPage; ++page)
+            {
+                if (hasCodePage(page))
+                    invalidateCodePage(page);
+            }
+        }
+        void invalidateAllCodePages() noexcept
+        {
+            for (uint32_t i = 0u; i < kNumRamPages; ++i)
+                ++m_pageGen[i];
+            m_codePages.fill(0u);
+        }
+
         [[nodiscard]] static constexpr uint32_t physicalAddress(uint32_t address) noexcept { return address & 0x1FFFFFFFu; }
 
         template <typename Ar>
@@ -159,6 +209,8 @@ namespace ps2x::iop::detail
         {
             ps2x::state::fields(ar, m_ram, m_owned, m_scratch, m_hardware, m_allocations, m_heapCursor, m_interruptStatus, m_interruptMask,
                                 m_interruptControl, m_dmaStart);
+            if constexpr (Ar::kLoading)
+                invalidateAllCodePages();
         }
 
     private:
@@ -183,5 +235,7 @@ namespace ps2x::iop::detail
         IopSio2 *m_sio2 = nullptr;
         IopSpu2 *m_spu2 = nullptr;
         const uint64_t *m_clock = nullptr;
+        std::array<uint64_t, (kNumRamPages + 63u) / 64u> m_codePages{};
+        std::array<uint32_t, kNumRamPages> m_pageGen{};
     };
 }

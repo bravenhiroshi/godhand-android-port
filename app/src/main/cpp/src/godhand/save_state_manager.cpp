@@ -1,4 +1,5 @@
 #include "save_state_manager.h"
+#include "azel_character.h"
 #include "ps2_runtime.h"
 #include "runtime/ps2_save_state.h"
 
@@ -61,6 +62,7 @@ bool loadState(int slot, const std::string& directoryPath) {
     }
 
     LOGI("Queueing safe load state slot %d from %s...", slot, filePath.c_str());
+    AzelCharacterManager::instance().onGuestReset();
     ps2x::savestate::requestLoad(filePath);
     return true;
 }

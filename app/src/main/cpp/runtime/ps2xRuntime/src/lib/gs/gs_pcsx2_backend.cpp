@@ -50,6 +50,12 @@ namespace
     void(*g_updateWindow)(void *, uint32_t, uint32_t) = nullptr;
     void(*g_setFrameskip)(int32_t) = nullptr;
     void(*g_setUltraPotato)(int32_t) = nullptr;
+    void(*g_flushShaderCache)(int) = nullptr;
+    std::atomic<bool> g_pendingShaderFlush{false};
+    std::atomic<bool> g_pendingShaderFlushWait{false};
+    std::mutex g_shaderFlushMutex;
+    std::condition_variable g_shaderFlushCv;
+    uint64_t g_shaderFlushDoneSeq = 0u;
     std::atomic<int32_t> g_ultraPotatoMode{0};
     const std::chrono::steady_clock::time_point g_processStart = std::chrono::steady_clock::now();
     HWND g_parent = nullptr;
@@ -60,6 +66,7 @@ namespace
     std::atomic<void*> g_currentWindow{nullptr};
     std::atomic<bool> g_windowChanged{false};
     std::atomic<bool> g_surfaceValid{true};
+    std::atomic<bool> g_perfResetAfterPause{false};
 #if defined(__ANDROID__)
     std::mutex g_windowMutex;
     ANativeWindow* g_heldHostWindow = nullptr;
@@ -100,6 +107,60 @@ namespace
     float g_perfWindowWorstMs = 0.0f;
 
 extern "C" const char* godhand_get_explicit_cache_dir();
+
+namespace {
+    std::string getSpikeLogFilePath() {
+        const char* cacheDir = godhand_get_explicit_cache_dir();
+        if (!cacheDir || !cacheDir[0]) return {};
+        std::filesystem::path dir = std::filesystem::path(cacheDir) / "logs";
+        std::error_code ec;
+        std::filesystem::create_directories(dir, ec);
+        return (dir / "session_spikes.log").string();
+    }
+
+    void appendSpikeLineToDisk(const char* entry) {
+        if (!entry || !entry[0]) return;
+        const std::string path = getSpikeLogFilePath();
+        if (path.empty()) return;
+
+        std::error_code ec;
+        const auto sz = std::filesystem::file_size(path, ec);
+#if defined(GODHAND_PGO_GEN)
+        constexpr size_t kDiskLogMaxBytes = 262144u;
+        constexpr size_t kDiskLogKeepBytes = 196608u;
+#else
+        constexpr size_t kDiskLogMaxBytes = 65536u;
+        constexpr size_t kDiskLogKeepBytes = 49152u;
+#endif
+        if (!ec && sz > kDiskLogMaxBytes) {
+            std::FILE* rf = std::fopen(path.c_str(), "rb");
+            if (rf) {
+                if (std::fseek(rf, static_cast<long>(sz - kDiskLogKeepBytes), SEEK_SET) == 0) {
+                    std::string tail(kDiskLogKeepBytes, '\0');
+                    const size_t n = std::fread(&tail[0], 1, tail.size(), rf);
+                    tail.resize(n);
+                    std::fclose(rf);
+                    const size_t nl = tail.find('\n');
+                    if (nl != std::string::npos) {
+                        tail.erase(0, nl + 1);
+                    }
+                    std::FILE* wf = std::fopen(path.c_str(), "wb");
+                    if (wf) {
+                        std::fwrite(tail.data(), 1, tail.size(), wf);
+                        std::fclose(wf);
+                    }
+                } else {
+                    std::fclose(rf);
+                }
+            }
+        }
+
+        if (std::FILE* fp = std::fopen(path.c_str(), "ab")) {
+            std::fputs(entry, fp);
+            std::fclose(fp);
+        }
+    }
+}
 
     std::filesystem::path exeDirectory()
     {
@@ -303,6 +364,7 @@ bool GSPcsx2Backend::Requested()
         g_setFrameskip = pcsx2gs_set_frameskip;
         g_setUltraPotato = pcsx2gs_set_ultra_potato;
         g_updateWindow = pcsx2gs_update_window;
+        g_flushShaderCache = pcsx2gs_flush_shader_cache;
         if (!g_api)
         {
             void *module = dlopen("libpcsx2gs.so", RTLD_NOW | RTLD_GLOBAL);
@@ -323,6 +385,9 @@ bool GSPcsx2Backend::Requested()
                 const auto setUltraPotato = reinterpret_cast<void(*)(int32_t)>(dlsym(module, "pcsx2gs_set_ultra_potato"));
                 if (setUltraPotato)
                     g_setUltraPotato = setUltraPotato;
+                const auto flushCache = reinterpret_cast<void(*)(int)>(dlsym(module, "pcsx2gs_flush_shader_cache"));
+                if (flushCache)
+                    g_flushShaderCache = flushCache;
             }
         }
         if (g_api)
@@ -369,6 +434,8 @@ extern "C" void GSPcsx2Backend_DetachHostWindow()
 {
 #if defined(__ANDROID__)
     g_surfaceValid.store(false, std::memory_order_release);
+    g_perfResetAfterPause.store(true, std::memory_order_release);
+    g_pendingShaderFlush.store(true, std::memory_order_release);
     __android_log_print(ANDROID_LOG_INFO, "GodHandNative", "GSPcsx2Backend::DetachHostWindow: surface marked invalid (backgrounded)");
 #endif
 }
@@ -799,9 +866,22 @@ void GSPcsx2Backend::VSync(const GSVSyncRegs &regs)
         return;
 
 #if defined(__ANDROID__)
+    if (g_pendingShaderFlush.exchange(false, std::memory_order_acq_rel))
+    {
+        const bool waitDisk = g_pendingShaderFlushWait.exchange(false, std::memory_order_acq_rel);
+        if (g_flushShaderCache)
+            g_flushShaderCache(waitDisk ? 1 : 0);
+        {
+            std::lock_guard<std::mutex> lock(g_shaderFlushMutex);
+            ++g_shaderFlushDoneSeq;
+        }
+        g_shaderFlushCv.notify_all();
+    }
+
     if (!g_surfaceValid.load(std::memory_order_acquire))
     {
         // Surface is detached in background; sleep ~16ms and skip presenting to prevent errors
+        g_perfResetAfterPause.store(true, std::memory_order_release);
         std::this_thread::sleep_for(std::chrono::milliseconds(16));
         return;
     }
@@ -989,18 +1069,27 @@ void GSPcsx2Backend::VSync(const GSVSyncRegs &regs)
 
     // Accurate, zero-overhead frametime & FPS recording at physical present boundary
     const auto presentEnd = std::chrono::steady_clock::now();
-    const float presentDurationMs = std::chrono::duration<float, std::milli>(presentEnd - presentStart).count();
-    const float rawGifMs = static_cast<float>(g_perfRawGifNs.exchange(0u, std::memory_order_relaxed)) * 1e-6f;
+    const int64_t presentNs = std::chrono::duration_cast<std::chrono::nanoseconds>(presentEnd - presentStart).count();
+    const float presentDurationMs = static_cast<float>(presentNs) * 1e-6f;
+    const uint64_t rawGifNs = g_perfRawGifNs.exchange(0u, std::memory_order_relaxed);
+    const float rawGifMs = static_cast<float>(rawGifNs) * 1e-6f;
     g_perfLastRawGifMs.store(rawGifMs, std::memory_order_relaxed);
-    if (g_perfLastPresent.time_since_epoch().count() != 0) {
+    // Report actual active CPU/GS submission + GIF work duration to ADPF (never idle VSync sleep).
+    const int64_t activeWorkNs = static_cast<int64_t>(rawGifNs) + presentNs;
+    if (activeWorkNs > 0) {
+        godhand_perf_record_work_duration(activeWorkNs);
+    }
+    const bool resetAfterPause = g_perfResetAfterPause.exchange(false, std::memory_order_acq_rel);
+    if (!resetAfterPause && g_perfLastPresent.time_since_epoch().count() != 0) {
         const double deltaUs = std::chrono::duration<double, std::micro>(presentEnd - g_perfLastPresent).count();
-        godhand_perf_record_work_duration(static_cast<int64_t>(deltaUs * 1000.0));
         const float deltaMs = static_cast<float>(deltaUs / 1000.0);
-        // Exclude pauses/resumes (> 250ms or < 0.1ms) from skewing hitch metrics
-        if (deltaMs >= 0.1f && deltaMs <= 250.0f) {
-            const uint32_t head = g_perfRingHead.load(std::memory_order_relaxed);
-            g_perfRingMs[head % K_PERF_RING_SIZE] = deltaMs;
-            g_perfRingHead.store(head + 1, std::memory_order_release);
+        // Ignore multi-minute pauses while capturing real in-game freezes (> 250 ms) in spike telemetry.
+        if (deltaMs >= 0.1f && deltaMs <= 15000.0f) {
+            if (deltaMs <= 250.0f) {
+                const uint32_t head = g_perfRingHead.load(std::memory_order_relaxed);
+                g_perfRingMs[head % K_PERF_RING_SIZE] = deltaMs;
+                g_perfRingHead.store(head + 1, std::memory_order_release);
+            }
 
             g_perfWindowPresents++;
             if (deltaMs > g_perfWindowWorstMs) {
@@ -1008,7 +1097,7 @@ void GSPcsx2Backend::VSync(const GSVSyncRegs &regs)
             }
 
             // Zero-overhead Spike Detector: triggers telemetry snapshot only when a true frame drop occurs
-            if (g_perfSpikeLoggingEnabled.load(std::memory_order_relaxed)) {
+            if (g_perfSpikeLoggingEnabled.load(std::memory_order_relaxed) || deltaMs >= 100.0f) {
                 // Adaptive threshold: 60 FPS mode uses >= 24.0 ms; 30 FPS mode uses >= 44.0 ms
                 const float curGameFps = g_statGameFps.load(std::memory_order_relaxed);
                 const float spikeThreshold = (curGameFps >= 45.0f) ? 24.0f : 44.0f;
@@ -1040,7 +1129,7 @@ void GSPcsx2Backend::VSync(const GSVSyncRegs &regs)
             const float smoothScreenFps = (prevScreenFps > 0.0f) ? (prevScreenFps * 0.7f + rawScreenFps * 0.3f) : rawScreenFps;
 
             const char *targetFpsEnv = std::getenv("GODHAND_TARGET_FPS_IDX");
-            const float targetGameFps = (targetFpsEnv && std::atoi(targetFpsEnv) == 0) ? 60.0f : 30.0f;
+            const float targetGameFps = (targetFpsEnv && std::atoi(targetFpsEnv) == 1) ? 60.0f : 30.0f;
             const float gameSpeed = (targetGameFps > 0.0f) ? ((smoothGameFps / targetGameFps) * 100.0f) : 100.0f;
 
             g_statScreenFps.store(smoothScreenFps, std::memory_order_relaxed);
@@ -1163,6 +1252,25 @@ extern "C" void godhand_set_ultra_potato_mode(bool enabled) {
     }
 }
 
+extern "C" void godhand_flush_shader_cache(bool syncWait) {
+    if (!g_flushShaderCache) {
+        return;
+    }
+    uint64_t startSeq = 0u;
+    if (syncWait) {
+        std::lock_guard<std::mutex> lock(g_shaderFlushMutex);
+        startSeq = g_shaderFlushDoneSeq;
+        g_pendingShaderFlushWait.store(true, std::memory_order_release);
+    }
+    g_pendingShaderFlush.store(true, std::memory_order_release);
+    if (syncWait) {
+        std::unique_lock<std::mutex> lock(g_shaderFlushMutex);
+        g_shaderFlushCv.wait_for(lock, std::chrono::milliseconds(350), [&] {
+            return g_shaderFlushDoneSeq != startSeq;
+        });
+    }
+}
+
 void godhand_set_resolution_scale(float scale) {
     g_pendingScale.store(scale, std::memory_order_release);
 }
@@ -1217,6 +1325,10 @@ bool godhand_perf_is_logging_enabled() {
     return g_perfSpikeLoggingEnabled.load(std::memory_order_acquire);
 }
 
+bool godhand_perf_is_surface_valid() {
+    return g_surfaceValid.load(std::memory_order_acquire);
+}
+
 void godhand_perf_record_spike(
     uint64_t frameNumber,
     float totalFrametimeMs,
@@ -1251,8 +1363,16 @@ void godhand_perf_record_spike(
     // Classify primary bottleneck
     const float eeComputeThresh = (g_statGameFps.load(std::memory_order_relaxed) < 45.0f) ? 26.0f : 14.0f;
     if (totalFrametimeMs >= 100.0f) {
-        std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
-                      "ENGINE FREEZE / STALL (PC: 0x%08X)", rec.topGuestPc);
+        if (rawGifMs >= 20.0f && rawGifMs >= rec.eeTimeMs && rawGifMs >= rec.gsPresentTimeMs) {
+            std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
+                          "FREEZE: GS RawGif / Shader (%.1f ms | PC: 0x%08X)", rawGifMs, rec.topGuestPc);
+        } else if (rec.gsPresentTimeMs >= 20.0f && rec.gsPresentTimeMs >= rec.eeTimeMs) {
+            std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
+                          "FREEZE: Vulkan Swapchain / GPU (%.1f ms | PC: 0x%08X)", rec.gsPresentTimeMs, rec.topGuestPc);
+        } else {
+            std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
+                          "ENGINE FREEZE / STALL (PC: 0x%08X | RawGif: %.1f ms)", rec.topGuestPc, rawGifMs);
+        }
     } else if (rec.eeTimeMs >= eeComputeThresh) {
         std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
                       "EE CPU Compute Bound (PC: 0x%08X)", rec.topGuestPc);
@@ -1315,10 +1435,17 @@ void godhand_perf_record_spike(
                 rec.vu1QueueDepth, rec.gsPresentTimeMs, rec.bottleneckReason);
         }
 
+#if defined(GODHAND_PGO_GEN)
+        if (g_sessionSpikeLog.size() + sizeof(entry) > 262144) {
+            g_sessionSpikeLog.erase(0, 65536);
+        }
+#else
         if (g_sessionSpikeLog.size() + sizeof(entry) > 65536) {
             g_sessionSpikeLog.erase(0, 16384);
         }
+#endif
         g_sessionSpikeLog += entry;
+        appendSpikeLineToDisk(entry);
     }
 
     const uint32_t head = g_perfSpikeHead.load(std::memory_order_relaxed);
@@ -1340,9 +1467,26 @@ bool godhand_perf_get_last_spike_report(char *outBuf, size_t outSize) {
 bool godhand_perf_get_session_spike_log(char *outBuf, size_t outSize) {
     if (!outBuf || outSize == 0) return false;
     std::lock_guard<std::mutex> lock(g_spikeMutex);
+    const std::string diskPath = getSpikeLogFilePath();
+    if (!diskPath.empty()) {
+        if (std::FILE* fp = std::fopen(diskPath.c_str(), "rb")) {
+            std::fseek(fp, 0, SEEK_END);
+            const long totalLen = std::ftell(fp);
+            if (totalLen > 0) {
+                const long maxCopy = static_cast<long>(outSize - 1);
+                const long startOffset = (totalLen > maxCopy) ? (totalLen - maxCopy) : 0;
+                std::fseek(fp, startOffset, SEEK_SET);
+                const size_t readBytes = std::fread(outBuf, 1, static_cast<size_t>(std::min(totalLen, maxCopy)), fp);
+                outBuf[readBytes] = '\0';
+                std::fclose(fp);
+                return readBytes > 0;
+            }
+            std::fclose(fp);
+        }
+    }
     if (g_sessionSpikeLog.empty()) {
-        std::snprintf(outBuf, outSize, "No performance spikes or major frame drops recorded in this session. Running smoothly!");
-        return true;
+        outBuf[0] = '\0';
+        return false;
     }
     std::strncpy(outBuf, g_sessionSpikeLog.c_str(), outSize - 1);
     outBuf[outSize - 1] = '\0';
@@ -1354,6 +1498,29 @@ void godhand_perf_clear_session_spike_log() {
     g_sessionSpikeLog.clear();
     g_perfSpikeHead.store(0, std::memory_order_release);
     std::snprintf(g_lastSpikeReport, sizeof(g_lastSpikeReport), "Session spike log cleared.");
+    const std::string diskPath = getSpikeLogFilePath();
+    if (!diskPath.empty()) {
+        std::error_code ec;
+        std::filesystem::remove(diskPath, ec);
+    }
+}
+
+void godhand_perf_log_note(const char *note) {
+    if (!note || !note[0]) return;
+    std::lock_guard<std::mutex> lock(g_spikeMutex);
+    std::string line(note);
+    if (line.back() != '\n') line.push_back('\n');
+#if defined(GODHAND_PGO_GEN)
+    if (g_sessionSpikeLog.size() + line.size() > 262144) {
+        g_sessionSpikeLog.erase(0, 65536);
+    }
+#else
+    if (g_sessionSpikeLog.size() + line.size() > 65536) {
+        g_sessionSpikeLog.erase(0, 16384);
+    }
+#endif
+    g_sessionSpikeLog += line;
+    appendSpikeLineToDisk(line.c_str());
 }
 
 } // extern "C"
@@ -1402,5 +1569,6 @@ void GSPcsx2Backend::RawGif(const uint8_t *, uint32_t) {}
 void GSPcsx2Backend::VSync(const GSVSyncRegs &) {}
 void GSPcsx2Backend::WriteFrameTime(std::chrono::steady_clock::time_point) {}
 std::string GSPcsx2Backend::TriggerDump(const std::string &) { return {}; }
+extern "C" void godhand_flush_shader_cache(bool) {}
 
 #endif // PS2X_HAS_PCSX2_GS

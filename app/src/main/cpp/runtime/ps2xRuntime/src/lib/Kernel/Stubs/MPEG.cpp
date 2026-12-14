@@ -1,6 +1,11 @@
 #include "Common.h"
 #include "MPEG.h"
 #include "runtime/ee_scheduler.h"
+#include "runtime/no_init_alloc.h"
+
+#if defined(__aarch64__) || defined(_M_ARM64)
+#include <arm_neon.h>
+#endif
 
 #if !defined(PS2X_HAS_FFMPEG)
 #define PS2X_HAS_FFMPEG 1
@@ -31,10 +36,94 @@ namespace ps2_stubs
             int height = 0;
             int repeatPict = 0;
             int64_t pts90k = -1;
-            std::vector<uint8_t> rgba;
+            ps2x::NoInitByteVector rgba;
         };
 
 #if PS2X_HAS_FFMPEG
+#if defined(__aarch64__) || defined(_M_ARM64)
+        void yuv420pToRgbaNeon(
+            const uint8_t *yPlane, int yStride,
+            const uint8_t *uPlane, int uStride,
+            const uint8_t *vPlane, int vStride,
+            uint8_t *dstRgba, int dstStride,
+            int width, int height) noexcept
+        {
+            const int16x8_t c16 = vdupq_n_s16(16);
+            const int16x8_t c128 = vdupq_n_s16(128);
+            const int32x4_t round128 = vdupq_n_s32(128);
+            const uint8x8_t alpha8 = vdup_n_u8(255u);
+
+            for (int y = 0; y < height; y += 2)
+            {
+                const uint8_t *yRow0 = yPlane + static_cast<size_t>(y) * yStride;
+                const uint8_t *yRow1 = yRow0 + yStride;
+                const uint8_t *uRow = uPlane + static_cast<size_t>(y >> 1) * uStride;
+                const uint8_t *vRow = vPlane + static_cast<size_t>(y >> 1) * vStride;
+                uint8_t *dst0 = dstRgba + static_cast<size_t>(y) * dstStride;
+                uint8_t *dst1 = dst0 + dstStride;
+
+                for (int x = 0; x < width; x += 16)
+                {
+                    const uint8x8_t uSrc = vld1_u8(uRow + (x >> 1));
+                    const uint8x8_t vSrc = vld1_u8(vRow + (x >> 1));
+                    const uint8x8x2_t uu = vzip_u8(uSrc, uSrc);
+                    const uint8x8x2_t vv = vzip_u8(vSrc, vSrc);
+
+                    const int16x8_t d0 = vsubq_s16(vreinterpretq_s16_u16(vmovl_u8(uu.val[0])), c128);
+                    const int16x8_t d1 = vsubq_s16(vreinterpretq_s16_u16(vmovl_u8(uu.val[1])), c128);
+                    const int16x8_t e0 = vsubq_s16(vreinterpretq_s16_u16(vmovl_u8(vv.val[0])), c128);
+                    const int16x8_t e1 = vsubq_s16(vreinterpretq_s16_u16(vmovl_u8(vv.val[1])), c128);
+
+                    const int32x4_t cr0_lo = vmlal_n_s16(round128, vget_low_s16(e0), 409);
+                    const int32x4_t cr0_hi = vmlal_n_s16(round128, vget_high_s16(e0), 409);
+                    const int32x4_t cg0_lo = vmlsl_n_s16(vmlsl_n_s16(round128, vget_low_s16(d0), 100), vget_low_s16(e0), 208);
+                    const int32x4_t cg0_hi = vmlsl_n_s16(vmlsl_n_s16(round128, vget_high_s16(d0), 100), vget_high_s16(e0), 208);
+                    const int32x4_t cb0_lo = vmlal_n_s16(round128, vget_low_s16(d0), 516);
+                    const int32x4_t cb0_hi = vmlal_n_s16(round128, vget_high_s16(d0), 516);
+
+                    const int32x4_t cr1_lo = vmlal_n_s16(round128, vget_low_s16(e1), 409);
+                    const int32x4_t cr1_hi = vmlal_n_s16(round128, vget_high_s16(e1), 409);
+                    const int32x4_t cg1_lo = vmlsl_n_s16(vmlsl_n_s16(round128, vget_low_s16(d1), 100), vget_low_s16(e1), 208);
+                    const int32x4_t cg1_hi = vmlsl_n_s16(vmlsl_n_s16(round128, vget_high_s16(d1), 100), vget_high_s16(e1), 208);
+                    const int32x4_t cb1_lo = vmlal_n_s16(round128, vget_low_s16(d1), 516);
+                    const int32x4_t cb1_hi = vmlal_n_s16(round128, vget_high_s16(d1), 516);
+
+                    auto emit8 = [&](const uint8_t *yPtr, uint8_t *dstPtr,
+                                     int32x4_t crLo, int32x4_t crHi,
+                                     int32x4_t cgLo, int32x4_t cgHi,
+                                     int32x4_t cbLo, int32x4_t cbHi) noexcept
+                    {
+                        const uint8x8_t yRaw = vld1_u8(yPtr);
+                        const int16x8_t cy = vsubq_s16(vreinterpretq_s16_u16(vmovl_u8(yRaw)), c16);
+                        const int32x4_t yyLo = vmull_n_s16(vget_low_s16(cy), 298);
+                        const int32x4_t yyHi = vmull_n_s16(vget_high_s16(cy), 298);
+
+                        const uint8x8_t r8 = vqmovn_u16(vcombine_u16(
+                            vqshrun_n_s32(vaddq_s32(yyLo, crLo), 8),
+                            vqshrun_n_s32(vaddq_s32(yyHi, crHi), 8)));
+                        const uint8x8_t g8 = vqmovn_u16(vcombine_u16(
+                            vqshrun_n_s32(vaddq_s32(yyLo, cgLo), 8),
+                            vqshrun_n_s32(vaddq_s32(yyHi, cgHi), 8)));
+                        const uint8x8_t b8 = vqmovn_u16(vcombine_u16(
+                            vqshrun_n_s32(vaddq_s32(yyLo, cbLo), 8),
+                            vqshrun_n_s32(vaddq_s32(yyHi, cbHi), 8)));
+
+                        uint8x8x4_t rgba8;
+                        rgba8.val[0] = r8;
+                        rgba8.val[1] = g8;
+                        rgba8.val[2] = b8;
+                        rgba8.val[3] = alpha8;
+                        vst4_u8(dstPtr, rgba8);
+                    };
+
+                    emit8(yRow0 + x, dst0 + x * 4, cr0_lo, cr0_hi, cg0_lo, cg0_hi, cb0_lo, cb0_hi);
+                    emit8(yRow0 + x + 8, dst0 + (x + 8) * 4, cr1_lo, cr1_hi, cg1_lo, cg1_hi, cb1_lo, cb1_hi);
+                    emit8(yRow1 + x, dst1 + x * 4, cr0_lo, cr0_hi, cg0_lo, cg0_hi, cb0_lo, cb0_hi);
+                    emit8(yRow1 + x + 8, dst1 + (x + 8) * 4, cr1_lo, cr1_hi, cg1_lo, cg1_hi, cb1_lo, cb1_hi);
+                }
+            }
+        }
+#endif
         std::string ffmpegErrorString(int err)
         {
             std::array<char, AV_ERROR_MAX_STRING_SIZE> buffer{};
@@ -372,6 +461,45 @@ namespace ps2_stubs
                     return false;
                 }
 
+                MpegDecodedFrame decoded;
+                decoded.width = width;
+                decoded.height = height;
+                decoded.repeatPict = std::max(0, m_frame->repeat_pict);
+                decoded.pts90k = m_frame->best_effort_timestamp != AV_NOPTS_VALUE
+                                     ? m_frame->best_effort_timestamp
+                                     : -1;
+                decoded.rgba.resize(static_cast<size_t>(width) * static_cast<size_t>(height) * 4u);
+
+#if defined(__aarch64__) || defined(_M_ARM64)
+                static const bool forceSws = []
+                {
+                    const char *v = std::getenv("PS2X_MPEG_SWS");
+                    return v && *v == '1';
+                }();
+                const bool useNeonYuv =
+                    !forceSws &&
+                    srcFormat == AV_PIX_FMT_YUV420P &&
+                    (width & 15) == 0 &&
+                    (height & 1) == 0 &&
+                    m_frame->color_range != AVCOL_RANGE_JPEG &&
+                    m_frame->colorspace != AVCOL_SPC_BT709 &&
+                    m_frame->colorspace != AVCOL_SPC_BT2020_NCL &&
+                    m_frame->data[0] != nullptr &&
+                    m_frame->data[1] != nullptr &&
+                    m_frame->data[2] != nullptr;
+                if (useNeonYuv)
+                {
+                    yuv420pToRgbaNeon(
+                        m_frame->data[0], m_frame->linesize[0],
+                        m_frame->data[1], m_frame->linesize[1],
+                        m_frame->data[2], m_frame->linesize[2],
+                        decoded.rgba.data(), width * 4,
+                        width, height);
+                    frames.push_back(std::move(decoded));
+                    return true;
+                }
+#endif
+
                 if (!m_swsCtx ||
                     m_swsWidth != width ||
                     m_swsHeight != height ||
@@ -402,15 +530,6 @@ namespace ps2_stubs
                     m_swsHeight = height;
                     m_swsFormat = srcFormat;
                 }
-
-                MpegDecodedFrame decoded;
-                decoded.width = width;
-                decoded.height = height;
-                decoded.repeatPict = std::max(0, m_frame->repeat_pict);
-                decoded.pts90k = m_frame->best_effort_timestamp != AV_NOPTS_VALUE
-                                     ? m_frame->best_effort_timestamp
-                                     : -1;
-                decoded.rgba.resize(static_cast<size_t>(width) * static_cast<size_t>(height) * 4u);
 
                 uint8_t *dstData[4] = {decoded.rgba.data(), nullptr, nullptr, nullptr};
                 int dstLinesize[4] = {width * 4, 0, 0, 0};

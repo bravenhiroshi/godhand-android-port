@@ -1,3 +1,4 @@
+#include "godhand/azel_character.h"
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
@@ -28,6 +29,9 @@ void SetEffect_0x306528(uint8_t* __restrict rdram, R5900Context* __restrict ctx,
     }
 
     ctx->pc = 0x306528u;
+    if (__builtin_expect(godhand::AzelCharacterManager::instance().isPlayableAzel(), 0)) {
+        godhand::AzelCharacterManager::instance().onSetEffectEntry(rdram, ctx);
+    }
 
     {
         uint64_t bb_r3 = 0;

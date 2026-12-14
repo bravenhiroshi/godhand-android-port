@@ -1,4 +1,5 @@
 #include "runtime/ps2_async_vif.h"
+#include "runtime/performance_profiler.h"
 #include "ps2_runtime_macros.h"
 #include "runtime/ps2_memory.h"
 #include "runtime/ee_scheduler.h"
@@ -26,8 +27,16 @@ namespace ps2x::asyncvif
 {
     namespace
     {
+#if defined(__ANDROID__)
+        constexpr size_t kMaxQueuedJobs = 48u;
+        constexpr size_t kMaxQueuedGifBytes = 6u * 1024u * 1024u;
+#else
         constexpr size_t kMaxQueuedJobs = 64u;
         constexpr size_t kMaxQueuedGifBytes = 8u * 1024u * 1024u;
+#endif
+        std::atomic<uint32_t> s_queueDepth{0u};
+        std::atomic<ListedObserver> s_listedObserver{nullptr};
+        std::atomic<const GifObservers *> s_gifObservers{nullptr};
 
         struct Job
         {
@@ -46,7 +55,7 @@ namespace ps2x::asyncvif
 
         struct GifChunk
         {
-            std::vector<uint8_t> data;
+            ps2x::NoInitByteVector data;
             std::vector<GifPacketRef> packets;
         };
 
@@ -144,14 +153,15 @@ namespace ps2x::asyncvif
             bool busy = false;
             bool stop = false;
             alignas(64) SpinLock poolLock;
-            std::vector<std::vector<uint8_t>> spareBuffers;
+            std::vector<ps2x::NoInitByteVector> spareBuffers;
+            size_t spareBufferBytes = 0u;
             std::vector<std::vector<Item>> spareItemBags;
             std::thread thread;
             GifStage gif;
 
             Worker()
             {
-                spareBuffers.reserve(64u);
+                spareBuffers.reserve(256u);
                 spareItemBags.reserve(32u);
             }
         };
@@ -189,7 +199,7 @@ namespace ps2x::asyncvif
         {
             ThreadNaming::SetCurrentThreadName("GIFThread");
             ThreadPriority::RaiseCurrentThread(ThreadPriority::Level::AboveNormal);
-            godhand_set_thread_affinity_and_priority("GIFThread", 7, 6, -15);
+            godhand_set_thread_affinity_and_priority("GIFThread", 4, 3, -15);
             t_onGifStage = true;
             for (;;)
             {
@@ -281,7 +291,7 @@ namespace ps2x::asyncvif
         {
             ThreadNaming::SetCurrentThreadName("VUThread");
             ThreadPriority::RaiseCurrentThread(ThreadPriority::Level::Highest);
-            godhand_set_thread_affinity_and_priority("VUThread", 5, 4, -20);
+            godhand_set_thread_affinity_and_priority("VUThread", 6, 6, -20);
             ps2_enable_arm64_fast_fpcr();
             t_onWorker = true;
             const char *statsValue = std::getenv("PS2X_MTVU_STATS");
@@ -304,9 +314,13 @@ namespace ps2x::asyncvif
                                            { return worker.stop || !worker.jobs.empty(); });
                     }
                     if (worker.stop && worker.jobs.empty())
+                    {
+                        s_queueDepth.store(0u, std::memory_order_release);
                         return;
+                    }
                     job = std::move(worker.jobs.front());
                     worker.jobs.pop_front();
+                    s_queueDepth.store(static_cast<uint32_t>(worker.jobs.size()), std::memory_order_release);
                     worker.busy = true;
                     wakeIdleAfterPop = worker.idleWaiters > 0u;
                 }
@@ -319,12 +333,19 @@ namespace ps2x::asyncvif
 #endif
                 t_fbrst = job.fbrst;
                 PS2Memory &memory = *worker.memory;
+                const ListedObserver listedObserver = s_listedObserver.load(std::memory_order_relaxed);
+                if (listedObserver)
+                    for (const Item &item : job.items)
+                        if (item.kind == ItemKind::Vif1 && (!item.listed.empty() || !item.data.empty()))
+                            listedObserver(item.listed, item.data.data(), item.data.size(), 0);
                 for (Item &item : job.items)
                 {
-                    if (item.data.empty())
+                    if (item.data.empty() && !item.listed.live)
                         continue;
                     if (item.kind == ItemKind::GifPath3)
                         memory.submitGifPacket(GifPathId::Path3, item.data.data(), static_cast<uint32_t>(item.data.size()), false);
+                    else if (item.listed.live)
+                        memory.processVIF1Listed(item.data.data(), static_cast<uint32_t>(item.data.size()), item.listed);
                     else
                         memory.processVIF1Data(item.data.data(), static_cast<uint32_t>(item.data.size()));
                 }
@@ -356,12 +377,18 @@ namespace ps2x::asyncvif
                     }
                 }
                 {
+                    constexpr size_t kMaxSpareBuffers = 256u;
+                    constexpr size_t kMaxSpareBufferBytes = 4u * 1024u * 1024u;
                     SpinLockGuard poolGuard(worker.poolLock);
                     for (Item &item : job.items)
                     {
-                        if (worker.spareBuffers.size() < 64u && item.data.capacity() != 0u)
+                        item.listed.clear();
+                        const size_t cap = item.data.capacity();
+                        if (cap != 0u && worker.spareBuffers.size() < kMaxSpareBuffers &&
+                            worker.spareBufferBytes + cap <= kMaxSpareBufferBytes)
                         {
                             item.data.clear();
+                            worker.spareBufferBytes += cap;
                             worker.spareBuffers.push_back(std::move(item.data));
                         }
                     }
@@ -447,6 +474,16 @@ namespace ps2x::asyncvif
         }
     }
 
+    void setListedObserver(ListedObserver observer)
+    {
+        s_listedObserver.store(observer, std::memory_order_relaxed);
+    }
+
+    void setGifObservers(const GifObservers *observers)
+    {
+        s_gifObservers.store(observers, std::memory_order_relaxed);
+    }
+
     void setGifProcessor(std::function<void(const uint8_t *, uint32_t)> processor)
     {
         std::lock_guard<std::mutex> lock(s_bindMutex);
@@ -487,7 +524,9 @@ namespace ps2x::asyncvif
         packet.path = g_gsTracePath;
         if (chunk.data.capacity() < kGifChunkBytes)
             chunk.data.reserve(kGifChunkBytes);
-        chunk.data.insert(chunk.data.end(), data, data + sizeBytes);
+        const size_t oldSize = chunk.data.size();
+        chunk.data.resize(oldSize + sizeBytes);
+        std::memcpy(chunk.data.data() + oldSize, data, sizeBytes);
         chunk.packets.push_back(packet);
         // PATH1 (XGKICK) output goes to the GIF thread while the VU1 job still runs, instead of after it: the GS front
         // end overlaps the microprogram. Order is unchanged (chunks are processed in sequence). PS2X_MTVU_STREAM=0 off.
@@ -525,7 +564,7 @@ namespace ps2x::asyncvif
         return s_worker.load()->memory == &memory;
     }
 
-    std::vector<uint8_t> takeBuffer()
+    ps2x::NoInitByteVector takeBuffer()
     {
         Worker *worker = s_worker.load(std::memory_order_acquire);
         if (!worker)
@@ -533,8 +572,10 @@ namespace ps2x::asyncvif
         SpinLockGuard guard(worker->poolLock);
         if (worker->spareBuffers.empty())
             return {};
-        std::vector<uint8_t> buffer = std::move(worker->spareBuffers.back());
+        ps2x::NoInitByteVector buffer = std::move(worker->spareBuffers.back());
         worker->spareBuffers.pop_back();
+        const size_t cap = buffer.capacity();
+        worker->spareBufferBytes = worker->spareBufferBytes >= cap ? (worker->spareBufferBytes - cap) : 0u;
         return buffer;
     }
 
@@ -584,24 +625,24 @@ namespace ps2x::asyncvif
         bool wakeWorker = false;
         {
             std::unique_lock<std::mutex> lock(worker->mutex);
-            // Progressive micro-yield when queue depth reaches saturation threshold (28+ / 56+)
-            // Gives VUThread a microsecond window to drain without stalling EE in heavy OS thread sleep.
-            if (worker->jobs.size() >= (kMaxQueuedJobs * 7 / 8))
-            {
-                for (int spin = 0; spin < 4 && worker->jobs.size() >= kMaxQueuedJobs; ++spin)
-                {
-                    lock.unlock();
-                    std::this_thread::yield();
-                    lock.lock();
-                }
-            }
             if (worker->jobs.size() >= kMaxQueuedJobs)
             {
+                const auto waitStart = std::chrono::steady_clock::now();
                 WaiterCountGuard wg(worker->idleWaiters);
-                worker->idleCv.wait_for(lock, std::chrono::milliseconds(2), [&]
-                                    { return worker->jobs.size() < kMaxQueuedJobs; });
+                int loops = 0;
+                while (worker->jobs.size() >= kMaxQueuedJobs && !worker->stop && loops < 10)
+                {
+                    worker->idleCv.wait_for(lock, std::chrono::milliseconds(2), [&]
+                                            { return worker->stop || worker->jobs.size() < kMaxQueuedJobs; });
+                    ++loops;
+                }
+                const auto waitedNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                          std::chrono::steady_clock::now() - waitStart).count();
+                if (waitedNs > 0)
+                    g_perfHostWaitNs.fetch_add(static_cast<uint64_t>(waitedNs), std::memory_order_relaxed);
             }
             worker->jobs.push_back(std::move(job));
+            s_queueDepth.store(static_cast<uint32_t>(worker->jobs.size()), std::memory_order_release);
             wakeWorker = worker->workWaiters > 0u;
         }
         if (wakeWorker)
@@ -610,13 +651,7 @@ namespace ps2x::asyncvif
 
     extern "C" uint32_t ps2_async_vif_get_queue_depth()
     {
-        Worker *worker = s_worker;
-        if (!worker)
-            return 0u;
-        std::unique_lock<std::mutex> lock(worker->mutex, std::try_to_lock);
-        if (!lock.owns_lock())
-            return 1u;
-        return static_cast<uint32_t>(worker->jobs.size());
+        return s_queueDepth.load(std::memory_order_acquire);
     }
 
     namespace
@@ -753,6 +788,34 @@ namespace ps2x::asyncvif
         return pipelineBusy(memory);
     }
 
+    bool waitQueueBelow(PS2Memory &memory, uint32_t maxJobs, std::chrono::microseconds timeout)
+    {
+        if (s_queueDepth.load(std::memory_order_acquire) < maxJobs)
+            return false;
+        Worker *worker = s_worker;
+        if (!worker || worker->memory != &memory)
+            return false;
+        std::unique_lock<std::mutex> lock(worker->mutex);
+        if (worker->jobs.size() < maxJobs || worker->stop)
+            return false;
+        WaiterCountGuard wg(worker->idleWaiters);
+        return !worker->idleCv.wait_for(lock, timeout, [&]
+                                        { return worker->stop || worker->jobs.size() < maxJobs; });
+    }
+
+    bool waitVuIdle(std::chrono::microseconds timeout)
+    {
+        Worker *worker = s_worker;
+        if (!worker || t_onWorker)
+            return true;
+        std::unique_lock<std::mutex> lock(worker->mutex);
+        if (worker->jobs.empty() && !worker->busy)
+            return true;
+        WaiterCountGuard wg(worker->idleWaiters);
+        return worker->idleCv.wait_for(lock, timeout, [&]
+                                        { return worker->jobs.empty() && !worker->busy; });
+    }
+
     bool vu1Busy(PS2Memory &memory)
     {
 #if defined(__ANDROID__)
@@ -841,9 +904,11 @@ namespace ps2x::asyncvif
             std::lock_guard<std::mutex> lock(worker->mutex);
             worker->stop = true;
         }
+        worker->idleCv.notify_all();
         worker->workCv.notify_all();
         if (worker->thread.joinable())
             worker->thread.join();
+        s_queueDepth.store(0u, std::memory_order_release);
         {
             std::lock_guard<std::mutex> lock(worker->gif.mutex);
             worker->gif.stop = true;

@@ -155,6 +155,9 @@ void pcsx2gs_update_window(void *hwnd, uint32_t width, uint32_t height);
 void pcsx2gs_set_frameskip(int32_t mode);
 int32_t pcsx2gs_get_frameskip(void);
 void pcsx2gs_set_ultra_potato(int32_t enabled);
+void pcsx2gs_flush_shader_cache(int wait_for_disk);
+int pcsx2gs_warm_vulkan(const char *resources, const char *cache,
+                        void (*progress_cb)(int done, int total, void *user), void *user);
 
 #ifdef __cplusplus
 }

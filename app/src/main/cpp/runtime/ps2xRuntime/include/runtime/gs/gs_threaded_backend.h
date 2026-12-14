@@ -3,6 +3,8 @@
 #include "runtime/gs/gs_backend.h"
 #include "runtime/gs/gs_backend_state.h"
 
+#include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <cstdint>
 #include <deque>
@@ -48,6 +50,9 @@ public:
     void RawGif(const uint8_t *data, uint32_t sizeBytes) override;
     void VSync(const GSVSyncRegs &regs) override;
     void GsReset() override;
+
+    static uint32_t PendingVSyncCount() noexcept;
+    static void WaitPendingVSyncBelow(uint32_t maxPending, std::chrono::microseconds timeout) noexcept;
 
     bool ExportState(GSBackendState &out) override;
     bool ImportState(const GSBackendState &state) override;

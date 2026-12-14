@@ -1,3 +1,4 @@
+#include "godhand/azel_character.h"
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
@@ -39,6 +40,9 @@ void cSndSeVoice_Setup_0x2cdff0(uint8_t* __restrict rdram, R5900Context* __restr
     }
 
     ctx->pc = 0x2cdff0u;
+    if (__builtin_expect(godhand::AzelCharacterManager::instance().isPlayableAzel(), 0)) {
+        godhand::AzelCharacterManager::instance().onSeVoiceSetupEntry(rdram, ctx, runtime);
+    }
 
     {
         uint64_t bb_r5 = Ps2GetGprU64(ctx, 5);

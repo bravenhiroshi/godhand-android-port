@@ -354,10 +354,13 @@ static void applyAffinity(ThreadRole role, const char* name, int requestedNice) 
             case ThreadRole::AUDIO_SPU2:
             case ThreadRole::HOST_PUMP:
             default:
-                if (big_cores.size() >= 4)
-                    CPU_SET(big_cores[3], &mask);
-                for (int c : little_cores)
-                    CPU_SET(c, &mask);
+                if (!little_cores.empty()) {
+                    for (int c : little_cores)
+                        CPU_SET(c, &mask);
+                } else {
+                    for (int bc : big_cores)
+                        CPU_SET(bc, &mask);
+                }
                 targetNice = (role == ThreadRole::GIF_WORKER) ? -16 :
                              (role == ThreadRole::IOP_WORKER) ? -15 :
                              (role == ThreadRole::AUDIO_SPU2) ? -16 : -2;
@@ -383,10 +386,9 @@ static void applyAffinity(ThreadRole role, const char* name, int requestedNice) 
                 break;
         }
     } else {
-        // 2 Big cores + 4/6 Little cores (Dimensity 1080/920/700, Snapdragon 695, 480, Dimensity 7050 dual-A78):
-        // Big Core 0: 100% EXCLUSIVELY DEDICATED TO EE_MAIN (Zero thread preemption -> locked 30 EE FPS!)
-        // Big Core 1: SHARED BY GS_RENDERER + VU1_WORKER + IOP_WORKER (~65% combined load on Big Core 1)
-        // Little Cores: GIF_WORKER, AUDIO_SPU2, and HOST_PUMP
+        // 2 Big cores + 4/6 Little cores (Snapdragon 695, 480, Dimensity 700/920/1080/7050):
+        // Dedicate Big Core 0 exclusively to EE_MAIN (nice -20) and share Big Core 1 between
+        // VU1_WORKER (nice -19) and GS_RENDERER (nice -18) so Vulkan draw submission stays fast.
         switch (role) {
             case ThreadRole::EE_MAIN:
                 CPU_SET(big_cores[0], &mask);
@@ -394,16 +396,23 @@ static void applyAffinity(ThreadRole role, const char* name, int requestedNice) 
                 break;
             case ThreadRole::VU1_WORKER:
                 CPU_SET(big_cores[1], &mask);
-                targetNice = -18;
+                targetNice = -19;
                 break;
             case ThreadRole::GS_RENDERER:
-            case ThreadRole::IOP_WORKER:
                 CPU_SET(big_cores[1], &mask);
                 targetNice = -18;
                 break;
+            case ThreadRole::IOP_WORKER:
+                for (size_t i = (little_cores.size() > 2 ? 2 : 0); i < little_cores.size(); ++i) {
+                    CPU_SET(little_cores[i], &mask);
+                }
+                targetNice = -10;
+                break;
             case ThreadRole::GIF_WORKER:
-                for (int lc : little_cores) CPU_SET(lc, &mask);
-                targetNice = -16;
+                for (size_t i = (little_cores.size() > 2 ? 1 : 0); i < little_cores.size(); ++i) {
+                    CPU_SET(little_cores[i], &mask);
+                }
+                targetNice = -15;
                 break;
             case ThreadRole::AUDIO_SPU2:
                 for (int lc : little_cores) CPU_SET(lc, &mask);
@@ -476,6 +485,15 @@ extern "C" void godhand_perf_get_tids(int32_t* out, int* count) {
     *count = c;
 }
 
+extern "C" void godhand_perf_get_named_tids(int32_t outTids[5]) {
+    if (!outTids) return;
+    outTids[0] = g_tidEE.load(std::memory_order_relaxed);
+    outTids[1] = g_tidVU.load(std::memory_order_relaxed);
+    outTids[2] = g_tidGS.load(std::memory_order_relaxed);
+    outTids[3] = g_tidGIF.load(std::memory_order_relaxed);
+    outTids[4] = g_tidIOP.load(std::memory_order_relaxed);
+}
+
 extern "C" void godhand_set_thread_affinity_and_priority(const char* name, int primaryCore, int fallbackCore, int niceVal) {
     if (name && *name) {
         char thread_name[16];
@@ -531,7 +549,11 @@ extern "C" void godhand_reassert_thread_affinities() {
             }
         }
         if (valid) {
-            sched_setaffinity(tid, sizeof(cpu_set_t), &mask);
+            cpu_set_t current{};
+            CPU_ZERO(&current);
+            if (sched_getaffinity(tid, sizeof(cpu_set_t), &current) != 0 || !CPU_EQUAL(&current, &mask)) {
+                sched_setaffinity(tid, sizeof(cpu_set_t), &mask);
+            }
             setpriority(PRIO_PROCESS, tid, targetNice);
         }
     };

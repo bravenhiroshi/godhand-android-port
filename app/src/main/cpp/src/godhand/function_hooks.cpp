@@ -1,4 +1,5 @@
 #include "godhand/function_hooks.h"
+#include "godhand/azel_character.h"
 #include "godhand/frame_patches.h"
 #include "godhand/godhand_perf.h"
 #include "godhand/freeze_watchdog.h"
@@ -97,12 +98,49 @@ namespace godhand
         {
             FunctionBinding binding;
             GuestFunction original = nullptr;
+            GuestFunction behind = nullptr; // replaceBehindObservers: runs in original's place, after observers
             std::vector<EntryObserver> observers;
-            std::shared_ptr<const std::vector<EntryObserver>> snapshot;
+            bool under = false; // keepUnderHooks: trampoline stays under every later replace()
         };
 
         std::mutex g_mutex;
         std::unordered_map<uint32_t, Hook> g_hooks;
+
+        // Lock-free reader snapshot: rebuilt under g_mutex whenever observers/behind change and published via one
+        // atomic release store so calls cost an atomic load + binary search instead of locking g_mutex.
+        struct ObservedEntry
+        {
+            uint32_t address = 0;
+            GuestFunction original = nullptr;
+            std::vector<EntryObserver> observers;
+        };
+        using ObservedTable = std::vector<ObservedEntry>;
+        std::atomic<const ObservedTable *> g_observed{nullptr};
+        std::vector<std::unique_ptr<const ObservedTable>> g_retiredTables; // protected by g_mutex
+
+        void publishObservedTable()
+        {
+            auto table = std::make_unique<ObservedTable>();
+            for (const auto &[address, hook] : g_hooks)
+            {
+                if (!hook.observers.empty() || hook.under)
+                    table->push_back(ObservedEntry{address, hook.behind ? hook.behind : hook.original, hook.observers});
+            }
+            std::sort(table->begin(), table->end(),
+                      [](const ObservedEntry &a, const ObservedEntry &b) { return a.address < b.address; });
+            g_observed.store(table.get(), std::memory_order_release);
+            g_retiredTables.push_back(std::move(table));
+        }
+
+        const ObservedEntry *findObserved(uint32_t address)
+        {
+            const ObservedTable *table = g_observed.load(std::memory_order_acquire);
+            if (!table)
+                return nullptr;
+            const auto it = std::lower_bound(table->begin(), table->end(), address,
+                                             [](const ObservedEntry &entry, uint32_t value) { return entry.address < value; });
+            return (it != table->end() && it->address == address) ? &*it : nullptr;
+        }
 
         const char *statusName(ReplacementStatus status)
         {
@@ -232,8 +270,14 @@ namespace godhand
                 return false;
             }
         }
+        else if (it->second.behind && it->second.observers.empty() && !it->second.under)
+        {
+            // A function replaced behind its observers before it had any: place trampoline in front of it now.
+            if (!m_runtime->replaceFunction(address, &FunctionHooks::observedTrampoline))
+                return false;
+        }
         it->second.observers.push_back(std::move(observer));
-        it->second.snapshot = std::make_shared<const std::vector<EntryObserver>>(it->second.observers);
+        publishObservedTable();
         return true;
     }
 
@@ -251,35 +295,93 @@ namespace godhand
         return m_runtime->replaceFunction(address, implementation);
     }
 
+    GuestFunction FunctionHooks::replaceBehindObservers(uint32_t address, std::string name, GuestFunction implementation,
+                                                        ReplacementStatus status, std::string reason)
+    {
+        if (!m_runtime || !m_runtime->hasFunction(address))
+            return nullptr;
+        std::lock_guard<std::mutex> lock(g_mutex);
+        auto it = g_hooks.find(address);
+        if (it == g_hooks.end())
+        {
+            Hook hook;
+            hook.original = m_runtime->lookupFunction(address);
+            it = g_hooks.emplace(address, std::move(hook)).first;
+        }
+        Hook &hook = it->second;
+        GuestFunction fallback = nullptr;
+        if (!hook.observers.empty() || hook.under)
+        {
+            fallback = hook.behind ? hook.behind : hook.original;
+            hook.behind = implementation;
+            publishObservedTable();
+            reason += " (behind its entry observers)";
+        }
+        else
+        {
+            fallback = m_runtime->lookupFunction(address);
+            hook.behind = implementation;
+            if (!m_runtime->replaceFunction(address, implementation))
+            {
+                hook.behind = nullptr;
+                return nullptr;
+            }
+        }
+        hook.binding = FunctionBinding{address, std::move(name), status, std::move(reason)};
+        return fallback;
+    }
+
+    bool FunctionHooks::keepUnderHooks(uint32_t address, std::string name, GuestFunction entry)
+    {
+        if (!m_runtime || !m_runtime->hasFunction(address))
+            return false;
+        std::lock_guard<std::mutex> lock(g_mutex);
+        if (g_hooks.count(address))
+        {
+            GH_ERROR(Hook, "0x" << std::hex << address << " (" << name << "): hooked already, cannot keep under hooks");
+            return false;
+        }
+        Hook hook;
+        hook.original = m_runtime->lookupFunction(address);
+        hook.under = true;
+        hook.binding = FunctionBinding{address, name, ReplacementStatus::Observed, "observers and natives under hooks"};
+        g_hooks.emplace(address, std::move(hook));
+        if (!m_runtime->replaceFunction(address, entry))
+        {
+            g_hooks.erase(address);
+            return false;
+        }
+        publishObservedTable();
+        return true;
+    }
+
+    void FunctionHooks::runUnder(uint32_t address, uint8_t *rdram, R5900Context *ctx, PS2Runtime *runtime)
+    {
+        ctx->pc = address;
+        observedTrampoline(rdram, ctx, runtime);
+    }
+
+    void FunctionHooks::runEntryObservers(uint32_t address, uint8_t *rdram, R5900Context *ctx, PS2Runtime *runtime)
+    {
+        if (const ObservedEntry *entry = findObserved(address))
+            for (const EntryObserver &observer : entry->observers)
+                observer(rdram, ctx, runtime);
+    }
+
     void FunctionHooks::observedTrampoline(uint8_t *rdram, R5900Context *ctx, PS2Runtime *runtime)
     {
         // The dispatcher stores the called address in ctx->pc before invoking the slot.
         const uint32_t address = ctx->pc;
-        GuestFunction original = nullptr;
-        std::vector<EntryObserver> observers;
-        std::shared_ptr<const std::vector<EntryObserver>> snapshot;
-        static const bool fast = [] {
-            const char *setting = std::getenv("GODHAND_FAST_OBSERVERS");
-            return !setting || std::string_view(setting) != "0";
-        }();
+        const ObservedEntry *entry = findObserved(address);
+        if (!entry)
         {
-            std::lock_guard<std::mutex> lock(g_mutex);
-            const auto it = g_hooks.find(address);
-            if (it == g_hooks.end())
-            {
-                GH_ERROR(Hook, "trampoline entered with unknown pc 0x" << std::hex << address);
-                runtime->requestStop();
-                return;
-            }
-            original = it->second.original;
-            if (fast)
-                snapshot = it->second.snapshot;
-            else
-                observers = it->second.observers;
+            GH_ERROR(Hook, "trampoline entered with unknown pc 0x" << std::hex << address);
+            runtime->requestStop();
+            return;
         }
-        for (const auto &observer : snapshot ? *snapshot : observers)
+        for (const EntryObserver &observer : entry->observers)
             observer(rdram, ctx, runtime);
-        original(rdram, ctx, runtime);
+        entry->original(rdram, ctx, runtime);
     }
 
     void FunctionHooks::logBindings() const
@@ -1221,7 +1323,7 @@ namespace godhand
                     godhand_perf_record_game_frame();
                     godhand::notifyFrameHeartbeat();
                     static uint32_t s_affinityReassertCounter = 0;
-                    if (++s_affinityReassertCounter >= 300) {
+                    if (++s_affinityReassertCounter >= 120) {
                         s_affinityReassertCounter = 0;
                         godhand_reassert_thread_affinities();
                     }
@@ -1508,5 +1610,7 @@ namespace godhand
                 ReplacementStatus::Native,
                 "Save menu empty string freeze guard (Kamite Oct 27)");
         }
+
+        AzelCharacterManager::instance().attachHooks(runtime);
     }
 }

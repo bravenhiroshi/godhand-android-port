@@ -146,6 +146,10 @@ class IsoCacheProcessor(private val context: Context) {
             if (!tfx.exists() || tfx.length() == 0L) {
                 copyAssetFolder("resources", resDir)
             }
+            val warmList = File(resDir, "gs_warm/vulkan.bin")
+            if (!warmList.exists() || warmList.length() == 0L) {
+                copyAssetFolder("resources/gs_warm", File(resDir, "gs_warm"))
+            }
             // Ensure MODULES/IRX.IMS is unpacked if present
             val ims = File(cacheDir, "MODULES/IRX.IMS")
             val sdrdrv = File(cacheDir, "MODULES/SDRDRV.IRX")

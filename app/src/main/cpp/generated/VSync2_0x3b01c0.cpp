@@ -1,3 +1,4 @@
+#include "godhand/frame_wait.h"
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
@@ -131,6 +132,7 @@ label_3b0210:
         const bool branch_taken_0x3b0224 = (GPR_U64(ctx, 2) == GPR_U64(ctx, 0));
         if (branch_taken_0x3b0224) {
             ctx->pc = 0x3B0210u;
+            kamite::vsync2WaitIdle(rdram, ctx, runtime);
             if (runtime->eeCheckpointDue()) {
                 return;
             }

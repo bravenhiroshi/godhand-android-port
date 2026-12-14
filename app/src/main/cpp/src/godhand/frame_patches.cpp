@@ -32,6 +32,8 @@
 // next frame (0x30ADD8..0x30ADF0), where the pnach's stick hook ran; the per-vblank writes run there too, once per
 // game frame.
 #include "godhand/frame_patches.h"
+#include "kamite/cloth_pace.h"
+#include "godhand/frame_wait.h"
 #include "godhand/cheats_engine.h"
 #include "godhand/function_hooks.h"
 #include "godhand/game_layout.h"
@@ -74,7 +76,7 @@ using godhand::GuestFunction;
 
 static std::mutex g_patchRegistryMutex;
 static std::vector<std::string> g_patchFlagNames;
-static std::atomic<uint32_t> g_ps2xPatchFlags{0};
+std::atomic<uint32_t> g_ps2xPatchFlags{0};
 static std::unordered_map<std::string, PS2Runtime::RecompiledFunction> g_hostHooks;
 
 inline uint32_t fastPatchFlagMask(const char *name) noexcept
@@ -1400,8 +1402,9 @@ namespace kamite
             s_prevFrameStart = now;
 
             const uint64_t idleCycles = g_perfAccumEeIdleCycles.exchange(0u, std::memory_order_relaxed);
+            const uint64_t hostWaitNs = g_perfHostWaitNs.exchange(0u, std::memory_order_relaxed);
             // PS2 EE clock is 294.912 MHz -> 294912 cycles per millisecond
-            const float idleMs = static_cast<float>(idleCycles) / 294912.0f;
+            const float idleMs = static_cast<float>(idleCycles) / 294912.0f + static_cast<float>(hostWaitNs) * 1e-6f;
             const float workMs = (wallMs > idleMs) ? (wallMs - idleMs) : 0.0f;
             g_perfLastEeWorkMs.store(workMs, std::memory_order_relaxed);
             g_perfLastEeIdleMs.store(idleMs, std::memory_order_relaxed);
@@ -1756,9 +1759,8 @@ namespace kamite
         // Before sqc2 vf0,0x70(sp) at 0x104064, the cloth step's entry (func_00104010: a0 the cloth object, s4 its work
         // block, a2 its nodes). Odd frame: keep the state. Even frame: put back the state the last even step left (if the
         // odd frame kept it), moved by the owner's odd-frame move.
-        void clothBegin(uint8_t *rdram, R5900Context *ctx, PS2Runtime *)
+        void clothBeginWithArgs(uint8_t *rdram, uint32_t cloth, uint32_t work, uint32_t nodes)
         {
-            const uint32_t cloth = GPR_U32(ctx, 4), work = GPR_U32(ctx, 20), nodes = GPR_U32(ctx, 6);
             const uint32_t frame = gameFrames(rdram);
             g_clothDisplay = skipFrame(rdram);
             if (!g_clothDisplay)
@@ -1803,6 +1805,10 @@ namespace kamite
                 for (int axis = 0; axis < 3; ++axis)
                     setRamF32(rdram, node + 0x30u + axis * 4u, ramF32(rdram, node + 0x30u + axis * 4u) * 0.5f);
             }
+        }
+        void clothBegin(uint8_t *rdram, R5900Context *ctx, PS2Runtime *)
+        {
+            clothBeginWithArgs(rdram, GPR_U32(ctx, 4), GPR_U32(ctx, 20), GPR_U32(ctx, 6));
         }
 
         void forgetClothAfterLoad(uint8_t *rdram)
@@ -2109,6 +2115,7 @@ namespace kamite
 
     void installFramePatches(PS2Runtime &runtime)
     {
+        kamite::installFrameWait();
         const bool is60 = (godhand::mobile::getFpsMode() == 1);
         g_fps60 = is60;
         g_fps60User = is60;
@@ -2371,6 +2378,20 @@ namespace kamite
     void rouletteSlideEndHook(uint8_t *rdram, R5900Context *ctx, PS2Runtime *runtime)
     {
         rouletteSlideEnd(rdram, ctx, runtime);
+    }
+
+    namespace cloth_pace
+    {
+        Pace current()
+        {
+            return Pace{g_isFps60Active.load(std::memory_order_relaxed), g_clothDisplay};
+        }
+
+        void beginReal(uint8_t *rdram, uint32_t cloth, uint32_t work, uint32_t nodes)
+        {
+            if (g_fps60 && rdram)
+                clothBeginWithArgs(rdram, cloth, work, nodes);
+        }
     }
 }
 

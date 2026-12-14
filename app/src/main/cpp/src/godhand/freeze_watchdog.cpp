@@ -4,6 +4,18 @@
 #include "ps2_runtime.h"
 #include "ps2_runtime_macros.h"
 #include "runtime/ee_scheduler.h"
+#include "runtime/gs/gs_threaded_backend.h"
+#include "runtime/performance_profiler.h"
+#include "runtime/ps2_async_vif.h"
+#if defined(GODHAND_PGO_GEN)
+#include <array>
+#include <cerrno>
+#endif
+
+extern "C" void ps2_audio_get_stats(uint32_t *outQueuedPct, uint32_t *outUnderruns);
+#if defined(__ANDROID__)
+extern "C" bool godhand_perf_is_surface_valid();
+#endif
 
 #include <algorithm>
 #include <atomic>
@@ -107,6 +119,117 @@ namespace godhand
 #endif
             return 0;
         }
+
+#if defined(GODHAND_PGO_GEN)
+        extern "C" void godhand_perf_get_named_tids(int32_t outTids[5]);
+        extern "C" void godhand_vu1_diag_consume(uint64_t *aotCalls, uint64_t *interpCalls, uint64_t *fallbackSteps, uint64_t *execNs);
+
+        struct ProcStatSample
+        {
+            uint64_t totalTicks = 0;
+            int cpuId = -1;
+            char state = '?';
+            bool valid = false;
+        };
+
+        ProcStatSample readProcStat(const char *path)
+        {
+            ProcStatSample out{};
+#if defined(__ANDROID__) || defined(__linux__)
+            std::FILE *fp = std::fopen(path, "r");
+            if (!fp)
+                return out;
+            char buf[1024]{};
+            const size_t n = std::fread(buf, 1, sizeof(buf) - 1, fp);
+            std::fclose(fp);
+            if (n == 0)
+                return out;
+            const char *rparen = std::strrchr(buf, ')');
+            if (!rparen)
+                return out;
+            const char *p = rparen + 1;
+            int idx = 0;
+            uint64_t utime = 0;
+            uint64_t stime = 0;
+            while (*p)
+            {
+                while (*p == ' ' || *p == '\t')
+                    ++p;
+                if (!*p || *p == '\n')
+                    break;
+                const char *tok = p;
+                while (*p && *p != ' ' && *p != '\t' && *p != '\n')
+                    ++p;
+                if (idx == 0)
+                    out.state = *tok;
+                else if (idx == 11)
+                    utime = std::strtoull(tok, nullptr, 10);
+                else if (idx == 12)
+                    stime = std::strtoull(tok, nullptr, 10);
+                else if (idx == 36)
+                {
+                    out.cpuId = std::atoi(tok);
+                    break;
+                }
+                ++idx;
+            }
+            if (idx >= 12)
+            {
+                out.totalTicks = utime + stime;
+                out.valid = true;
+            }
+#else
+            (void)path;
+#endif
+            return out;
+        }
+
+        void readCpuFreqSummary(char *outBuf, size_t outSize)
+        {
+#if defined(__ANDROID__) || defined(__linux__)
+            static bool s_cpufreqDenied = false;
+            if (s_cpufreqDenied)
+            {
+                std::snprintf(outBuf, outSize, "denied");
+                return;
+            }
+            long curKhz[8]{};
+            int okCount = 0;
+            for (int cpu = 0; cpu < 8; ++cpu)
+            {
+                char path[96];
+                std::snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpu%d/cpufreq/scaling_cur_freq", cpu);
+                std::FILE *fp = std::fopen(path, "r");
+                if (!fp)
+                {
+                    if (errno == EACCES || errno == EPERM)
+                    {
+                        s_cpufreqDenied = true;
+                        std::snprintf(outBuf, outSize, "denied");
+                        return;
+                    }
+                    continue;
+                }
+                long khz = 0;
+                if (std::fscanf(fp, "%ld", &khz) == 1 && khz > 0)
+                {
+                    curKhz[cpu] = khz;
+                    ++okCount;
+                }
+                std::fclose(fp);
+            }
+            if (okCount == 0)
+            {
+                std::snprintf(outBuf, outSize, "na");
+                return;
+            }
+            std::snprintf(outBuf, outSize, "S:%ld/%ld G:%ld/%ldMHz",
+                          curKhz[0] / 1000, curKhz[5] / 1000, curKhz[6] / 1000, curKhz[7] / 1000);
+#else
+            std::snprintf(outBuf, outSize, "na");
+#endif
+        }
+#endif
 
         void dumpFreezeDiagnostics(PS2Runtime *runtime, int64_t stallDurationMs)
         {
@@ -218,15 +341,73 @@ namespace godhand
             std::this_thread::sleep_for(std::chrono::seconds(4));
 
             bool isStalled = false;
+            bool dumpedFullDiag = false;
             int64_t lastDumpedStamp = 0;
             int64_t stallStartTimeMs = 0;
+
+#if defined(GODHAND_PGO_GEN)
+#if defined(__ANDROID__) || defined(__linux__)
+            const long clkTck = std::max(1L, sysconf(_SC_CLK_TCK));
+#else
+            const long clkTck = 100L;
+#endif
+            ProcStatSample prevProc = readProcStat("/proc/self/stat");
+            ProcStatSample prevThreads[5]{};
+            int64_t prevDiagNs = nowSteadyNs();
+            uint32_t samplePcs[20]{};
+            uint16_t sampleCounts[20]{};
+            int uniquePcs = 0;
+            int totalSamples = 0;
+            int diagTick = 0;
+#else
             int perfReportCounter = 0;
+#endif
 
             while (g_watchdogRunning.load(std::memory_order_relaxed))
             {
-                std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+#if defined(GODHAND_PGO_GEN)
+                for (int s = 0; s < 10; ++s)
+                {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+                    if (!g_watchdogRunning.load(std::memory_order_relaxed))
+                        break;
+                    const uint32_t pc = g_perfLastActiveGuestPc.load(std::memory_order_relaxed);
+                    if (pc != 0u)
+                    {
+                        ++totalSamples;
+                        bool found = false;
+                        for (int i = 0; i < uniquePcs; ++i)
+                        {
+                            if (samplePcs[i] == pc)
+                            {
+                                ++sampleCounts[i];
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (!found && uniquePcs < 20)
+                        {
+                            samplePcs[uniquePcs] = pc;
+                            sampleCounts[uniquePcs] = 1;
+                            ++uniquePcs;
+                        }
+                    }
+                }
+#else
+                std::this_thread::sleep_for(std::chrono::milliseconds(250));
+#endif
                 if (!g_watchdogRunning.load(std::memory_order_relaxed))
                     break;
+
+#if defined(__ANDROID__)
+                if (!godhand_perf_is_surface_valid())
+                {
+                    notifyFrameHeartbeat();
+                    isStalled = false;
+                    dumpedFullDiag = false;
+                    continue;
+                }
+#endif
 
                 const int64_t lastNs = g_lastHeartbeatNs.load(std::memory_order_relaxed);
                 if (lastNs == 0)
@@ -238,37 +419,81 @@ namespace godhand
                 const int64_t nowNs = nowSteadyNs();
                 const int64_t stallMs = (nowNs - lastNs) / 1000000;
 
-                // Freeze / Stall Detection (threshold: 2500 ms)
-                if (stallMs >= 2500)
+                // Record any >= 450 ms EE stall directly into the persistent session log so audio/video freezes never vanish.
+                if (stallMs >= 450)
                 {
+                    PS2Runtime *rt = g_runtime.load(std::memory_order_relaxed);
                     if (!isStalled)
                     {
                         isStalled = true;
-                        stallStartTimeMs = nowNs / 1000000;
-                        lastDumpedStamp = lastNs;
-                        dumpFreezeDiagnostics(g_runtime.load(std::memory_order_relaxed), stallMs);
-                    }
-                    else if ((stallMs >= 5000 && stallMs < 6000) ||
-                             (stallMs >= 10000 && stallMs < 11000) ||
-                             (stallMs % 15000 < 1000))
-                    {
-                        // Repeat concise periodic stall reminder
-                        LOG_FREEZE_WARN("Game remains FROZEN: Stalled for %lld ms (no EE frame progress)",
-                                        static_cast<long long>(stallMs));
+                        dumpedFullDiag = false;
+                        stallStartTimeMs = (nowNs / 1000000) - stallMs;
+                        uint32_t eePc = 0u;
+                        int runningId = -1;
+                        const char *waitStr = "?";
+                        int waitId = -1;
+                        if (rt)
+                        {
+                            if (const R5900Context *ctx = rt->eeScheduler().currentContext())
+                                eePc = ctx->pc;
+                            const EeKernelSnapshot snap = rt->eeScheduler().snapshot();
+                            runningId = snap.runningThreadId;
+                            for (const EeThreadSnapshot &t : snap.threads)
+                            {
+                                if (t.id == snap.runningThreadId || t.status == EeThreadStatus::Running)
+                                {
+                                    waitStr = (t.status == EeThreadStatus::Running) ? "RUN" : waitName(t.waitReason);
+                                    waitId = t.waitId;
+                                    if (eePc == 0u)
+                                        eePc = t.pc;
+                                    break;
+                                }
+                            }
+                        }
+                        const uint32_t vuQ = ps2_async_vif_get_queue_depth();
+                        const uint32_t vsyncQ = GSThreadedBackend::PendingVSyncCount();
+                        uint32_t audFill = 0, audUnderruns = 0;
+                        ps2_audio_get_stats(&audFill, &audUnderruns);
+                        char note[256];
+                        std::snprintf(note, sizeof(note),
+                                      "[WATCHDOG] EE/Audio Stall >= %lld ms | PC: 0x%08X | Thr:%d(%s/%d) | VU1:Q%u VSyncQ:%u | Aud:%u%% U:%u",
+                                      static_cast<long long>(stallMs), eePc, runningId, waitStr, waitId,
+                                      vuQ, vsyncQ, audFill, audUnderruns);
+                        LOG_FREEZE_WARN("%s", note);
+                        godhand_perf_log_note(note);
                     }
 
-                    // Spinlock Unstick Safeguard: If EE is spinning waiting for VBlank counter at 0x0030ADD8..0x0030ADF0
-                    PS2Runtime *rt = g_runtime.load(std::memory_order_relaxed);
-                    if (rt)
+                    if (stallMs >= 2500)
                     {
-                        const R5900Context *ctx = rt->eeScheduler().currentContext();
-                        if (ctx && ctx->pc >= 0x0030ADD8u && ctx->pc <= 0x0030ADF0u)
+                        if (!dumpedFullDiag)
                         {
-                            uint32_t currentVblank = rt->memory().read32(0x753D80u);
-                            rt->memory().write32(0x753D80u, currentVblank + 2);
-                            LOG_FREEZE_WARN(">>> Watchdog auto-unsticking EE VBlank spinlock at 0x%08X (advanced vblank %u -> %u) <<<",
-                                            ctx->pc, currentVblank, currentVblank + 2);
-                            notifyFrameHeartbeat();
+                            dumpedFullDiag = true;
+                            lastDumpedStamp = lastNs;
+                            dumpFreezeDiagnostics(rt, stallMs);
+                        }
+                        else if ((stallMs >= 5000 && stallMs < 5300) ||
+                                 (stallMs >= 10000 && stallMs < 10300) ||
+                                 (stallMs % 15000 < 300))
+                        {
+                            LOG_FREEZE_WARN("Game remains FROZEN: Stalled for %lld ms (no EE frame progress)",
+                                            static_cast<long long>(stallMs));
+                        }
+
+                        // Spinlock Unstick Safeguard: If EE is spinning in func_0030AC40 waiting on VBlank counter (no movie)
+                        if (rt)
+                        {
+                            const R5900Context *ctx = rt->eeScheduler().currentContext();
+                            const uint8_t moviePolls = rt->memory().read8(0x5E79D0u + 0x90u);
+                            if (ctx && moviePolls == 0u &&
+                                ((ctx->pc >= 0x0030AD98u && ctx->pc <= 0x0030ADF0u) || ctx->pc == 0x002B4BC0u))
+                            {
+                                uint32_t currentVblank = rt->memory().read32(0x753D80u);
+                                rt->memory().write32(0x753D80u, currentVblank + 2);
+                                LOG_FREEZE_WARN(">>> Watchdog auto-unsticking EE VBlank spinlock at 0x%08X (advanced vblank %u -> %u) <<<",
+                                                ctx->pc, currentVblank, currentVblank + 2);
+                                godhand_perf_log_note("[WATCHDOG] Auto-unstuck VBlank spinlock >= 2500 ms");
+                                notifyFrameHeartbeat();
+                            }
                         }
                     }
                 }
@@ -276,12 +501,122 @@ namespace godhand
                 {
                     // Heartbeat recovered!
                     const int64_t totalStallMs = (nowNs / 1000000) - stallStartTimeMs;
-                    LOG_FREEZE_WARN(">>> GAME RECOVERED: Stall resolved after %lld ms. Normal gameplay resumed! <<<",
-                                    static_cast<long long>(totalStallMs));
+                    char recNote[160];
+                    std::snprintf(recNote, sizeof(recNote),
+                                  "[WATCHDOG] Game resumed after %lld ms EE stall",
+                                  static_cast<long long>(totalStallMs));
+                    LOG_FREEZE_WARN("%s", recNote);
+                    godhand_perf_log_note(recNote);
                     isStalled = false;
+                    dumpedFullDiag = false;
                 }
 
-                // Periodic Performance Logging (every 3 seconds when game is running smoothly)
+                // Periodic Performance Logging
+#if defined(GODHAND_PGO_GEN)
+                if (++diagTick % 2 == 0)
+                {
+                    const int64_t diagNowNs = nowSteadyNs();
+                    const double elapsedSec = std::max(0.2, static_cast<double>(diagNowNs - prevDiagNs) / 1e9);
+                    prevDiagNs = diagNowNs;
+
+                    const ProcStatSample curProc = readProcStat("/proc/self/stat");
+                    double procCpuPct = 0.0;
+                    if (curProc.valid && prevProc.valid && curProc.totalTicks >= prevProc.totalTicks)
+                    {
+                        procCpuPct = (static_cast<double>(curProc.totalTicks - prevProc.totalTicks) / static_cast<double>(clkTck) / elapsedSec) * 100.0;
+                    }
+                    prevProc = curProc;
+
+                    int32_t tids[5]{};
+                    godhand_perf_get_named_tids(tids);
+                    static constexpr const char *kNames[5] = {"EE", "VU", "GS", "GIF", "IOP"};
+                    char thrSummary[220]{};
+                    size_t thrOff = 0;
+                    for (int i = 0; i < 5; ++i)
+                    {
+                        if (tids[i] <= 0)
+                            continue;
+                        char tpath[64];
+                        std::snprintf(tpath, sizeof(tpath), "/proc/self/task/%d/stat", tids[i]);
+                        const ProcStatSample curT = readProcStat(tpath);
+                        double tPct = 0.0;
+                        if (curT.valid && prevThreads[i].valid && curT.totalTicks >= prevThreads[i].totalTicks)
+                        {
+                            tPct = (static_cast<double>(curT.totalTicks - prevThreads[i].totalTicks) / static_cast<double>(clkTck) / elapsedSec) * 100.0;
+                        }
+                        prevThreads[i] = curT;
+                        const int nW = std::snprintf(thrSummary + thrOff, sizeof(thrSummary) - thrOff,
+                                                     "%s%s:%.0f%%@c%d(%c)",
+                                                     (thrOff > 0 ? " " : ""), kNames[i], tPct, curT.cpuId, curT.state);
+                        if (nW > 0)
+                            thrOff = std::min(sizeof(thrSummary) - 1, thrOff + static_cast<size_t>(nW));
+                    }
+
+                    char clkSummary[64]{};
+                    readCpuFreqSummary(clkSummary, sizeof(clkSummary));
+
+                    float stats[6] = {0.0f};
+                    (void)godhand_perf_get_stats(stats, 6, nullptr, 0);
+                    const float presentFps = stats[0];
+                    const float avgMs = stats[1];
+                    const float worstMs = stats[2];
+                    const float eeFps = stats[3];
+                    const float eeSpeed = stats[4];
+                    const long rssMb = getProcessRssMb();
+
+                    uint64_t vuAot = 0, vuInterp = 0, vuFallback = 0, vuExecNs = 0;
+                    godhand_vu1_diag_consume(&vuAot, &vuInterp, &vuFallback, &vuExecNs);
+                    const double vuExecMsPerSec = (static_cast<double>(vuExecNs) / 1e6) / elapsedSec;
+                    const double hostWaitMsPerSec = (static_cast<double>(g_perfHostWaitNs.exchange(0u, std::memory_order_relaxed)) / 1e6) / elapsedSec;
+                    const uint32_t vuQ = ps2_async_vif_get_queue_depth();
+                    const uint32_t vsyncQ = GSThreadedBackend::PendingVSyncCount();
+                    const float eeWorkMs = g_perfLastEeWorkMs.load(std::memory_order_relaxed);
+                    const float eeIdleMs = g_perfLastEeIdleMs.load(std::memory_order_relaxed);
+                    uint32_t audFill = 0, audUnderruns = 0;
+                    ps2_audio_get_stats(&audFill, &audUnderruns);
+
+                    // Top 3 sampled Guest PCs
+                    int order[20];
+                    for (int i = 0; i < uniquePcs; ++i)
+                        order[i] = i;
+                    std::sort(order, order + uniquePcs, [&](int a, int b) {
+                        return sampleCounts[a] > sampleCounts[b];
+                    });
+                    char pcSummary[220]{};
+                    size_t pcOff = 0;
+                    const int topN = std::min(3, uniquePcs);
+                    for (int i = 0; i < topN; ++i)
+                    {
+                        const int idx = order[i];
+                        const int pct = (totalSamples > 0) ? ((static_cast<int>(sampleCounts[idx]) * 100) / totalSamples) : 0;
+                        const std::string lbl = guestLabel(samplePcs[idx]);
+                        const int nW = std::snprintf(pcSummary + pcOff, sizeof(pcSummary) - pcOff,
+                                                     "%s%s(%d%%)", (pcOff > 0 ? ", " : ""), lbl.c_str(), pct);
+                        if (nW > 0)
+                            pcOff = std::min(sizeof(pcSummary) - 1, pcOff + static_cast<size_t>(nW));
+                    }
+                    uniquePcs = 0;
+                    totalSamples = 0;
+
+                    char diagLine[768];
+                    std::snprintf(diagLine, sizeof(diagLine),
+                                  "[DIAG%s] Pres:%4.1f(%5.1f/%5.1fms) EE:%4.1f(%4.1f%%) Work:%.1fms Idle:%.1fms Wait:%.1fms/s RSS:%ldMB\n"
+                                  "  CPU Proc:%4.0f%% | %s | Clk:%s\n"
+                                  "  VU1 AOT:%llu Int:%llu FB:%llu Time:%.1fms/s | Q:%u VSync:%u | Aud:%u%% U:%u\n"
+                                  "  HotPCs: %s",
+                                  isStalled ? " STALL" : "",
+                                  presentFps, avgMs, worstMs, eeFps, eeSpeed, eeWorkMs, eeIdleMs, hostWaitMsPerSec, rssMb,
+                                  procCpuPct, thrSummary[0] ? thrSummary : "tids:pending", clkSummary,
+                                  static_cast<unsigned long long>(vuAot),
+                                  static_cast<unsigned long long>(vuInterp),
+                                  static_cast<unsigned long long>(vuFallback),
+                                  vuExecMsPerSec, vuQ, vsyncQ, audFill, audUnderruns,
+                                  pcSummary[0] ? pcSummary : "none");
+
+                    LOG_PERF("%s", diagLine);
+                    godhand_perf_log_note(diagLine);
+                }
+#else
                 if (!isStalled && (++perfReportCounter % 3 == 0))
                 {
                     float stats[6] = {0.0f};
@@ -300,6 +635,7 @@ namespace godhand
                                  static_cast<unsigned long long>(presents), rssMb);
                     }
                 }
+#endif
             }
         }
     } // namespace

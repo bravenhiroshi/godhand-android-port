@@ -5,6 +5,7 @@
 #include "../../ps2_iop_transport.h"
 #include "runtime/ps2_address.h"
 #include "runtime/ee_scheduler.h"
+#include "runtime/no_init_alloc.h"
 
 #include <algorithm>
 #include <array>
@@ -31,7 +32,12 @@ namespace ps2_stubs
         const uint32_t size = readStackU32(rdram, ctx, 20);
         if (size != 0u && srcAddr != 0u && dstAddr != 0u)
         {
-            std::vector<uint8_t> payload(size);
+            static thread_local ps2x::NoInitByteVector tlsPayload;
+            if (tlsPayload.capacity() > (1024u * 1024u) && size <= 65536u)
+            {
+                ps2x::NoInitByteVector().swap(tlsPayload);
+            }
+            tlsPayload.resize(size);
             bool valid = runtime != nullptr;
             for (uint32_t i = 0; i < size; ++i)
             {
@@ -41,9 +47,9 @@ namespace ps2_stubs
                     valid = false;
                     break;
                 }
-                payload[i] = *src;
+                tlsPayload[i] = *src;
             }
-            if (!valid || !runtime->writeIopMemory(dstAddr, payload.data(), payload.size()))
+            if (!valid || !runtime->writeIopMemory(dstAddr, tlsPayload.data(), size))
             {
                 setReturnS32(ctx, 0);
                 return;
@@ -516,11 +522,16 @@ namespace ps2_stubs
                                                             });
         }
 
-        std::vector<uint8_t> payload(size);
+        static thread_local ps2x::NoInitByteVector tlsPayload;
+        if (tlsPayload.capacity() > (1024u * 1024u) && size <= 65536u)
+        {
+            ps2x::NoInitByteVector().swap(tlsPayload);
+        }
+        tlsPayload.resize(size);
         if (!runtime || !runtime->isIopMemoryRange(srcAddr, size) ||
             !canAccessEeRange(rdram, dstAddr, size) ||
-            !runtime->readIopMemory(srcAddr, payload.data(), payload.size()) ||
-            !writeEeRange(rdram, dstAddr, payload.data(), size))
+            !runtime->readIopMemory(srcAddr, tlsPayload.data(), size) ||
+            !writeEeRange(rdram, dstAddr, tlsPayload.data(), size))
         {
             static uint32_t warnCount = 0;
             if (warnCount < 32u)
@@ -827,12 +838,16 @@ namespace ps2_stubs
                 }
                 const uint32_t sizeBytes = static_cast<uint32_t>(xfer.size);
                 std::array<uint8_t, 16384u> stackPayload;
-                std::vector<uint8_t> heapPayload;
+                static thread_local ps2x::NoInitByteVector tlsHeapPayload;
                 uint8_t *payloadPtr = stackPayload.data();
                 if (sizeBytes > stackPayload.size())
                 {
-                    heapPayload.resize(sizeBytes);
-                    payloadPtr = heapPayload.data();
+                    if (tlsHeapPayload.capacity() > (2u * 1024u * 1024u) && sizeBytes <= 262144u)
+                    {
+                        ps2x::NoInitByteVector().swap(tlsHeapPayload);
+                    }
+                    tlsHeapPayload.resize(sizeBytes);
+                    payloadPtr = tlsHeapPayload.data();
                 }
                 if (!readEeRange(rdram, xfer.src, payloadPtr, sizeBytes) || !runtime->writeIopMemory(xfer.dest, payloadPtr, sizeBytes))
                 {

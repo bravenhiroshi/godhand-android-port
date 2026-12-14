@@ -346,11 +346,11 @@ public:
                              GuestBranchKind kind,
                              const char *debugName);
 
-    PS2_FORCEINLINE bool callDirectStatic(uint8_t *rdram,
-                                          R5900Context *ctx,
-                                          RecompiledFunction targetFn,
-                                          uint32_t targetPc,
-                                          uint32_t fallthroughPc)
+    PS2_FORCEINLINE bool callDirectResolved(uint8_t *rdram,
+                                            R5900Context *ctx,
+                                            RecompiledFunction targetFn,
+                                            uint32_t targetPc,
+                                            uint32_t fallthroughPc)
     {
         ctx->pc = targetPc;
         if (__builtin_expect(eeCheckpointDue(8u), 0))
@@ -373,6 +373,27 @@ public:
         return ctx->pc == fallthroughPc;
     }
 
+    PS2_FORCEINLINE bool callDirectStatic(uint8_t *rdram,
+                                          R5900Context *ctx,
+                                          RecompiledFunction targetFn,
+                                          uint32_t targetPc,
+                                          uint32_t fallthroughPc)
+    {
+#if defined(__ANDROID__)
+        // Generated JAL sites pass the raw recompiled function pointer directly. Route base ELF calls
+        // (< 0x00500000) through the live fast jump table so kamite::native Rung 3/4 replacements,
+        // FunctionHooks, and HLE bindings are honored without sacrificing constant-offset codegen.
+        if (__builtin_expect(targetPc < 0x00500000u && m_fastJumpTablePtr != nullptr, 1))
+        {
+            if (const RecompiledFunction liveFn = m_fastJumpTablePtr[targetPc >> 2])
+            {
+                targetFn = liveFn;
+            }
+        }
+#endif
+        return callDirectResolved(rdram, ctx, targetFn, targetPc, fallthroughPc);
+    }
+
     PS2_FORCEINLINE bool callIndirectFast(uint8_t *rdram,
                                           R5900Context *ctx,
                                           uint32_t targetPc,
@@ -387,7 +408,7 @@ public:
         {
             if (const RecompiledFunction fn = m_fastJumpTablePtr[targetPc >> 2])
             {
-                return callDirectStatic(rdram, ctx, fn, targetPc, fallthroughPc);
+                return callDirectResolved(rdram, ctx, fn, targetPc, fallthroughPc);
             }
         }
 #endif

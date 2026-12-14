@@ -1,3 +1,4 @@
+#include "godhand/azel_character.h"
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
@@ -36,6 +37,9 @@ void func_00101EB8_0x101eb8(uint8_t* __restrict rdram, R5900Context* __restrict 
     }
 
     ctx->pc = 0x101eb8u;
+    if (__builtin_expect(godhand::AzelCharacterManager::instance().needsPackSync(), 0)) {
+        godhand::AzelCharacterManager::instance().onPlayerModelInitEntry(rdram, ctx);
+    }
 
     {
         uint64_t bb_r5 = 0;

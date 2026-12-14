@@ -7,13 +7,17 @@ std::atomic<uint64_t> g_perfAccumEeIdleCycles{0u};
 std::atomic<float> g_perfLastEeWorkMs{0.0f};
 std::atomic<float> g_perfLastEeIdleMs{0.0f};
 std::atomic<int64_t> g_perfFrameStartNs{0};
+std::atomic<uint64_t> g_perfHostWaitNs{0u};
 std::atomic<bool> g_perfSpikeLoggingEnabled{false};
 
 #include "ps2_log.h"
 #include "ps2_runtime_macros.h"
 #include "runtime/ps2_async_vif.h"
+#include "runtime/gs/gs_threaded_backend.h"
 #include "runtime/ps2_pnach.h"
 #include "GuestKernelMemory.h"
+
+extern "C" uint32_t ps2_async_vif_get_queue_depth();
 
 // Defined in ps2_memory.cpp: latches bits in INTC_STAT (W1C register).
 void ps2xRaiseIntcStat(uint32_t bits) noexcept;
@@ -132,7 +136,8 @@ namespace
             return (value && *value ? std::atof(value) : 7.0) * 1e6;
         }();
         const int64_t kTargetPhaseNs = static_cast<int64_t>(kTargetPhase60Ns * static_cast<double>(periodNs) / static_cast<double>(kEmulatedFieldNs));
-        constexpr int64_t kMaxStepNs = 250000;
+        // Cap per-field slew to <= 0.5% of host refresh (never > 250 us) so phase lock is invisible on 60/120 Hz.
+        const int64_t kMaxStepNs = std::min<int64_t>(250000, std::max<int64_t>(1, periodNs / 200));
         int64_t phase = std::chrono::duration_cast<std::chrono::nanoseconds>(target - lastVblank).count() % periodNs;
         if (phase < 0)
             phase += periodNs;
@@ -402,6 +407,7 @@ void EeScheduler::reset(uint8_t *rdram, const R5900Context &mainContext)
     m_rdram = rdram;
     m_readyQueues = {};
     m_threads.clear();
+    m_threadLookup.fill(nullptr);
     m_semaphores.clear();
     m_eventFlags.clear();
     m_alarms.clear();
@@ -466,7 +472,7 @@ void EeScheduler::reset(uint8_t *rdram, const R5900Context &mainContext)
     main.initialPriority = 0;
     main.currentPriority = 0;
     main.status = EeThreadStatus::Ready;
-    m_threads.emplace(main.id, std::move(main));
+    m_threadLookup[kMainThreadId] = &m_threads.emplace(main.id, std::move(main)).first->second;
     m_readyQueues[0].push_back(kMainThreadId);
     scheduleEvent(m_eeCycle + vblankPeriodCycles(),
                   std::chrono::steady_clock::now() + vblankPeriod(),
@@ -749,7 +755,8 @@ void EeScheduler::run()
                 // has passed, satisfy the wait immediately to lock framerate at 28-30 FPS instead of dropping to 15 FPS!
                 const int64_t frameStartNs = g_perfFrameStartNs.load(std::memory_order_relaxed);
                 const int64_t nowNs = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
-                const float elapsedCurFrameMs = (frameStartNs > 0 && nowNs > frameStartNs) ? static_cast<float>(nowNs - frameStartNs) * 1e-6f : 0.0f;
+                const int64_t hostWaitNs = static_cast<int64_t>(g_perfHostWaitNs.load(std::memory_order_relaxed));
+                const float elapsedCurFrameMs = (frameStartNs > 0 && nowNs > frameStartNs) ? std::max(0.0f, static_cast<float>(nowNs - frameStartNs - hostWaitNs) * 1e-6f) : 0.0f;
                 if (curVb >= 1u && curVb < reqVb && (elapsedCurFrameMs >= 27.5f || g_perfLastEeWorkMs.load(std::memory_order_relaxed) >= 27.5f))
                 {
                     *reinterpret_cast<uint32_t*>(m_rdram + 0x00753D80u) = reqVb;
@@ -858,7 +865,8 @@ bool EeScheduler::checkpointDue(uint32_t cycles) noexcept
                 uint32_t curVb = *reinterpret_cast<const uint32_t*>(m_rdram + 0x00753D80u);
                 const int64_t frameStartNs = g_perfFrameStartNs.load(std::memory_order_relaxed);
                 const int64_t nowNs = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
-                const float elapsedCurFrameMs = (frameStartNs > 0 && nowNs > frameStartNs) ? static_cast<float>(nowNs - frameStartNs) * 1e-6f : 0.0f;
+                const int64_t hostWaitNs = static_cast<int64_t>(g_perfHostWaitNs.load(std::memory_order_relaxed));
+                const float elapsedCurFrameMs = (frameStartNs > 0 && nowNs > frameStartNs) ? std::max(0.0f, static_cast<float>(nowNs - frameStartNs - hostWaitNs) * 1e-6f) : 0.0f;
                 if (curVb >= 1u && curVb < reqVb && (elapsedCurFrameMs >= 27.5f || g_perfLastEeWorkMs.load(std::memory_order_relaxed) >= 27.5f))
                 {
                     *reinterpret_cast<uint32_t*>(m_rdram + 0x00753D80u) = reqVb;
@@ -1135,7 +1143,11 @@ int EeScheduler::createThread(const EeThreadCreateParams &params)
     thread.initialPriority = params.priority;
     thread.currentPriority = params.priority;
     thread.status = EeThreadStatus::Dormant;
-    m_threads.emplace(id, std::move(thread));
+    GuestThread &stored = m_threads.emplace(id, std::move(thread)).first->second;
+    if (id > 0 && id <= kLastThreadId)
+    {
+        m_threadLookup[static_cast<size_t>(id)] = &stored;
+    }
     publishSnapshot();
     return id;
 }
@@ -1160,6 +1172,10 @@ int EeScheduler::deleteThread(int id, uint32_t &ownedStack)
     if (it->second.ownsStack)
     {
         ownedStack = it->second.stack;
+    }
+    if (id > 0 && id <= kLastThreadId)
+    {
+        m_threadLookup[static_cast<size_t>(id)] = nullptr;
     }
     m_threads.erase(it);
     publishSnapshot();
@@ -1209,6 +1225,10 @@ int EeScheduler::startThread(int id, uint32_t arg, const R5900Context &caller, b
     m_currentThreadId = 0;
     if (deleteThreadRecord && id != kMainThreadId)
     {
+        if (id > 0 && id <= kLastThreadId)
+        {
+            m_threadLookup[static_cast<size_t>(id)] = nullptr;
+        }
         m_threads.erase(id);
     }
     if (ownedStack != 0u)
@@ -1447,6 +1467,31 @@ int EeScheduler::rotateReadyQueue(int priority, bool interruptSafe)
     GuestThread *self = currentThread();
     if (self && self->currentPriority == priority)
     {
+        static uint32_t s_lastEmptyRotatePc = 0u;
+        static uint32_t s_emptyRotateStreak = 0u;
+        bool anyOtherReady = false;
+        for (int p = 0; p < kPriorityCount; ++p)
+        {
+            if (!m_readyQueues[static_cast<size_t>(p)].empty())
+            {
+                anyOtherReady = true;
+                break;
+            }
+        }
+        if (!anyOtherReady && !m_insideInterrupt)
+        {
+            const uint32_t pc = self->activeContext().pc;
+            s_emptyRotateStreak = (pc == s_lastEmptyRotatePc) ? (s_emptyRotateStreak + 1u) : 1u;
+            s_lastEmptyRotatePc = pc;
+            if (s_emptyRotateStreak >= 4u)
+            {
+                skipIdleCycles();
+            }
+        }
+        else
+        {
+            s_emptyRotateStreak = 0u;
+        }
         enqueueReady(*self);
         m_currentThreadId = 0;
         m_rescheduleRequested = true;
@@ -2235,14 +2280,34 @@ void EeScheduler::completeExternalWait(uint32_t type, uint64_t token, int result
     throw EeDispatcherTransfer{};
 }
 
+void EeScheduler::rebuildThreadLookup() noexcept
+{
+    m_threadLookup.fill(nullptr);
+    for (auto &[id, candidate] : m_threads)
+    {
+        if (id > 0 && id <= kLastThreadId)
+        {
+            m_threadLookup[static_cast<size_t>(id)] = &candidate;
+        }
+    }
+}
+
 GuestThread *EeScheduler::thread(int id)
 {
+    if (__builtin_expect(id > 0 && id <= kLastThreadId, 1))
+    {
+        return m_threadLookup[static_cast<size_t>(id)];
+    }
     auto it = m_threads.find(id);
     return it == m_threads.end() ? nullptr : &it->second;
 }
 
 const GuestThread *EeScheduler::thread(int id) const
 {
+    if (__builtin_expect(id > 0 && id <= kLastThreadId, 1))
+    {
+        return m_threadLookup[static_cast<size_t>(id)];
+    }
     auto it = m_threads.find(id);
     return it == m_threads.end() ? nullptr : &it->second;
 }
@@ -2677,12 +2742,30 @@ void EeScheduler::processDueDeadlines()
             // MTVU timing model (asyncvif::vblankWaitEnabled): the vblank waits for the VU/GIF workers. An interrupt that
             // comes in meanwhile (the GS handler kicks the next part of the frame) runs first, with the deadline taken
             // off the checkpoints like below; 100 ms without progress is logged and the vblank goes ahead.
-            if (vblankDue && ps2x::asyncvif::vblankWaitEnabled() && ps2x::asyncvif::active(m_runtime.memory()))
+            const bool asyncActive = ps2x::asyncvif::active(m_runtime.memory());
+            const bool strictVblankWait = ps2x::asyncvif::vblankWaitEnabled() && asyncActive;
+#if defined(__ANDROID__)
+            // Bound ahead-of-display frame/job drift without stalling normal multi-packet combat bursts.
+            // Fast frames (< 24 VU1 jobs and < 3 queued GS VSyncs) incur 0 wait; only true runaway backlog
+            // pauses briefly (max 8 ms) using wake-on-threshold condition variables.
+            const bool boundedBackpressure = !strictVblankWait && asyncActive &&
+                                             (ps2_async_vif_get_queue_depth() >= 24u ||
+                                              GSThreadedBackend::PendingVSyncCount() >= 3u);
+            if (vblankDue && (strictVblankWait || boundedBackpressure))
+#else
+            if (vblankDue && strictVblankWait)
+#endif
             {
                 lock.unlock();
                 const auto waitStart = std::chrono::steady_clock::now();
                 bool deferred = false;
-                while (ps2x::asyncvif::pipelineBusy(m_runtime.memory()))
+                auto stillWaiting = [&]() -> bool {
+                    if (strictVblankWait)
+                        return ps2x::asyncvif::pipelineBusy(m_runtime.memory());
+                    return ps2_async_vif_get_queue_depth() >= 20u ||
+                           GSThreadedBackend::PendingVSyncCount() >= 3u;
+                };
+                while (stillWaiting())
                 {
                     if (gsInterruptUnseen() || hasInterruptInvocation(m_pendingInvocations, currentThread()))
                     {
@@ -2690,7 +2773,9 @@ void EeScheduler::processDueDeadlines()
                         break;
                     }
 #if defined(__ANDROID__)
-                    if (std::chrono::steady_clock::now() - waitStart > std::chrono::milliseconds(12))
+                    const auto maxWait = strictVblankWait ? std::chrono::milliseconds(12)
+                                                          : std::chrono::milliseconds(8);
+                    if (std::chrono::steady_clock::now() - waitStart > maxWait)
                         break;
 #else
                     if (std::chrono::steady_clock::now() - waitStart > std::chrono::milliseconds(100))
@@ -2701,8 +2786,22 @@ void EeScheduler::processDueDeadlines()
                         break;
                     }
 #endif
-                    ps2x::asyncvif::waitPipelineIdle(m_runtime.memory(), std::chrono::microseconds(250));
+                    if (strictVblankWait)
+                    {
+                        ps2x::asyncvif::waitPipelineIdle(m_runtime.memory(), std::chrono::microseconds(250));
+                    }
+                    else if (ps2_async_vif_get_queue_depth() >= 20u)
+                    {
+                        ps2x::asyncvif::waitQueueBelow(m_runtime.memory(), 20u, std::chrono::microseconds(500));
+                    }
+                    else
+                    {
+                        GSThreadedBackend::WaitPendingVSyncBelow(3u, std::chrono::microseconds(500));
+                    }
                 }
+                const auto waitedNs = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() - waitStart).count();
+                if (waitedNs > 0)
+                    g_perfHostWaitNs.fetch_add(static_cast<uint64_t>(waitedNs), std::memory_order_relaxed);
                 lock.lock();
                 if (deferred)
                 {

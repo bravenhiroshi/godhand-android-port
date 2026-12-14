@@ -2,6 +2,7 @@
 
 #include "ps2x/state_io.h"
 #include "runtime/ps2_vu1.h"
+#include "runtime/ps2_vu1_native.h"
 #include "runtime/gs/ps2_gif_arbiter.h"
 #include "runtime/gs/gs_frontend.h"
 #include "runtime/ps2_memory.h"
@@ -4563,6 +4564,10 @@ struct VU1InterpreterAccess
         vu.advanceOneCycle();
         return ended ? StepResult::Ended : StepResult::Continue;
     }
+
+    static void nativeKick(VU1Interpreter &vu, uint32_t qwordAddress);
+    static bool runNative(VU1Interpreter &vu, Vu1NativeProgram program, const uint8_t *vuCode, uint8_t *vuData,
+                          uint32_t dataSize, GS &gs, PS2Memory *memory, uint32_t maxCycles);
 };
 
 void registerVu1CompiledProgram(uint64_t imageHash, VU1InterpreterAccess::CompiledProgram program);

@@ -1,3 +1,4 @@
+#include "godhand/azel_character.h"
 #include "godhand/frame_patches.h"
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
@@ -36,6 +37,9 @@ void moveMotion_0x157c18(uint8_t* __restrict rdram, R5900Context* __restrict ctx
 
     // 0x157c18: 0x27bdff30  addiu       $sp, $sp, -0xD0
     ctx->pc = 0x157c18u;
+    if (__builtin_expect((FAST_READ32(0x747A84u) & 0x20000000u) != 0u && godhand::AzelCharacterManager::instance().isPlayableAzel(), 0)) {
+        godhand::AzelCharacterManager::instance().onMoveMotionCutsceneGuard(rdram, ctx);
+    }
     if (ps2xPatchFlag("fps60")) {
         static PS2Runtime::RecompiledFunction hook = nullptr;
         if (!hook) hook = ps2xHostHook("km_fps60_hold_move_motion");

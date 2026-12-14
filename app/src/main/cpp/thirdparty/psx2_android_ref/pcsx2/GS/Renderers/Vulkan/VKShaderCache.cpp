@@ -31,7 +31,7 @@
 
 std::unique_ptr<VKShaderCache> g_vulkan_shader_cache;
 
-static u32 s_next_bad_shader_id = 0;
+static std::atomic<u32> s_next_bad_shader_id{0};
 
 namespace
 {
@@ -206,6 +206,13 @@ void dyn_shaderc::Close()
 #undef SHADERC_FUNCTIONS
 #undef SHADERC_INIT_FUNCTIONS
 
+static bool dyn_shaderc_open_locked()
+{
+	static std::mutex s_open_mutex;
+	std::lock_guard<std::mutex> lock(s_open_mutex);
+	return dyn_shaderc::Open();
+}
+
 static void DumpBadShader(std::string_view code, std::string_view errors)
 {
 	const std::string filename = Path::Combine(EmuFolders::Logs, fmt::format("pcsx2_bad_shader_{}.txt", ++s_next_bad_shader_id));
@@ -242,7 +249,7 @@ static const char* compilation_status_to_string(shaderc_compilation_status statu
 std::optional<VKShaderCache::SPIRVCodeVector> VKShaderCache::CompileShaderToSPV(u32 stage, std::string_view source, bool debug)
 {
 	std::optional<VKShaderCache::SPIRVCodeVector> ret;
-	if (!dyn_shaderc::Open())
+	if (!dyn_shaderc_open_locked())
 		return ret;
 
 	const GSShaderCompileIndicator::CompileTimer compile_timer;
@@ -352,7 +359,8 @@ VkPipelineCache VKShaderCache::GetPipelineCache(bool set_dirty /*= true*/)
 	if (m_pipeline_cache == VK_NULL_HANDLE)
 		return VK_NULL_HANDLE;
 
-	m_pipeline_cache_dirty |= set_dirty;
+	if (set_dirty)
+		m_pipeline_cache_dirty.store(true, std::memory_order_relaxed);
 	return m_pipeline_cache;
 }
 
@@ -481,6 +489,7 @@ bool VKShaderCache::ReadExistingShaderCache(const std::string& index_filename, c
 
 void VKShaderCache::CloseShaderCache()
 {
+	std::lock_guard<std::mutex> lock(m_shader_mutex);
 	if (m_index_file)
 	{
 		std::fclose(m_index_file);
@@ -509,7 +518,8 @@ bool VKShaderCache::CreateNewPipelineCache()
 		return false;
 	}
 
-	m_pipeline_cache_dirty = true;
+	m_pipeline_cache_dirty.store(true, std::memory_order_relaxed);
+	m_fresh = true;
 	return true;
 }
 
@@ -576,7 +586,7 @@ namespace
 
 bool VKShaderCache::FlushPipelineCache()
 {
-	if (m_pipeline_cache == VK_NULL_HANDLE || !m_pipeline_cache_dirty || m_pipeline_cache_filename.empty())
+	if (m_pipeline_cache == VK_NULL_HANDLE || !m_pipeline_cache_dirty.load(std::memory_order_relaxed) || m_pipeline_cache_filename.empty())
 		return false;
 
 	if (s_async_flush_busy.exchange(true, std::memory_order_acq_rel))
@@ -612,7 +622,7 @@ bool VKShaderCache::FlushPipelineCache()
 	}
 
 	data.resize(data_size);
-	m_pipeline_cache_dirty = false;
+	m_pipeline_cache_dirty.store(false, std::memory_order_relaxed);
 
 	std::string filename = m_pipeline_cache_filename;
 	{
@@ -629,6 +639,11 @@ bool VKShaderCache::FlushPipelineCache()
 	return true;
 }
 
+void VKShaderCache::WaitForPendingFlush()
+{
+	WaitForAsyncPipelineFlush();
+}
+
 void VKShaderCache::ClosePipelineCache()
 {
 	WaitForAsyncPipelineFlush();
@@ -636,7 +651,7 @@ void VKShaderCache::ClosePipelineCache()
 	if (m_pipeline_cache == VK_NULL_HANDLE)
 		return;
 
-	if (m_pipeline_cache_dirty && !m_pipeline_cache_filename.empty())
+	if (m_pipeline_cache_dirty.exchange(false, std::memory_order_acq_rel) && !m_pipeline_cache_filename.empty())
 	{
 		size_t data_size = 0;
 		if (vkGetPipelineCacheData(GSDeviceVK::GetInstance()->GetDevice(), m_pipeline_cache, &data_size, nullptr) == VK_SUCCESS && data_size > 0)
@@ -648,7 +663,6 @@ void VKShaderCache::ClosePipelineCache()
 				WritePipelineCacheBlob(m_pipeline_cache_filename, std::move(data));
 			}
 		}
-		m_pipeline_cache_dirty = false;
 	}
 
 	vkDestroyPipelineCache(GSDeviceVK::GetInstance()->GetDevice(), m_pipeline_cache, nullptr);
@@ -700,20 +714,21 @@ VKShaderCache::CacheIndexKey VKShaderCache::GetCacheKey(u32 type, const std::str
 std::optional<VKShaderCache::SPIRVCodeVector> VKShaderCache::GetShaderSPV(u32 type, std::string_view shader_code)
 {
 	const auto key = GetCacheKey(type, shader_code);
-	auto iter = m_index.find(key);
-	if (iter == m_index.end())
-		return CompileAndAddShaderSPV(key, shader_code);
-
-	std::optional<SPIRVCodeVector> spv = SPIRVCodeVector(iter->second.blob_size);
-
-	if (std::fseek(m_blob_file, iter->second.file_offset, SEEK_SET) != 0 ||
-		std::fread(spv->data(), sizeof(SPIRVCodeType), iter->second.blob_size, m_blob_file) != iter->second.blob_size)
 	{
-		Console.Error("Read blob from file failed, recompiling");
-		spv = CompileShaderToSPV(type, shader_code, GSConfig.UseDebugDevice);
+		std::lock_guard<std::mutex> lock(m_shader_mutex);
+		auto iter = m_index.find(key);
+		if (iter != m_index.end())
+		{
+			std::optional<SPIRVCodeVector> spv = SPIRVCodeVector(iter->second.blob_size);
+			if (m_blob_file &&
+				std::fseek(m_blob_file, iter->second.file_offset, SEEK_SET) == 0 &&
+				std::fread(spv->data(), sizeof(SPIRVCodeType), iter->second.blob_size, m_blob_file) == iter->second.blob_size)
+				return spv;
+			Console.Error("Read blob from file failed, recompiling");
+		}
 	}
 
-	return spv;
+	return CompileAndAddShaderSPV(key, shader_code);
 }
 
 VkShaderModule VKShaderCache::GetShaderModule(u32 type, std::string_view shader_code)
@@ -758,7 +773,8 @@ std::optional<VKShaderCache::SPIRVCodeVector> VKShaderCache::CompileAndAddShader
 	if (!spv.has_value())
 		return {};
 
-	if (!m_blob_file || std::fseek(m_blob_file, 0, SEEK_END) != 0)
+	std::lock_guard<std::mutex> lock(m_shader_mutex);
+	if (m_index.count(key) != 0 || !m_blob_file || !m_index_file || std::fseek(m_blob_file, 0, SEEK_END) != 0)
 		return spv;
 
 	CacheIndexData data;

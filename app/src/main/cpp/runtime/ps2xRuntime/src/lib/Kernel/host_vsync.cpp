@@ -10,8 +10,13 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <mutex>
 #include <thread>
 #include <vector>
+
+#if defined(__ANDROID__)
+#include "runtime/vblank_fit.h"
+#endif
 
 #if defined(_WIN32)
 #ifndef NOMINMAX
@@ -29,6 +34,14 @@ namespace
     std::atomic<int64_t> g_lastVblankNs{0};   // steady_clock time since epoch
     std::atomic<int64_t> g_periodNs{0};       // measured refresh period (smoothed)
     std::atomic<bool> g_threadStarted{false};
+
+#if defined(__ANDROID__)
+    std::mutex g_androidVblankMutex;
+    ps2x::VblankFit g_androidFitter;
+    std::atomic<int64_t> g_androidLastNs{0};
+    std::atomic<int64_t> g_androidPeriodNs{0};
+    std::atomic<bool> g_androidLocked{false};
+#endif
 
     int64_t steadyNs()
     {
@@ -149,6 +162,26 @@ void ps2xHostVsyncSetWindow(void *window) noexcept
     g_window.store(window, std::memory_order_release);
 }
 
+#if defined(__ANDROID__)
+extern "C" void ps2xAndroidReportVsyncNs(int64_t frameTimeNanos) noexcept
+{
+    if (frameTimeNanos <= 0)
+        return;
+    std::lock_guard<std::mutex> lock(g_androidVblankMutex);
+    g_androidFitter.pushSample(frameTimeNanos);
+    if (g_androidFitter.isLocked())
+    {
+        g_androidLastNs.store(g_androidFitter.lastVblankNs(), std::memory_order_relaxed);
+        g_androidPeriodNs.store(g_androidFitter.periodNs(), std::memory_order_relaxed);
+        g_androidLocked.store(true, std::memory_order_release);
+    }
+    else
+    {
+        g_androidLocked.store(false, std::memory_order_release);
+    }
+}
+#endif
+
 // The last vblank of the game window's monitor and its refresh period, on the steady_clock time base. Returns false
 // while there is no recent measurement (thread starting, monitor switch, no D3DKMT).
 bool ps2xHostVsync(std::chrono::steady_clock::time_point &lastVblank, std::chrono::nanoseconds &period) noexcept
@@ -174,6 +207,25 @@ bool ps2xHostVsync(std::chrono::steady_clock::time_point &lastVblank, std::chron
         period = std::chrono::nanoseconds(periodNs / multiply);
         lastVblank += period * ((steadyNs() - last) / period.count());
     }
+    return true;
+#elif defined(__ANDROID__)
+    if (!g_androidLocked.load(std::memory_order_acquire))
+        return false;
+    std::lock_guard<std::mutex> lock(g_androidVblankMutex);
+    if (!g_androidFitter.isLocked())
+        return false;
+    const int64_t last = g_androidFitter.lastVblankNs();
+    const int64_t periodNs = g_androidFitter.periodNs();
+    const int64_t now = steadyNs();
+    if (last <= 0 || periodNs <= 0 || (now - last) > 200000000)
+        return false;
+    int64_t latestVblank = last;
+    if (now > latestVblank)
+    {
+        latestVblank += ((now - latestVblank) / periodNs) * periodNs;
+    }
+    lastVblank = std::chrono::steady_clock::time_point(std::chrono::nanoseconds(latestVblank));
+    period = std::chrono::nanoseconds(periodNs);
     return true;
 #else
     (void)lastVblank;

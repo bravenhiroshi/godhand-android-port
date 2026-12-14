@@ -10,6 +10,7 @@
 #include "devices/iop_sio2.h"
 #include "devices/iop_spu2.h"
 #include "core/iop_cpu.h"
+#include "core/iop_blocks.h"
 #include "imports/iop_heaplib.h"
 #include "imports/iop_imports.h"
 #include "imports/iop_intrman.h"
@@ -599,8 +600,40 @@ namespace ps2x::iop::detail
             activeCpu = &cpu;
             g_iopLogCpu = &cpu;
             const uint64_t start = totalInstructions;
+            static const bool s_iopBlocksEnabled = []
+            {
+                const char *v = std::getenv("PS2X_IOP_BLOCKS");
+                return !(v && *v == '0');
+            }();
+            const bool allowBlocks = s_iopBlocksEnabled && histPeriod == 0u && tracePcs.empty();
             while (!cpu.stopped && !cpu.yielded && totalInstructions - start < instructionBudget)
             {
+                if (allowBlocks && !cpu.branchPending && (cpu.pc & 3u) == 0u &&
+                    cpu.pc != kThreadReturnSentinel && cpu.pc != kCallReturnSentinel &&
+                    physicalAddress(cpu.pc) < kRamSize)
+                {
+                    const bool irqPending = (cpu.cop0[12] & 3u) == 1u &&
+                                            memory.interruptControl() != 0u &&
+                                            (memory.interruptStatus() & memory.interruptMask()) != 0u;
+                    if (!irqPending)
+                    {
+                        const uint32_t remaining = instructionBudget - static_cast<uint32_t>(totalInstructions - start);
+                        const uint32_t ran = blockCache.runAt(cpu, memory, remaining);
+                        if (ran > 0u)
+                        {
+                            totalInstructions += ran;
+                            totalCycles += ran;
+                            if (!cpu.stopped && !cpu.yielded && interruptsEnabled())
+                            {
+                                if (__builtin_expect(!servicingDmaInterrupts && !pendingDmaInterrupts.empty(), 0))
+                                    servicePendingDmaInterrupts();
+                                if (__builtin_expect(!servicingGuestCallbacks && !pendingGuestCallbacks.empty(), 0))
+                                    servicePendingGuestCallbacks();
+                            }
+                            continue;
+                        }
+                    }
+                }
                 if (!step(cpu))
                     break;
                 // Interrupt-context work waits while the thread holds CpuSuspendIntr (I_CTRL = 0), as on the real IOP:
@@ -1463,6 +1496,7 @@ namespace ps2x::iop::detail
         IopSio2 sio2;
         IopSpu2 spu2;
         IopCpuCore cpuCore;
+        IopBlockCache blockCache;
         IopImportRegistry imports;
         IopLoadcore loadcore;
         std::map<int, Module> modules;

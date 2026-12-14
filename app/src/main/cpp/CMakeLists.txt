@@ -10,7 +10,7 @@ string(REGEX REPLACE "-march=[^ ]+" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
 string(REGEX REPLACE "-mtune=[^ ]+" "" CMAKE_C_FLAGS "${CMAKE_C_FLAGS}")
 string(REGEX REPLACE "-mtune=[^ ]+" "" CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
 
-set(GODHAND_PERF_FLAGS "-O3 -march=armv8-a+crc+simd -mtune=cortex-a53 -ffast-math -fno-finite-math-only -fno-signed-zeros -fno-math-errno -fno-trapping-math -fomit-frame-pointer -fvisibility-inlines-hidden -fno-semantic-interposition -mbranch-protection=none -DNDEBUG")
+set(GODHAND_PERF_FLAGS "-O3 -march=armv8-a+crc+simd -mtune=cortex-a55 -ffast-math -fno-finite-math-only -fno-signed-zeros -fno-math-errno -fno-trapping-math -fomit-frame-pointer -fvisibility-inlines-hidden -fno-semantic-interposition -mbranch-protection=none -DNDEBUG")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${GODHAND_PERF_FLAGS}")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${GODHAND_PERF_FLAGS}")
 
@@ -32,8 +32,8 @@ endif()
 
 add_compile_options(
     -include ${CMAKE_CURRENT_SOURCE_DIR}/simd_arm64_compat.h
-    -march=armv8-a+crc
-    -mtune=cortex-a53
+    -march=armv8-a+crc+simd
+    -mtune=cortex-a55
     -mbranch-protection=none
     -O3
     -ffast-math
@@ -47,6 +47,7 @@ add_compile_options(
     -finline-functions
     -fvisibility-inlines-hidden
     -fno-semantic-interposition
+    -fno-plt
     -Wno-unused-variable
     -Wno-unused-but-set-variable
     -Wno-sign-compare
@@ -60,6 +61,7 @@ add_link_options(
     -Wl,-O3
     -Wl,-z,noexecstack
     -Wl,-z,max-page-size=16384
+    -Wl,-z,common-page-size=16384
 )
 
 # 1. Third-Party Libraries (adrenotools, oboe, pcsx2-gs-android)
@@ -73,10 +75,45 @@ add_subdirectory(runtime)
 # 3. Recompiled SLUS_215.03 Unity Batches (65 batches) & SNR2 Module Unity Batches (81 modules)
 file(GLOB GODHAND_UNITY_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/generated_unity/gh_unity_batch_*.cpp")
 file(GLOB GODHAND_MODULE_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/generated_modules_unity/gh_mod_unity_*.cpp")
-file(GLOB GODHAND_HOST_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/godhand/*.cpp")
+file(GLOB GODHAND_HOST_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/godhand/*.cpp")
+
+set(KAMITE_RENDER_SOURCES
+    src/kamite/render/vu1_programs.cpp
+    src/kamite/render/scenery_strip.cpp
+    src/kamite/render/character_skin.cpp
+    src/kamite/render/clip_scenery.cpp
+)
+
+set(KAMITE_NATIVE_SOURCES
+    src/kamite/native/native.cpp
+    src/kamite/native/recording.cpp
+    src/kamite/native/draw_list.cpp
+    src/kamite/native/libvu0.cpp
+    src/kamite/native/packet.cpp
+    src/kamite/native/motion.cpp
+    src/kamite/native/collision.cpp
+    src/kamite/native/cloth.cpp
+)
+
+set_source_files_properties(${KAMITE_NATIVE_SOURCES} PROPERTIES
+    COMPILE_DEFINITIONS "KAMITE_RELEASE=1"
+)
+
+# Native VU1/EE code relies on exact VU single-step rounding and IEEE FPCR control (no FMA contraction or fast-math).
+set_source_files_properties(
+    src/kamite/render/scenery_strip.cpp
+    src/kamite/render/character_skin.cpp
+    src/kamite/render/clip_scenery.cpp
+    src/kamite/native/libvu0.cpp
+    src/kamite/native/packet.cpp
+    src/kamite/native/motion.cpp
+    src/kamite/native/collision.cpp
+    src/kamite/native/cloth.cpp
+    PROPERTIES COMPILE_OPTIONS "-fno-fast-math;-fsigned-zeros;-ffp-contract=off"
+)
 
 set_source_files_properties(${GODHAND_UNITY_SOURCES} ${GODHAND_MODULE_SOURCES} PROPERTIES
-    COMPILE_FLAGS "-O3 -ffast-math -fno-finite-math-only -mtune=cortex-a53 -falign-functions=16 -fno-stack-protector"
+    COMPILE_FLAGS "-O3 -ffast-math -fno-finite-math-only -mtune=cortex-a55 -falign-functions=16 -fno-stack-protector"
 )
 
 add_library(godhand_android SHARED
@@ -90,6 +127,8 @@ add_library(godhand_android SHARED
     src/godhand/save_state_manager.cpp
     src/godhand/menu_touch_controller.cpp
     ${GODHAND_HOST_SOURCES}
+    ${KAMITE_RENDER_SOURCES}
+    ${KAMITE_NATIVE_SOURCES}
     ${GODHAND_UNITY_SOURCES}
     ${GODHAND_MODULE_SOURCES}
 )
@@ -140,7 +179,7 @@ if(GODHAND_VU1_SOURCES)
         -fno-signed-zeros
         -fno-math-errno
         -fno-trapping-math
-        -mtune=cortex-a53
+        -mtune=cortex-a55
         -falign-functions=16
     )
     target_include_directories(godhand_vu1_code PRIVATE

@@ -42,6 +42,7 @@ namespace kamite
 // Global host hook functions used by instruction-level patches
 uint32_t ps2xPatchFlagMask(const char *name);
 void ps2xSetPatchFlag(const char *name, bool enabled);
+extern std::atomic<uint32_t> g_ps2xPatchFlags;
 
 inline bool ps2xPatchFlag(const char *name) noexcept
 {

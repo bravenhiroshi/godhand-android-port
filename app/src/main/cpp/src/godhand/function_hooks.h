@@ -41,6 +41,14 @@ namespace godhand
         // unchanged). Only calls that go through the dispatch table are seen (direct_tail_calls = false in the toml).
         bool observeEntry(uint32_t address, std::string name, EntryObserver observer);
         bool replace(uint32_t address, std::string name, GuestFunction implementation, ReplacementStatus status, std::string reason);
+        // Puts `implementation` in the function's place behind its entry observers: observers keep running first, now
+        // or if the address is observed later. Returns fallback (previous behind or original), or nullptr if absent.
+        GuestFunction replaceBehindObservers(uint32_t address, std::string name, GuestFunction implementation,
+                                             ReplacementStatus status, std::string reason);
+        // Keeps `address`'s entry observers and behind-observer replacements under every hook added later.
+        bool keepUnderHooks(uint32_t address, std::string name, GuestFunction entry);
+        static void runUnder(uint32_t address, uint8_t *rdram, R5900Context *ctx, PS2Runtime *runtime);
+        static void runEntryObservers(uint32_t address, uint8_t *rdram, R5900Context *ctx, PS2Runtime *runtime);
         GuestFunction original(uint32_t address) const;
         void logBindings() const;
 

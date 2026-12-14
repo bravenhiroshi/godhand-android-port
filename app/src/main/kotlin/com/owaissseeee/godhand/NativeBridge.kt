@@ -30,6 +30,12 @@ object NativeBridge {
     external fun setUltraPotatoMode(enabled: Boolean)
     external fun setResolutionScale(resScaleIdx: Int)
     external fun setAspectRatio(aspectIdx: Int)
+    external fun setPgoExternalDirectory(dirPath: String)
+    external fun flushPgoProfile(outPath: String)
+    external fun logDiagNote(note: String)
+    external fun flushShaderCache(syncWait: Boolean)
+    external fun warmVulkanShaders(resourcesDir: String, cacheDir: String, resScaleIdx: Int, ultraPotato: Boolean, progressCallback: ProgressListener?): Boolean
+    external fun onTrimMemory(level: Int)
     external fun setHudLayout(mode: Int)
     external fun setFpsMode(fpsIdx: Int)
     external fun setCheatBool(key: String, enabled: Boolean)
@@ -44,6 +50,9 @@ object NativeBridge {
     external fun isSpikeLoggingEnabled(): Boolean
     external fun getSessionSpikeLog(): String?
     external fun clearSessionSpikeLog()
+    external fun getCrashLog(): String?
+    external fun clearCrashLog()
+    external fun recordCrashLog(text: String)
 
     // Features: Audio, Roulette, HD Textures & Save States
     external fun setAudioChannelVolumes(master: Float, bgm: Float, sfx: Float, voice: Float)
@@ -75,7 +84,7 @@ object NativeBridge {
     const val FLAG_CUTSCENE_ACTIVE = 1 shl 18
 
     external fun getActiveMenuState(): Int
-    external fun pollFrameState(canRumble: Boolean): Long
+    external fun pollFrameState(canRumble: Boolean, vsyncFrameTimeNanos: Long): Long
     external fun onMenuTouchEvent(action: Int, x: Float, y: Float, dx: Float, dy: Float)
     external fun onMenuBackPressed(): Boolean
     external fun triggerCutsceneSkip()

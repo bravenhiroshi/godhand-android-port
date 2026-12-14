@@ -35,7 +35,7 @@ android {
                     "-std=c++20",
                     "-O3",
                     "-march=armv8-a+crc+simd",
-                    "-mtune=cortex-a53",
+                    "-mtune=cortex-a55",
                     "-ffast-math",
                     "-fno-finite-math-only",
                     "-fno-signed-zeros",

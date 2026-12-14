@@ -100,6 +100,7 @@ namespace ps2x::iop::detail
         m_interruptMask = 0;
         m_interruptControl = 1;
         m_dmaStart.reset();
+        invalidateAllCodePages();
     }
 
     uint8_t IopMemory::read8Slow(uint32_t address) const
@@ -285,7 +286,10 @@ namespace ps2x::iop::detail
         if (address > RamSize || size > RamSize - address)
             return;
         if (size != 0u)
+        {
             std::memset(m_owned.data() + address, 1, size);
+            invalidateCodeRange(address, size);
+        }
     }
 
     bool IopMemory::isHardwareAddress(uint32_t address) const

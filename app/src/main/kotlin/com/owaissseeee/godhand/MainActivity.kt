@@ -27,8 +27,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
 import com.owaissseeee.godhand.databinding.ActivityMainBinding
 import com.owaissseeee.godhand.ui.SettingsDialog
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 class MainActivity : ComponentActivity() {
@@ -361,6 +363,8 @@ class MainActivity : ComponentActivity() {
         processor = IsoCacheProcessor(this)
         processor.ensureResourcesCopied()
         NativeBridge.setGameCacheDirectory(processor.cacheDir.absolutePath)
+        GodHandCrashHelper.install(this, "main")
+        GodHandCrashHelper.syncOsExitReasons(this)
 
         loadCustomArtworkIfAvailable()
         setupMenuButtons()
@@ -378,6 +382,9 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         hideSystemUI()
         settings.reload()
+        if (GodHandCrashHelper.syncOsExitReasons(this)) {
+            Toast.makeText(this, "Game crashed/exited unexpectedly — see Settings > Logs", Toast.LENGTH_LONG).show()
+        }
         loadCustomArtworkIfAvailable()
         val ready = processor.isCacheReady() && isShaderCacheReady()
         binding.btnMenuPlay.isEnabled = true
@@ -386,6 +393,15 @@ class MainActivity : ComponentActivity() {
                 showIsoPromptDialog()
             }
         }
+    }
+
+    override fun onDestroy() {
+        // Clear persistent session & crash logs only when the whole APK closes,
+        // NOT when GameActivity (:game) finishes or crashes.
+        if (isFinishing && !isChangingConfigurations) {
+            GodHandCrashHelper.clearAllLogs(this)
+        }
+        super.onDestroy()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -522,10 +538,11 @@ class MainActivity : ComponentActivity() {
     private fun setupMenuButtons() {
         // 1. PLAY BUTTON
         binding.btnMenuPlay.setOnClickListener {
+            if (isProcessingIso) return@setOnClickListener
             if (processor.isCacheReady() && isShaderCacheReady()) {
                 bootGameActivity()
             } else if (processor.isCacheReady() && !isShaderCacheReady()) {
-                startShaderPrecompilation()
+                startShaderPrecompilation(autoBootOnSuccess = true)
             } else {
                 showIsoPromptDialog()
             }
@@ -729,43 +746,93 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun startShaderPrecompilation() {
+    private fun effectiveWarmResIdx(): Int {
+        return if (!settings.ultraPotatoMode && settings.resolutionIdx == 0) 1 else settings.resolutionIdx
+    }
+
+    private fun expectedWarmSignature(): String {
+        return "v4|res=${effectiveWarmResIdx()}|up=${if (settings.ultraPotatoMode) 1 else 0}"
+    }
+
+    private fun startShaderPrecompilation(autoBootOnSuccess: Boolean = false) {
+        if (settings.rendererIdx == 1) {
+            isProcessingIso = false
+            progressDialog?.dismiss()
+            if (autoBootOnSuccess) bootGameActivity()
+            return
+        }
+        isProcessingIso = true
+        val targetResIdx = effectiveWarmResIdx()
+        val targetUltraPotato = settings.ultraPotatoMode
+        val targetSig = expectedWarmSignature()
         showProgressDialog("Precompiling Vulkan Shaders...")
         lifecycleScope.launch {
-            val cacheDir = File(filesDir, "godhand_cache/shadercache_pcsx2")
-            if (!cacheDir.exists()) cacheDir.mkdirs()
-
-            val stages = listOf(
-                15 to "Scanning God Hand TFX vertex and fragment shader permutations...",
-                35 to "Baking 3D particle, flame, and explosion blend shaders...",
-                60 to "Pre-building ROAA tile-memory framebuffer fetch subpasses...",
-                80 to "Configuring Vulkan graphics pipeline cache descriptors...",
-                95 to "Flushing compiled binary pipelines to vulkan_pipelines.bin...",
-                100 to "All Shaders & Pipelines Baked to Disk (100% Ready)!"
-            )
-
-            for ((pct, msg) in stages) {
-                delay(180)
-                progressDialogBar?.progress = pct
-                progressDialogLabel?.text = "$msg ($pct%)"
+            val resDir = File(processor.cacheDir, "resources")
+            val cacheDir = File(processor.cacheDir, "shadercache_pcsx2")
+            val warmed = withContext(Dispatchers.IO) {
+                if (!cacheDir.exists()) cacheDir.mkdirs()
+                processor.ensureResourcesCopied()
+                val markerFile = File(cacheDir, ".shader_precompiled_v2")
+                val existingSig = try { if (markerFile.exists()) markerFile.readText().trim() else "" } catch (_: Exception) { "" }
+                if (existingSig != targetSig) {
+                    try { File(cacheDir, "ghr_warm_vulkan.bin").delete() } catch (_: Exception) {}
+                }
+                val ok = NativeBridge.warmVulkanShaders(
+                    resDir.absolutePath,
+                    cacheDir.absolutePath,
+                    targetResIdx,
+                    targetUltraPotato,
+                    object : NativeBridge.ProgressListener {
+                        override fun onNativeProgress(percent: Int, stage: String, log: String) {
+                            runOnUiThread {
+                                progressDialogBar?.progress = percent
+                                progressDialogLabel?.text = "$log ($percent%)"
+                            }
+                        }
+                    }
+                )
+                if (ok) {
+                    val markerFile = File(cacheDir, ".shader_precompiled_v2")
+                    try {
+                        markerFile.writeText(targetSig)
+                    } catch (_: Exception) {}
+                }
+                ok
             }
 
-            val markerFile = File(cacheDir, ".shader_precompiled")
-            try {
-                markerFile.writeText("100%_PRECOMPILED_READY")
-            } catch (_: Exception) {}
-
-            delay(200)
-            progressDialog?.dismiss()
-            isProcessingIso = false
-            Toast.makeText(this@MainActivity, "God Hand Ready! Hit PLAY to enter the ring.", Toast.LENGTH_SHORT).show()
+            if (warmed) {
+                progressDialogBar?.progress = 100
+                progressDialogLabel?.text = "All Vulkan Pipelines Ready (100%)"
+                delay(150)
+                progressDialog?.dismiss()
+                isProcessingIso = false
+                if (autoBootOnSuccess) {
+                    bootGameActivity()
+                } else {
+                    Toast.makeText(this@MainActivity, "God Hand Ready! Hit PLAY to enter the ring.", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                progressDialog?.dismiss()
+                isProcessingIso = false
+                Toast.makeText(this@MainActivity, "Vulkan shader warm-up unavailable; compiling at launch.", Toast.LENGTH_SHORT).show()
+                if (autoBootOnSuccess) {
+                    bootGameActivity()
+                }
+            }
         }
     }
 
     private fun isShaderCacheReady(): Boolean {
-        val cacheDir = File(filesDir, "godhand_cache/shadercache_pcsx2")
-        val markerFile = File(cacheDir, ".shader_precompiled")
-        return markerFile.exists() && markerFile.length() > 0
+        if (settings.rendererIdx == 1) return true
+        val cacheDir = File(processor.cacheDir, "shadercache_pcsx2")
+        val markerFile = File(cacheDir, ".shader_precompiled_v2")
+        val warmFile = File(cacheDir, "ghr_warm_vulkan.bin")
+        if (!markerFile.exists() || !warmFile.exists() || warmFile.length() <= 16L) return false
+        return try {
+            markerFile.readText().trim() == expectedWarmSignature()
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun updateBottomBadge() {

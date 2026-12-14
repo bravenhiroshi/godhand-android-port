@@ -8,6 +8,7 @@
 #include "GS/Renderers/Vulkan/GSTextureVK.h"
 #include "GS/Renderers/Vulkan/VKLoader.h"
 #include "GS/Renderers/Vulkan/VKStreamBuffer.h"
+#include "GSWarmList.h"
 
 #include "common/HashCombine.h"
 #include "common/ReadbackSpinManager.h"
@@ -502,6 +503,12 @@ private:
 	std::unordered_map<GSHWDrawConfig::PSSelector, VkShaderModule, GSHWDrawConfig::PSSelectorHash>
 		m_tfx_fragment_shaders;
 	std::unordered_map<PipelineSelector, VkPipeline, PipelineSelectorHash> m_tfx_pipelines;
+	mutable std::mutex m_tfx_mutex;
+	GSWarm::List m_warm_list;
+	GSWarm::Pool m_warm_pool;
+	bool SanitizeWarmSelector(PipelineSelector& p) const;
+	uint64_t WarmTag() const;
+	void WarmOne(const PipelineSelector& p);
 
 	VkRenderPass m_utility_color_render_pass_load = VK_NULL_HANDLE;
 	VkRenderPass m_utility_color_render_pass_clear = VK_NULL_HANDLE;
@@ -601,6 +608,12 @@ public:
 
 	bool Create(GSVSyncMode vsync_mode, bool allow_present_throttle) override;
 	void Destroy() override;
+
+	void StartWarmup(bool background = true);
+	void WaitForWarmup();
+	void StopWarmup();
+	void GetWarmupProgress(size_t& done, size_t& total) const;
+	bool IsWarmupRunning() const;
 
 	bool UpdateWindow() override;
 	void ResizeWindow(u32 new_window_width, u32 new_window_height, float new_window_scale) override;

@@ -1,3 +1,4 @@
+#include "godhand/azel_character.h"
 #include <stdexcept>
 #include "ps2_runtime_macros.h"
 #include "ps2_runtime.h"
@@ -34,6 +35,9 @@ void cSnd_update_0x2ca470(uint8_t* __restrict rdram, R5900Context* __restrict ct
     }
 
     ctx->pc = 0x2ca470u;
+    if (__builtin_expect(godhand::AzelCharacterManager::instance().isPlayableAzel(), 0)) {
+        godhand::AzelCharacterManager::instance().onSndUpdateEntry(rdram, ctx, runtime);
+    }
 
     {
         uint64_t bb_r29 = Ps2GetGprU64(ctx, 29);

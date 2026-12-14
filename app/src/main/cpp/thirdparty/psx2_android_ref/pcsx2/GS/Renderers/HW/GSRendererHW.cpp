@@ -7168,11 +7168,7 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 			break;
 	}
 
-	const bool force_sw_blending =
-		// Dual-source blending is optional in OpenGL ES. Use the framebuffer
-		// feedback path when the driver cannot consume the second shader output.
-		!features.dual_source_blend ||
-
+	const bool other_force_sw_blending =
 		// If we have fbfetch, use software blending when we need the fb value for anything else.
 		// This saves outputting the second color when it's not needed.
 		(features.framebuffer_fetch && (one_barrier || m_conf.require_full_barrier)) ||
@@ -7183,6 +7179,27 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 		
 		// Force SW blending with barriers.
 		GSConfig.UseDebugBlend;
+
+	// Dual-source blending is optional on mobile TBDR (e.g. Mali Vulkan disables dualSrcBlend).
+	// Do NOT drop single-source HW accumulation / fixed-alpha / dest-color blends into slow
+	// feedback-barrier software blending when the selected blend does not use SRC1 at all.
+	const bool dsb_needed_for_hw =
+		GSDevice::IsDualSourceBlendFactor(blend.src) ||
+		GSDevice::IsDualSourceBlendFactor(blend.dst) ||
+		blend_mix ||
+		blend_multi_pass_support ||
+		((alpha_c0_high_max_one || alpha_c1_high_no_rta_correct || alpha_c2_high_one) && (blend_flag & (BLEND_HW1 | BLEND_HW3 | BLEND_HW4 | BLEND_HW5 | BLEND_HW6 | BLEND_HW7 | BLEND_HW8 | BLEND_HW9)));
+
+	const bool can_keep_hw_accu_no_dsb =
+		!other_force_sw_blending &&
+		!features.dual_source_blend &&
+		accumulation_blend &&
+		!PABE &&
+		COLCLAMP.CLAMP != 0;
+
+	const bool force_sw_blending =
+		other_force_sw_blending ||
+		(!features.dual_source_blend && dsb_needed_for_hw && !color_dest_blend && !can_keep_hw_accu_no_dsb);
 	
 	if (force_sw_blending)
 	{
@@ -7192,6 +7209,12 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 		blend_mix = false;
 		color_dest_blend2 = false;
 		blend_zero_to_one_range = false;
+	}
+	else if (can_keep_hw_accu_no_dsb)
+	{
+		// Single-pass shader Cs*As + hardware CONST_ONE/CONST_ONE accumulation without SRC1 or barriers.
+		sw_blending = true;
+		blend_mix = false;
 	}
 
 	// Color clip

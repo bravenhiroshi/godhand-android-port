@@ -17,6 +17,8 @@
 #include <mutex>
 
 #include "gs/ps2_gif_arbiter.h"
+#include "runtime/no_init_alloc.h"
+#include "runtime/ps2_listed_packets.h"
 #if defined(_MSC_VER)
 #include <intrin.h>
 #elif defined(USE_SSE2NEON)
@@ -29,6 +31,7 @@
 class GS;
 
 constexpr uint32_t PS2_RAM_SIZE = 32u * 1024u * 1024u; // 32MB
+constexpr uint32_t PS2_RDRAM_SIZE = PS2_RAM_SIZE;
 constexpr uint32_t PS2_RAM_MASK = PS2_RAM_SIZE - 1u;   // Mask for 32MB alignment
 constexpr uint32_t PS2_RAM_BASE = 0x00000000;          // Physical base of RDRAM
 constexpr uint32_t PS2_SCRATCHPAD_BASE = 0x70000000;
@@ -124,17 +127,16 @@ inline uint32_t ps2ScratchpadOffset(uint32_t addr)
 
 inline bool ps2ResolveGuestPointer(uint32_t addr, uint32_t &offset, bool &scratch)
 {
-    if (ps2IsScratchpadAddress(addr))
+    uint32_t phys = 0;
+    if (__builtin_expect(addr < 0x20000000u, 1))
+    {
+        phys = addr;
+    }
+    else if (ps2IsScratchpadAddress(addr))
     {
         scratch = true;
         offset = ps2ScratchpadOffset(addr);
         return true;
-    }
-
-    uint32_t phys = 0;
-    if (addr < 0x20000000u)
-    {
-        phys = addr;
     }
     else if ((addr >= 0x20000000u && addr < 0x40000000u) ||
              (addr >= 0x80000000u && addr < 0xC0000000u))
@@ -305,7 +307,15 @@ public:
     void write128(uint32_t address, __m128i value);
 
     // TLB handling
-    uint32_t translateAddress(uint32_t virtualAddress);
+    __attribute__((noinline)) uint32_t translateAddressSlow(uint32_t virtualAddress);
+    inline uint32_t translateAddress(uint32_t virtualAddress)
+    {
+        if (__builtin_expect(virtualAddress < 0x20000000u, 1))
+        {
+            return virtualAddress;
+        }
+        return translateAddressSlow(virtualAddress);
+    }
     bool tlbRead(uint32_t index, uint32_t &vpn, uint32_t &pfn, uint32_t &mask, bool &valid) const;
     bool tlbWrite(uint32_t index, uint32_t vpn, uint32_t pfn, uint32_t mask, bool valid);
     int32_t tlbProbe(uint32_t vpn) const;
@@ -351,6 +361,10 @@ public:
     void processVIF0Data(const uint8_t *data, uint32_t sizeBytes);
     void processVIF1Data(uint32_t srcPhysAddr, uint32_t sizeBytes);
     void processVIF1Data(const uint8_t *data, uint32_t sizeBytes);
+    void processVIF1Listed(const uint8_t *data, uint32_t sizeBytes, const ps2x::listed::Segments &listed);
+    bool vif1Command(uint32_t cmd, const uint8_t *data, uint32_t &pos, uint32_t sizeBytes);
+    uint32_t vif1PayloadBytes(uint32_t cmd) const;
+    void runListedPacket(const ps2x::listed::Segments &listed, uint32_t pieceBegin, uint32_t pieceEnd);
     void processPendingTransfers();
     std::vector<uint32_t> consumeCompletedDmacCauses();
     bool hasCompletedDmac() const noexcept { return m_completedDmacMask.load(std::memory_order_relaxed) != 0u; }
@@ -489,7 +503,8 @@ public:
         bool fromScratchpad = false;
         uint32_t srcAddr = 0;
         uint32_t qwc = 0;
-        std::vector<uint8_t> chainData;
+        ps2x::NoInitByteVector chainData;
+        ps2x::listed::Segments listed;
     };
     std::vector<PendingTransfer> m_pendingGifTransfers;
     std::vector<PendingTransfer> m_pendingVif0Transfers;
@@ -509,7 +524,7 @@ public:
     void markModified(uint32_t address, uint32_t size);
     void markVU0CodeModified() { m_vu0CodeGeneration.fetch_add(1, std::memory_order_relaxed); }
     void markVU1CodeModified() { m_vu1CodeGeneration.fetch_add(1, std::memory_order_relaxed); }
-    bool isScratchpad(uint32_t address) const;
+    inline bool isScratchpad(uint32_t address) const { return ps2IsScratchpadAddress(address); }
     uint8_t *mapVuMemory(uint32_t physAddr, uint32_t size, uint32_t &offset, uint32_t &limit);
     const uint8_t *mapVuMemory(uint32_t physAddr, uint32_t size, uint32_t &offset, uint32_t &limit) const;
     struct EeTimer

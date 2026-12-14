@@ -17,6 +17,9 @@
         android:isGame="true"
         android:hardwareAccelerated="true"
         android:theme="@style/Theme.GodHandAndroid">
+        <meta-data
+            android:name="android.game_mode_config"
+            android:resource="@xml/game_mode_config" />
         <activity
             android:name="com.owaissseeee.godhand.MainActivity"
             android:exported="true"

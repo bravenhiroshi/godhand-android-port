@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ps2x/state_io.h"
+#include "runtime/no_init_alloc.h"
+#include "runtime/ps2_listed_packets.h"
 
 #include <chrono>
 #include <cstdint>
@@ -20,8 +22,19 @@ namespace ps2x::asyncvif
     struct Item
     {
         ItemKind kind = ItemKind::Vif1;
-        std::vector<uint8_t> data;
+        ps2x::NoInitByteVector data;
+        ps2x::listed::Segments listed;
     };
+
+    using ListedObserver = void (*)(const ps2x::listed::Segments &listed, const uint8_t *data, size_t size, int phase);
+    void setListedObserver(ListedObserver observer);
+    struct GifObservers
+    {
+        uint32_t (*jobTag)();
+        void (*packet)(const uint8_t *data, uint32_t size, int path);
+        void (*jobEnd)(uint32_t tag);
+    };
+    void setGifObservers(const GifObservers *observers);
 
     void setDefaultEnabled(bool enabled);
     void setHostPacingDefault(bool enabled);
@@ -40,7 +53,7 @@ namespace ps2x::asyncvif
     // them to mtvu_trace.txt once the buffer is full. For finding which thread waits for which in a frame.
     void traceEvent(char code, uint32_t arg = 0u) noexcept;
     uint32_t currentFbrst();
-    std::vector<uint8_t> takeBuffer();
+    ps2x::NoInitByteVector takeBuffer();
     std::vector<Item> takeItemBag();
     void recycleItemBag(std::vector<Item> &&items);
     void enqueue(PS2Memory &memory, std::vector<Item> &&items);
@@ -67,6 +80,9 @@ namespace ps2x::asyncvif
     bool pipelineBusy(PS2Memory &memory);
     // Waits up to `timeout` for the workers to go idle; returns pipelineBusy() afterwards.
     bool waitPipelineIdle(PS2Memory &memory, std::chrono::microseconds timeout);
+    // Waits up to `timeout` until VU1 job queue drops below `maxJobs`; returns true if still >= maxJobs.
+    bool waitQueueBelow(PS2Memory &memory, uint32_t maxJobs, std::chrono::microseconds timeout);
+    bool waitVuIdle(std::chrono::microseconds timeout);
     void saveTimingState(ps2x::state::Writer &out);
     void loadTimingState(ps2x::state::Reader &in);
 }

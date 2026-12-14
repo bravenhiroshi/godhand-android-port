@@ -7,8 +7,10 @@
 
 #include "common/HashCombine.h"
 
+#include <atomic>
 #include <cstdio>
 #include <memory>
+#include <mutex>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -28,6 +30,8 @@ public:
 
 	/// Writes pipeline cache to file, saving all newly compiled pipelines.
 	bool FlushPipelineCache();
+	static void WaitForPendingFlush();
+	bool IsFresh() const { return m_fresh; }
 
 	VkShaderModule GetVertexShader(std::string_view shader_code);
 	VkShaderModule GetFragmentShader(std::string_view shader_code);
@@ -94,9 +98,11 @@ private:
 	std::string m_pipeline_cache_filename;
 
 	CacheIndex m_index;
+	mutable std::mutex m_shader_mutex;
 
 	VkPipelineCache m_pipeline_cache = VK_NULL_HANDLE;
-	bool m_pipeline_cache_dirty = false;
+	std::atomic<bool> m_pipeline_cache_dirty{false};
+	bool m_fresh = false;
 };
 
 extern std::unique_ptr<VKShaderCache> g_vulkan_shader_cache;

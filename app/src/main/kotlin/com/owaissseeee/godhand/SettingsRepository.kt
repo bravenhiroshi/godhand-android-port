@@ -32,7 +32,7 @@ class SettingsRepository(context: Context) {
                k.endsWith("_idx_v6") || k.endsWith("_idx_v7") ||
                k.endsWith("_mode") || k.endsWith("_slot") || k.endsWith("_multiplier") || k.endsWith("_lock") || k.endsWith("_costume") ||
                k == "cheat_speed_modifier" || k == "cheat_gene_costume" || k == "cheat_olivia_costume" ||
-               k == "vibration_strength"
+               k == "cheat_play_as_character" || k == "vibration_strength"
     }
 
     private fun getSafeFloat(key: String, def: Float): Float {
@@ -190,6 +190,10 @@ class SettingsRepository(context: Context) {
     var ultraPotatoMode: Boolean
         get() = prefs.getBoolean("ultra_potato_enabled", false) // Default OFF: opt-in max-FPS mode
         set(value) = putBoolean("ultra_potato_enabled", value)
+
+    var thermalAutoResolution: Boolean
+        get() = prefs.getBoolean("thermal_auto_resolution", false) // Default OFF: only steps down internal resolution
+        set(value) = putBoolean("thermal_auto_resolution", value)
 
     // --- Audio Settings ---
     var audioSchedulingIdx: Int
@@ -376,6 +380,14 @@ class SettingsRepository(context: Context) {
         get() = getSafeInt("cheat_olivia_costume", 0).coerceIn(0, 1) // 0: Normal, 1: Bunny Girl
         set(value) = putInt("cheat_olivia_costume", value.coerceIn(0, 1))
 
+    var cheatPlayAsCharacter: Int
+        get() = getSafeInt("cheat_play_as_character", 0).coerceIn(0, 1) // 0: Gene, 1: Azel
+        set(value) = putInt("cheat_play_as_character", value.coerceIn(0, 1))
+
+    var cheatAzelDodge: Boolean
+        get() = prefs.getBoolean("cheat_azel_dodge", false)
+        set(value) = putBoolean("cheat_azel_dodge", value)
+
     var cheatCasinoTickets: Boolean
         get() = prefs.getBoolean("cheat_casino_tickets", false)
         set(value) = putBoolean("cheat_casino_tickets", value)
@@ -410,6 +422,8 @@ class SettingsRepository(context: Context) {
             NativeBridge.setCheatInt("difficulty_lock", cheatDifficultyLock)
             NativeBridge.setCheatInt("gene_costume", cheatGeneCostume)
             NativeBridge.setCheatInt("olivia_costume", cheatOliviaCostume)
+            NativeBridge.setCheatInt("play_as_character", cheatPlayAsCharacter)
+            NativeBridge.setCheatBool("azel_dodge", cheatAzelDodge)
             NativeBridge.setCheatBool("casino_tickets", cheatCasinoTickets)
             NativeBridge.setCheatBool("casino_always_win", cheatCasinoAlwaysWin)
             NativeBridge.setCheatBool("unlock_jukebox", cheatUnlockJukebox)
