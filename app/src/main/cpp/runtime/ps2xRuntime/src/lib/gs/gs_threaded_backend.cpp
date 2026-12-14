@@ -136,13 +136,9 @@ GSThreadedBackend::GSThreadedBackend(std::unique_ptr<GSRasterBackend> inner)
     m_rawGif = m_inner && m_inner->WantsRawGif();
     const char *compact = std::getenv("PS2X_GS_COMPACT_QUEUE");
     m_compactQueue = !compact || *compact != '0';
-    // Keep queue bounded on Android (8 chunks = 512 KB, matching gs_threaded_backend.h) so GPU stalls never build
-    // multi-frame video/input latency ahead of audio. PS2X_GS_QUEUE_CHUNKS overrides if needed.
-#if defined(__ANDROID__)
-    m_queueChunkLimit = 8u;
-#else
+    // Keep 64 chunks (4 MB) burst capacity so heavy VIF/GIF frame kicks do not stall EEThread mid-frame;
+    // display-ahead latency is capped at VSync granularity via GSThreadedBackend::PendingVSyncCount().
     m_queueChunkLimit = 64u;
-#endif
     if (const char *limit = std::getenv("PS2X_GS_QUEUE_CHUNKS"))
         m_queueChunkLimit = static_cast<size_t>(std::clamp(std::atoi(limit), 1, static_cast<int>(kMaxPendingChunks)));
     g_gsPendingVSyncs.store(0u, std::memory_order_release);

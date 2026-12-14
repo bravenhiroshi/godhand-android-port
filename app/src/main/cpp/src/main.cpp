@@ -964,7 +964,7 @@ void bootAndroidRuntime(ANativeWindow* win, int width, int height, int rendererI
     setDefaultEnv("PS2X_IOP_THREAD", "1");
     setDefaultEnv("PS2X_MTVU", "1");
     setEnv("PS2X_MTVU_STREAM", "0");
-    setDefaultEnv("PS2X_MTVU_VBLANK_WAIT", "1");
+    setEnv("PS2X_MTVU_VBLANK_WAIT", "0");
     setDefaultEnv("PS2X_GS_ASYNC_PRESENT", "1");
     setDefaultEnv("PS2X_GS_ASYNC_READBACK", "0"); // Disable hardware readbacks on mobile: God Hand flare depth is stubbed in function_hooks.cpp
     setDefaultEnv("PS2X_PGS_COALESCE", "1");

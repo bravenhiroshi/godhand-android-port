@@ -2745,9 +2745,10 @@ void EeScheduler::processDueDeadlines()
             const bool asyncActive = ps2x::asyncvif::active(m_runtime.memory());
             const bool strictVblankWait = ps2x::asyncvif::vblankWaitEnabled() && asyncActive;
 #if defined(__ANDROID__)
-            // Bound ahead-of-display frame/job drift tightly to prevent audio-ahead / picture-late lag.
+            // Allow normal VU1 burst overlap (< 24 jobs) while strictly capping ahead-of-display VSync drift at 2 frames
+            // so input/video never lag behind audio if the GPU dips.
             const bool boundedBackpressure = !strictVblankWait && asyncActive &&
-                                             (ps2_async_vif_get_queue_depth() >= 8u ||
+                                             (ps2_async_vif_get_queue_depth() >= 24u ||
                                               GSThreadedBackend::PendingVSyncCount() >= 2u);
             if (vblankDue && (strictVblankWait || boundedBackpressure))
 #else
@@ -2760,7 +2761,7 @@ void EeScheduler::processDueDeadlines()
                 auto stillWaiting = [&]() -> bool {
                     if (strictVblankWait)
                         return ps2x::asyncvif::pipelineBusy(m_runtime.memory());
-                    return ps2_async_vif_get_queue_depth() >= 8u ||
+                    return ps2_async_vif_get_queue_depth() >= 20u ||
                            GSThreadedBackend::PendingVSyncCount() >= 2u;
                 };
                 while (stillWaiting())
@@ -2788,9 +2789,9 @@ void EeScheduler::processDueDeadlines()
                     {
                         ps2x::asyncvif::waitPipelineIdle(m_runtime.memory(), std::chrono::microseconds(250));
                     }
-                    else if (ps2_async_vif_get_queue_depth() >= 8u)
+                    else if (ps2_async_vif_get_queue_depth() >= 20u)
                     {
-                        ps2x::asyncvif::waitQueueBelow(m_runtime.memory(), 8u, std::chrono::microseconds(500));
+                        ps2x::asyncvif::waitQueueBelow(m_runtime.memory(), 20u, std::chrono::microseconds(500));
                     }
                     else
                     {

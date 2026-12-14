@@ -91,7 +91,9 @@ namespace
         options.UserHacks_DisablePartialInvalidation = true; // Prevent TBDR tile splits
         options.UserHacks_DisableSafeFeatures = true;        // Skip redundant slow clears
         options.UserHacks_AutoFlush = GSHWAutoFlushLevel::Disabled;
-        options.UserHacks_DrawBuffering = false;
+        const char *nativeRenderEnv = std::getenv("KAMITE_NATIVE_RENDER");
+        const bool nativeRenderLive = nativeRenderEnv && std::strcmp(nativeRenderEnv, "live") == 0;
+        options.UserHacks_DrawBuffering = !nativeRenderLive;
         options.HWAccurateAlphaTest = false;                   // AccurateDATE = Off: Restores 60 FPS on Mali/Adreno TBDR
         options.UserHacks_DisableDepthSupport = false;         // Keep depth buffer emulation intact to prevent fullscreen blur smearing
         options.UserHacks_TextureInsideRt = GSTextureInRtMode::Disabled;

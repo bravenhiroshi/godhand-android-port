@@ -28,8 +28,8 @@ namespace ps2x::asyncvif
     namespace
     {
 #if defined(__ANDROID__)
-        constexpr size_t kMaxQueuedJobs = 16u;
-        constexpr size_t kMaxQueuedGifBytes = 512u * 1024u;
+        constexpr size_t kMaxQueuedJobs = 48u;
+        constexpr size_t kMaxQueuedGifBytes = 6u * 1024u * 1024u;
 #else
         constexpr size_t kMaxQueuedJobs = 64u;
         constexpr size_t kMaxQueuedGifBytes = 8u * 1024u * 1024u;
@@ -734,8 +734,14 @@ namespace ps2x::asyncvif
 
     bool vblankWaitEnabled()
     {
+#if defined(__ANDROID__)
+        // On Android, enqueue() bounds the MTVU queue and boundedBackpressure caps VSync drift without draining every VBlank.
+        static const bool enabled = [] { const char *v = std::getenv("PS2X_MTVU_VBLANK_WAIT"); return v && *v == '1'; }();
+        return enabled;
+#else
         static const bool enabled = [] { const char *v = std::getenv("PS2X_MTVU_VBLANK_WAIT"); return !(v && *v == '0'); }();
         return enabled;
+#endif
     }
 
     bool pipelineBusy(PS2Memory &memory)

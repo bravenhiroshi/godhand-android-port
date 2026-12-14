@@ -186,6 +186,7 @@ namespace
 	{
 		GSDeviceVK* dev = nullptr;
 		bool failed = false;
+		bool push_desc = false;
 		VkDescriptorSetLayout dsl = VK_NULL_HANDLE;
 		VkPipelineLayout layout = VK_NULL_HANDLE;
 		VkPipeline pipes[P_COUNT] = {};
@@ -206,6 +207,7 @@ namespace
 			return !s.failed;
 		s.dev = dev;
 		s.failed = true;
+		s.push_desc = dev->GetOptionalExtensions().vk_khr_push_descriptor;
 		const VkDevice vd = dev->GetDevice();
 		const std::optional<std::string> source = GSDevice::ReadShaderSource("shaders/vulkan/native_screen.glsl");
 		if (!source)
@@ -214,7 +216,8 @@ namespace
 			return false;
 		}
 		Vulkan::DescriptorSetLayoutBuilder dslb;
-		dslb.SetPushFlag();
+		if (s.push_desc)
+			dslb.SetPushFlag();
 		for (u32 b = 0; b < 4; b++)
 			dslb.AddBinding(b, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT);
 		Vulkan::PipelineLayoutBuilder plb;
@@ -317,6 +320,22 @@ namespace
 		dev->BeginRenderPass(dev->GetRenderPass(to->GetVkFormat(), ds ? ds->GetVkFormat() : VK_FORMAT_UNDEFINED,
 								 keeps ? VK_ATTACHMENT_LOAD_OP_LOAD : VK_ATTACHMENT_LOAD_OP_DONT_CARE),
 			GSVector4i::loadh(to->GetSize()));
+		VkDescriptorSet frame_ds = VK_NULL_HANDLE;
+		if (!s.push_desc)
+		{
+			frame_ds = dev->AllocateDescriptorSetFromFramePool(s.dsl);
+			if (frame_ds == VK_NULL_HANDLE)
+			{
+				dev->ExecuteCommandBufferAndRestartRenderPass(false, "NativeScreen out of descriptors");
+				frame_ds = dev->AllocateDescriptorSetFromFramePool(s.dsl);
+				if (frame_ds == VK_NULL_HANDLE)
+				{
+					dev->EndRenderPass();
+					dev->InvalidateCachedState();
+					return;
+				}
+			}
+		}
 		const VkCommandBuffer cmd = dev->GetCurrentCommandBuffer();
 		const VkViewport vp = {0.0f, 0.0f, static_cast<float>(w), static_cast<float>(h), 0.0f, 1.0f};
 		const VkRect2D sc = {{area.x, area.y}, {static_cast<u32>(area.width()), static_cast<u32>(area.height())}};
@@ -324,8 +343,16 @@ namespace
 		vkCmdSetScissor(cmd, 0, 1, &sc);
 		Vulkan::DescriptorSetUpdateBuilder dsub;
 		for (u32 i = 0; i < 4; i++)
-			dsub.AddCombinedImageSamplerDescriptorWrite(VK_NULL_HANDLE, i, in[i]->GetView(), dev->GetLinearSampler());
-		dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.layout, 0);
+			dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : frame_ds, i, in[i]->GetView(), dev->GetLinearSampler());
+		if (s.push_desc)
+		{
+			dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.layout, 0);
+		}
+		else
+		{
+			dsub.Update(dev->GetDevice());
+			vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.layout, 0, 1, &frame_ds, 0, nullptr);
+		}
 		vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.pipes[pass]);
 		for (const PC* p = &pc; p == &pc || p < &pc + count; p++)
 		{

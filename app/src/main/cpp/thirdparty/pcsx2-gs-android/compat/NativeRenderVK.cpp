@@ -325,6 +325,7 @@ namespace
 		// device objects
 		GSDeviceVK* dev = nullptr;
 		bool failed = false;
+		bool push_desc = false;
 		VkDescriptorSetLayout dsl = VK_NULL_HANDLE, diff_dsl = VK_NULL_HANDLE;
 		VkPipelineLayout layout = VK_NULL_HANDLE, diff_layout = VK_NULL_HANDLE;
 		std::unordered_map<u32, VkPipeline> pipes;
@@ -764,6 +765,7 @@ namespace
 			return !s.failed;
 		s.dev = dev;
 		s.failed = true;
+		s.push_desc = dev->GetOptionalExtensions().vk_khr_push_descriptor;
 		const VkDevice vd = dev->GetDevice();
 
 		const std::optional<std::string> draw_src = GSDevice::ReadShaderSource("shaders/vulkan/native_draw.glsl");
@@ -778,7 +780,8 @@ namespace
 
 		Vulkan::DescriptorSetLayoutBuilder dslb;
 		Vulkan::PipelineLayoutBuilder plb;
-		dslb.SetPushFlag();
+		if (s.push_desc)
+			dslb.SetPushFlag();
 		dslb.AddBinding(0, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT);
 		dslb.AddBinding(1, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT); // s.under
 		if ((s.dsl = dslb.Create(vd)) == VK_NULL_HANDLE)
@@ -788,7 +791,8 @@ namespace
 		if ((s.layout = plb.Create(vd)) == VK_NULL_HANDLE)
 			return false;
 
-		dslb.SetPushFlag();
+		if (s.push_desc)
+			dslb.SetPushFlag();
 		for (u32 b = 0; b < 4; b++)
 			dslb.AddBinding(b, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_COMPUTE_BIT);
 		dslb.AddBinding(4, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_COMPUTE_BIT);
@@ -1296,8 +1300,6 @@ namespace
 		GSTextureVK* const tex = gs.tex ? static_cast<GSTextureVK*>(gs.tex) : KamiteNativeVK::NullTexture(dev);
 		const GSDrawingContext& ctx = *gs.ctx;
 		const GSDrawingEnvironment& env = *gs.env;
-		dev->IASetVertexBuffer(verts.data(), sizeof(GSVertex), verts.size());
-		dev->IASetIndexBuffer(idx.data(), idx.size());
 		// the source is sampled: its clear and layout settle outside a render pass (GSDeviceVK::PSSetShaderResource)
 		tex->CommitClear();
 		if (tex->GetLayout() != GSTextureVK::Layout::ShaderReadOnly)
@@ -1342,6 +1344,20 @@ namespace
 			else
 				dev->BeginRenderPass(rp, area);
 		}
+		VkDescriptorSet frame_ds = VK_NULL_HANDLE;
+		if (!s.push_desc)
+		{
+			frame_ds = dev->AllocateDescriptorSetFromFramePool(s.dsl);
+			if (frame_ds == VK_NULL_HANDLE)
+			{
+				dev->ExecuteCommandBufferAndRestartRenderPass(false, "NativeRender SubmitLive out of descriptors");
+				frame_ds = dev->AllocateDescriptorSetFromFramePool(s.dsl);
+				if (frame_ds == VK_NULL_HANDLE)
+					return;
+			}
+		}
+		dev->IASetVertexBuffer(verts.data(), sizeof(GSVertex), verts.size());
+		dev->IASetIndexBuffer(idx.data(), idx.size());
 		const VkCommandBuffer cmd = dev->GetCurrentCommandBuffer();
 		const VkViewport vp = {0.0f, 0.0f, static_cast<float>(rtsize.x), static_cast<float>(rtsize.y), 0.0f, 1.0f};
 		vkCmdSetViewport(cmd, 0, 1, &vp);
@@ -1352,10 +1368,18 @@ namespace
 		vkCmdSetBlendConstants(cmd, constants);
 		vkCmdBindIndexBuffer(cmd, KamiteNativeVK::IndexBuffer(dev), 0, VK_INDEX_TYPE_UINT16);
 		Vulkan::DescriptorSetUpdateBuilder dsub;
-		dsub.AddCombinedImageSamplerDescriptorWrite(VK_NULL_HANDLE, 0, tex->GetView(), KamiteNativeVK::Sampler(dev, gs.sampler));
+		dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : frame_ds, 0, tex->GetView(), KamiteNativeVK::Sampler(dev, gs.sampler));
 		if (under)
-			dsub.AddCombinedImageSamplerDescriptorWrite(VK_NULL_HANDLE, 1, under->GetView(), dev->GetPointSampler());
-		dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.layout, 0);
+			dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : frame_ds, 1, under->GetView(), dev->GetPointSampler());
+		if (s.push_desc)
+		{
+			dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.layout, 0);
+		}
+		else
+		{
+			dsub.Update(dev->GetDevice());
+			vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.layout, 0, 1, &frame_ds, 0, nullptr);
+		}
 		NativePC pc = {};
 		pc.vertex_scale[0] = gs.vertex_scale.x;
 		pc.vertex_scale[1] = gs.vertex_scale.y;
@@ -1884,8 +1908,6 @@ pcsx2gs::native::DrawResult pcsx2gs::native::Draw(const GsDraw& gs)
 		dev->CopyRect(gs.ds, s.scratch_ds, rect, rect.left, rect.top);
 	s.rt_cleared += rt_cleared;
 	s.ds_cleared += ds_cleared;
-	dev->IASetVertexBuffer(verts.data(), sizeof(GSVertex), verts.size());
-	dev->IASetIndexBuffer(idx.data(), idx.size());
 
 	GSTextureVK* const tex = gs.tex ? static_cast<GSTextureVK*>(gs.tex) : KamiteNativeVK::NullTexture(dev);
 	GSTextureVK* const srt = static_cast<GSTextureVK*>(s.scratch_rt);
@@ -1898,6 +1920,20 @@ pcsx2gs::native::DrawResult pcsx2gs::native::Draw(const GsDraw& gs)
 								 VK_ATTACHMENT_LOAD_OP_LOAD),
 			GSVector4i(0, 0, srt->GetWidth(), srt->GetHeight()));
 
+	VkDescriptorSet frame_ds = VK_NULL_HANDLE;
+	if (!s.push_desc)
+	{
+		frame_ds = dev->AllocateDescriptorSetFromFramePool(s.dsl);
+		if (frame_ds == VK_NULL_HANDLE)
+		{
+			dev->ExecuteCommandBufferAndRestartRenderPass(false, "NativeRender Draw out of descriptors");
+			frame_ds = dev->AllocateDescriptorSetFromFramePool(s.dsl);
+			if (frame_ds == VK_NULL_HANDLE)
+				return Declined(D_PIPELINE);
+		}
+	}
+	dev->IASetVertexBuffer(verts.data(), sizeof(GSVertex), verts.size());
+	dev->IASetIndexBuffer(idx.data(), idx.size());
 	const VkCommandBuffer cmd = dev->GetCurrentCommandBuffer();
 	if (rt_cleared || ds_cleared)
 	{
@@ -1929,8 +1965,16 @@ pcsx2gs::native::DrawResult pcsx2gs::native::Draw(const GsDraw& gs)
 	vkCmdBindIndexBuffer(cmd, KamiteNativeVK::IndexBuffer(dev), 0, VK_INDEX_TYPE_UINT16);
 
 	Vulkan::DescriptorSetUpdateBuilder dsub;
-	dsub.AddCombinedImageSamplerDescriptorWrite(VK_NULL_HANDLE, 0, tex->GetView(), KamiteNativeVK::Sampler(dev, gs.sampler));
-	dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.layout, 0);
+	dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : frame_ds, 0, tex->GetView(), KamiteNativeVK::Sampler(dev, gs.sampler));
+	if (s.push_desc)
+	{
+		dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.layout, 0);
+	}
+	else
+	{
+		dsub.Update(dev->GetDevice());
+		vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.layout, 0, 1, &frame_ds, 0, nullptr);
+	}
 
 	NativePC pc = {};
 	pc.vertex_scale[0] = gs.vertex_scale.x;
@@ -2070,6 +2114,18 @@ void pcsx2gs::native::Compare()
 	srt->TransitionToLayout(GSTextureVK::Layout::ShaderReadOnly);
 	sds->TransitionToLayout(GSTextureVK::Layout::ShaderReadOnly);
 
+	VkDescriptorSet diff_ds = VK_NULL_HANDLE;
+	if (!s.push_desc)
+	{
+		diff_ds = dev->AllocateDescriptorSetFromFramePool(s.diff_dsl);
+		if (diff_ds == VK_NULL_HANDLE)
+		{
+			dev->ExecuteCommandBuffer(false, "NativeRender Compare out of descriptors");
+			diff_ds = dev->AllocateDescriptorSetFromFramePool(s.diff_dsl);
+			if (diff_ds == VK_NULL_HANDLE)
+				return;
+		}
+	}
 	const VkCommandBuffer cmd = dev->GetCurrentCommandBuffer();
 	const auto barrier = [cmd](VkPipelineStageFlags src_stage, VkAccessFlags src, VkPipelineStageFlags dst_stage, VkAccessFlags dst) {
 		const VkMemoryBarrier mb = {VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr, src, dst};
@@ -2088,12 +2144,20 @@ void pcsx2gs::native::Compare()
 
 	const VkSampler point = dev->GetPointSampler();
 	Vulkan::DescriptorSetUpdateBuilder dsub;
-	dsub.AddCombinedImageSamplerDescriptorWrite(VK_NULL_HANDLE, 0, grt->GetView(), point);
-	dsub.AddCombinedImageSamplerDescriptorWrite(VK_NULL_HANDLE, 1, srt->GetView(), point);
-	dsub.AddCombinedImageSamplerDescriptorWrite(VK_NULL_HANDLE, 2, gds->GetView(), point);
-	dsub.AddCombinedImageSamplerDescriptorWrite(VK_NULL_HANDLE, 3, sds->GetView(), point);
-	dsub.AddBufferDescriptorWrite(VK_NULL_HANDLE, 4, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, s.results, 0, static_cast<u32>(kResultsBytes));
-	dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, s.diff_layout, 0);
+	dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : diff_ds, 0, grt->GetView(), point);
+	dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : diff_ds, 1, srt->GetView(), point);
+	dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : diff_ds, 2, gds->GetView(), point);
+	dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : diff_ds, 3, sds->GetView(), point);
+	dsub.AddBufferDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : diff_ds, 4, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, s.results, 0, static_cast<u32>(kResultsBytes));
+	if (s.push_desc)
+	{
+		dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, s.diff_layout, 0);
+	}
+	else
+	{
+		dsub.Update(dev->GetDevice());
+		vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, s.diff_layout, 0, 1, &diff_ds, 0, nullptr);
+	}
 	DiffPC pc = {{s.rect.left, s.rect.top, s.rect.width(), s.rect.height()}, s.serial, kTolerance};
 	vkCmdPushConstants(cmd, s.diff_layout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(pc), &pc);
 
@@ -2292,6 +2356,18 @@ static void PictureInto(PicLog& L, u32 base, GSTexture* current)
 	GSTextureVK* const tex = static_cast<GSTextureVK*>(current);
 	dev->EndRenderPass();
 	tex->TransitionToLayout(GSTextureVK::Layout::ShaderReadOnly);
+	VkDescriptorSet pic_ds = VK_NULL_HANDLE;
+	if (!s.push_desc)
+	{
+		pic_ds = dev->AllocateDescriptorSetFromFramePool(s.diff_dsl);
+		if (pic_ds == VK_NULL_HANDLE)
+		{
+			dev->ExecuteCommandBuffer(false, "NativeRender Pic out of descriptors");
+			pic_ds = dev->AllocateDescriptorSetFromFramePool(s.diff_dsl);
+			if (pic_ds == VK_NULL_HANDLE)
+				return;
+		}
+	}
 	const VkCommandBuffer cmd = dev->GetCurrentCommandBuffer();
 	const auto barrier = [cmd](VkPipelineStageFlags src_stage, VkAccessFlags src, VkPipelineStageFlags dst_stage, VkAccessFlags dst) {
 		const VkMemoryBarrier mb = {VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr, src, dst};
@@ -2305,9 +2381,17 @@ static void PictureInto(PicLog& L, u32 base, GSTexture* current)
 	barrier(VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
 		VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT);
 	Vulkan::DescriptorSetUpdateBuilder dsub;
-	dsub.AddCombinedImageSamplerDescriptorWrite(VK_NULL_HANDLE, 0, tex->GetView(), dev->GetPointSampler());
-	dsub.AddBufferDescriptorWrite(VK_NULL_HANDLE, 4, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, s.pic_buf, 0, kPicBufSlots * 16);
-	dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, s.diff_layout, 0);
+	dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : pic_ds, 0, tex->GetView(), dev->GetPointSampler());
+	dsub.AddBufferDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : pic_ds, 4, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, s.pic_buf, 0, kPicBufSlots * 16);
+	if (s.push_desc)
+	{
+		dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, s.diff_layout, 0);
+	}
+	else
+	{
+		dsub.Update(dev->GetDevice());
+		vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, s.diff_layout, 0, 1, &pic_ds, 0, nullptr);
+	}
 	const u32 w = static_cast<u32>(tex->GetWidth()), h = static_cast<u32>(tex->GetHeight());
 	DiffPC pc = {{0, 0, static_cast<int>(w), static_cast<int>(h)}, slot, f + 1};
 	vkCmdPushConstants(cmd, s.diff_layout, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(pc), &pc);

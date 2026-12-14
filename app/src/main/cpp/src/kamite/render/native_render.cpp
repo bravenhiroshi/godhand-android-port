@@ -41,7 +41,13 @@ namespace kamite::render::native_render
         const std::string mode = value ? value : "";
         const char *api = std::getenv("PS2X_PCSX2_API");
         const bool dx11 = api && std::string(api) == "dx11";
+#if defined(__ANDROID__)
+        // Keep the PCSX2 GS hardware path (prewarmed TFX + DrawBuffering) default on Android mobile GPUs;
+        // NativeRenderVK compiles un-prewarmed GLSL variants on the fly and disables DrawBuffering on TBDR.
+        g_live = (mode == "live") && !dx11;
+#else
         g_live = (mode == "live" || mode.empty()) && !dx11;
+#endif
 #if !defined(KAMITE_RELEASE)
         g_shadow = mode == "shadow";
 #endif

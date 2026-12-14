@@ -280,7 +280,12 @@ namespace kamite::native
         sio::pad_native::install(nullptr, nullptr, false);
         {
             const char *value = std::getenv("KAMITE_DTX_SYNC");
-            if (value && *value ? *value != '0' : true)
+#if defined(__ANDROID__)
+            const bool dtxSync = value && *value == '1';
+#else
+            const bool dtxSync = value && *value ? *value != '0' : true;
+#endif
+            if (dtxSync)
             {
                 FunctionHooks::instance().observeEntry(0x00332778u, "dtx_sync",
                                                        [](uint8_t *, R5900Context *, PS2Runtime *rt) { PS2IopTransport::synchronize(rt); });

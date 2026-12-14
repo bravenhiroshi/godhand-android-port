@@ -28,9 +28,15 @@
 
 #include "imgui.h"
 
+#include <atomic>
 #include <bit>
 #include <limits>
 #include <mutex>
+
+namespace pcsx2gs
+{
+	extern std::atomic<int> g_nativeMode;
+}
 #if defined(__ANDROID__)
 #include <android/log.h>
 #endif
@@ -2528,7 +2534,8 @@ bool GSDeviceVK::Create(GSVSyncMode vsync_mode, bool allow_present_throttle)
 		return false;
 
 	InitializeState();
-	pcsx2gs::screen::Prepare(this);
+	if (m_window_info.type != WindowInfo::Type::Surfaceless && pcsx2gs::g_nativeMode.load(std::memory_order_relaxed) != 0)
+		pcsx2gs::screen::Prepare(this);
 
 	if (m_window_info.type != WindowInfo::Type::Surfaceless)
 		StartWarmup(true);
@@ -3132,7 +3139,7 @@ bool GSDeviceVK::CheckFeatures()
 	m_features.primitive_id = m_device_features.geometryShader;
 
 	m_features.prefer_new_textures = true;
-	m_features.provoking_vertex_last = false;
+	m_features.provoking_vertex_last = m_optional_extensions.vk_ext_provoking_vertex;
 	m_features.vs_expand = !GSConfig.DisableVertexShaderExpand;
 
 	if (!m_features.texture_barrier)
@@ -5757,8 +5764,7 @@ VkPipeline GSDeviceVK::GetTFXPipeline(const PipelineSelector& p)
 
 uint64_t GSDeviceVK::WarmTag() const
 {
-	FeatureSupport f = m_features;
-	f.provoking_vertex_last = m_optional_extensions.vk_ext_provoking_vertex;
+	const FeatureSupport f = m_features;
 	const u8 line = m_optional_extensions.vk_ext_line_rasterization ? 1u : 0u;
 	uint64_t h = GSWarm::Hash(&f, sizeof(f));
 	h = GSWarm::Hash(&line, sizeof(line), h);
@@ -5883,8 +5889,21 @@ void GSDeviceVK::StartWarmup(bool background)
 				pushSanitized(fbVariant);
 				if (sel.ps.colclip_hw)
 				{
-					fbVariant.ps.colclip_hw = 0;
-					fbVariant.ps.colclip = 1;
+					PipelineSelector fbColclip = fbVariant;
+					fbColclip.ps.colclip_hw = 0;
+					fbColclip.ps.colclip = 1;
+					pushSanitized(fbColclip);
+					if (!m_features.dual_source_blend && sel.ps.blend_mix != 0)
+					{
+						fbColclip.ps.blend_mix = 0;
+						fbColclip.ps.no_color1 = 1;
+						pushSanitized(fbColclip);
+					}
+				}
+				if (!m_features.dual_source_blend && sel.ps.blend_mix != 0)
+				{
+					fbVariant.ps.blend_mix = 0;
+					fbVariant.ps.no_color1 = 1;
 					pushSanitized(fbVariant);
 				}
 			}

@@ -267,13 +267,13 @@ struct PS2AudioBackend::Impl
         uint32_t sampleKey;
     };
     std::vector<TrackedSound> activeSounds;
-    static constexpr size_t kRingSamples = 32768u;
+    static constexpr size_t kRingSamples = 65536u;
     static constexpr size_t kRingMask = kRingSamples - 1u;
     std::array<int16_t, kRingSamples> ring{};
     size_t read = 0u;
     size_t queued = 0u;
     static constexpr size_t kPrimeSamples = 2048u;
-    static constexpr size_t kRateTargetSamples = 8192u;
+    static constexpr size_t kRateTargetSamples = 16384u;
     static constexpr int32_t kFadeFrames = 128;
     bool primed = false;
     int32_t fadePosition = 0;
@@ -337,7 +337,7 @@ struct PS2AudioBackend::Impl
         // On VRR / LTPO displays or during thermal dips, smoothly adjust consumption ratio:
         // When buffer is high (fill > 0), consume slightly faster (up to 1.025x) to prevent buffer overflows without sudden drops.
         // When buffer is low (fill < 0), consume slightly slower (down to 0.75x) to smoothly time-stretch and prevent underruns.
-        const double ratio = std::clamp(1.0 + fill * 0.08, 0.985, 1.015);
+        const double ratio = std::clamp(1.0 + fill * 0.12, 0.75, 1.025);
         for (size_t frame = 0u; frame < frames; ++frame)
         {
             if (owner->primed && owner->queued < 4u)
