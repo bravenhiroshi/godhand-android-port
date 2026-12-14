@@ -104,6 +104,8 @@ namespace
     std::atomic<uint64_t> g_perfGameFrames{0};
     std::atomic<uint64_t> g_perfRawGifNs{0u};
     std::atomic<float> g_perfLastRawGifMs{0.0f};
+    std::atomic<uint64_t> g_perfNativeDrawNs{0u};
+    std::atomic<float> g_perfLastNativeDrawMs{0.0f};
 
     std::atomic<float> g_statScreenFps{60.0f};
     std::atomic<float> g_statAvgFrametimeMs{16.67f};
@@ -1180,8 +1182,11 @@ void GSPcsx2Backend::VSync(const GSVSyncRegs &regs)
     const uint64_t rawGifNs = g_perfRawGifNs.exchange(0u, std::memory_order_relaxed);
     const float rawGifMs = static_cast<float>(rawGifNs) * 1e-6f;
     g_perfLastRawGifMs.store(rawGifMs, std::memory_order_relaxed);
+    const uint64_t nativeDrawNs = g_perfNativeDrawNs.exchange(0u, std::memory_order_relaxed);
+    const float nativeDrawMs = static_cast<float>(nativeDrawNs) * 1e-6f;
+    g_perfLastNativeDrawMs.store(nativeDrawMs, std::memory_order_relaxed);
     // Report actual active CPU/GS submission + GIF work duration to ADPF (never idle VSync sleep).
-    const int64_t activeWorkNs = static_cast<int64_t>(rawGifNs) + presentNs;
+    const int64_t activeWorkNs = static_cast<int64_t>(rawGifNs + nativeDrawNs) + presentNs;
     if (activeWorkNs > 0) {
         godhand_perf_record_work_duration(activeWorkNs);
     }
@@ -1301,6 +1306,10 @@ void godhand_perf_record_game_frame() {
 
 void godhand_perf_add_rawgif_ns(uint64_t ns) {
     g_perfRawGifNs.fetch_add(ns, std::memory_order_relaxed);
+}
+
+void godhand_perf_add_nativedraw_ns(uint64_t ns) {
+    g_perfNativeDrawNs.fetch_add(ns, std::memory_order_relaxed);
 }
 
 bool godhand_perf_get_stats(float* outStats, int statsCount, float* outHistory, int historyCount) {
@@ -1465,11 +1474,15 @@ void godhand_perf_record_spike(
     ps2_audio_get_stats(&rec.audioBufferFillPct, &rec.audioUnderruns);
 
     const float rawGifMs = g_perfLastRawGifMs.load(std::memory_order_relaxed);
+    const float nativeDrawMs = g_perfLastNativeDrawMs.load(std::memory_order_relaxed);
 
     // Classify primary bottleneck
     const float eeComputeThresh = (g_statGameFps.load(std::memory_order_relaxed) < 45.0f) ? 26.0f : 14.0f;
     if (totalFrametimeMs >= 100.0f) {
-        if (rawGifMs >= 20.0f && rawGifMs >= rec.eeTimeMs && rawGifMs >= rec.gsPresentTimeMs) {
+        if (nativeDrawMs >= 20.0f && nativeDrawMs >= rec.eeTimeMs && nativeDrawMs >= rec.gsPresentTimeMs && nativeDrawMs >= rawGifMs) {
+            std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
+                          "FREEZE: GS NativeDraw (%.1f ms | PC: 0x%08X)", nativeDrawMs, rec.topGuestPc);
+        } else if (rawGifMs >= 20.0f && rawGifMs >= rec.eeTimeMs && rawGifMs >= rec.gsPresentTimeMs) {
             std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
                           "FREEZE: GS RawGif / Shader (%.1f ms | PC: 0x%08X)", rawGifMs, rec.topGuestPc);
         } else if (rec.gsPresentTimeMs >= 20.0f && rec.gsPresentTimeMs >= rec.eeTimeMs) {
@@ -1477,7 +1490,7 @@ void godhand_perf_record_spike(
                           "FREEZE: Vulkan Swapchain / GPU (%.1f ms | PC: 0x%08X)", rec.gsPresentTimeMs, rec.topGuestPc);
         } else {
             std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
-                          "ENGINE FREEZE / STALL (PC: 0x%08X | RawGif: %.1f ms)", rec.topGuestPc, rawGifMs);
+                          "ENGINE FREEZE / STALL (PC: 0x%08X | RawGif: %.1f | Nat: %.1f)", rec.topGuestPc, rawGifMs, nativeDrawMs);
         }
     } else if (rec.eeTimeMs >= eeComputeThresh) {
         std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
@@ -1488,6 +1501,9 @@ void godhand_perf_record_spike(
     } else if (rec.gsPresentTimeMs >= 8.0f) {
         std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
                       "Vulkan Swapchain / GPU Presentation Wait");
+    } else if (nativeDrawMs >= 10.0f) {
+        std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
+                      "GS NativeDraw / Shader (%.1f ms)", nativeDrawMs);
     } else if (rawGifMs >= 10.0f) {
         std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
                       "GS RawGif / Shader Compile (%.1f ms)", rawGifMs);

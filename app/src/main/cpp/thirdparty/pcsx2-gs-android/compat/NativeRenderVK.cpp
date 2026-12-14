@@ -41,6 +41,7 @@ namespace pcsx2gs
 	extern std::atomic<bool> g_preciseDepth;        // compat/Bridge.cpp: pcsx2gs_set_option("precise_depth")
 	extern std::atomic<bool> g_perspectiveShading; // compat/Bridge.cpp: pcsx2gs_set_option("perspective_shading")
 	extern std::atomic<uint32_t> g_frame;           // compat/Bridge.cpp: Vsync
+	extern bool g_nativeShadowPair;
 	extern bool g_nativeLivePair;                   // compat/Bridge.cpp: the open batch is live
 	extern int g_pixelProbeFrame;                   // below: KAMITE_GS_PIXEL (the swap's step 3, dev)
 	extern std::vector<u8> g_probeDraw;
@@ -791,60 +792,70 @@ namespace
 		if ((s.layout = plb.Create(vd)) == VK_NULL_HANDLE)
 			return false;
 
-		if (s.push_desc)
-			dslb.SetPushFlag();
-		for (u32 b = 0; b < 4; b++)
-			dslb.AddBinding(b, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_COMPUTE_BIT);
-		dslb.AddBinding(4, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_COMPUTE_BIT);
-		if ((s.diff_dsl = dslb.Create(vd)) == VK_NULL_HANDLE)
-			return false;
-		plb.AddPushConstants(VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(DiffPC));
-		plb.AddDescriptorSet(s.diff_dsl);
-		if ((s.diff_layout = plb.Create(vd)) == VK_NULL_HANDLE)
-			return false;
-
-		static const char* const kDiffMacros[5] = {"DIFF_COMPARE", "DIFF_CLAIM", "DIFF_EVIDENCE", "PIC_HASH", "PIC_CLAIM"};
-		for (u32 i = 0; i < 5; i++)
+		if (!s.diff_src.empty() && (pcsx2gs::g_nativeShadowPair || pcsx2gs::g_nativePicture.load(std::memory_order_relaxed)))
 		{
-			const std::string src = Header() + "#define " + kDiffMacros[i] + " 1\n" + s.diff_src;
-			const VkShaderModule cs = g_vulkan_shader_cache->GetComputeShader(src);
-			if (cs == VK_NULL_HANDLE)
+			if (s.push_desc)
+				dslb.SetPushFlag();
+			for (u32 b = 0; b < 4; b++)
+				dslb.AddBinding(b, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_COMPUTE_BIT);
+			dslb.AddBinding(4, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_COMPUTE_BIT);
+			if ((s.diff_dsl = dslb.Create(vd)) == VK_NULL_HANDLE)
 				return false;
-			Vulkan::ComputePipelineBuilder cpb;
-			cpb.SetShader(cs, "main");
-			cpb.SetPipelineLayout(s.diff_layout);
-			VkPipeline& pipe = i < 3 ? s.diff[i] : s.pic[i - 3];
-			pipe = cpb.Create(vd, g_vulkan_shader_cache->GetPipelineCache(true));
-			vkDestroyShaderModule(vd, cs, nullptr);
-			if (pipe == VK_NULL_HANDLE)
+			plb.AddPushConstants(VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(DiffPC));
+			plb.AddDescriptorSet(s.diff_dsl);
+			if ((s.diff_layout = plb.Create(vd)) == VK_NULL_HANDLE)
 				return false;
-		}
-		{
-			// the picture digest's slots: frame + 1, sum 1, sum 2, size (native_diff.glsl's Pictures)
-			const VkBufferCreateInfo pbci = {VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, nullptr, 0, kPicBufSlots * 16ull,
-				VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT, VK_SHARING_MODE_EXCLUSIVE, 0, nullptr};
-			VmaAllocationCreateInfo paci = {};
-			paci.usage = VMA_MEMORY_USAGE_AUTO;
-			paci.flags = VMA_ALLOCATION_CREATE_HOST_ACCESS_RANDOM_BIT | VMA_ALLOCATION_CREATE_MAPPED_BIT;
-			VmaAllocationInfo pai = {};
-			if (vmaCreateBuffer(dev->GetAllocator(), &pbci, &paci, &s.pic_buf, &s.pic_alloc, &pai) != VK_SUCCESS)
-				return false;
-			s.pic_map = static_cast<u32*>(pai.pMappedData);
-			std::memset(s.pic_map, 0, kPicBufSlots * 16);
-			vmaFlushAllocation(dev->GetAllocator(), s.pic_alloc, 0, kPicBufSlots * 16);
-		}
 
-		const VkBufferCreateInfo bci = {VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, nullptr, 0, kResultsBytes,
-			VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT, VK_SHARING_MODE_EXCLUSIVE, 0, nullptr};
-		VmaAllocationCreateInfo aci = {};
-		aci.usage = VMA_MEMORY_USAGE_AUTO;
-		aci.flags = VMA_ALLOCATION_CREATE_HOST_ACCESS_RANDOM_BIT | VMA_ALLOCATION_CREATE_MAPPED_BIT;
-		VmaAllocationInfo ai = {};
-		if (vmaCreateBuffer(dev->GetAllocator(), &bci, &aci, &s.results, &s.results_alloc, &ai) != VK_SUCCESS)
-			return false;
-		s.results_map = static_cast<u32*>(ai.pMappedData);
-		std::memset(s.results_map, 0, kHeaderWords * 4);
-		vmaFlushAllocation(dev->GetAllocator(), s.results_alloc, 0, kHeaderWords * 4);
+			static const char* const kDiffMacros[5] = {"DIFF_COMPARE", "DIFF_CLAIM", "DIFF_EVIDENCE", "PIC_HASH", "PIC_CLAIM"};
+			for (u32 i = 0; i < 5; i++)
+			{
+				if (i < 3 && !pcsx2gs::g_nativeShadowPair)
+					continue;
+				if (i >= 3 && !pcsx2gs::g_nativePicture.load(std::memory_order_relaxed))
+					continue;
+				const std::string src = Header() + "#define " + kDiffMacros[i] + " 1\n" + s.diff_src;
+				const VkShaderModule cs = g_vulkan_shader_cache->GetComputeShader(src);
+				if (cs == VK_NULL_HANDLE)
+					return false;
+				Vulkan::ComputePipelineBuilder cpb;
+				cpb.SetShader(cs, "main");
+				cpb.SetPipelineLayout(s.diff_layout);
+				VkPipeline& pipe = i < 3 ? s.diff[i] : s.pic[i - 3];
+				pipe = cpb.Create(vd, g_vulkan_shader_cache->GetPipelineCache(true));
+				vkDestroyShaderModule(vd, cs, nullptr);
+				if (pipe == VK_NULL_HANDLE)
+					return false;
+			}
+			if (pcsx2gs::g_nativePicture.load(std::memory_order_relaxed))
+			{
+				// the picture digest's slots: frame + 1, sum 1, sum 2, size (native_diff.glsl's Pictures)
+				const VkBufferCreateInfo pbci = {VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, nullptr, 0, kPicBufSlots * 16ull,
+					VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT, VK_SHARING_MODE_EXCLUSIVE, 0, nullptr};
+				VmaAllocationCreateInfo paci = {};
+				paci.usage = VMA_MEMORY_USAGE_AUTO;
+				paci.flags = VMA_ALLOCATION_CREATE_HOST_ACCESS_RANDOM_BIT | VMA_ALLOCATION_CREATE_MAPPED_BIT;
+				VmaAllocationInfo pai = {};
+				if (vmaCreateBuffer(dev->GetAllocator(), &pbci, &paci, &s.pic_buf, &s.pic_alloc, &pai) != VK_SUCCESS)
+					return false;
+				s.pic_map = static_cast<u32*>(pai.pMappedData);
+				std::memset(s.pic_map, 0, kPicBufSlots * 16);
+				vmaFlushAllocation(dev->GetAllocator(), s.pic_alloc, 0, kPicBufSlots * 16);
+			}
+			if (pcsx2gs::g_nativeShadowPair)
+			{
+				const VkBufferCreateInfo bci = {VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, nullptr, 0, kResultsBytes,
+					VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT, VK_SHARING_MODE_EXCLUSIVE, 0, nullptr};
+				VmaAllocationCreateInfo aci = {};
+				aci.usage = VMA_MEMORY_USAGE_AUTO;
+				aci.flags = VMA_ALLOCATION_CREATE_HOST_ACCESS_RANDOM_BIT | VMA_ALLOCATION_CREATE_MAPPED_BIT;
+				VmaAllocationInfo ai = {};
+				if (vmaCreateBuffer(dev->GetAllocator(), &bci, &aci, &s.results, &s.results_alloc, &ai) != VK_SUCCESS)
+					return false;
+				s.results_map = static_cast<u32*>(ai.pMappedData);
+				std::memset(s.results_map, 0, kHeaderWords * 4);
+				vmaFlushAllocation(dev->GetAllocator(), s.results_alloc, 0, kHeaderWords * 4);
+			}
+		}
 		s.results_copy.clear();
 
 		s.failed = false;
@@ -1297,12 +1308,13 @@ namespace
 			under->TransitionToLayout(GSTextureVK::Layout::ShaderReadOnly);
 		}
 		GSTextureVK* const ds = static_cast<GSTextureVK*>(gs.ds);
-		GSTextureVK* const tex = gs.tex ? static_cast<GSTextureVK*>(gs.tex) : KamiteNativeVK::NullTexture(dev);
+		GSTextureVK* const null_tex = KamiteNativeVK::NullTexture(dev);
+		GSTextureVK* const tex = gs.tex ? static_cast<GSTextureVK*>(gs.tex) : null_tex;
 		const GSDrawingContext& ctx = *gs.ctx;
 		const GSDrawingEnvironment& env = *gs.env;
 		// the source is sampled: its clear and layout settle outside a render pass (GSDeviceVK::PSSetShaderResource)
 		tex->CommitClear();
-		if (tex->GetLayout() != GSTextureVK::Layout::ShaderReadOnly)
+		if (tex != null_tex && tex->GetLayout() != GSTextureVK::Layout::ShaderReadOnly)
 		{
 			dev->EndRenderPass();
 			tex->TransitionToLayout(GSTextureVK::Layout::ShaderReadOnly);
@@ -1314,7 +1326,8 @@ namespace
 		if (!rt)
 		{
 			GSTextureVK* const cur = KamiteNativeVK::CurrentRT(dev);
-			if (dev->InRenderPass() && KamiteNativeVK::CurrentDS(dev) == ds && cur && cur != tex && cur->GetSize() == ds->GetSize())
+			if (dev->InRenderPass() && KamiteNativeVK::CurrentDS(dev) == ds && cur &&
+				cur->GetFormat() == GSTexture::Format::Color && cur != tex && cur->GetSize() == ds->GetSize())
 			{
 				rt = cur;
 				++s.no_rt_kept_pass;
@@ -1367,10 +1380,13 @@ namespace
 		const float constants[4] = {0.0f, 0.0f, 0.0f, 128.0f / 255.0f};
 		vkCmdSetBlendConstants(cmd, constants);
 		vkCmdBindIndexBuffer(cmd, KamiteNativeVK::IndexBuffer(dev), 0, VK_INDEX_TYPE_UINT16);
+		GSTextureVK* const under_bind = under ? under : null_tex;
 		Vulkan::DescriptorSetUpdateBuilder dsub;
-		dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : frame_ds, 0, tex->GetView(), KamiteNativeVK::Sampler(dev, gs.sampler));
-		if (under)
-			dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : frame_ds, 1, under->GetView(), dev->GetPointSampler());
+		dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : frame_ds, 0, tex->GetView(),
+			KamiteNativeVK::Sampler(dev, gs.sampler), tex->GetVkLayout());
+		if (under || !s.push_desc)
+			dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : frame_ds, 1, under_bind->GetView(),
+				dev->GetPointSampler(), under_bind->GetVkLayout());
 		if (s.push_desc)
 		{
 			dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.layout, 0);
@@ -1909,11 +1925,13 @@ pcsx2gs::native::DrawResult pcsx2gs::native::Draw(const GsDraw& gs)
 	s.rt_cleared += rt_cleared;
 	s.ds_cleared += ds_cleared;
 
-	GSTextureVK* const tex = gs.tex ? static_cast<GSTextureVK*>(gs.tex) : KamiteNativeVK::NullTexture(dev);
+	GSTextureVK* const null_tex = KamiteNativeVK::NullTexture(dev);
+	GSTextureVK* const tex = gs.tex ? static_cast<GSTextureVK*>(gs.tex) : null_tex;
 	GSTextureVK* const srt = static_cast<GSTextureVK*>(s.scratch_rt);
 	GSTextureVK* const sds = static_cast<GSTextureVK*>(s.scratch_ds);
 	dev->EndRenderPass();
-	tex->TransitionToLayout(GSTextureVK::Layout::ShaderReadOnly);
+	if (tex != null_tex && tex->GetLayout() != GSTextureVK::Layout::ShaderReadOnly)
+		tex->TransitionToLayout(GSTextureVK::Layout::ShaderReadOnly);
 	dev->OMSetRenderTargets(srt, sds, gs.scissor);
 	if (!dev->InRenderPass())
 		dev->BeginRenderPass(dev->GetTFXRenderPass(true, true, false, false, false, false, VK_ATTACHMENT_LOAD_OP_LOAD,
@@ -1965,7 +1983,11 @@ pcsx2gs::native::DrawResult pcsx2gs::native::Draw(const GsDraw& gs)
 	vkCmdBindIndexBuffer(cmd, KamiteNativeVK::IndexBuffer(dev), 0, VK_INDEX_TYPE_UINT16);
 
 	Vulkan::DescriptorSetUpdateBuilder dsub;
-	dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : frame_ds, 0, tex->GetView(), KamiteNativeVK::Sampler(dev, gs.sampler));
+	dsub.AddCombinedImageSamplerDescriptorWrite(s.push_desc ? VK_NULL_HANDLE : frame_ds, 0, tex->GetView(),
+		KamiteNativeVK::Sampler(dev, gs.sampler), tex->GetVkLayout());
+	if (!s.push_desc)
+		dsub.AddCombinedImageSamplerDescriptorWrite(frame_ds, 1, null_tex->GetView(), dev->GetPointSampler(),
+			null_tex->GetVkLayout());
 	if (s.push_desc)
 	{
 		dsub.PushUpdate(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, s.layout, 0);
@@ -2101,7 +2123,7 @@ void pcsx2gs::native::Compare()
 		return;
 	s.pending = false;
 	GSDeviceVK* const dev = GSDeviceVK::GetInstance();
-	if (g_gs_device->GetRenderAPI() != RenderAPI::Vulkan || dev != s.dev || s.failed)
+	if (g_gs_device->GetRenderAPI() != RenderAPI::Vulkan || dev != s.dev || s.failed || s.diff[0] == VK_NULL_HANDLE)
 		return;
 
 	GSTextureVK* const grt = static_cast<GSTextureVK*>(s.rt);

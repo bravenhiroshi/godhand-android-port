@@ -22,6 +22,7 @@
 
 extern "C" void godhand_set_thread_affinity_and_priority(const char* name, int primaryCore, int fallbackCore, int niceVal);
 extern "C" void godhand_perf_add_rawgif_ns(uint64_t ns);
+extern "C" void godhand_perf_add_nativedraw_ns(uint64_t ns);
 
 namespace
 {
@@ -470,6 +471,7 @@ void GSThreadedBackend::Execute(const std::vector<uint8_t> &chunk, GSPrimitiveBa
             break;
         case Op::NativeDrawBegin:
         {
+            const auto nativeStart = std::chrono::steady_clock::now();
             NativeDraw draw;
             if (nativeDrawPacketSize(static_cast<const uint8_t *>(payload), length, &draw))
             {
@@ -477,11 +479,20 @@ void GSThreadedBackend::Execute(const std::vector<uint8_t> &chunk, GSPrimitiveBa
                                                                            8u * kNativeDrawHeadWords);
                 m_inner->NativeDrawBegin(draw);
             }
+            const auto nativeEnd = std::chrono::steady_clock::now();
+            godhand_perf_add_nativedraw_ns(static_cast<uint64_t>(
+                std::chrono::duration_cast<std::chrono::nanoseconds>(nativeEnd - nativeStart).count()));
             break;
         }
         case Op::NativeDrawEnd:
+        {
+            const auto nativeStart = std::chrono::steady_clock::now();
             m_inner->NativeDrawEnd();
+            const auto nativeEnd = std::chrono::steady_clock::now();
+            godhand_perf_add_nativedraw_ns(static_cast<uint64_t>(
+                std::chrono::duration_cast<std::chrono::nanoseconds>(nativeEnd - nativeStart).count()));
             break;
+        }
         }
     }
 }
