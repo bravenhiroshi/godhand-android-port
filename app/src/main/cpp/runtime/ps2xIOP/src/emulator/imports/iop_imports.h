@@ -7,6 +7,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 namespace ps2x::iop::detail
@@ -59,5 +60,6 @@ namespace ps2x::iop::detail
 
         IopMemory &m_memory;
         std::map<uint32_t, ExportLibrary> m_libraries;
+        mutable std::unordered_map<uint32_t, std::optional<IopImportCall>> m_decodeCache;
     };
 }

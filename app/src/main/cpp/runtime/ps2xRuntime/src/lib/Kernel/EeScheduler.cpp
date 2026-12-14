@@ -2745,12 +2745,10 @@ void EeScheduler::processDueDeadlines()
             const bool asyncActive = ps2x::asyncvif::active(m_runtime.memory());
             const bool strictVblankWait = ps2x::asyncvif::vblankWaitEnabled() && asyncActive;
 #if defined(__ANDROID__)
-            // Bound ahead-of-display frame/job drift without stalling normal multi-packet combat bursts.
-            // Fast frames (< 24 VU1 jobs and < 3 queued GS VSyncs) incur 0 wait; only true runaway backlog
-            // pauses briefly (max 8 ms) using wake-on-threshold condition variables.
+            // Bound ahead-of-display frame/job drift tightly to prevent audio-ahead / picture-late lag.
             const bool boundedBackpressure = !strictVblankWait && asyncActive &&
-                                             (ps2_async_vif_get_queue_depth() >= 24u ||
-                                              GSThreadedBackend::PendingVSyncCount() >= 3u);
+                                             (ps2_async_vif_get_queue_depth() >= 8u ||
+                                              GSThreadedBackend::PendingVSyncCount() >= 2u);
             if (vblankDue && (strictVblankWait || boundedBackpressure))
 #else
             if (vblankDue && strictVblankWait)
@@ -2762,8 +2760,8 @@ void EeScheduler::processDueDeadlines()
                 auto stillWaiting = [&]() -> bool {
                     if (strictVblankWait)
                         return ps2x::asyncvif::pipelineBusy(m_runtime.memory());
-                    return ps2_async_vif_get_queue_depth() >= 20u ||
-                           GSThreadedBackend::PendingVSyncCount() >= 3u;
+                    return ps2_async_vif_get_queue_depth() >= 8u ||
+                           GSThreadedBackend::PendingVSyncCount() >= 2u;
                 };
                 while (stillWaiting())
                 {
@@ -2790,13 +2788,13 @@ void EeScheduler::processDueDeadlines()
                     {
                         ps2x::asyncvif::waitPipelineIdle(m_runtime.memory(), std::chrono::microseconds(250));
                     }
-                    else if (ps2_async_vif_get_queue_depth() >= 20u)
+                    else if (ps2_async_vif_get_queue_depth() >= 8u)
                     {
-                        ps2x::asyncvif::waitQueueBelow(m_runtime.memory(), 20u, std::chrono::microseconds(500));
+                        ps2x::asyncvif::waitQueueBelow(m_runtime.memory(), 8u, std::chrono::microseconds(500));
                     }
                     else
                     {
-                        GSThreadedBackend::WaitPendingVSyncBelow(3u, std::chrono::microseconds(500));
+                        GSThreadedBackend::WaitPendingVSyncBelow(2u, std::chrono::microseconds(500));
                     }
                 }
                 const auto waitedNs = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() - waitStart).count();

@@ -14,6 +14,7 @@
 #include "PerformanceMetrics.h"
 #include "pcsx2/Config.h"
 #include "VMManager.h"
+#include "NativeRender.h"
 
 #include "common/FileSystem.h"
 #include "common/Console.h"
@@ -251,11 +252,15 @@ bool GSRenderer::Merge(int field)
 		g_gs_device->Interlace(fs, field ^ field2, mode, offset);
 	}
 
+	pcsx2gs::native::Picture(g_gs_device->GetCurrent());
+
 	if (GSConfig.ShadeBoost)
 		g_gs_device->ShadeBoost();
 
 	if (GSConfig.FXAA)
 		g_gs_device->FXAA();
+
+	pcsx2gs::native::PicturePost(g_gs_device->GetCurrent(), GSConfig.ShadeBoost || GSConfig.FXAA);
 
 	// Sharpens biinear at lower resolutions, almost nearest but with more uniform pixels.
 	if (GSConfig.LinearPresent == GSPostBilinearMode::BilinearSharp && (g_gs_device->GetWindowWidth() > fs.x || g_gs_device->GetWindowHeight() > fs.y))
@@ -695,6 +700,7 @@ void GSRenderer::VSync(u32 field, bool registers_written, bool idle_frame)
 	}
 
 	const bool blank_frame = !Merge(field);
+	pcsx2gs::native::PictureVSync();
 
 	m_last_draw_n = s_n;
 	m_last_transfer_n = s_transfer_n;

@@ -267,6 +267,7 @@ namespace kamite::native
         //    Proven by one K build (every .ram.bin identical); else back to the original's checkpoints.
         static constexpr uint32_t kRenderPath = 1u;
         static constexpr uint32_t kChargeAtEnd = 2u;
+        static constexpr uint32_t kRateFix = 8u;
         static constexpr uint32_t kDefaultDeadStack = 64u * 1024u;
         // kRenderPath: which of v0 / v1 (their low 64 bits) and f0 are the function's result (a void function: none;
         // the rest of their bytes are scratch then). Default: all three, the conservative reading.

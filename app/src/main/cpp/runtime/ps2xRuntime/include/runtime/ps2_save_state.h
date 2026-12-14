@@ -12,6 +12,7 @@ namespace ps2x::savestate
     using LoadFn = std::function<void(ps2x::state::Reader &)>;
 
     void registerExtension(std::string name, SaveFn save, LoadFn load);
+    void onLoaded(std::function<void()> fn);
 
     void setQuickSlotPath(std::filesystem::path path);
     [[nodiscard]] std::filesystem::path quickSlotPath();

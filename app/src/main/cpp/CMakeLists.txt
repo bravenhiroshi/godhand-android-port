@@ -81,21 +81,34 @@ set(KAMITE_RENDER_SOURCES
     src/kamite/render/vu1_programs.cpp
     src/kamite/render/scenery_strip.cpp
     src/kamite/render/character_skin.cpp
+    src/kamite/render/character_specular.cpp
     src/kamite/render/clip_scenery.cpp
+    src/kamite/render/native_render.cpp
 )
 
 set(KAMITE_NATIVE_SOURCES
     src/kamite/native/native.cpp
     src/kamite/native/recording.cpp
     src/kamite/native/draw_list.cpp
+    src/kamite/native/effect_draws.cpp
+    src/kamite/native/hud_draws.cpp
+    src/kamite/native/screen_draws.cpp
     src/kamite/native/libvu0.cpp
     src/kamite/native/packet.cpp
     src/kamite/native/motion.cpp
     src/kamite/native/collision.cpp
     src/kamite/native/cloth.cpp
+    src/kamite/game/effects/EspAnim.cpp
+    src/kamite/audio/cri_native.cpp
+    src/kamite/audio/iop_report.cpp
+    src/kamite/audio/snd_native.cpp
+    src/kamite/audio/spu2.cpp
+    src/kamite/sio/controllers.cpp
+    src/kamite/sio/dualshock2.cpp
+    src/kamite/sio/pad_native.cpp
 )
 
-set_source_files_properties(${KAMITE_NATIVE_SOURCES} PROPERTIES
+set_source_files_properties(${KAMITE_RENDER_SOURCES} ${KAMITE_NATIVE_SOURCES} PROPERTIES
     COMPILE_DEFINITIONS "KAMITE_RELEASE=1"
 )
 
@@ -103,12 +116,17 @@ set_source_files_properties(${KAMITE_NATIVE_SOURCES} PROPERTIES
 set_source_files_properties(
     src/kamite/render/scenery_strip.cpp
     src/kamite/render/character_skin.cpp
+    src/kamite/render/character_specular.cpp
     src/kamite/render/clip_scenery.cpp
     src/kamite/native/libvu0.cpp
     src/kamite/native/packet.cpp
     src/kamite/native/motion.cpp
     src/kamite/native/collision.cpp
     src/kamite/native/cloth.cpp
+    src/kamite/game/effects/EspAnim.cpp
+    src/kamite/audio/cri_native.cpp
+    src/kamite/audio/snd_native.cpp
+    src/kamite/sio/pad_native.cpp
     PROPERTIES COMPILE_OPTIONS "-fno-fast-math;-fsigned-zeros;-ffp-contract=off"
 )
 

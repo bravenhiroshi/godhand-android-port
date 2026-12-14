@@ -1,0 +1,69 @@
+#include "ps2x/iop/iop_native.h"
+#include "ps2x/iop/iop_pad_device.h"
+#include "ps2x/iop/iop_spu2_device.h"
+
+namespace ps2x::iop
+{
+    namespace
+    {
+        std::vector<NativeModule> &registry()
+        {
+            static std::vector<NativeModule> modules;
+            return modules;
+        }
+        SifDmaObserver g_sifDmaObserver = nullptr; // set before the guest boots (the shadow's switch)
+        Spu2Observer g_spu2Observer = nullptr;     // the same
+        Spu2Device *g_spu2Device = nullptr;        // registered before the IOP is made (iop_spu2_device.h)
+        PadDevice *g_padDevice = nullptr;          // the same (iop_pad_device.h)
+    }
+
+    void registerPadDevice(PadDevice *device)
+    {
+        g_padDevice = device;
+    }
+
+    PadDevice *padDevice()
+    {
+        return g_padDevice;
+    }
+
+    void registerSpu2Device(Spu2Device *device)
+    {
+        g_spu2Device = device;
+    }
+
+    Spu2Device *spu2Device()
+    {
+        return g_spu2Device;
+    }
+
+    void setSpu2Observer(Spu2Observer observer)
+    {
+        g_spu2Observer = observer;
+    }
+
+    Spu2Observer spu2Observer()
+    {
+        return g_spu2Observer;
+    }
+
+    void setSifDmaObserver(SifDmaObserver observer)
+    {
+        g_sifDmaObserver = observer;
+    }
+
+    SifDmaObserver sifDmaObserver()
+    {
+        return g_sifDmaObserver;
+    }
+
+    void registerNativeModule(NativeModule module)
+    {
+        registry().push_back(std::move(module));
+    }
+
+    const std::vector<NativeModule> &nativeModules()
+    {
+        return registry();
+    }
+}

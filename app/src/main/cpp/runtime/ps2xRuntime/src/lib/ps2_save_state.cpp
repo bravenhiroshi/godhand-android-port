@@ -1,3 +1,4 @@
+#include "runtime/gs/gs_frame_list.h"
 #include "runtime/ps2_save_state.h"
 
 #include "ps2_runtime.h"
@@ -48,6 +49,7 @@ namespace ps2x::savestate
         {
             std::mutex mutex;
             std::vector<Extension> extensions;
+            std::vector<std::function<void()>> loaded;
             std::optional<Request> request;
             std::filesystem::path quickSlot;
             std::string message;
@@ -145,6 +147,13 @@ namespace ps2x::savestate
             }
         }
         r.extensions.push_back(Extension{std::move(name), std::move(save), std::move(load)});
+    }
+
+    void onLoaded(std::function<void()> fn)
+    {
+        Registry &r = registry();
+        std::lock_guard<std::mutex> lock(r.mutex);
+        r.loaded.push_back(std::move(fn));
     }
 
     void setQuickSlotPath(std::filesystem::path path)
@@ -246,6 +255,8 @@ struct GSStateAccess
             std::memcpy(gs.m_localMemoryStorage, vram.data(), vram.size());
             if (gs.m_backend)
             {
+                ps2x::gs::frame::reset();
+                ps2x::gs::frame::memory(vram.data(), static_cast<uint32_t>(vram.size()));
                 gs.m_backend->Initialize(gs.m_localMemoryStorage, gs.m_localMemorySize);
                 if (access)
                     access->ImportState(backendState);
@@ -822,6 +833,17 @@ bool EeScheduler::serviceStateRequests()
         return true;
     }
     ps2x::savestate::g_loadCount.fetch_add(1u, std::memory_order_acq_rel);
+    {
+        std::vector<std::function<void()>> hooks;
+        {
+            ps2x::savestate::Registry &r = ps2x::savestate::registry();
+            std::lock_guard<std::mutex> lock(r.mutex);
+            hooks = r.loaded;
+        }
+        for (const auto &fn : hooks)
+            if (fn)
+                fn();
+    }
     publishSnapshotNow();
     notify("State loaded (field " + std::to_string(m_vsyncTick) + ")");
     return true;

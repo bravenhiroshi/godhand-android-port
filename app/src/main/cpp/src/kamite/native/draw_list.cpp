@@ -1,5 +1,8 @@
 #include "kamite/native/draw_list.h"
 
+#include "kamite/native/hud_draws.h"
+#include "kamite/native/screen_draws.h"
+
 #include "runtime/ps2_listed_packets.h"
 #include "runtime/ps2_async_vif.h"
 #if !defined(KAMITE_RELEASE)
@@ -42,6 +45,7 @@ namespace kamite::native::draw_list
             bool shadow = false; // a source not proven yet: copied and checked, not read in place
             uint8_t why = 0u;    // shadow: why it is copied (Why; the dev report's copied-bytes map)
             uint32_t caller = 0u; // Source::Queue: g_queueCaller at registration (dev report)
+            uint32_t record = 0u; // the native draw that stands for it (effect_draws.h), 0: none
         };
         // Why a registered packet is copied (dev report): the queue rule's first frames, a buffer queued in both halves /
         // twice a frame, a both-halves writer's mark (b3 B), a source still shadowed
@@ -162,7 +166,7 @@ namespace kamite::native::draw_list
             }
         }
 
-        bool lookup(uint32_t headAddr, uint64_t headTag, uint32_t &tailAddr, bool &shadow)
+        bool lookup(uint32_t headAddr, uint64_t headTag, uint32_t &tailAddr, bool &shadow, uint32_t &record)
         {
             if ((headAddr & 0xF0000000u) == 0x70000000u) // the scratchpad: never a listed packet
                 return false;
@@ -197,6 +201,13 @@ namespace kamite::native::draw_list
                 ++g_found;
                 tailAddr = tail;
                 shadow = e.shadow;
+                record = e.record;
+                if (record >= kScreenAtKick)
+                {
+                    record = (record == kReadAtKick ? hud_draws::recordAt : screen_draws::recordAt)(g_ram, headAddr & kRamMask, tailOff);
+                    if (record == 0u)
+                        shadow = true;
+                }
                 return true;
             }
             return false;
@@ -204,8 +215,14 @@ namespace kamite::native::draw_list
 
     }
 
+    void dropRecords()
+    {
+        for (Entry &e : g_table)
+            e.record = 0u;
+    }
+
     void listPackets(uint32_t half, const uint32_t *heads, const uint32_t *tails, const uint64_t *headTags, uint32_t count,
-                     Source source)
+                     Source source, const uint32_t *records)
     {
         if (!g_on)
             return;
@@ -267,6 +284,7 @@ namespace kamite::native::draw_list
             e.shadow = shadow;
             e.why = why;
             e.caller = source == Source::Queue ? g_queueCaller : 0u;
+            e.record = records ? records[i] : 0u;
             ++(shadow ? g_registeredShadow : g_registered);
         }
     }
@@ -820,10 +838,7 @@ namespace kamite::native::draw_list
             return;
         }
 #if defined(__ANDROID__)
-        // On Android with MTVU=1 async VU1, zero-copy live RDRAM references risk concurrent reads/writes during
-        // breaking-physics / dynamic packet rewrites and stall EE on waitVuIdle(250ms). Default to safe shadow
-        // mode (listed::Cache still caches DMA tag walks, while packets gather into worker buffers).
-        g_live = (mode == "live");
+        g_live = (mode != "shadow");
         ps2x::listed::setCache(mode != "nocache");
 #if !defined(KAMITE_RELEASE)
         g_rdram = rdram;

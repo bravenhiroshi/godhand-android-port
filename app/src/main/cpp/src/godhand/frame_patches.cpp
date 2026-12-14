@@ -1624,10 +1624,15 @@ namespace kamite
         // path, so with the flag clear they ran at the enemies' slow rate (Gene's brace pieces in slow motion, the wave
         // late against its sound, the glow's growth stalled while its fade ran). Flag clear: the effect rate is the
         // plain 60 FPS step (1/k of a PS2 frame); flag set: the slowed rate stands (already x0.5, effectSlowRate).
+        std::atomic<float> g_effectSlowRate{0.5f};
+
         void effectRateForFlag(uint8_t *rdram, R5900Context *ctx, PS2Runtime *)
         {
             const uint32_t zero = 0;
             std::memcpy(&ram8(rdram, GPR_U32(ctx, 3) + 0x3BB8u), &zero, sizeof(zero));
+            float curSlow = 0.5f;
+            std::memcpy(&curSlow, &ram8(rdram, 0x741DC0u), sizeof(curSlow));
+            g_effectSlowRate.store(curSlow < 0.5f ? curSlow : 0.5f, std::memory_order_relaxed);
             uint32_t flags = 0;
             std::memcpy(&flags, &ram8(rdram, 0x747A84u), sizeof(flags));
             if ((flags & 0x20000u) == 0u)
@@ -1637,6 +1642,7 @@ namespace kamite
         void effectSlowRate(uint8_t *rdram, R5900Context *ctx, PS2Runtime *)
         {
             const float value = ctx->f[12] * 0.5f;
+            g_effectSlowRate.store(value < 0.5f ? value : 0.5f, std::memory_order_relaxed);
             std::memcpy(&ram8(rdram, GPR_U32(ctx, 3) + 0x1DC0u), &value, sizeof(value));
         }
 
@@ -2391,6 +2397,24 @@ namespace kamite
         {
             if (g_fps60 && rdram)
                 clothBeginWithArgs(rdram, cloth, work, nodes);
+        }
+    }
+
+    namespace game::rate
+    {
+        uint32_t k()
+        {
+            return g_isFps60Active.load(std::memory_order_relaxed) ? 2u : 1u;
+        }
+
+        uint32_t subStepAt(uint32_t counter)
+        {
+            return g_isFps60Active.load(std::memory_order_relaxed) ? ((counter - g_counterBase) & 1u) : 0u;
+        }
+
+        float effectSlowRate()
+        {
+            return g_effectSlowRate.load(std::memory_order_relaxed);
         }
     }
 }

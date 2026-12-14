@@ -596,8 +596,15 @@ bool VKSwapChain::CreateSwapChain()
 		(m_window_info.type == WindowInfo::Type::VulkanDirect) ||
 		(m_window_info.type == WindowInfo::Type::Android) ||
 		(m_present_mode == VK_PRESENT_MODE_MAILBOX_KHR);
+	u32 android_desired = std::max(3u, surface_capabilities.minImageCount + 1);
+	if (const char* env_imgs = std::getenv("PS2X_VK_SWAPCHAIN_IMAGES"); env_imgs && *env_imgs)
+	{
+		const int parsed = std::atoi(env_imgs);
+		if (parsed >= 2 && parsed <= 6)
+			android_desired = static_cast<u32>(parsed);
+	}
 	const u32 desired_image_count = (m_window_info.type == WindowInfo::Type::Android) ?
-		std::max(4u, surface_capabilities.minImageCount + 2) : (use_triple ? 3 : 2);
+		android_desired : (use_triple ? 3 : 2);
 	u32 image_count = std::clamp<u32>(
 		desired_image_count, surface_capabilities.minImageCount,
 		(surface_capabilities.maxImageCount == 0) ? std::numeric_limits<u32>::max() : surface_capabilities.maxImageCount);

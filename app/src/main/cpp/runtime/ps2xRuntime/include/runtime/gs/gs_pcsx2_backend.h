@@ -26,6 +26,8 @@ public:
     // Any thread: the host overlays drawn over the GS image (top: message box with background rgba and fade; bottom:
     // the FPS line). Empty = none.
     static void SetOsd(const char *top, uint32_t topRgba, float topAlpha, const char *bottom);
+    static bool SetOption(const char *key, const char *value);
+    static void SetScale(float scale);
     // Any thread: the in-game menu (pcsx2gs_api.h set_menu: draw is a Pcsx2GsMenuFn, NULL hides it) and its input
     // (a Pcsx2GsMenuInput).
     static void SetMenu(void *draw, void *user);
@@ -70,6 +72,8 @@ public:
     void RawGif(const uint8_t *data, uint32_t sizeBytes) override;
     void VSync(const GSVSyncRegs &regs) override;
     void GsReset() override;
+    void NativeDrawBegin(const NativeDraw &draw) override;
+    void NativeDrawEnd() override;
 
 private:
     bool EnsureOpen();
@@ -87,3 +91,8 @@ private:
     uint64_t m_gifBytesAtPresent = 0u;
     std::chrono::steady_clock::time_point m_lastPresent{};
 };
+
+uint32_t gsPcsx2NativeReport(char *dst, uint32_t size);
+uint32_t gsPcsx2NativeEvidence(const char *base);
+bool gsPcsx2NativeOn();
+uint32_t gsPcsx2NativePictures(const char *base);

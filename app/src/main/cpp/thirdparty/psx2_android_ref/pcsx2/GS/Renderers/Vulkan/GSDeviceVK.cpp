@@ -6,6 +6,9 @@
 #include "GS/GSPerfMon.h"
 #include "GS/GSUtil.h"
 #include "GS/Renderers/Vulkan/GSDeviceVK.h"
+#include "NativeRender.h"
+#include "NativeScreen.h"
+#include "NativeTextures.h"
 #include "GS/Renderers/Vulkan/VKBuilders.h"
 #include "GS/Renderers/Vulkan/VKShaderCache.h"
 #include "GS/Renderers/Vulkan/VKSwapChain.h"
@@ -2525,6 +2528,7 @@ bool GSDeviceVK::Create(GSVSyncMode vsync_mode, bool allow_present_throttle)
 		return false;
 
 	InitializeState();
+	pcsx2gs::screen::Prepare(this);
 
 	if (m_window_info.type != WindowInfo::Type::Surfaceless)
 		StartWarmup(true);
@@ -2537,6 +2541,9 @@ void GSDeviceVK::Destroy()
 	std::unique_lock lock(s_instance_mutex);
 
 	StopWarmup();
+	pcsx2gs::native::ReleaseDevice(this, false);
+	pcsx2gs::screen::ReleaseDevice(this, false);
+	pcsx2gs::tex::ReleaseDevice();
 	GSDevice::Destroy();
 
 	EndRenderPass();
@@ -2545,6 +2552,8 @@ void GSDeviceVK::Destroy()
 		ExecuteCommandBuffer(false);
 		WaitForGPUIdle();
 	}
+	pcsx2gs::native::ReleaseDevice(this, true);
+	pcsx2gs::screen::ReleaseDevice(this, true);
 
 	m_swap_chain.reset();
 
@@ -3123,7 +3132,7 @@ bool GSDeviceVK::CheckFeatures()
 	m_features.primitive_id = m_device_features.geometryShader;
 
 	m_features.prefer_new_textures = true;
-	m_features.provoking_vertex_last = m_optional_extensions.vk_ext_provoking_vertex;
+	m_features.provoking_vertex_last = false;
 	m_features.vs_expand = !GSConfig.DisableVertexShaderExpand;
 
 	if (!m_features.texture_barrier)
@@ -5748,7 +5757,8 @@ VkPipeline GSDeviceVK::GetTFXPipeline(const PipelineSelector& p)
 
 uint64_t GSDeviceVK::WarmTag() const
 {
-	const FeatureSupport f = m_features;
+	FeatureSupport f = m_features;
+	f.provoking_vertex_last = m_optional_extensions.vk_ext_provoking_vertex;
 	const u8 line = m_optional_extensions.vk_ext_line_rasterization ? 1u : 0u;
 	uint64_t h = GSWarm::Hash(&f, sizeof(f));
 	h = GSWarm::Hash(&line, sizeof(line), h);
@@ -5864,6 +5874,19 @@ void GSDeviceVK::StartWarmup(bool background)
 				freeColclip.ps.colclip_hw = 0;
 				freeColclip.ps.colclip = 1;
 				pushSanitized(freeColclip);
+			}
+			// Pre-warm feedback/blend variants for first-time combat aura / Unleash effects on mobile Mali/Adreno.
+			if ((m_features.framebuffer_fetch || m_features.texture_barrier) && sel.ps.IsFeedbackLoopRT())
+			{
+				PipelineSelector fbVariant = sel;
+				fbVariant.feedback_loop_flags |= FeedbackLoopFlag_ReadAndWriteRT;
+				pushSanitized(fbVariant);
+				if (sel.ps.colclip_hw)
+				{
+					fbVariant.ps.colclip_hw = 0;
+					fbVariant.ps.colclip = 1;
+					pushSanitized(fbVariant);
+				}
 			}
 			if (!m_features.dual_source_blend && sel.ps.blend_mix != 0)
 			{

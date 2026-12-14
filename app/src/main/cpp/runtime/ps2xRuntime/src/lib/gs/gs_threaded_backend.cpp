@@ -136,10 +136,13 @@ GSThreadedBackend::GSThreadedBackend(std::unique_ptr<GSRasterBackend> inner)
     m_rawGif = m_inner && m_inner->WantsRawGif();
     const char *compact = std::getenv("PS2X_GS_COMPACT_QUEUE");
     m_compactQueue = !compact || *compact != '0';
-    // 64 chunks (4 MB) in flight by default instead of 8: the game thread produces draws in bursts (each VU1 job's
-    // XGKICK output) and waited for room ~8.6% of the time in Urban Reign's heaviest 4-fighter map while this thread
-    // sat idle the rest of the frame (37.6/40.2 -> 44.6 FPS; 256 gives the same as 64).
+    // Keep queue bounded on Android (8 chunks = 512 KB, matching gs_threaded_backend.h) so GPU stalls never build
+    // multi-frame video/input latency ahead of audio. PS2X_GS_QUEUE_CHUNKS overrides if needed.
+#if defined(__ANDROID__)
+    m_queueChunkLimit = 8u;
+#else
     m_queueChunkLimit = 64u;
+#endif
     if (const char *limit = std::getenv("PS2X_GS_QUEUE_CHUNKS"))
         m_queueChunkLimit = static_cast<size_t>(std::clamp(std::atoi(limit), 1, static_cast<int>(kMaxPendingChunks)));
     g_gsPendingVSyncs.store(0u, std::memory_order_release);
@@ -468,6 +471,20 @@ void GSThreadedBackend::Execute(const std::vector<uint8_t> &chunk, GSPrimitiveBa
         case Op::GsReset:
             m_inner->GsReset();
             break;
+        case Op::NativeDrawBegin:
+        {
+            NativeDraw draw;
+            if (nativeDrawPacketSize(static_cast<const uint8_t *>(payload), length, &draw))
+            {
+                draw.vertices = reinterpret_cast<const NativeDrawVertex *>(static_cast<const uint8_t *>(payload) + 16u +
+                                                                           8u * kNativeDrawHeadWords);
+                m_inner->NativeDrawBegin(draw);
+            }
+            break;
+        }
+        case Op::NativeDrawEnd:
+            m_inner->NativeDrawEnd();
+            break;
         }
     }
 }
@@ -639,6 +656,25 @@ void GSThreadedBackend::GsReset()
     Enqueue(Op::GsReset, nullptr, 0u);
 }
 
+void GSThreadedBackend::NativeDrawBegin(const NativeDraw &draw)
+{
+    thread_local std::vector<uint8_t> packet;
+    packet.clear();
+    appendNativeDrawPacket(packet, draw);
+    Enqueue(Op::NativeDrawBegin, packet.data(), static_cast<uint32_t>(packet.size()));
+}
+
+void GSThreadedBackend::NativeDrawRaw(const uint8_t *side, uint32_t bytes, const NativeDraw &draw)
+{
+    (void)draw;
+    Enqueue(Op::NativeDrawBegin, side, bytes);
+}
+
+void GSThreadedBackend::NativeDrawEnd()
+{
+    Enqueue(Op::NativeDrawEnd, nullptr, 0u);
+}
+
 void GSThreadedBackend::UploadImage(const uint8_t *data, uint32_t sizeBytes)
 {
     Enqueue(Op::Upload, data, data ? sizeBytes : 0u);
@@ -684,6 +720,12 @@ bool GSThreadedBackend::ClearFramebuffer(const GSContext &context, uint32_t rgba
     bool result = false;
     RunOnWorker([&] { result = m_inner->ClearFramebuffer(context, rgba); });
     return result;
+}
+
+bool ps2xGsReadbackServing()
+{
+    std::lock_guard<std::mutex> lock(g_readback.mutex);
+    return g_readback.serving;
 }
 
 // Save state loaded: a readback being served or captured belongs to the session before it (the cache stays).

@@ -1,5 +1,6 @@
 // Based on Blackline Interactive implementation
 #include "runtime/ps2_memory.h"
+#include "runtime/ps2_vu1_hooks.h"
 #include <algorithm>
 #include <cstring>
 #include <vector>
@@ -574,6 +575,14 @@ void PS2Memory::processVIF1Listed(const uint8_t *data, uint32_t sizeBytes, const
             processVIF1Data(data + pos, at - pos);
             pos = at;
         }
+        if (s.record != 0u && s.closed && m_vif1PendingPath2ImageQwc == 0u)
+            if (const ps2x::listed::Replace replace = ps2x::listed::g_replace.load(std::memory_order_acquire))
+                if (replace(*this, s.record))
+                {
+                    vif1_regs.code = 0x50000017u;
+                    vif1_regs.num = 0u;
+                    continue;
+                }
         runListedPacket(listed, s.pieceBegin, s.pieceEnd);
     }
     if (sizeBytes > pos)
@@ -827,6 +836,7 @@ bool PS2Memory::vif1Command(uint32_t cmd, const uint8_t *data, uint32_t &pos, ui
                 {
                     std::memcpy(m_vu1Code + destAddr, data + pos, copyBytes);
                     markVU1CodeModified();
+                    ps2x::vu1hooks::runUploadHook(m_vu1Code, PS2_VU1_CODE_SIZE, destAddr, copyBytes);
                 }
             }
             pos += mpgBytes;

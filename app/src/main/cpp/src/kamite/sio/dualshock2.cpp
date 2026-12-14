@@ -1,8 +1,8 @@
-#include "iop_dualshock2.h"
+#include "kamite/sio/dualshock2.h"
 
 #include <algorithm>
 
-namespace ps2x::iop::detail
+namespace kamite::sio
 {
     namespace
     {
@@ -27,6 +27,22 @@ namespace ps2x::iop::detail
         constexpr uint8_t kMotorSmall = 0x00u;
         constexpr uint8_t kMotorLarge = 0x01u;
         constexpr size_t kHeaderBytes = 3u;
+    }
+
+    void VirtualDualShock2::importIopEra(std::span<const uint8_t, 16> bytes)
+    {
+        // The runtime's layout (checked Dec 12 with offsetof on its header: 16 bytes): mode 0, config 1, selector 2, padding 3,
+        // pressure mask 4-7 (little-endian), vibration map 8-13, small motor 14, large motor 15.
+        if (bytes[0] > static_cast<uint8_t>(Mode::DualShock2) || bytes[1] > 1u)
+            throw ps2x::state::Error("ISIO: bad controller mode");
+        m_mode = static_cast<Mode>(bytes[0]);
+        m_config = bytes[1] != 0u;
+        m_selector = bytes[2];
+        m_pressureMask = static_cast<uint32_t>(bytes[4]) | (static_cast<uint32_t>(bytes[5]) << 8u) | (static_cast<uint32_t>(bytes[6]) << 16u) |
+                         (static_cast<uint32_t>(bytes[7]) << 24u);
+        std::copy_n(bytes.begin() + 8, m_vibrationMap.size(), m_vibrationMap.begin());
+        m_smallMotor = bytes[14];
+        m_largeMotor = bytes[15];
     }
 
     void VirtualDualShock2::reset() noexcept
@@ -72,22 +88,11 @@ namespace ps2x::iop::detail
         response[2] = kAckMarker;
 
         const size_t dataBytes = static_cast<size_t>(id & 0x0Fu) * 2u;
-        const uint8_t prevSmall = m_smallMotor;
-        const uint8_t prevLarge = m_largeMotor;
         const size_t acknowledged = std::min(length, kHeaderBytes + dataBytes);
         for (size_t i = kHeaderBytes; i < acknowledged; ++i)
             response[i] = dataByte(opcode, i - kHeaderBytes, command[i], input);
         for (size_t i = acknowledged; i < length; ++i)
             response[i] = 0x00u;
-
-        // Only 0x42 (poll) carries actuator motor bytes; 0x43 (config toggle while
-        // !m_config) reuses poll response framing where payload byte 0 (0x01) is
-        // "enter config", NOT a rumble command.
-        if (opcode != kCmdPoll)
-        {
-            m_smallMotor = prevSmall;
-            m_largeMotor = prevLarge;
-        }
 
         finishCommand(opcode, command.subspan(std::min(length, kHeaderBytes), acknowledged - std::min(acknowledged, kHeaderBytes)));
         return acknowledged;
@@ -185,14 +190,7 @@ namespace ps2x::iop::detail
         {
         case kCmdConfig:
             if (!data.empty())
-            {
                 m_config = at(0) == 0x01u;
-                if (m_config)
-                {
-                    m_smallMotor = 0u;
-                    m_largeMotor = 0u;
-                }
-            }
             break;
         case kCmdSetMode:
             if (!m_config || data.empty())
@@ -207,8 +205,6 @@ namespace ps2x::iop::detail
                 break;
             for (size_t i = 0; i < m_vibrationMap.size() && i < data.size(); ++i)
                 m_vibrationMap[i] = data[i];
-            m_smallMotor = 0u;
-            m_largeMotor = 0u;
             break;
         case kCmdSetPressureMask:
             if (!m_config)

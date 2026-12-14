@@ -1,5 +1,6 @@
 #pragma once
 
+#include "runtime/ps2_native_draw.h"
 #include "runtime/gs/gs_types.h"
 
 #include <cstdint>
@@ -50,4 +51,9 @@ public:
     virtual void RawGif(const uint8_t *data, uint32_t sizeBytes) {}
     virtual void VSync(const GSVSyncRegs &regs) {}
     virtual void GsReset() {}
+
+    // Native draw side packet in front of its own GIF packet (runtime/ps2_native_draw.h).
+    virtual void NativeDrawBegin(const NativeDraw &draw) {}
+    virtual void NativeDrawRaw(const uint8_t *side, uint32_t bytes, const NativeDraw &draw) { (void)side; (void)bytes; NativeDrawBegin(draw); }
+    virtual void NativeDrawEnd() {}
 };

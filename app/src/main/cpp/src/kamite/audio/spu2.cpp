@@ -1,54 +1,73 @@
-#include "iop_spu2.h"
-#include "../core/iop_cpu.h"
+#include "kamite/audio/spu2.h"
 
-#if !defined(__GNUC__) && !defined(__clang__) && !defined(__builtin_expect)
-#define __builtin_expect(exp, c) (exp)
-#endif
+#include "runtime/ps2_save_state.h"
 
 #include <cstring>
+#include <mutex>
+#include <string>
 #include <cstdlib>
 #include <cstdio>
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <numbers>
-#include <atomic>
-#if defined(__aarch64__) || defined(_M_ARM64)
-#include <arm_neon.h>
-#endif
 
-namespace ps2x::iop
+namespace kamite::audio
 {
     namespace
     {
         std::atomic<float> g_voiceGain{1.0f};
-        std::atomic<bool> g_reverbDisabled{false};
+        std::atomic<float> g_voicesGain{1.0f};
+        std::atomic<bool> g_reverbDisabled{[] { const char *v = std::getenv("PS2X_SPU2_REVERB"); return v && *v == '0'; }()};
+        std::atomic<VoiceOwnerLookup> g_ownerLookup{nullptr};
+        // The sound driver's bank of Gene's voice (cSnd slot 3 = pl00, cSnd_LoadStartupBanks 0x2CA798; the lab, Dec 14:
+        // his ids 200-267 reach the driver as kind 1, bank 3, the tone as the program)
+        constexpr int32_t kGeneVoiceBank = 3;
+        enum Bus : uint8_t
+        {
+            kEffectsBus = 0u,
+            kVoicesBus = 1u,
+        };
     }
 
-    void setVoiceGain(float gain)
+    void setVoiceGain(float gain) { g_voiceGain.store(std::clamp(gain, 0.0f, 1.0f), std::memory_order_relaxed); }
+    void setVoicesGain(float gain) { g_voicesGain.store(std::clamp(gain, 0.0f, 1.0f), std::memory_order_relaxed); }
+    void setVoiceOwnerLookup(VoiceOwnerLookup lookup) { g_ownerLookup.store(lookup, std::memory_order_relaxed); }
+
+    namespace
     {
-        g_voiceGain.store(std::clamp(gain, 0.0f, 1.0f), std::memory_order_relaxed);
+        // bindPortLine's lines waiting for their call's key-on, by handle (oldest first; a call the game refused or never
+        // keyed on drops out after kBoundMax newer ones)
+        constexpr size_t kBoundMax = 32u;
+        std::mutex g_portMutex;
+        std::vector<std::pair<uint32_t, PortLine>> g_bound;
+        std::atomic<bool> g_anyBound{false}; // keyOn's fast path: no lock until the port binds a line
+        std::atomic<PortLineResolver> g_portResolver{nullptr};
+        constexpr uint32_t kPortFade = 96u; // a cut line's fade: 2 ms
     }
 
-    float voiceGain()
+    void bindPortLine(uint32_t handle, PortLine line)
     {
-        return g_voiceGain.load(std::memory_order_relaxed);
+        if (handle == 0u)
+            return;
+        std::lock_guard<std::mutex> lock(g_portMutex);
+        std::erase_if(g_bound, [&](const auto &bound) { return bound.first == handle; });
+        if (g_bound.size() >= kBoundMax)
+            g_bound.erase(g_bound.begin());
+        g_bound.emplace_back(handle, std::move(line));
+        g_anyBound.store(true, std::memory_order_release);
     }
 
-    void setReverbDisabled(bool disabled) noexcept
+    void setPortLineResolver(PortLineResolver resolver) { g_portResolver.store(resolver, std::memory_order_relaxed); }
+
+    namespace
     {
-        g_reverbDisabled.store(disabled, std::memory_order_relaxed);
+        std::atomic<bool> g_headroom{false}; // set by installSpu2 (GHR.ini [Runtime] is in the environment by then)
     }
 
-    bool reverbDisabled() noexcept
-    {
-        return g_reverbDisabled.load(std::memory_order_relaxed);
-    }
-}
-
-namespace ps2x::iop::detail
-{
-    extern const IopCpuState *g_iopLogCpu; // iop_emulator.cpp (diagnostics only)
+    void setHeadroom(bool on) { g_headroom.store(on, std::memory_order_relaxed); }
+    bool headroom() { return g_headroom.load(std::memory_order_relaxed); }
 
     namespace
     {
@@ -57,7 +76,7 @@ namespace ps2x::iop::detail
         constexpr uint32_t kVoiceParamsEnd = 0x180u;
         constexpr uint32_t kVoiceAddressBase = 0x1C0u;
         constexpr uint32_t kVoiceAddressStride = 0xCu;
-        constexpr uint32_t kVoiceAddressEnd = kVoiceAddressBase + IopSpu2::kVoices * kVoiceAddressStride;
+        constexpr uint32_t kVoiceAddressEnd = kVoiceAddressBase + Spu2::kVoices * kVoiceAddressStride;
         constexpr uint32_t kKeyOn0 = 0x1A0u;
         constexpr uint32_t kKeyOn1 = 0x1A2u;
         constexpr uint32_t kKeyOff0 = 0x1A4u;
@@ -99,21 +118,6 @@ namespace ps2x::iop::detail
         {
             static const bool disabled = [] { const char *v = std::getenv("PS2X_AUDIO_OFF"); return v && *v && *v != '0'; }();
             return disabled;
-        }
-
-        bool spu2StatusLogEnabled()
-        {
-            static const bool enabled = [] { const char *v = std::getenv("PS2X_SPU2_LOG"); return v && *v && *v != '0'; }();
-            return enabled;
-        }
-
-        bool spu2AdmaDiagEnabled()
-        {
-            static const bool enabled = [] {
-                const char *v = std::getenv("PS2X_SPU2_ADMA_DIAG");
-                return (v && *v && *v != '0') || spu2StatusLogEnabled();
-            }();
-            return enabled;
         }
 
         int64_t envelopeRate(int32_t index)
@@ -177,7 +181,7 @@ namespace ps2x::iop::detail
         }
     }
 
-    IopSpu2::IopSpu2()
+    Spu2::Spu2()
         : m_ram(kRamHalfwords)
     {
         reset();
@@ -221,44 +225,21 @@ namespace ps2x::iop::detail
             return mode;
         }
 
-        struct StagedAdmaBlock
-        {
-            const uint8_t *source = nullptr;
-            size_t position = 0u;
-            bool valid = false;
-            std::array<uint8_t, 0x400> data{};
-        };
-        std::array<StagedAdmaBlock, 2> g_stagedAdma;
-
-        void stageAdmaBlock(uint32_t core, const uint8_t *source, size_t position)
-        {
-            StagedAdmaBlock &staged = g_stagedAdma[core & 1u];
-            std::memcpy(staged.data.data(), source + position, staged.data.size());
-            staged.source = source;
-            staged.position = position;
-            staged.valid = true;
-        }
-
-        const uint8_t *stagedAdmaBlock(uint32_t core, const uint8_t *source, size_t position)
-        {
-            StagedAdmaBlock &staged = g_stagedAdma[core & 1u];
-            if (!staged.valid || staged.source != source || staged.position != position)
-                return nullptr;
-            staged.valid = false;
-            return staged.data.data();
-        }
     }
 
-    void IopSpu2::reset()
+    void Spu2::reset()
     {
         m_regs.fill(0u);
         std::fill(m_ram.begin(), m_ram.end(), uint16_t{0});
         for (auto &core : m_voices)
             core.fill(Voice{});
+        m_bus = {};
+        m_port = {};
+        m_tails.clear();
         m_endx.fill(0u);
         m_transferAddress.fill(0u);
         m_adma = {};
-        g_stagedAdma = {};
+        m_limiter = {};
         m_cycle = 0u;
         for (auto &core : m_decoders)
             core.fill(Decoder{});
@@ -266,7 +247,7 @@ namespace ps2x::iop::detail
         m_audioFrames = 0u;
     }
 
-    uint16_t IopSpu2::read16(uint32_t physicalAddress, uint64_t cycle)
+    uint16_t Spu2::read16(uint32_t physicalAddress, uint64_t cycle)
     {
         advanceTo(cycle);
         const uint32_t offset = (physicalAddress - kBase) & 0x7FEu;
@@ -315,18 +296,11 @@ namespace ps2x::iop::detail
         }
     }
 
-    void IopSpu2::write16(uint32_t physicalAddress, uint16_t value, uint64_t cycle)
+    void Spu2::write16(uint32_t physicalAddress, uint16_t value, uint64_t cycle)
     {
         advanceTo(cycle);
         const uint32_t offset = (physicalAddress - kBase) & 0x7FEu;
-        static uint32_t admasLogLeft = [] { const char *v = std::getenv("PS2X_SPU2_DMA_LOG"); return v ? static_cast<uint32_t>(std::strtoul(v, nullptr, 10)) : 0u; }();
-        if (admasLogLeft != 0u && (offset == kAutoDma || offset == kCoreStride + kAutoDma) && reg(offset) != value)
-        {
-            --admasLogLeft;
-            std::fprintf(stderr, "[spu2-dma] core %u ADMAS %04x -> %04x cycle %llu iop pc=%06x ra=%06x\n", offset >= kCoreStride ? 1u : 0u,
-                         reg(offset), value, static_cast<unsigned long long>(cycle), g_iopLogCpu ? g_iopLogCpu->pc : 0u,
-                         g_iopLogCpu ? g_iopLogCpu->gpr[31] : 0u);
-        }
+        // PS2X_SPU2_DMA_LOG's ADMAS line: IopMemory::writeSpu2 (it knows the IOP pc / ra).
         reg(offset) = value;
         if (offset >= kSharedBase)
         {
@@ -421,17 +395,17 @@ namespace ps2x::iop::detail
         }
     }
 
-    bool IopSpu2::autoDma(uint32_t core) const noexcept
+    bool Spu2::autoDma(uint32_t core) const
     {
         return (reg(core * kCoreStride + kAutoDma) & (core + 1u)) != 0u;
     }
 
-    void IopSpu2::dmaStarted(uint32_t core) noexcept
+    void Spu2::dmaStarted(uint32_t core)
     {
         reg(core * kCoreStride + kStatus) |= kStatusDmaReady;
     }
 
-    void IopSpu2::admaStart(uint32_t core, const uint8_t *source, size_t bytes, uint64_t cycle)
+    void Spu2::admaStart(uint32_t core, uint32_t address, size_t bytes, uint64_t cycle)
     {
         advanceTo(cycle);
         Adma &adma = m_adma[core & 1u];
@@ -447,32 +421,32 @@ namespace ps2x::iop::detail
             std::fprintf(stderr, "[spu2] ADMA core %u start %zu bytes (left in previous: %zu) cycle %llu\n", core & 1u, bytes,
                          adma.bytes > adma.position ? adma.bytes - adma.position : 0u, static_cast<unsigned long long>(cycle));
         }
-        adma.source = source;
+        adma.address = address;
+        adma.started = true;
+        adma.copied = false;
         adma.bytes = bytes & ~static_cast<size_t>(0x3FFu);
         adma.position = 0u;
-        adma.index = 256u; // Force fetch of block 0 so left/right channels are perfectly aligned from start
         const AdmaRead mode = admaReadMode();
-        g_stagedAdma[core & 1u].valid = false;
-        if (mode == AdmaRead::All && source && adma.bytes != 0u)
+        if (mode == AdmaRead::All && adma.bytes != 0u)
         {
-            static std::array<std::vector<uint8_t>, kCores> copies;
-            std::vector<uint8_t> &buffer = copies[core & 1u];
+            std::vector<uint8_t> &buffer = m_admaCopies[core & 1u];
+            const uint8_t *source = m_iopRam + address;
             buffer.assign(source, source + adma.bytes);
-            adma.source = buffer.data();
+            adma.copied = true;
         }
-        else if (mode == AdmaRead::Ahead && source && adma.bytes != 0u)
+        else if (mode == AdmaRead::Ahead && adma.bytes != 0u)
         {
-            stageAdmaBlock(core & 1u, source, 0u); // the SPU2 has a free half: the first block moves now
+            stageAdmaBlock(core & 1u, 0u); // the SPU2 has a free half: the first block moves now
         }
         // Keep playing the current block; the new transfer continues where it ends (no gap at buffer swaps).
     }
 
-    std::array<int32_t, 2> IopSpu2::admaSample(uint32_t core)
+    std::array<int32_t, 2> Spu2::admaSample(uint32_t core)
     {
         Adma &adma = m_adma[core];
         if (adma.index >= 256u)
         {
-            if (!adma.source || adma.position + 0x400u > adma.bytes)
+            if (!adma.started || adma.position + 0x400u > adma.bytes)
             {
                 // The next block is late (in the FMVs, by about one sample every 5120: the CRI feed and this clock
                 // drift apart slightly). A zero here was a click in the middle of the sound (-2208, 0, -2255); the
@@ -481,11 +455,11 @@ namespace ps2x::iop::detail
                 static const bool hold = [] { const char *v = std::getenv("PS2X_ADMA_HOLD"); return !(v && *v == '0'); }();
                 if (autoDma(core))
                     ++g_admaLateRun[core & 1u];
-                if (hold && adma.source)
+                if (hold && adma.started)
                     return {adma.left[255], adma.right[255]};
                 return {0, 0};
             }
-            // God Hand 2026-10-19 (user: music "cut out or crackled" in stage 3, no host-side gap): log streamed
+            // 2026-10-19 (user: music "cut out or crackled" in stage 3, no host-side gap): log streamed
             // blocks that came 1 ms or more late; until then the last sample was held, heard as a cut-out or click.
             if (const uint32_t late = g_admaLateRun[core & 1u]; late != 0u)
             {
@@ -498,13 +472,12 @@ namespace ps2x::iop::detail
                                  core, late, static_cast<double>(late) / 48.0, static_cast<double>(m_cycle) / (768.0 * 48000.0));
                 }
             }
-            const uint8_t *block = adma.source + adma.position;
-            if (const uint8_t *staged = stagedAdmaBlock(core, adma.source, adma.position))
+            const uint8_t *block = admaSource(core) + adma.position;
+            if (const uint8_t *staged = stagedAdmaBlock(core, adma.position))
                 block = staged;
             std::memcpy(adma.left.data(), block, 0x200u);
             std::memcpy(adma.right.data(), block + 0x200u, 0x200u);
-            if (__builtin_expect(spu2AdmaDiagEnabled(), 0))
-                reportAdmaBlock(core & 1u, adma.left.data(), adma.right.data());
+            reportAdmaBlock(core & 1u, adma.left.data(), adma.right.data());
             // PS2X_ADMA_DUMP=<file>: every ADMA block as it is played, s16le stereo per core (core in the low bit of
             // a 4-byte header per block: 'A', core, 0, 0, then 256 left/right sample pairs).
             static std::FILE *admaDump = []() -> std::FILE *
@@ -527,13 +500,13 @@ namespace ps2x::iop::detail
             // This block starts playing and frees the other half of the SPU2's ADMA buffer: the hardware DMA moves the
             // next block of the transfer into it now, one block (256 samples) ahead of playing it.
             if (admaReadMode() == AdmaRead::Ahead && adma.position + 0x400u <= adma.bytes)
-                stageAdmaBlock(core, adma.source, adma.position);
+                stageAdmaBlock(core, adma.position);
         }
         const uint32_t i = adma.index++;
         return {adma.left[i], adma.right[i]};
     }
 
-    void IopSpu2::dmaWrite(uint32_t core, const uint8_t *source, size_t bytes, uint64_t cycle)
+    void Spu2::dmaWrite(uint32_t core, const uint8_t *source, size_t bytes, uint64_t cycle)
     {
         advanceTo(cycle);
         uint32_t address = m_transferAddress[core];
@@ -545,7 +518,7 @@ namespace ps2x::iop::detail
         m_transferAddress[core] = address;
     }
 
-    void IopSpu2::dmaRead(uint32_t core, uint8_t *destination, size_t bytes, uint64_t cycle)
+    void Spu2::dmaRead(uint32_t core, uint8_t *destination, size_t bytes, uint64_t cycle)
     {
         advanceTo(cycle);
         uint32_t address = m_transferAddress[core];
@@ -558,7 +531,7 @@ namespace ps2x::iop::detail
         m_transferAddress[core] = address;
     }
 
-    void IopSpu2::advanceTo(uint64_t cycle)
+    void Spu2::advanceTo(uint64_t cycle)
     {
         if (cycle <= m_cycle)
             return;
@@ -576,248 +549,46 @@ namespace ps2x::iop::detail
             }
             return;
         }
-        const bool logEnabled = spu2StatusLogEnabled();
-        static const bool reverbEnvEnabled = [] { const char *v = std::getenv("PS2X_SPU2_REVERB"); return !v || *v != '0'; }();
-        static const bool honourMute = [] { const char *v = std::getenv("PS2X_SPU2_ATTR_MUTE"); return v && *v == '1'; }();
-        constexpr uint32_t kMixChunk = 32u;
-        const auto &interpWeights = interpolationWeights();
-
-        auto mixCoreChunk = [&](uint32_t core, uint32_t count,
-                                const std::array<std::array<int32_t, 2>, kMixChunk> &external,
-                                std::array<std::array<int32_t, 2>, kMixChunk> &coreOut)
+        static const bool statusLog = [] { const char *v = std::getenv("PS2X_SPU2_LOG"); return v && *v && *v != '0'; }();
+        const bool headroomOn = g_headroom.load(std::memory_order_relaxed);
+        for (uint64_t sample = 0; sample < samples; ++sample)
         {
-            const uint32_t base = core * kCoreStride;
-            const uint32_t leftMask = reg(base + 0x188u) | (static_cast<uint32_t>(reg(base + 0x18Au)) << 16u);
-            const uint32_t leftWetMask = reg(base + 0x18Cu) | (static_cast<uint32_t>(reg(base + 0x18Eu)) << 16u);
-            const uint32_t rightMask = reg(base + 0x190u) | (static_cast<uint32_t>(reg(base + 0x192u)) << 16u);
-            const uint32_t rightWetMask = reg(base + 0x194u) | (static_cast<uint32_t>(reg(base + 0x196u)) << 16u);
-            const bool reverbOffGlobal = g_reverbDisabled.load(std::memory_order_relaxed);
-            std::array<std::array<int32_t, 2>, kMixChunk> voiceOut{};
-            std::array<std::array<int32_t, 2>, kMixChunk> voiceWet{};
-
-            for (uint32_t index = 0u; index < kVoices; ++index)
+            // Every 5 s of SPU2 time (a plain sample counter: the old test on m_cycle, already advanced past the whole
+            // batch, could skip a window and fold two into the next, showing ADMA at twice its real rate).
+            static uint32_t logSamples = 0u;
+            if (statusLog && ++logSamples >= 48000u * 5u && (logSamples = 0u, true))
             {
-                Voice &voice = m_voices[core][index];
-                const uint32_t params = base + index * 0x10u;
-                const int32_t pitch = std::min<int32_t>(reg(params + kParamPitch * 2u), kMaxPitch);
-                if (voice.phase == kPhaseOff)
+                for (uint32_t core = 0u; core < kCores; ++core)
                 {
-                    if (pitch != 0)
-                    {
-                        voice.counter += pitch * static_cast<int32_t>(count);
-                        while (voice.counter > 0)
-                        {
-                            stepAddress(core, index);
-                            voice.counter -= kPitchStep;
-                        }
-                    }
-                    continue;
+                    const uint32_t base = core * kCoreStride;
+                    const uint32_t shared = kSharedBase + core * 0x28u;
+                    std::fprintf(stderr, "[spu2] core%u MMIX=%04x ATTR=%04x MVOL=%04x/%04x AVOL=%04x/%04x BVOL=%04x/%04x ADMA=%u\n",
+                                 core, reg(base + 0x198u), reg(base + 0x19Au), reg(shared), reg(shared + 2u), reg(shared + 8u),
+                                 reg(shared + 10u), reg(shared + 12u), reg(shared + 14u), autoDma(core) ? 1u : 0u);
                 }
-                const uint16_t adsr1 = reg(params + kParamAdsr1 * 2u);
-                const uint16_t adsr2 = reg(params + kParamAdsr2 * 2u);
-                const int32_t vGainL = volume(reg(params));
-                const int32_t vGainR = volume(reg(params + 2u));
-                const uint32_t bit = 1u << index;
-                const bool toOutL = (leftMask & bit) != 0u;
-                const bool toOutR = (rightMask & bit) != 0u;
-                const bool toWetL = (leftWetMask & bit) != 0u;
-                const bool toWetR = (rightWetMask & bit) != 0u;
-                const auto &history = m_interpolation[core][index];
-
-                for (uint32_t s = 0u; s < count; ++s)
-                {
-                    if (voice.phase == kPhaseOff)
-                    {
-                        if (pitch != 0)
-                        {
-                            voice.counter += pitch * static_cast<int32_t>(count - s);
-                            while (voice.counter > 0)
-                            {
-                                stepAddress(core, index);
-                                voice.counter -= kPitchStep;
-                            }
-                        }
-                        break;
-                    }
-                    stepEnvelope(voice, adsr1, adsr2);
-                    voice.counter += pitch;
-                    while (voice.counter > 0)
-                    {
-                        stepAddress(core, index);
-                        voice.counter -= kPitchStep;
-                    }
-                    if (voice.phase == kPhaseOff || voice.envelope == 0)
-                        continue;
-                    int32_t pcm = 0;
-                    if (__builtin_expect(reverbOffGlobal, 0))
-                    {
-                        pcm = (static_cast<int32_t>(history[2]) + static_cast<int32_t>(history[3])) >> 1;
-                    }
-                    else
-                    {
-                        const int32_t fraction = voice.counter + kPitchStep;
-                        const auto &weights = interpWeights[std::min(fraction >> 4, 255)];
-                        for (size_t tap = 0u; tap < history.size(); ++tap)
-                            pcm += scale(history[tap], weights[tap]);
-                    }
-                    const int32_t sample = scale(saturate(pcm), voice.envelope >> 16);
-                    if (sample == 0)
-                        continue;
-                    if (__builtin_expect(logEnabled, 0))
-                        ++g_statVoiceNonZero;
-                    const int32_t left = scale(sample, vGainL);
-                    const int32_t right = scale(sample, vGainR);
-                    if (toOutL)
-                        voiceOut[s][0] += left;
-                    if (toOutR)
-                        voiceOut[s][1] += right;
-                    if (toWetL)
-                        voiceWet[s][0] += left;
-                    if (toWetR)
-                        voiceWet[s][1] += right;
-                }
+                const size_t ramNonZero =
+                    static_cast<size_t>(std::count_if(m_ram.begin(), m_ram.end(), [](uint16_t v) { return v != 0u; }));
+                std::fprintf(stderr, "[spu2] last 5 s: keyon=%u adma=%u voiceSamples!=0: %u output!=0: %u reverb!=0: %u | SPU2 RAM non-zero halfwords: %zu\n",
+                             g_statKeyOn, g_statAdma, g_statVoiceNonZero, g_statNonZero, g_statReverbNonZero, ramNonZero);
+                g_statKeyOn = g_statAdma = g_statNonZero = g_statVoiceNonZero = g_statReverbNonZero = 0u;
             }
-
-            const float gain = ps2x::iop::voiceGain();
-            const bool applyVoiceGain = gain < 1.0f;
-            const uint16_t mixer = reg(base + 0x198u);
-            const uint16_t attr = reg(base + 0x19Au);
-            const uint32_t shared = kSharedBase + core * 0x28u;
-            const int16_t bvolL = static_cast<int16_t>(reg(shared + 0x0Cu));
-            const int16_t bvolR = static_cast<int16_t>(reg(shared + 0x0Eu));
-            const int16_t avolL = static_cast<int16_t>(reg(shared + 0x08u));
-            const int16_t avolR = static_cast<int16_t>(reg(shared + 0x0Au));
-            const int16_t evolL = static_cast<int16_t>(reg(shared + 0x04u));
-            const int16_t evolR = static_cast<int16_t>(reg(shared + 0x06u));
-            const int32_t masterL = volume(reg(shared));
-            const int32_t masterR = volume(reg(shared + 2u));
-            const bool reverbActive = reverbEnvEnabled && !reverbOffGlobal;
-            const bool reverbWriteOrAudible = ((attr & 0x80u) != 0u) || evolL != 0 || evolR != 0;
-
-            for (uint32_t s = 0u; s < count; ++s)
-            {
-                if (applyVoiceGain)
-                {
-                    voiceOut[s][0] = static_cast<int32_t>(static_cast<float>(voiceOut[s][0]) * gain);
-                    voiceOut[s][1] = static_cast<int32_t>(static_cast<float>(voiceOut[s][1]) * gain);
-                    voiceWet[s][0] = static_cast<int32_t>(static_cast<float>(voiceWet[s][0]) * gain);
-                    voiceWet[s][1] = static_cast<int32_t>(static_cast<float>(voiceWet[s][1]) * gain);
-                }
-                const std::array<int32_t, 2> input = admaSample(core);
-                const int32_t admaL = scale(input[0], bvolL);
-                const int32_t admaR = scale(input[1], bvolR);
-                const int32_t extL = scale(external[s][0], avolL);
-                const int32_t extR = scale(external[s][1], avolR);
-
-                int32_t dry0 = 0, dry1 = 0, wet0 = 0, wet1 = 0;
-                if (mixer & 0x800u) dry0 += saturate(voiceOut[s][0]);
-                if (mixer & 0x400u) dry1 += saturate(voiceOut[s][1]);
-                if (mixer & 0x080u) dry0 += admaL;
-                if (mixer & 0x040u) dry1 += admaR;
-                if (mixer & 0x008u) dry0 += extL;
-                if (mixer & 0x004u) dry1 += extR;
-
-                if (mixer & 0x200u) wet0 += saturate(voiceWet[s][0]);
-                if (mixer & 0x100u) wet1 += saturate(voiceWet[s][1]);
-                if (mixer & 0x020u) wet0 += admaL;
-                if (mixer & 0x010u) wet1 += admaR;
-                if (mixer & 0x002u) wet0 += extL;
-                if (mixer & 0x001u) wet1 += extR;
-
-                std::array<int32_t, 2> reverb{};
-                if (reverbActive && reverbWriteOrAudible)
-                    reverb = reverbFrame(core, {saturate(wet0), saturate(wet1)});
-                else
-                    ++m_reverb[core].frame;
-
-                if (__builtin_expect(logEnabled, 0) && (reverb[0] != 0 || reverb[1] != 0))
-                    ++g_statReverbNonZero;
-
-                const int32_t mixed0 = saturate(dry0) + scale(reverb[0], evolL);
-                const int32_t mixed1 = saturate(dry1) + scale(reverb[1], evolR);
-                int32_t out0 = scale(saturate(mixed0), masterL);
-                int32_t out1 = scale(saturate(mixed1), masterR);
-
-                if (!(attr & 0x4000u) && (out0 != 0 || out1 != 0))
-                {
-                    if (__builtin_expect(logEnabled, 0))
-                    {
-                        static uint32_t logsLeft = 6u;
-                        static uint64_t nextLog = 0u;
-                        const uint64_t now = m_cycle / 768u;
-                        if (logsLeft != 0u && now >= nextLog)
-                        {
-                            --logsLeft;
-                            nextLog = now + 48000u / 4u;
-                            std::fprintf(stderr, "[spu2] core%u ATTR=%04x has the mute bit (14) clear while sounding: %s\n",
-                                         core, attr, honourMute ? "muted (PS2X_SPU2_ATTR_MUTE=1)" : "ignored, as PCSX2 does");
-                        }
-                    }
-                    if (honourMute)
-                    {
-                        out0 = 0;
-                        out1 = 0;
-                    }
-                }
-                coreOut[s] = {out0, out1};
-            }
-        };
-
-        std::array<std::array<int32_t, 2>, kMixChunk> zeroExt{};
-        std::array<std::array<int32_t, 2>, kMixChunk> core0Chunk{};
-        std::array<std::array<int32_t, 2>, kMixChunk> finalChunk{};
-
-        uint64_t remaining = samples;
-        while (remaining > 0u)
-        {
-            const uint32_t count = static_cast<uint32_t>(std::min<uint64_t>(remaining, kMixChunk));
-            if (__builtin_expect(logEnabled, 0))
-            {
-                static uint32_t logSamples = 0u;
-                logSamples += count;
-                if (logSamples >= 48000u * 5u)
-                {
-                    logSamples -= 48000u * 5u;
-                    for (uint32_t core = 0u; core < kCores; ++core)
-                    {
-                        const uint32_t base = core * kCoreStride;
-                        const uint32_t shared = kSharedBase + core * 0x28u;
-                        std::fprintf(stderr, "[spu2] core%u MMIX=%04x ATTR=%04x MVOL=%04x/%04x AVOL=%04x/%04x BVOL=%04x/%04x ADMA=%u\n",
-                                     core, reg(base + 0x198u), reg(base + 0x19Au), reg(shared), reg(shared + 2u), reg(shared + 8u),
-                                     reg(shared + 10u), reg(shared + 12u), reg(shared + 14u), autoDma(core) ? 1u : 0u);
-                    }
-                    const size_t ramNonZero =
-                        static_cast<size_t>(std::count_if(m_ram.begin(), m_ram.end(), [](uint16_t v) { return v != 0u; }));
-                    std::fprintf(stderr, "[spu2] last 5 s: keyon=%u adma=%u voiceSamples!=0: %u output!=0: %u reverb!=0: %u | SPU2 RAM non-zero halfwords: %zu\n",
-                                 g_statKeyOn, g_statAdma, g_statVoiceNonZero, g_statNonZero, g_statReverbNonZero, ramNonZero);
-                    g_statKeyOn = g_statAdma = g_statNonZero = g_statVoiceNonZero = g_statReverbNonZero = 0u;
-                }
-            }
-
-            mixCoreChunk(0u, count, zeroExt, core0Chunk);
-            mixCoreChunk(1u, count, core0Chunk, finalChunk);
-
-            for (uint32_t s = 0u; s < count; ++s)
-            {
-                if (__builtin_expect(logEnabled, 0) && (finalChunk[s][0] != 0 || finalChunk[s][1] != 0))
-                    ++g_statNonZero;
-#if !defined(__ANDROID__)
-                if (__builtin_expect(logEnabled, 0))
-                    reportSilentDrop(core0Chunk[s], finalChunk[s]);
-#endif
-                m_audioBuffer[m_audioFrames * 2u] = static_cast<int16_t>(finalChunk[s][0]);
-                m_audioBuffer[m_audioFrames * 2u + 1u] = static_cast<int16_t>(finalChunk[s][1]);
-                if (++m_audioFrames == m_audioBuffer.size() / 2u)
-                    flushAudio();
-            }
-            remaining -= count;
+            const auto core0 = mixCore(0u, {}, headroomOn);
+            const auto output = mixCore(1u, core0, headroomOn);
+            if (output[0] != 0 || output[1] != 0)
+                ++g_statNonZero;
+            reportSilentDrop(core0, output);
+            const std::array<int16_t, 2> out = limit(output, headroomOn);
+            m_audioBuffer[m_audioFrames * 2u] = out[0];
+            m_audioBuffer[m_audioFrames * 2u + 1u] = out[1];
+            if (++m_audioFrames == m_audioBuffer.size() / 2u)
+                flushAudio();
         }
     }
 
-    // God Hand 2026-10-18 diagnosis: the whole mix went exactly silent for 8-10 ms about every 0.4 s in stage 2 while
-    // the game was loud around it. When the output drops to exact zero right after loud sound, log (rate-limited) what
+    // 2026-10-18 diagnosis: the whole mix went exactly silent for 8-10 ms about every 0.4 s in stage 2 while
+    // The game was loud around it. When the output drops to exact zero right after loud sound, log (rate-limited) what
     // the mixer saw: ATTR/MMIX per core, MVOL/AVOL/BVOL/EVOL as written, core 0's output and how many voices sound.
-    void IopSpu2::reportSilentDrop(const std::array<int32_t, 2> &core0, const std::array<int32_t, 2> &output)
+    void Spu2::reportSilentDrop(const std::array<int32_t, 2> &core0, const std::array<int32_t, 2> &output)
     {
         static uint64_t loudUntil = 0u; // sample index until which the recent output counts as loud
         static uint64_t nextLog = 0u;
@@ -842,7 +613,6 @@ namespace ps2x::iop::detail
                     ++sounding[core];
         const uint32_t s0 = kSharedBase;
         const uint32_t s1 = kSharedBase + 0x28u;
-#if !defined(__ANDROID__)
         std::fprintf(stderr,
                      "[spu2-silence] output dropped to exact 0 after loud sound (t=%.3f s): ATTR %04x/%04x MMIX %04x/%04x "
                      "MVOL %04x,%04x/%04x,%04x EVOL %04x,%04x/%04x,%04x AVOL1 %04x,%04x BVOL1 %04x,%04x core0 out %d,%d voices %u/%u ADMA %u/%u\n",
@@ -850,14 +620,13 @@ namespace ps2x::iop::detail
                      reg(kCoreStride + 0x198u), reg(s0), reg(s0 + 2u), reg(s1), reg(s1 + 2u), reg(s0 + 4u), reg(s0 + 6u),
                      reg(s1 + 4u), reg(s1 + 6u), reg(s1 + 8u), reg(s1 + 10u), reg(s1 + 12u), reg(s1 + 14u), core0[0], core0[1],
                      sounding[0], sounding[1], autoDma(0u) ? 1u : 0u, autoDma(1u) ? 1u : 0u);
-#endif
     }
 
-    // God Hand 2026-10-19: the mix dropped to exact 0 after loud sound with only the core 1 stream (ADMA) playing and
+    // 2026-10-19: the mix dropped to exact 0 after loud sound with only the core 1 stream (ADMA) playing and
     // no block late, so the stream itself delivered silence. Log what the stream gives: runs of all-zero blocks right
     // after loud ones (with their length; seconds = a track change), and non-zero blocks equal to one of the last 64
     // (a stale buffer played again, heard as a stutter or crackle). At most 60 lines.
-    void IopSpu2::reportAdmaBlock(uint32_t core, const int16_t *left, const int16_t *right)
+    void Spu2::reportAdmaBlock(uint32_t core, const int16_t *left, const int16_t *right)
     {
         static uint32_t logsLeft = 60u;
         static uint32_t zeroRun[kCores] = {};
@@ -897,7 +666,7 @@ namespace ps2x::iop::detail
         recent[core][recentNext[core]++ & 63u] = hash;
     }
 
-    void IopSpu2::flushAudio()
+    void Spu2::flushAudio()
     {
         // PS2X_AUDIO_DUMP=<file>: raw PCM, s16le stereo 48 kHz, of everything the SPU2 outputs (offline analysis).
         static std::FILE *dump = []() -> std::FILE *
@@ -915,15 +684,16 @@ namespace ps2x::iop::detail
         m_audioFrames = 0u;
     }
 
-    std::array<int32_t, 2> IopSpu2::mixCore(uint32_t core, const std::array<int32_t, 2> &external)
+    std::array<int32_t, 2> Spu2::mixCore(uint32_t core, const std::array<int32_t, 2> &external, bool headroom)
     {
         const uint32_t base = core * kCoreStride;
         const uint32_t leftMask = reg(base + 0x188u) | (static_cast<uint32_t>(reg(base + 0x18Au)) << 16u);
         const uint32_t leftWetMask = reg(base + 0x18Cu) | (static_cast<uint32_t>(reg(base + 0x18Eu)) << 16u);
         const uint32_t rightMask = reg(base + 0x190u) | (static_cast<uint32_t>(reg(base + 0x192u)) << 16u);
         const uint32_t rightWetMask = reg(base + 0x194u) | (static_cast<uint32_t>(reg(base + 0x196u)) << 16u);
-        std::array<int32_t, 2> output{};
-        std::array<int32_t, 2> voiceWet{};
+        // per bus (Effects, Voices): the voices' dry and wet sums; at gain 1 both add up to the single sum, integer for integer
+        std::array<std::array<int32_t, 2>, 2> dryBus{};
+        std::array<std::array<int32_t, 2>, 2> wetBus{};
         for (uint32_t index = 0u; index < kVoices; ++index)
         {
             const int32_t sample = runVoice(core, index);
@@ -933,23 +703,50 @@ namespace ps2x::iop::detail
             const uint32_t params = base + index * 0x10u;
             const int32_t left = scale(sample, volume(reg(params)));
             const int32_t right = scale(sample, volume(reg(params + 2u)));
+            auto &dry = dryBus[m_bus[core][index]];
+            auto &wet = wetBus[m_bus[core][index]];
             if (leftMask & (1u << index))
-                output[0] += left;
+                dry[0] += left;
             if (rightMask & (1u << index))
-                output[1] += right;
+                dry[1] += right;
             if (leftWetMask & (1u << index))
-                voiceWet[0] += left;
+                wet[0] += left;
             if (rightWetMask & (1u << index))
-                voiceWet[1] += right;
+                wet[1] += right;
         }
-        if (const float gain = ps2x::iop::voiceGain(); gain < 1.0f)
+        // the port's lines whose voice ended first (runVoice), at the voice's last settings
+        for (PortTail &tail : m_tails)
         {
-            for (size_t channel = 0; channel < 2; ++channel)
-            {
-                output[channel] = static_cast<int32_t>(static_cast<float>(output[channel]) * gain);
-                voiceWet[channel] = static_cast<int32_t>(static_cast<float>(voiceWet[channel]) * gain);
-            }
+            if (tail.core != core)
+                continue;
+            const int32_t sample = scale(portSample(tail.line, tail.pitch), tail.envelope >> 16);
+            if (sample == 0)
+                continue;
+            const int32_t left = scale(sample, volume(tail.volumeLeft)), right = scale(sample, volume(tail.volumeRight));
+            auto &dry = dryBus[tail.bus];
+            auto &wet = wetBus[tail.bus];
+            dry[0] += (tail.routes & 1u) ? left : 0;
+            dry[1] += (tail.routes & 2u) ? right : 0;
+            wet[0] += (tail.routes & 4u) ? left : 0;
+            wet[1] += (tail.routes & 8u) ? right : 0;
         }
+        if (!m_tails.empty())
+            std::erase_if(m_tails, [&](const PortTail &tail) {
+                return tail.core == core && (!tail.line.pcm || (tail.line.cut && tail.line.fade == 0u) ||
+                                             tail.line.position >= static_cast<double>(tail.line.pcm->size()));
+            });
+        // The player's volumes (the port's in-game OPTIONS): [Sound] EffectsVolume on the sound effects, VoicesVolume on
+        // Gene's voice (K, Dec 14).
+        const std::array<float, 2> gains{g_voiceGain.load(std::memory_order_relaxed), g_voicesGain.load(std::memory_order_relaxed)};
+        for (uint32_t bus = 0u; bus < 2u; ++bus)
+            if (gains[bus] < 1.0f)
+                for (uint32_t channel = 0u; channel < 2u; ++channel)
+                {
+                    dryBus[bus][channel] = static_cast<int32_t>(static_cast<float>(dryBus[bus][channel]) * gains[bus]);
+                    wetBus[bus][channel] = static_cast<int32_t>(static_cast<float>(wetBus[bus][channel]) * gains[bus]);
+                }
+        std::array<int32_t, 2> output{dryBus[0][0] + dryBus[1][0], dryBus[0][1] + dryBus[1][1]};
+        const std::array<int32_t, 2> voiceWet{wetBus[0][0] + wetBus[1][0], wetBus[0][1] + wetBus[1][1]};
         const uint16_t mixer = reg(base + 0x198u);
         const uint32_t shared = kSharedBase + core * 0x28u;
         // MMIX (PCSX2 REG_S_MMIX, psx-spx): 0x800/0x400 voice dry L/R, 0x200/0x100 voice wet, 0x80/0x40 sound data
@@ -963,7 +760,7 @@ namespace ps2x::iop::detail
             const int32_t adma = scale(input[channel], static_cast<int16_t>(reg(shared + 0x0Cu + channel * 2u)));
             const int32_t ext = scale(external[channel], static_cast<int16_t>(reg(shared + 8u + channel * 2u)));
             if (mixer & (0x800u >> channel))
-                dry[channel] += saturate(output[channel]);
+                dry[channel] += headroom ? output[channel] : saturate(output[channel]);
             if (mixer & (0x80u >> channel))
                 dry[channel] += adma;
             if (mixer & (0x08u >> channel))
@@ -976,29 +773,19 @@ namespace ps2x::iop::detail
                 wet[channel] += ext;
             wet[channel] = saturate(wet[channel]);
         }
-        static const bool reverbEnvEnabled = [] { const char *v = std::getenv("PS2X_SPU2_REVERB"); return !v || *v != '0'; }();
-        const bool reverbActive = reverbEnvEnabled && !g_reverbDisabled.load(std::memory_order_relaxed);
-        const bool reverbWriteOrAudible =
-            ((reg(base + 0x19Au) & 0x80u) != 0u) || reg(shared + 4u) != 0u || reg(shared + 6u) != 0u;
-        std::array<int32_t, 2> reverb{};
-        if (reverbActive && reverbWriteOrAudible)
-        {
-            reverb = reverbFrame(core, wet);
-        }
-        else
-        {
-            ++m_reverb[core].frame;
-        }
+        const bool reverbEnabled = !g_reverbDisabled.load(std::memory_order_relaxed);
+        const std::array<int32_t, 2> reverb = reverbEnabled ? reverbFrame(core, wet) : std::array<int32_t, 2>{};
         if (reverb[0] != 0 || reverb[1] != 0)
             ++g_statReverbNonZero;
         for (uint32_t channel = 0u; channel < 2u; ++channel)
         {
-            const int32_t mixed =
-                saturate(dry[channel]) + scale(reverb[channel], static_cast<int16_t>(reg(shared + 4u + channel * 2u)));
+            // Headroom: no clamp before MVOL (32-bit sums; the limiter takes the final mix). Exact: the PS2's clamps.
+            const int32_t mixed = (headroom ? dry[channel] : saturate(dry[channel])) +
+                                  scale(reverb[channel], static_cast<int16_t>(reg(shared + 4u + channel * 2u)));
             const int32_t master = volume(reg(shared + channel * 2u));
-            output[channel] = scale(saturate(mixed), master);
+            output[channel] = scale(headroom ? mixed : saturate(mixed), master);
         }
-        // ATTR bit 14 ("mute"). God Hand 2026-10-18: the whole mix went digitally silent for 8-10 ms about every 0.4 s
+        // ATTR bit 14 ("mute"). 2026-10-18: the whole mix went digitally silent for 8-10 ms about every 0.4 s
         // in stage 2 fights and the God Reel menu (logs/audio_out_last.pcm, the user's "sound cuts out"). Exact zero
         // under a reverb tail can only come from this final gate (or MVOL 0). PCSX2 ignores the bit (spu2sys.cpp
         // REG_C_ATTR: "thiscore.Mute = 0"), because drivers rewrite ATTR around their transfers. Ignored here too;
@@ -1027,7 +814,7 @@ namespace ps2x::iop::detail
     // 24 kHz with a 39-tap half-band FIR, every second frame one reverb step runs over the work area [ESA, EEA] in SPU2
     // RAM (same/different side reflections, four combs, two all-pass filters) and the output is interpolated back to
     // 48 kHz with the same filter. ATTR bit 7 enables the work-area writes. PS2X_SPU2_REVERB=0 disables it.
-    std::array<int32_t, 2> IopSpu2::reverbFrame(uint32_t core, const std::array<int32_t, 2> &wet)
+    std::array<int32_t, 2> Spu2::reverbFrame(uint32_t core, const std::array<int32_t, 2> &wet)
     {
         static constexpr std::array<int16_t, 39> kFir = {
             -1, 0, 2, 0, -10, 0, 35, 0, -103, 0, 266, 0, -616, 0, 1332, 0, -2960, 0, 10246, 16384,
@@ -1042,33 +829,10 @@ namespace ps2x::iop::detail
         // Half-band filter: only the even taps and the centre are non-zero, and it is symmetric.
         auto firEven = [&](const std::array<int16_t, 64> &h) -> int32_t
         {
-#if defined(__aarch64__) || defined(_M_ARM64)
-            static constexpr int16_t kCoeffs8[8] = {-1, 2, -10, 35, -103, 266, -616, 1332};
-            const int16_t a0 = h[(pos - 0u) & kHistMask], b0 = h[(pos - 38u) & kHistMask];
-            const int16_t a2 = h[(pos - 2u) & kHistMask], b2 = h[(pos - 36u) & kHistMask];
-            const int16_t a4 = h[(pos - 4u) & kHistMask], b4 = h[(pos - 34u) & kHistMask];
-            const int16_t a6 = h[(pos - 6u) & kHistMask], b6 = h[(pos - 32u) & kHistMask];
-            const int16_t a8 = h[(pos - 8u) & kHistMask], b8 = h[(pos - 30u) & kHistMask];
-            const int16_t a10 = h[(pos - 10u) & kHistMask], b10 = h[(pos - 28u) & kHistMask];
-            const int16_t a12 = h[(pos - 12u) & kHistMask], b12 = h[(pos - 26u) & kHistMask];
-            const int16_t a14 = h[(pos - 14u) & kHistMask], b14 = h[(pos - 24u) & kHistMask];
-            const int16x8_t va = {a0, a2, a4, a6, a8, a10, a12, a14};
-            const int16x8_t vb = {b0, b2, b4, b6, b8, b10, b12, b14};
-            const int16x8_t vc = vld1q_s16(kCoeffs8);
-            const int32x4_t sLo = vaddl_s16(vget_low_s16(va), vget_low_s16(vb));
-            const int32x4_t sHi = vaddl_high_s16(va, vb);
-            int32x4_t accVec = vmulq_s32(sLo, vmovl_s16(vget_low_s16(vc)));
-            accVec = vmlaq_s32(accVec, sHi, vmovl_high_s16(vc));
-            int32_t acc = vaddvq_s32(accVec);
-            acc += kFir[16] * (static_cast<int32_t>(h[(pos - 16u) & kHistMask]) + h[(pos - 22u) & kHistMask]);
-            acc += kFir[18] * (static_cast<int32_t>(h[(pos - 18u) & kHistMask]) + h[(pos - 20u) & kHistMask]);
-            return acc;
-#else
             int32_t acc = 0;
             for (uint32_t k = 0u; k < 19u; k += 2u)
                 acc += kFir[k] * (static_cast<int32_t>(h[(pos - k) & kHistMask]) + h[(pos - 38u + k) & kHistMask]);
             return acc;
-#endif
         };
 
         std::array<int32_t, 2> out{};
@@ -1095,7 +859,6 @@ namespace ps2x::iop::detail
         if (esa <= end)
         {
             const uint32_t size = end - esa + 1u;
-            const int64_t sizeSigned = static_cast<int64_t>(size);
             if (rv.current < esa || rv.current > end)
                 rv.current = esa;
             const uint32_t rel = rv.current - esa;
@@ -1111,16 +874,9 @@ namespace ps2x::iop::detail
             auto areg = [&](uint32_t index) -> int64_t { return static_cast<int64_t>(pair(0x2E4u + 4u * index)); };
             auto addr = [&](int64_t offset) -> uint32_t
             {
-                int64_t a = static_cast<int64_t>(rel) + offset;
-                if (__builtin_expect(a >= 0 && a < sizeSigned, 1))
-                    return (esa + static_cast<uint32_t>(a)) & kAddressMask;
-                if (a >= sizeSigned && a < (sizeSigned << 1))
-                    return (esa + static_cast<uint32_t>(a - sizeSigned)) & kAddressMask;
-                if (a < 0 && a >= -sizeSigned)
-                    return (esa + static_cast<uint32_t>(a + sizeSigned)) & kAddressMask;
-                a %= sizeSigned;
+                int64_t a = (static_cast<int64_t>(rel) + offset) % static_cast<int64_t>(size);
                 if (a < 0)
-                    a += sizeSigned;
+                    a += size;
                 return (esa + static_cast<uint32_t>(a)) & kAddressMask;
             };
             auto rd = [&](int64_t offset) -> int32_t { return static_cast<int16_t>(m_ram[addr(offset)]); };
@@ -1169,7 +925,84 @@ namespace ps2x::iop::detail
         return out;
     }
 
-    void IopSpu2::keyOn(uint32_t core, uint32_t index)
+    namespace
+    {
+        VoiceOwner ownerOf(uint32_t core, uint32_t index)
+        {
+            const VoiceOwnerLookup lookup = g_ownerLookup.load(std::memory_order_relaxed);
+            return lookup ? lookup(core, index) : VoiceOwner{};
+        }
+        uint8_t busFor(const VoiceOwner &owner)
+        {
+            return owner.known && owner.kind == 1u && owner.bank == kGeneVoiceBank ? kVoicesBus : kEffectsBus;
+        }
+    }
+
+    uint8_t Spu2::busOf(uint32_t core, uint32_t index) const { return busFor(ownerOf(core, index)); }
+
+    // A key-on: the voice's earlier line ends (the game took the voice); a line bound to this call's handle takes it and
+    // cuts its group's earlier line.
+    void Spu2::attachPortLine(uint32_t core, uint32_t index, const VoiceOwner &owner)
+    {
+        m_port[core][index] = {};
+        if (!owner.known || !g_anyBound.load(std::memory_order_acquire))
+            return;
+        PortLine line;
+        {
+            std::lock_guard<std::mutex> lock(g_portMutex);
+            auto it = std::find_if(g_bound.begin(), g_bound.end(), [&](const auto &bound) { return bound.first == owner.id; });
+            if (it == g_bound.end())
+                return;
+            line = std::move(it->second);
+            g_bound.erase(it);
+        }
+        auto cut = [&](PortVoice &other) {
+            if (other.active && other.group == line.group && !other.cut)
+                other.cut = true, other.fade = kPortFade;
+        };
+        for (auto &voices : m_port)
+            for (PortVoice &other : voices)
+                cut(other);
+        for (PortTail &tail : m_tails)
+            cut(tail.line);
+        m_port[core][index] = PortVoice{std::move(line.pcm), line.key, line.group, true, 0.0, owner.rate, false, 0u};
+    }
+
+    // The line's next 48 kHz sample at the voice's pitch (cubic Hermite between its samples); 0 once it is played out or cut.
+    int32_t Spu2::portSample(PortVoice &line, int32_t pitch)
+    {
+        const std::vector<int16_t> *pcm = line.pcm.get();
+        if (!line.active || !pcm || (line.cut && line.fade == 0u) || line.position >= static_cast<double>(pcm->size()))
+            return 0;
+        const auto at = [&](int64_t i) -> float { return i >= 0 && i < static_cast<int64_t>(pcm->size()) ? (*pcm)[static_cast<size_t>(i)] : 0.0f; };
+        const int64_t i = static_cast<int64_t>(line.position);
+        const float t = static_cast<float>(line.position - static_cast<double>(i));
+        const float y0 = at(i - 1), y1 = at(i), y2 = at(i + 1), y3 = at(i + 2);
+        const float c1 = 0.5f * (y2 - y0), c2 = y0 - 2.5f * y1 + 2.0f * y2 - 0.5f * y3, c3 = 0.5f * (y3 - y0) + 1.5f * (y1 - y2);
+        float value = ((c3 * t + c2) * t + c1) * t + y1;
+        if (line.cut)
+            value *= static_cast<float>(line.fade--) / static_cast<float>(kPortFade);
+        const double natural = line.rate ? static_cast<double>(line.rate) * kPitchStep / 48000.0 : static_cast<double>(kPitchStep);
+        line.position += static_cast<double>(pitch) / natural;
+        return saturate(static_cast<int32_t>(std::lround(value)));
+    }
+
+    // A line still playing (not played out, not cut)
+    bool Spu2::portLive(const PortVoice &line)
+    {
+        return line.active && line.pcm && !line.cut && line.position < static_cast<double>(line.pcm->size());
+    }
+
+    // The voices sounding as a state without the buses (version 1, an IOP-era section) loads: from the driver's slots now
+    // in IOP RAM (loaded before the extensions); Effects while the driver's base isn't known yet (no pass run since boot).
+    void Spu2::refreshBuses()
+    {
+        for (uint32_t core = 0u; core < kCores; ++core)
+            for (uint32_t index = 0u; index < kVoices; ++index)
+                m_bus[core][index] = m_voices[core][index].phase != kPhaseOff ? busOf(core, index) : uint8_t{kEffectsBus};
+    }
+
+    void Spu2::keyOn(uint32_t core, uint32_t index)
     {
         ++g_statKeyOn;
         Voice &voice = m_voices[core][index];
@@ -1182,6 +1015,9 @@ namespace ps2x::iop::detail
         voice.manualLoop = false;
         voice.envelope = 0;
         voice.phase = kPhaseAttack;
+        const VoiceOwner owner = ownerOf(core, index);
+        m_bus[core][index] = busFor(owner);
+        attachPortLine(core, index, owner);
         m_decoders[core][index] = {};
         m_interpolation[core][index] = {};
         m_endx[core] &= ~(1u << index);
@@ -1193,14 +1029,14 @@ namespace ps2x::iop::detail
         }
     }
 
-    void IopSpu2::keyOff(uint32_t core, uint32_t index)
+    void Spu2::keyOff(uint32_t core, uint32_t index)
     {
         Voice &voice = m_voices[core][index];
         if (voice.phase != kPhaseOff)
             voice.phase = kPhaseRelease;
     }
 
-    int32_t IopSpu2::runVoice(uint32_t core, uint32_t index)
+    int32_t Spu2::runVoice(uint32_t core, uint32_t index)
     {
         Voice &voice = m_voices[core][index];
         const uint32_t params = core * kCoreStride + index * 0x10u;
@@ -1209,33 +1045,48 @@ namespace ps2x::iop::detail
             return 0;
         const uint16_t adsr1 = reg(params + kParamAdsr1 * 2u);
         const uint16_t adsr2 = reg(params + kParamAdsr2 * 2u);
+        const bool sounding = voice.phase != kPhaseOff && voice.phase != kPhaseRelease; // not keyed off
         if (voice.phase != kPhaseOff)
             stepEnvelope(voice, adsr1, adsr2);
+        const int32_t envelope = voice.envelope;
         voice.counter += pitch;
         while (voice.counter > 0)
         {
             stepAddress(core, index);
             voice.counter -= kPitchStep;
         }
+        if (PortVoice &port = m_port[core][index]; port.active)
+        {
+            // The port's line in place of the game's sample (the voice's own state runs on above, untouched).
+            if (voice.phase == kPhaseOff)
+            {
+                // ended on its own (not released): the rest of the line plays on at the voice's last settings (K, Dec 14)
+                if (sounding && portLive(port))
+                {
+                    const uint32_t base = core * kCoreStride, params = base + index * 0x10u, bit = 1u << index;
+                    const auto mask = [&](uint32_t low) { return (reg(base + low) | (static_cast<uint32_t>(reg(base + low + 2u)) << 16u)) & bit; };
+                    const uint8_t routes = static_cast<uint8_t>((mask(0x188u) ? 1u : 0u) | (mask(0x190u) ? 2u : 0u) | (mask(0x18Cu) ? 4u : 0u) |
+                                                                (mask(0x194u) ? 8u : 0u));
+                    m_tails.push_back({std::move(port), core, reg(params), reg(params + 2u), pitch, envelope, routes, m_bus[core][index]});
+                }
+                port = {};
+                return 0;
+            }
+            const int32_t sample = portSample(port, pitch);
+            return voice.envelope == 0 ? 0 : scale(sample, voice.envelope >> 16);
+        }
         if (voice.phase == kPhaseOff || voice.envelope == 0)
             return 0;
+        const int32_t fraction = voice.counter + kPitchStep;
+        const auto &weights = interpolationWeights()[std::min(fraction >> 4, 255)];
         const auto &history = m_interpolation[core][index];
         int32_t pcm = 0;
-        if (__builtin_expect(g_reverbDisabled.load(std::memory_order_relaxed), 0))
-        {
-            pcm = (static_cast<int32_t>(history[2]) + static_cast<int32_t>(history[3])) >> 1;
-        }
-        else
-        {
-            const int32_t fraction = voice.counter + kPitchStep;
-            const auto &weights = interpolationWeights()[std::min(fraction >> 4, 255)];
-            for (size_t tap = 0u; tap < history.size(); ++tap)
-                pcm += scale(history[tap], weights[tap]);
-        }
+        for (size_t tap = 0u; tap < history.size(); ++tap)
+            pcm += scale(history[tap], weights[tap]);
         return scale(saturate(pcm), voice.envelope >> 16);
     }
 
-    void IopSpu2::decodeBlock(uint32_t core, uint32_t index, uint32_t address)
+    void Spu2::decodeBlock(uint32_t core, uint32_t index, uint32_t address)
     {
         Decoder &decoder = m_decoders[core][index];
         constexpr std::array<int32_t, 5> first{0, 60, 115, 98, 122};
@@ -1259,7 +1110,7 @@ namespace ps2x::iop::detail
         }
     }
 
-    void IopSpu2::stepAddress(uint32_t core, uint32_t index)
+    void Spu2::stepAddress(uint32_t core, uint32_t index)
     {
         Voice &voice = m_voices[core][index];
         if (voice.sampleIndex >= kSamplesPerBlock)
@@ -1302,7 +1153,7 @@ namespace ps2x::iop::detail
         }
     }
 
-    void IopSpu2::stepEnvelope(Voice &voice, uint16_t adsr1, uint16_t adsr2)
+    void Spu2::stepEnvelope(Voice &voice, uint16_t adsr1, uint16_t adsr2)
     {
         const bool attackExp = (adsr1 & 0x8000u) != 0u;
         const int32_t attackRate = (adsr1 >> 8) & 0x7F;
@@ -1380,5 +1231,256 @@ namespace ps2x::iop::detail
             break;
         }
         voice.envelope = static_cast<int32_t>(value);
+    }
+
+    // The final stereo sample. Exact: the int32 sum as the PS2 gives it (already clamped before MVOL), cast as iop_spu2 did.
+    // Headroom: a lookahead peak limiter (stereo-linked, so Pro Logic II's matrix keeps its phase): each frame's wanted gain
+    // (threshold / peak, unity under the threshold) -> a release envelope (down at once, back up over ~50 ms) -> the
+    // minimum over the last kLookahead frames -> their average; the frame kLookahead - 1 back is played at that gain, so
+    // the gain has reached every peak's wanted value when the peak plays (no frame over the threshold), with a 1 ms ramp.
+    std::array<int16_t, 2> Spu2::limit(const std::array<int32_t, 2> &input, bool headroom)
+    {
+        constexpr int32_t kUnity = 1 << 24;
+        constexpr int64_t kThreshold = 32112;  // 0.98 of full scale (-0.18 dBFS)
+        constexpr int64_t kReleaseStep = 6990; // Q24: 1 - exp(-1 / (50 ms x 48 kHz))
+        Limiter &l = m_limiter;
+        l.delay[l.position] = input;
+        const uint32_t oldest = l.position + 1u == kLookahead ? 0u : l.position + 1u;
+        if (!headroom)
+        {
+            l.active = false;
+            l.position = oldest;
+            return {static_cast<int16_t>(input[0]), static_cast<int16_t>(input[1])};
+        }
+        if (!l.active) // switched on: no gain reduction behind it
+        {
+            l.envelope.fill(kUnity);
+            l.minimum.fill(kUnity);
+            l.minimumSum = int64_t{kUnity} * kLookahead;
+            l.release = kUnity;
+            l.active = true;
+        }
+        const int64_t peak = std::max(std::abs(int64_t{input[0]}), std::abs(int64_t{input[1]}));
+        const int32_t wanted = peak > kThreshold ? static_cast<int32_t>((kThreshold << 24) / peak) : kUnity;
+        if (wanted < l.release)
+            l.release = wanted;
+        else
+            l.release += static_cast<int32_t>((int64_t{wanted - l.release} * kReleaseStep + kUnity - 1) >> 24); // rounded up
+        l.envelope[l.position] = l.release;
+        int32_t minimum = kUnity;
+        for (const int32_t gain : l.envelope)
+            minimum = std::min(minimum, gain);
+        l.minimumSum += minimum - l.minimum[l.position];
+        l.minimum[l.position] = minimum;
+        const int64_t gain = l.minimumSum / kLookahead;
+        const std::array<int32_t, 2> &frame = l.delay[oldest];
+        l.position = oldest;
+        std::array<int16_t, 2> out{};
+        for (uint32_t ch = 0u; ch < 2u; ++ch)
+            out[ch] = static_cast<int16_t>(std::clamp<int64_t>((int64_t{frame[ch]} * gain) >> 24, -32768, 32767));
+        return out;
+    }
+
+    // The ADMA input's source: IOP RAM at the transfer's address, or its copy (PS2X_ADMA_COPY=all).
+    const uint8_t *Spu2::admaSource(uint32_t core) const noexcept
+    {
+        const Adma &adma = m_adma[core & 1u];
+        return adma.copied ? m_admaCopies[core & 1u].data() : m_iopRam + adma.address;
+    }
+
+    void Spu2::stageAdmaBlock(uint32_t core, size_t position)
+    {
+        StagedAdmaBlock &staged = m_staged[core & 1u];
+        const Adma &adma = m_adma[core & 1u];
+        std::memcpy(staged.data.data(), m_iopRam + adma.address + position, staged.data.size());
+        staged.address = adma.address;
+        staged.position = position;
+        staged.valid = true;
+    }
+
+    const uint8_t *Spu2::stagedAdmaBlock(uint32_t core, size_t position)
+    {
+        StagedAdmaBlock &staged = m_staged[core & 1u];
+        const Adma &adma = m_adma[core & 1u];
+        if (!staged.valid || adma.copied || staged.address != adma.address || staged.position != position)
+            return nullptr;
+        staged.valid = false;
+        return staged.data.data();
+    }
+
+    void Spu2::attachIopRam(const uint8_t *ram, uint32_t size)
+    {
+        m_iopRam = ram;
+        m_iopRamSize = size;
+    }
+
+    // iop_spu2's serialize as it loaded: the registers, RAM, voices, end flags, transfer addresses and clock, then the
+    // optional decoders (SPCM) and interpolation histories (SINT). Everything else stays as it was before the load.
+    void Spu2::importIopSection(ps2x::state::Reader &in)
+    {
+        ps2x::state::fields(in, m_regs, m_ram, m_voices, m_endx, m_transferAddress, m_cycle);
+        refreshBuses();
+        for (auto &core : m_decoders)
+            core.fill(Decoder{});
+        m_interpolation = {};
+        m_audioFrames = 0u;
+        if (!in.nextSectionIs(ps2x::state::fourcc("SPCM")))
+            return;
+        in.section(ps2x::state::fourcc("SPCM"));
+        ps2x::state::fields(in, m_decoders);
+        for (uint32_t core = 0u; core < kCores; ++core)
+            for (uint32_t voice = 0u; voice < kVoices; ++voice)
+            {
+                m_interpolation[core][voice].fill(static_cast<int16_t>(m_decoders[core][voice].previous));
+                m_interpolation[core][voice][3] = static_cast<int16_t>(m_decoders[core][voice].current);
+            }
+        if (!in.nextSectionIs(ps2x::state::fourcc("SINT")))
+            return;
+        in.section(ps2x::state::fourcc("SINT"));
+        ps2x::state::fields(in, m_interpolation);
+    }
+
+    namespace
+    {
+        constexpr uint32_t kStateVersion = 3u; // 2 (Dec 14): + the voices' buses; 3: + the port's lines
+
+        template <typename Ar, typename Adma, typename Staged, typename Reverb>
+        void serializeCore(Ar &ar, Adma &adma, Staged &staged, Reverb &reverb)
+        {
+            uint8_t started = adma.started ? 1u : 0u;
+            uint64_t bytes = adma.bytes, position = adma.position;
+            ps2x::state::fields(ar, adma.address, started, bytes, position, adma.index, adma.left, adma.right);
+            uint8_t valid = staged.valid ? 1u : 0u;
+            uint64_t stagedPosition = staged.position;
+            ps2x::state::fields(ar, staged.address, stagedPosition, valid, staged.data);
+            ps2x::state::fields(ar, reverb.in, reverb.out, reverb.current, reverb.frame);
+            if constexpr (Ar::kLoading)
+            {
+                adma.started = started != 0u;
+                adma.copied = false;
+                adma.bytes = static_cast<size_t>(bytes);
+                adma.position = static_cast<size_t>(position);
+                staged.valid = valid != 0u;
+                staged.position = static_cast<size_t>(stagedPosition);
+            }
+        }
+    }
+
+    void Spu2::saveState(ps2x::state::Writer &out)
+    {
+        uint32_t version = kStateVersion;
+        uint64_t frames = m_audioFrames;
+        ps2x::state::fields(out, version, m_regs, m_ram, m_voices, m_endx, m_transferAddress, m_cycle, m_decoders, m_interpolation, frames,
+                            m_audioBuffer);
+        for (uint32_t core = 0u; core < kCores; ++core)
+            serializeCore(out, m_adma[core], m_staged[core], m_reverb[core]);
+        uint8_t active = m_limiter.active ? 1u : 0u;
+        ps2x::state::fields(out, m_limiter.delay, m_limiter.envelope, m_limiter.minimum, m_limiter.minimumSum, m_limiter.release,
+                            m_limiter.position, active);
+        ps2x::state::fields(out, m_bus);
+        serializePort(out);
+    }
+
+    // The port's lines: what plays and where (the PCM itself again from the resolver at a load; one it can't give
+    // stays silent to its voice's end, so the game's sample is never heard in its place).
+    template <typename Ar>
+    void Spu2::serializePort(Ar &ar)
+    {
+        auto line = [&](PortVoice &p) {
+            uint8_t active = p.active ? 1u : 0u, cut = p.cut ? 1u : 0u;
+            ps2x::state::fields(ar, active, p.key, p.group, p.position, p.rate, cut, p.fade);
+            if constexpr (Ar::kLoading)
+            {
+                p.active = active != 0u;
+                p.cut = cut != 0u;
+                const PortLineResolver resolver = g_portResolver.load(std::memory_order_relaxed);
+                p.pcm = p.active && resolver ? resolver(p.key) : nullptr;
+            }
+        };
+        for (auto &voices : m_port)
+            for (PortVoice &p : voices)
+                line(p);
+        uint64_t tails = m_tails.size();
+        ps2x::state::field(ar, tails);
+        if constexpr (Ar::kLoading)
+        {
+            if (tails > 64u)
+                throw ps2x::state::Error("kamite.spu2: bad port tail count");
+            m_tails.assign(static_cast<size_t>(tails), PortTail{});
+        }
+        for (PortTail &tail : m_tails)
+        {
+            line(tail.line);
+            ps2x::state::fields(ar, tail.core, tail.volumeLeft, tail.volumeRight, tail.pitch, tail.envelope, tail.routes, tail.bus);
+        }
+        if constexpr (Ar::kLoading)
+            std::erase_if(m_tails, [](const PortTail &tail) { return !tail.line.pcm || tail.core >= kCores; });
+    }
+
+    void Spu2::loadState(ps2x::state::Reader &in)
+    {
+        uint32_t version = 0u;
+        ps2x::state::field(in, version);
+        if (version != 1u && version != kStateVersion)
+            throw ps2x::state::Error("kamite.spu2: unknown version " + std::to_string(version));
+        uint64_t frames = 0u;
+        ps2x::state::fields(in, m_regs, m_ram, m_voices, m_endx, m_transferAddress, m_cycle, m_decoders, m_interpolation, frames,
+                            m_audioBuffer);
+        if (m_ram.size() != kRamHalfwords || frames >= m_audioBuffer.size() / 2u)
+            throw ps2x::state::Error("kamite.spu2: bad sizes");
+        m_audioFrames = static_cast<size_t>(frames);
+        for (uint32_t core = 0u; core < kCores; ++core)
+            serializeCore(in, m_adma[core], m_staged[core], m_reverb[core]);
+        uint8_t active = 0u;
+        ps2x::state::fields(in, m_limiter.delay, m_limiter.envelope, m_limiter.minimum, m_limiter.minimumSum, m_limiter.release,
+                            m_limiter.position, active);
+        if (m_limiter.position >= kLookahead)
+            throw ps2x::state::Error("kamite.spu2: bad limiter position");
+        m_limiter.active = active != 0u;
+        if (version >= 2u)
+            ps2x::state::fields(in, m_bus);
+        else
+            refreshBuses();
+        m_port = {};
+        m_tails.clear();
+        if (version >= 3u)
+            serializePort(in);
+    }
+
+    Spu2 &spu2()
+    {
+        static Spu2 model;
+        return model;
+    }
+
+    void installSpu2()
+    {
+        static bool installed = false;
+        if (installed)
+            return;
+        installed = true;
+        // Headroom + the limiter in play (K's go, Dec 11); dev replays keep the exact path (the PS2's clipping) unless asked.
+        const char *headroomSwitch = std::getenv("KAMITE_NATIVE_AUDIO_HEADROOM");
+        const char *replay = std::getenv("KAMITE_REPLAY_CASE");
+        const bool replaying = replay && *replay;
+        setHeadroom(headroomSwitch && *headroomSwitch ? *headroomSwitch != '0' : !replaying);
+        std::fprintf(stderr, "[native-audio] SPU2 output: %s (KAMITE_NATIVE_AUDIO_HEADROOM=%s)\n",
+                     headroom() ? "headroom + limiter" : "exact", headroomSwitch && *headroomSwitch ? headroomSwitch : "unset");
+        ps2x::iop::registerSpu2Device(&spu2());
+        ps2x::savestate::registerExtension(
+            "kamite.spu2", [](ps2x::state::Writer &out) { spu2().saveState(out); }, [](ps2x::state::Reader &in) { spu2().loadState(in); });
+    }
+}
+
+namespace ps2x::iop
+{
+    void setVoiceGain(float gain)
+    {
+        kamite::audio::setVoiceGain(gain);
+    }
+
+    void setReverbDisabled(bool disabled) noexcept
+    {
+        kamite::audio::g_reverbDisabled.store(disabled, std::memory_order_release);
     }
 }

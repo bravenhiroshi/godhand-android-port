@@ -7,8 +7,12 @@
 #include <memory>
 #include <string>
 
+namespace pcsx2gs::native { struct HW; }
+
 class GSRenderer : public GSState
 {
+	friend struct pcsx2gs::native::HW;
+
 private:
 	bool Merge(int field);
 	bool BeginPresentFrame(bool frame_skip);

@@ -7,14 +7,13 @@ add_library(ps2_iop STATIC
     src/ps2_path.cpp
     src/iop_module_manager.cpp
     src/iop_subsystem.cpp
+    src/iop_native.cpp
     src/emulator/iop_emulator.cpp
     src/emulator/core/iop_cpu.cpp
     src/emulator/core/iop_kernel.cpp
     src/emulator/core/iop_memory.cpp
-    src/emulator/devices/iop_dualshock2.cpp
     src/emulator/devices/iop_memcard.cpp
     src/emulator/devices/iop_sio2.cpp
-    src/emulator/devices/iop_spu2.cpp
     src/emulator/services/iop_module_loader.cpp
     src/emulator/services/iop_rpc.cpp
     src/emulator/imports/iop_cdvd.cpp

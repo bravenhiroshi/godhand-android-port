@@ -2,6 +2,8 @@
 
 #include <cstdint>
 
+#include "runtime/ps2_native_draw.h"
+
 struct VU1State;
 
 // Native VU1 programs: a game registers hand-written replacements for microprograms it knows; a run that starts at
@@ -21,7 +23,34 @@ struct Vu1NativeRun
     // XGKICK: sends the GIF packet at qwordAddress on PATH1 now. Data memory must already hold the packet.
     void (*kick)(void *user, uint32_t qwordAddress, uint32_t kickPc) = nullptr;
     void *user = nullptr;
+    NativeDrawSink draw = nullptr;
+    void *drawUser = nullptr;
+    uint32_t decline = 0;
 };
+
+enum Vu1Decline : uint32_t
+{
+    kVu1DeclineNone,
+    kVu1DeclineDataSize,
+    kVu1DeclineBatchRange,
+    kVu1DeclinePower,
+    kVu1DeclineClipMask,
+    kVu1DeclineBones,
+    kVu1DeclineSaturation,
+    kVu1DeclineBudget,
+    kVu1DeclineHeaderTag,
+    kVu1DeclineTransform,
+    kVu1DeclineMidProgram,
+    kVu1DeclineCount
+};
+inline constexpr const char *kVu1DeclineNames[kVu1DeclineCount] = {
+    "none", "data size", "batch range", "power", "clip mask", "bones", "saturation", "budget", "header tag", "transform",
+    "mid-program"};
+inline bool vu1Decline(Vu1NativeRun &run, uint32_t why)
+{
+    run.decline = why;
+    return false;
+}
 
 // false: declined before changing anything (the AOT runs the program instead).
 using Vu1NativeProgram = bool (*)(Vu1NativeRun &run);

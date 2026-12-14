@@ -28,6 +28,12 @@ public:
                    : ps2x::iop::RpcResult{};
     }
 
+    static void synchronize(PS2Runtime *runtime)
+    {
+        if (runtime && runtime->m_iopSubsystem)
+            runtime->m_iopSubsystem->flushPendingWork();
+    }
+
     [[nodiscard]] static bool canBindRpc(const PS2Runtime *runtime, uint32_t sid)
     {
         return !runtime || runtime->canBindIopRpc(sid);

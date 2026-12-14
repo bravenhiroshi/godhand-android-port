@@ -1,6 +1,7 @@
 #include "godhand/function_hooks.h"
 #include "godhand/azel_character.h"
 #include "godhand/frame_patches.h"
+#include "kamite/audio/spu2.h"
 #include "godhand/godhand_perf.h"
 #include "godhand/freeze_watchdog.h"
 #include "godhand/log.h"
@@ -164,7 +165,9 @@ namespace godhand
     void setStreamVolumes(float bgm, float voice)
     {
         s_musicGain.store(gainOf(bgm), std::memory_order_relaxed);
-        s_voicesGain.store(gainOf(voice), std::memory_order_relaxed);
+        const float voiceGain = gainOf(voice);
+        s_voicesGain.store(voiceGain, std::memory_order_relaxed);
+        kamite::audio::setVoicesGain(voiceGain);
         s_streamVolumesDirty.store(true, std::memory_order_release);
     }
 

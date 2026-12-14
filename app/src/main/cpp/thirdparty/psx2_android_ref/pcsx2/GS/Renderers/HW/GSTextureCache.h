@@ -12,15 +12,15 @@
 #include <limits>
 
 class GSHwHack;
-
-// Only for debugging. Reads back every target to local memory after drawing, effectively
-// disabling caching between draws.
-//#define DISABLE_HW_TEXTURE_CACHE
+namespace pcsx2gs::native { struct HW; }
+namespace pcsx2gs::screen { struct Targets; }
 
 class GSTextureCache
 {
 public:
 	friend GSHwHack;
+	friend struct pcsx2gs::native::HW;
+	friend struct pcsx2gs::screen::Targets;
 
 	enum
 	{

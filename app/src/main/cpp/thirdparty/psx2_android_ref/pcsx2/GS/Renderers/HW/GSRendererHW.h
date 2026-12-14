@@ -8,10 +8,65 @@
 #include "GS/Renderers/Common/GSRenderer.h"
 #include "GS/Renderers/SW/GSTextureCacheSW.h"
 #include "GS/GSState.h"
+#include "NativeCapture.h"
 #include "GS/MultiISA.h"
 
 class GSRendererHW;
 MULTI_ISA_DEF(class GSRendererHWFunctions;)
+
+enum KmDepth : u8
+{
+	KM_DEPTH_OFF,
+	KM_DEPTH_NA,
+	KM_DEPTH_NOTPERSP,
+	KM_DEPTH_BADVERT,
+	KM_DEPTH_NOLINE,
+	KM_DEPTH_PTF_STEP,
+	KM_DEPTH_LINE,
+	KM_DEPTH_LINE_TIES,
+};
+
+struct PreciseDepthInput
+{
+	bool applies = false;
+	const GSVertex* verts = nullptr;
+	u32 nverts = 0;
+	bool has_indices = false;
+	u32 nindices = 0;
+	u32 max_vertex_count = 0;
+	bool tie = false;
+	bool persp = false;
+	bool pass_then_fail = false;
+	u32 max_depth = 0xFFFFFFFFu;
+	bool commit = true;
+	u32 order_first = 0;
+};
+
+struct PreciseDepthPlan
+{
+	enum Kind : u8
+	{
+		None,
+		StepUp,
+		IntegerTie,
+		Line,
+		LineTies,
+	};
+	Kind kind = None;
+	u8 outcome = KM_DEPTH_OFF;
+	bool tie = false;
+	double a = 0.0, b = 0.0;
+	u32 step_limit = 0xFFFFu;
+	u32 order_first = 0;
+};
+
+PreciseDepthPlan PlanPreciseDepth(const PreciseDepthInput& in);
+void ApplyPreciseDepthPlan(const PreciseDepthPlan& plan, GSVertex* verts, u32 n, const u16* indices, u32 nindices,
+	GSVertex* out_verts, u16* out_indices);
+void PreciseDepthStateSave(std::vector<u8>& out);
+void PreciseDepthStateLoad(const std::vector<u8>& in);
+bool PreciseDepthStateEqual(const std::vector<u8>& a, const std::vector<u8>& b);
+
 MULTI_ISA_DEF(void GSRendererHWPopulateFunctions(GSRendererHW& renderer);)
 
 class GSHwHack;
@@ -27,6 +82,7 @@ class GSRendererHW : public GSRenderer
 {
 	MULTI_ISA_FRIEND(GSRendererHWFunctions);
 	friend GSHwHack;
+	friend struct pcsx2gs::native::HW;
 
 public:
 	static constexpr int MAX_FRAMEBUFFER_HEIGHT = 1280;
@@ -233,6 +289,27 @@ private:
 
 	void EmulateZbuffer(const GSTextureCache::Target* ds);
 	void EmulateAA1();
+	u8 m_km_depth_outcome = 0;
+	u32 m_km_order_first = 0;
+	int m_km_ate_alpha_min = 0, m_km_ate_alpha_max = 255;
+	bool m_km_ate2_valid = false;
+	int m_km_ate2_alpha_min = 0, m_km_ate2_alpha_max = 255;
+	bool m_km_ate_seen = false;
+	bool m_km_skip_no_output = false;
+	bool m_km_skip_empty_rect = false;
+	u32 m_km_draw_line = 0;
+	pcsx2gs::native::Capture m_km_cap;
+	u16 m_km_path[160] = {};
+	u32 m_km_path_n = 0;
+	void KamiteNativeDecision();
+	void KamiteNativeShadow(bool after);
+
+public:
+	void KamiteNativeNoDraw(bool prim_flushed);
+	const u16* KamiteNativePath(u32& n) const { n = m_km_path_n; return m_km_path; }
+	void KamiteNativePathReset() { m_km_path_n = 0; }
+
+private:
 	static void GetAlphaTestConfigPS(const u32 atst, const u8 aref, const bool invert_test, PS_ATST& ps_atst_out, float& aref_out);
 	void EmulateAlphaTest(DATEOptions& date_options);
 	void EmulateAlphaTestSecondPass();

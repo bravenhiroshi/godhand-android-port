@@ -55,7 +55,23 @@ namespace ps2x::iop::detail
 
         [[nodiscard]] bool dispatchThreadImport(uint16_t ordinal, IopCpuState &cpu, uint64_t currentCycle);
         [[nodiscard]] bool dispatchSemaphoreImport(uint16_t ordinal, IopCpuState &cpu);
+        [[nodiscard]] int semaphoreCount(int id) const
+        {
+            const auto it = m_semaphores.find(id);
+            return it == m_semaphores.end() ? -1 : it->second.current;
+        }
         [[nodiscard]] bool dispatchEventImport(uint16_t ordinal, IopCpuState &cpu);
+        [[nodiscard]] const IopThread *threadById(int id) const
+        {
+            const auto it = m_threads.find(id);
+            return it == m_threads.end() ? nullptr : &it->second;
+        }
+        [[nodiscard]] bool eventFlagBits(int id, uint32_t &bits) const
+        {
+            const auto it = m_eventFlags.find(id);
+            bits = it == m_eventFlags.end() ? 0u : it->second.bits;
+            return it != m_eventFlags.end();
+        }
 
         [[nodiscard]] int createInternalEventFlag(uint32_t attr, uint32_t option, uint32_t bits);
         [[nodiscard]] bool setInternalEventFlag(int id, uint32_t bits);

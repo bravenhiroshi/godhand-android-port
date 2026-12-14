@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include "GS/Renderers/HW/GSRendererHW.h"
+#include "NativeRender.h"
 #include "GS/Renderers/HW/GSTextureReplacements.h"
 #include "GS/GSGL.h"
 #include "GS/GSPerfMon.h"
@@ -11,6 +12,17 @@
 #include "common/BitUtils.h"
 #include "common/StringUtil.h"
 #include <bit>
+#include <cstdio>
+
+namespace pcsx2gs
+{
+	extern bool g_nativeShadowPair;
+	extern bool g_nativeLivePair;
+	extern bool g_nativeCap;
+	void NativeDecisionMet(const char* key, bool pass_then_fail);
+}
+
+#define KM_CAP(call) do { if (pcsx2gs::g_nativeCap) pcsx2gs::native::HW::call; } while (0)
 
 using PS_ATST  = GSShader::PS_ATST;
 using PS_AFAIL = GSShader::PS_AFAIL;
@@ -1608,6 +1620,7 @@ GSVector2i GSRendererHW::GetValidSize(const GSTextureCache::Source* tex, const b
 GSVector2i GSRendererHW::GetTargetSize(const GSTextureCache::Source* tex, const bool can_expand, const bool is_shuffle)
 {
 	const GSVector2i valid_size = GetValidSize(tex, is_shuffle);
+	KM_CAP(Size(*this, valid_size, can_expand));
 
 	return g_texture_cache->GetTargetSize(m_cached_ctx.FRAME.Block(), m_cached_ctx.FRAME.FBW, m_cached_ctx.FRAME.PSM, valid_size.x, valid_size.y, can_expand);
 }
@@ -2775,6 +2788,12 @@ void GSRendererHW::RoundSpriteOffset()
 
 void GSRendererHW::Draw()
 {
+	pcsx2gs::native::CensusGuard km_census(*this);
+	m_km_path_n = 0;
+	m_km_draw_line = __LINE__;
+	m_km_ate_seen = false;
+	m_km_skip_no_output = false;
+	m_km_skip_empty_rect = false;
 	static u32 num_skipped_channel_shuffle_draws = 0;
 	GSVertexBuff& vtx_buff = *m_vertex;
 	GSIndexBuff& idx_buff = *m_index;
@@ -2786,6 +2805,17 @@ void GSRendererHW::Draw()
 	m_cached_ctx.TEST = context->TEST;
 	m_cached_ctx.FRAME = context->FRAME;
 	m_cached_ctx.ZBUF = context->ZBUF;
+	KM_CAP(Entry(*this));
+	if (pcsx2gs::g_nativeLivePair && pcsx2gs::native::HW::Live(*this))
+		return;
+	if (m_km_virtual)
+		KamiteMaterialise(2);
+	if (m_km_trace_skipped)
+	{
+		m_km_trace_skipped = false;
+		KamiteTraceVertices();
+		pcsx2gs::native::HW::TraceHandback();
+	}
 
 	if (IsBadFrame())
 	{
@@ -2959,6 +2989,10 @@ void GSRendererHW::Draw()
 
 	//  Test if we can optimize Alpha Test as a NOP
 	m_cached_ctx.TEST.ATE = !!m_cached_ctx.TEST.ATE && !GSRenderer::TryAlphaTest(fm, zm);
+	m_km_ate_alpha_min = GetAlphaMinMax().min;
+	m_km_ate_alpha_max = GetAlphaMinMax().max;
+	m_km_ate2_valid = false;
+	m_km_ate_seen = true;
 
 	// Need to fix the alpha test, since the alpha will be fixed to 1.0 if ABE is disabled and AA1 is enabled
 	// So if it doesn't meet the condition, always fail, if it does, always pass (turn off the test).
@@ -3023,11 +3057,14 @@ void GSRendererHW::Draw()
 		m_cached_ctx.TEST.ZTST = ZTST_ALWAYS;
 	}
 
+	m_km_draw_line = __LINE__;
 	if (no_rt && no_ds)
 	{
 		GL_CACHE("HW: Skipping draw with no color nor depth output.");
+		m_km_skip_no_output = true;
 		return;
 	}
+	m_km_draw_line = __LINE__;
 
 	// I hate that I have to do this, but some games (like Pac-Man World Rally) troll us by causing a flush with degenerate triangles, so we don't have all available information about the next draw.
 	// So we have to check when the next draw happens if our frame has changed or if it's become recursive.
@@ -3086,8 +3123,11 @@ void GSRendererHW::Draw()
 	if (m_r.rempty())
 	{
 		GL_INS("HW: Draw %lld skipped due to having an empty rect", s_n);
+		m_km_skip_empty_rect = true;
 		return;
 	}
+	m_km_draw_line = __LINE__;
+	KM_CAP(Early(*this, fm, zm, no_rt, no_ds));
 
 	m_process_texture = PRIM->TME && !(NeedsBlending() && m_context->ALPHA.IsBlack() && !m_cached_ctx.TEX0.TCC) && !(no_rt && (!m_cached_ctx.TEST.ATE || m_cached_ctx.TEST.ATST <= ATST_ALWAYS));
 
@@ -3150,6 +3190,7 @@ void GSRendererHW::Draw()
 		}
 	}
 
+	KM_CAP(Main(*this, preserve_depth, preserve_rt_rgb, preserve_rt_alpha, force_preload));
 	if (!m_channel_shuffle && m_cached_ctx.FRAME.Block() == m_cached_ctx.TEX0.TBP0 &&
 		IsPossibleChannelShuffle())
 	{
@@ -3578,9 +3619,12 @@ void GSRendererHW::Draw()
 		}
 		else
 		{
+			KM_CAP(SrcIn(*this, TEX0, MIP_CLAMP, tmm.coverage, tmm.uses_boundary,
+				(GSConfig.HWMipmap || GSConfig.TriFilter == TriFiltering::Forced) ? &hash_lod_range : nullptr, possible_shuffle, req_color, req_alpha));
 			src = tex_psm.depth ? g_texture_cache->LookupDepthSource(true, TEX0, m_cached_ctx.TEXA, MIP_CLAMP, tmm.coverage, possible_shuffle, m_vt.IsLinear(), m_cached_ctx.FRAME, req_color, req_alpha)
 			                    : g_texture_cache->LookupSource(true, TEX0, m_cached_ctx.TEXA, MIP_CLAMP, tmm.coverage, (GSConfig.HWMipmap || GSConfig.TriFilter == TriFiltering::Forced) ? &hash_lod_range : nullptr,
 			                         possible_shuffle, m_vt.IsLinear(), m_cached_ctx.FRAME, req_color, req_alpha);
+			KM_CAP(SrcOut(*this, src));
 
 			if (!src) [[unlikely]]
 			{
@@ -3614,6 +3658,9 @@ void GSRendererHW::Draw()
 			if (!IsPossibleChannelShuffle() && src->m_valid_alpha_minmax)
 			{
 				CalcAlphaMinMax(src->m_alpha_minmax.first, src->m_alpha_minmax.second);
+				m_km_ate2_valid = true;
+				m_km_ate2_alpha_min = GetAlphaMinMax().min;
+				m_km_ate2_alpha_max = GetAlphaMinMax().max;
 
 				u32 new_fm = m_context->FRAME.FBMSK;
 				u32 new_zm = (m_cached_ctx.ZBUF.ZMSK || m_cached_ctx.TEST.ZTE == 0 ||
@@ -5422,11 +5469,13 @@ void GSRendererHW::Draw()
 
 	if (ds)
 		ds->m_last_draw = s_n;
+	KM_CAP(PostDraw(*this, rt, ds, real_rect));
 
 	if ((fm & fm_mask) != fm_mask && !no_rt)
 	{
 		if (m_mem.m_clut.GetGPUTexture() && m_mem.m_clut.GetGPUTexture() == rt->m_texture)
 			m_mem.m_clut.SetGPUTextureDirty(rt->m_last_draw, rt->m_texture);
+		KM_CAP(InvalFb(*this, m_mem.m_clut.GetGPUTexture() && m_mem.m_clut.GetGPUTexture() == rt->m_texture, fm));
 
 		g_texture_cache->InvalidateVideoMem(context->offset.fb, real_rect, false);
 
@@ -5449,6 +5498,7 @@ void GSRendererHW::Draw()
 		// Remove overwritten RTs at the ZBP.
 		g_texture_cache->InvalidateVideoMemType(
 			GSTextureCache::RenderTarget, m_cached_ctx.ZBUF.Block(), m_cached_ctx.ZBUF.PSM, zm);
+		KM_CAP(InvalZb(*this, zm));
 	}
 #ifdef DISABLE_HW_TEXTURE_CACHE
 	if (rt)
@@ -9431,6 +9481,7 @@ void GSRendererHW::ResetStates()
 	// We don't want to zero out the constant buffers, since fields used by the current draw could result in redundant uploads.
 	// This memset should be pretty efficient - the struct is 16 byte aligned, as is the cb_vs offset.
 	memset(static_cast<void*>(&m_conf), 0, reinterpret_cast<const char*>(&m_conf.cb_vs) - reinterpret_cast<const char*>(&m_conf));
+	m_km_draw_line = __LINE__;
 }
 
 __ri void GSRendererHW::DrawPrims(GSTextureCache::Target* rt, GSTextureCache::Target* ds, GSTextureCache::Source* tex, const TextureMinMaxResult& tmm)
@@ -9700,8 +9751,21 @@ __ri void GSRendererHW::DrawPrims(GSTextureCache::Target* rt, GSTextureCache::Ta
 		GSHWDrawConfig::DumpConfig(GetDrawDumpPath("%05d_hwconfig.txt", s_n), m_conf);
 	}
 
+	m_km_draw_line = __LINE__;
+	KM_CAP(Conf(*this, rt, ds));
+	if (pcsx2gs::g_nativeShadowPair)
+	{
+		KamiteNativeDecision();
+		if (!m_channel_shuffle_width)
+			KamiteNativeShadow(false);
+	}
+
 	if (!m_channel_shuffle_width)
+	{
 		g_gs_device->RenderHW(m_conf);
+		if (pcsx2gs::g_nativeShadowPair)
+			KamiteNativeShadow(true);
+	}
 	else
 		m_last_rt = rt;
 
@@ -11257,4 +11321,90 @@ std::size_t GSRendererHW::ComputeDrawlistGetSize(float scale)
 bool GSRendererHW::IsCoverageAlphaSupported()
 {
 	return IsCoverageAlpha() && IsRTWritten() && g_gs_device->Features().aa1;
+}
+
+PreciseDepthPlan PlanPreciseDepth(const PreciseDepthInput& in)
+{
+	PreciseDepthPlan plan;
+	plan.outcome = in.applies ? KM_DEPTH_OFF : KM_DEPTH_NA;
+	plan.kind = PreciseDepthPlan::None;
+	return plan;
+}
+
+void ApplyPreciseDepthPlan(const PreciseDepthPlan&, GSVertex*, u32, const u16*, u32, GSVertex*, u16*) {}
+void PreciseDepthStateSave(std::vector<u8>& out) { out.clear(); }
+void PreciseDepthStateLoad(const std::vector<u8>&) {}
+bool PreciseDepthStateEqual(const std::vector<u8>&, const std::vector<u8>&) { return true; }
+
+void GSRendererHW::KamiteNativeDecision()
+{
+	static const char* const s_alpha_test[] = {"none", "keep", "feedback", "simple_fb_only", "simple_rgb_only",
+		"pass_then_fail", "never", "abort"};
+	const GSHWDrawConfig& c = m_conf;
+	const u32 at = static_cast<u32>(c.alpha_test);
+	const int alpha_max = GetAlphaMinMax().max;
+	char key[640];
+	std::snprintf(key, sizeof(key),
+		"at %s atst %u afail %u | blend %u op %u src %u dst %u wrgba %x ztst %u zwe %u | tfx %u tcc %u ltf %u alpha max %s",
+		at < 8 ? s_alpha_test[at] : "?", static_cast<u32>(c.ps.atst), static_cast<u32>(c.ps.afail),
+		c.blend.enable ? 1u : 0u, static_cast<u32>(c.blend.op), static_cast<u32>(c.blend.src_factor),
+		static_cast<u32>(c.blend.dst_factor), static_cast<u32>(c.colormask.wrgba), static_cast<u32>(c.depth.ztst),
+		static_cast<u32>(c.depth.zwe), static_cast<u32>(c.ps.tfx), static_cast<u32>(c.ps.tcc),
+		static_cast<u32>(c.ps.ltf), alpha_max > 128 ? "> 0x80" : "<= 0x80");
+	pcsx2gs::NativeDecisionMet(key, c.alpha_test == GSHWDrawConfig::AlphaTestMode::PASS_THEN_FAIL);
+}
+
+void GSRendererHW::KamiteNativeShadow(bool after)
+{
+	if (after)
+	{
+		pcsx2gs::native::Compare();
+		return;
+	}
+	pcsx2gs::native::GsDraw d;
+	d.rt = m_conf.rt;
+	d.ds = m_conf.ds;
+	d.tex = m_conf.tex;
+	d.sampler = m_conf.sampler;
+	d.sw_aniso = m_conf.ps.sw_aniso;
+	d.automatic_lod = m_conf.ps.automatic_lod;
+	d.vertex_scale = m_conf.cb_vs.vertex_scale;
+	d.vertex_offset = m_conf.cb_vs.vertex_offset;
+	d.st_scale = m_conf.cb_ps.STScale;
+	d.scissor = m_conf.scissor;
+	d.drawarea = m_conf.drawarea;
+	d.rta_correction = m_conf.ps.rta_correction;
+	d.alpha_min = GetAlphaMinMax().min;
+	d.alpha_max = GetAlphaMinMax().max;
+	d.ate_alpha_min = m_km_ate_alpha_min;
+	d.ate_alpha_max = m_km_ate_alpha_max;
+	d.ate2_valid = m_km_ate2_valid;
+	d.ate2_alpha_min = m_km_ate2_alpha_min;
+	d.ate2_alpha_max = m_km_ate2_alpha_max;
+	const GSHWDrawConfig::PSSelector& ps = m_conf.ps;
+	d.tex_path_plain = !ps.ltf && ps.aem_fmt == 0 && ps.pal_fmt == 0 && !ps.region_rect && ps.wms < 2 && ps.wmt < 2 &&
+					   !ps.adjs && !ps.adjt && !ps.tcoffsethack && !ps.tex_is_fb && ps.channel == 0 && !ps.shuffle &&
+					   !ps.rta_source_correction && !ps.point_sampler && !ps.manual_lod && ps.depth_fmt == 0 && !m_conf.pal &&
+					   !ps.urban_chaos_hle && !ps.tales_of_abyss_hle;
+	d.prim = *PRIM;
+	d.ctx = m_context;
+	d.env = m_draw_env;
+	d.scissor_cull = m_context->scissor.cull;
+	d.xyof = m_xyof;
+	d.nativeres = m_nativeres;
+	d.max_vertex_count = m_max_vertex_count;
+	d.conf = &m_conf;
+	d.gs_verts = m_vertex->next;
+	d.gs_indices = m_index->tail;
+	d.gs_depth_outcome = m_km_depth_outcome;
+	d.gs_order_first = m_km_order_first;
+	d.rt_size = m_conf.rt ? m_conf.rt->GetSize() : GSVector2i(0, 0);
+	d.ds_size = m_conf.ds ? m_conf.ds->GetSize() : GSVector2i(0, 0);
+	(void)pcsx2gs::native::Draw(d);
+}
+
+void GSRendererHW::KamiteNativeNoDraw(bool prim_flushed)
+{
+	pcsx2gs::native::NoDraw(*m_context, *PRIM, m_xyof, m_nativeres, m_scissor_invalid, prim_flushed ? m_km_flush_indices : 0u, m_km_draw_line,
+		m_km_skip_no_output, m_km_skip_empty_rect, m_r_no_scissor, m_km_ate_seen, m_km_ate_alpha_min, m_km_ate_alpha_max);
 }

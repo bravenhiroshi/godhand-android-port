@@ -267,12 +267,13 @@ struct PS2AudioBackend::Impl
         uint32_t sampleKey;
     };
     std::vector<TrackedSound> activeSounds;
-    static constexpr size_t kRingSamples = 65536u;
+    static constexpr size_t kRingSamples = 32768u;
+    static constexpr size_t kRingMask = kRingSamples - 1u;
     std::array<int16_t, kRingSamples> ring{};
     size_t read = 0u;
     size_t queued = 0u;
     static constexpr size_t kPrimeSamples = 2048u;
-    static constexpr size_t kRateTargetSamples = 16384u;
+    static constexpr size_t kRateTargetSamples = 8192u;
     static constexpr int32_t kFadeFrames = 128;
     bool primed = false;
     int32_t fadePosition = 0;
@@ -336,7 +337,7 @@ struct PS2AudioBackend::Impl
         // On VRR / LTPO displays or during thermal dips, smoothly adjust consumption ratio:
         // When buffer is high (fill > 0), consume slightly faster (up to 1.025x) to prevent buffer overflows without sudden drops.
         // When buffer is low (fill < 0), consume slightly slower (down to 0.75x) to smoothly time-stretch and prevent underruns.
-        const double ratio = std::clamp(1.0 + fill * 0.12, 0.75, 1.025);
+        const double ratio = std::clamp(1.0 + fill * 0.08, 0.985, 1.015);
         for (size_t frame = 0u; frame < frames; ++frame)
         {
             if (owner->primed && owner->queued < 4u)
@@ -357,8 +358,8 @@ struct PS2AudioBackend::Impl
                 const double frac = owner->readFraction;
                 for (size_t channel = 0u; channel < 2u; ++channel)
                 {
-                    const double a = owner->ring[(owner->read + channel) % kRingSamples];
-                    const double b = owner->ring[(owner->read + 2u + channel) % kRingSamples];
+                    const double a = owner->ring[(owner->read + channel) & kRingMask];
+                    const double b = owner->ring[(owner->read + 2u + channel) & kRingMask];
                     const int32_t sample = static_cast<int32_t>(a + (b - a) * frac);
                     owner->lastOutput[channel] = static_cast<int16_t>((sample * fade + owner->fadeSource[channel] * (kFadeFrames - fade)) / kFadeFrames);
                 }
@@ -366,7 +367,7 @@ struct PS2AudioBackend::Impl
                 while (owner->readFraction >= 1.0 && owner->queued >= 4u)
                 {
                     owner->readFraction -= 1.0;
-                    owner->read = (owner->read + 2u) % kRingSamples;
+                    owner->read = (owner->read + 2u) & kRingMask;
                     owner->queued -= 2u;
                 }
             }
@@ -376,10 +377,10 @@ struct PS2AudioBackend::Impl
                 const int32_t fade = owner->fadePosition;
                 for (size_t channel = 0u; channel < 2u; ++channel)
                 {
-                    const int32_t sample = owner->ring[(owner->read + channel) % kRingSamples];
+                    const int32_t sample = owner->ring[(owner->read + channel) & kRingMask];
                     owner->lastOutput[channel] = static_cast<int16_t>((sample * fade + owner->fadeSource[channel] * (kFadeFrames - fade)) / kFadeFrames);
                 }
-                owner->read = (owner->read + 2u) % kRingSamples;
+                owner->read = (owner->read + 2u) & kRingMask;
                 owner->queued -= 2u;
                 owner->readFraction = 0.0;
             }
@@ -640,15 +641,15 @@ void PS2AudioBackend::submitPcm(std::span<const int16_t> samples)
         // preventing the audible ~15-second music skip on LTPO / variable-rate screens.
         const size_t excess = (m_impl->queued + samples.size()) - Impl::kRingSamples;
         const size_t drop = std::min(m_impl->queued, excess);
-        m_impl->read = (m_impl->read + drop) % Impl::kRingSamples;
+        m_impl->read = (m_impl->read + drop) & Impl::kRingMask;
         m_impl->queued -= drop;
         m_impl->droppedFrames += drop / 2u;
         m_impl->fadePosition = 0;
         m_impl->fadeSource = m_impl->lastOutput;
     }
-    const size_t write = (m_impl->read + m_impl->queued) % Impl::kRingSamples;
+    const size_t write = (m_impl->read + m_impl->queued) & Impl::kRingMask;
     for (size_t i = 0u; i < samples.size(); ++i)
-        m_impl->ring[(write + i) % Impl::kRingSamples] = samples[i];
+        m_impl->ring[(write + i) & Impl::kRingMask] = samples[i];
     m_impl->queued += samples.size();
     if (m_impl->statsEnabled)
     {

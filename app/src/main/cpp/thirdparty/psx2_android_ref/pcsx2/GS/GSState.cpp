@@ -6,6 +6,7 @@
 #include "GS/GSGL.h"
 #include "GS/GSPerfMon.h"
 #include "GS/GSUtil.h"
+#include "NativeTextures.h"
 
 #include "common/Console.h"
 #include "common/BitUtils.h"
@@ -19,7 +20,33 @@
 #include <iomanip>
 #include <bit>
 
+namespace pcsx2gs
+{
+	extern bool g_nativeBatchOpen;
+	extern bool g_nativeLivePair;
+	extern bool g_nativeRecordOpen;
+	void NativeDrawGate(GSState& gs);
+	void NativeFlushed(GSState& gs, bool prim_flushed);
+	extern bool g_nativeTake;
+	bool NativeTake(GSState& gs, u32 count);
+	const GIFPackedReg* NativeRebuild();
+	const GSVertex* NativeQueueVertices();
+	void NativeMaterialise(GSState& gs, u8 why);
+	bool NativeTraceSkip();
+	void NativeTraceDone(GSState& gs);
+	bool TrianglesAreQuads(const GSVertex* v, const u16* index, size_t count);
+	extern bool g_frameCheck;
+	extern int g_pixelProbeFrame;
+	void PixelProbe(const char* what);
+	namespace frame
+	{
+		void GsDraw(const GSVertex* v, const u16* idx, u32 count, bool virt, u32 virt_v, u32 virt_i, u32 prim,
+			const GSDrawingEnvironment& env, const GSDrawingContext& ctx, bool nativeres, bool aa1, u32 reason);
+	}
+}
+
 u64 GSState::s_n = 0;
+u64 GSState::s_km_vertices = 0;
 u64 GSState::s_last_transfer_draw_n = 0;
 u64 GSState::s_transfer_n = 0;
 
@@ -158,6 +185,7 @@ void GSState::Reset(bool hardware_reset)
 
 	m_env.Reset();
 	m_mem.m_clut.Reset();
+	pcsx2gs::tex::Reset();
 
 	PRIM = &m_env.PRIM;
 
@@ -197,6 +225,7 @@ void GSState::Reset(bool hardware_reset)
 	m_vertex->tail = 0;
 	m_vertex->next = 0;
 	m_index->tail = 0;
+	m_km_virtual = false;
 	m_scanmask_used = 0;
 	m_texflush_flag = false;
 	m_channel_shuffle = false;
@@ -1492,6 +1521,17 @@ void GSState::GIFPackedRegHandlerSTQRGBAXYZF2(const GIFPackedReg* RESTRICT r, u3
 
 	CheckFlushes();
 
+	if constexpr ((prim == GS_TRIANGLESTRIP || prim == GS_TRIANGLEFAN) && !auto_flush)
+	{
+		if (pcsx2gs::g_nativeTake)
+		{
+			if (pcsx2gs::NativeTake(*this, size / 3))
+				return;
+			if (!r)
+				r = pcsx2gs::NativeRebuild();
+		}
+	}
+
 	const GIFPackedReg* RESTRICT r_end = r + size;
 
 	while (r < r_end)
@@ -1525,6 +1565,17 @@ void GSState::GIFPackedRegHandlerSTQRGBAXYZ2(const GIFPackedReg* RESTRICT r, u32
 	pxAssert(size > 0 && size % 3 == 0);
 
 	CheckFlushes();
+
+	if constexpr ((prim == GS_TRIANGLESTRIP || prim == GS_TRIANGLEFAN) && !auto_flush)
+	{
+		if (pcsx2gs::g_nativeTake)
+		{
+			if (pcsx2gs::NativeTake(*this, size / 3))
+				return;
+			if (!r)
+				r = pcsx2gs::NativeRebuild();
+		}
+	}
 
 	const GIFPackedReg* RESTRICT r_end = r + size;
 
@@ -1700,6 +1751,9 @@ void GSState::ApplyTEX0(GIFRegTEX0& TEX0)
 		if (TEX0.CBP != m_mem.m_clut.GetCLUTCBP())
 			m_channel_shuffle_finish = true;
 	}
+
+	if (pcsx2gs::tex::Fed())
+		pcsx2gs::tex::Tex0(TEX0, m_env.TEXCLUT);
 
 	TEX0.CPSM &= 0xa; // 1010b
 
@@ -2370,6 +2424,8 @@ void GSState::FlushDraw(GSFlushReason reason)
 		UpdateContext();
 
 		FlushPrim();
+		if (pcsx2gs::g_nativeBatchOpen)
+			pcsx2gs::NativeFlushed(*this, true);
 
 		m_draw_env = &m_env;
 		PRIM = &m_env.PRIM;
@@ -2380,6 +2436,8 @@ void GSState::FlushDraw(GSFlushReason reason)
 		m_dirty_gs_regs = 0;
 		temp_draw_rect = GSVector4i::zero();
 	}
+	else if (pcsx2gs::g_nativeBatchOpen)
+		pcsx2gs::NativeFlushed(*this, false);
 
 	m_state_flush_reason = GSFlushReason::UNKNOWN;
 }
@@ -2426,7 +2484,11 @@ void GSState::FlushWrite()
 
 	const GSLocalMemory::writeImage wi = GSLocalMemory::m_psm[m_env.BITBLTBUF.DPSM].wi;
 
+	const int km_x = m_tr.x, km_y = m_tr.y;
+	const u64 km_t = pcsx2gs::tex::Fed() ? pcsx2gs::tex::Ticks() : 0;
 	wi(m_mem, m_tr.x, m_tr.y, &m_tr.buff[m_tr.start], len, m_tr.m_blit, m_tr.m_pos, m_tr.m_reg);
+	if (km_t)
+		pcsx2gs::tex::Write(m_env.BITBLTBUF.DPSM, km_x, km_y, &m_tr.buff[m_tr.start], len, m_tr.m_blit, m_tr.m_pos, m_tr.m_reg, m_tr.x, m_tr.y, km_t);
 
 	m_tr.start += len;
 
@@ -2509,8 +2571,90 @@ void GSState::IncDraw()
 	s_n++;
 }
 
+void GSState::KamiteTraceVertices()
+{
+	GSVertexBuff& vtx_buff = *m_vertex;
+	GSIndexBuff& idx_buff = *m_index;
+
+	m_vt.Update(vtx_buff.buff, idx_buff.buff, vtx_buff.next, idx_buff.tail, GSUtil::GetPrimClass(PRIM->PRIM));
+
+	if (PRIM->TME && (GSUtil::GetPrimClass(PRIM->PRIM) == GS_PRIM_CLASS::GS_SPRITE_CLASS || m_vt.m_eq.z))
+	{
+		if (!PRIM->FST) // STQ's
+		{
+			const bool is_sprite = GSUtil::GetPrimClass(PRIM->PRIM) == GS_PRIM_CLASS::GS_SPRITE_CLASS;
+			for (int i = idx_buff.tail - 1; i >= 0; i--)
+			{
+				GSVertex* v = &vtx_buff.buff[idx_buff.buff[i]];
+
+				if (!(i & 1) && is_sprite)
+					v->RGBAQ.Q = vtx_buff.buff[idx_buff.buff[i + 1]].RGBAQ.Q;
+
+				int T = std::bit_cast<int>(v->ST.T);
+				int Q = std::bit_cast<int>(v->RGBAQ.Q);
+				int S = std::bit_cast<int>(v->ST.S);
+				const int expS = (S >> 23) & 0xff;
+				const int expT = (T >> 23) & 0xff;
+				const int expQ = (Q >> 23) & 0xff;
+				int max_exp = std::max(expS, expQ);
+
+				u32 mask = CalcMask(expS, max_exp);
+				S &= ~mask;
+				v->ST.S = std::bit_cast<float>(S);
+				max_exp = std::max(expT, expQ);
+				mask = CalcMask(expT, max_exp);
+				T &= ~mask;
+				v->ST.T = std::bit_cast<float>(T);
+				Q &= ~0xff;
+
+				if (!is_sprite || (i & 1))
+					v->RGBAQ.Q = std::bit_cast<float>(Q);
+
+				m_vt.m_min.t.x = std::min(m_vt.m_min.t.x, (v->ST.S / v->RGBAQ.Q) * (1 << m_context->TEX0.TW));
+				m_vt.m_min.t.y = std::min(m_vt.m_min.t.y, (v->ST.T / v->RGBAQ.Q) * (1 << m_context->TEX0.TH));
+			}
+		}
+	}
+}
+
+void GSState::KamiteMaterialise(u8 why)
+{
+	pcsx2gs::NativeMaterialise(*this, why);
+	m_km_virtual = false;
+}
+
+bool GSState::KamiteRecordPacket(const u64* tag, u32 count)
+{
+	GIFPath& path = m_path[3];
+	const u64 lo = tag[0], hi = tag[1];
+	if (path.nloop != 0 || m_dump || count == 0 || (lo & 0x7FFF) != count || ((lo >> 58) & 3) != GIF_FLG_PACKED ||
+		((lo >> 60) & 0xF) != 3 || (hi & 0xFFF) != 0x412)
+		return false;
+	path.SetTag(tag);
+	if (path.type != GIFPath::TYPE_STQRGBAXYZF2)
+	{
+		path.nloop = 0;
+		return false;
+	}
+	m_q = 1.0f;
+	if (path.tag.PRE)
+		ApplyPRIM(path.tag.PRIM);
+	const GIFPackedRegHandlerC fn = m_fpGIFPackedRegHandlersC[GIF_REG_STQRGBAXYZF2];
+	const bool hooked = fn == &GSState::GIFPackedRegHandlerSTQRGBAXYZF2<GS_TRIANGLESTRIP, false> ||
+						fn == &GSState::GIFPackedRegHandlerSTQRGBAXYZF2<GS_TRIANGLEFAN, false>;
+	(this->*fn)(hooked && pcsx2gs::g_nativeTake ? nullptr : pcsx2gs::NativeRebuild(), count * 3);
+	path.nloop = 0;
+	return true;
+}
+
 void GSState::FlushPrim()
 {
+	m_km_flush_indices = m_index->tail;
+	if (pcsx2gs::g_frameCheck && m_index->tail > 0) [[unlikely]]
+		pcsx2gs::frame::GsDraw(m_vertex->buff, m_index->buff, m_index->tail, m_km_virtual, m_km_virtual_v, m_km_virtual_i,
+			PRIM->U32[0], *m_draw_env, *m_context, m_nativeres, IsCoverageAlphaSupported(), static_cast<u32>(m_state_flush_reason));
+	if (pcsx2gs::g_nativeBatchOpen && m_index->tail > 0)
+		pcsx2gs::NativeDrawGate(*this);
 	if (m_index->tail > 0)
 	{
 		GL_REG("FlushPrim ctxt %d", PRIM->CTXT);
@@ -2537,6 +2681,10 @@ void GSState::FlushPrim()
 		const u32 tail = vtx_buff.tail;
 		const u32 next = vtx_buff.next;
 		u32 unused = 0;
+		if (m_km_virtual && !pcsx2gs::NativeQueueVertices()) [[unlikely]]
+			KamiteMaterialise(0);
+		const GSVertex* const vq = m_km_virtual ? pcsx2gs::NativeQueueVertices() : nullptr;
+		const auto vsrc = [&](u32 i) -> const GSVertex& { return (vq && i >= m_km_virtual_v) ? vq[i] : vtx_buff.buff[i]; };
 
 		if (tail > head)
 		{
@@ -2550,19 +2698,20 @@ void GSState::FlushPrim()
 				case GS_LINESTRIP:
 				case GS_SPRITE:
 					unused = 1;
-					buff[0] = vtx_buff.buff[tail - 1];
+					buff[0] = vsrc(tail - 1);
 					break;
 				case GS_TRIANGLELIST:
 				case GS_TRIANGLESTRIP:
 					unused = std::min<u32>(tail - head, 2);
-					memcpy(buff, &vtx_buff.buff[tail - unused], sizeof(GSVertex) * 2);
+					buff[0] = vsrc(tail - unused);
+					buff[1] = vsrc(tail - unused + 1);
 					break;
 				case GS_TRIANGLEFAN:
-					buff[0] = vtx_buff.buff[head];
+					buff[0] = vsrc(head);
 					unused = 1;
 					if (tail - 1 > head)
 					{
-						buff[1] = vtx_buff.buff[tail - 1];
+						buff[1] = vsrc(tail - 1);
 						unused = 2;
 					}
 					break;
@@ -2586,50 +2735,12 @@ void GSState::FlushPrim()
 #endif
 		// Update scissor, it may have been modified by a previous draw
 		m_env.CTXT[PRIM->CTXT].UpdateScissor();
-		m_vt.Update(vtx_buff.buff, idx_buff.buff, vtx_buff.tail, idx_buff.tail, GSUtil::GetPrimClass(PRIM->PRIM));
-
-		// Texel coordinate rounding
-		// Helps Manhunt (lights shining through objects).
-		// Can help with some alignment issues when upscaling too, and is for both Software and Hardware renderers.
-		// Sometimes hardware doesn't get affected, likely due to the difference in how GPU's handle textures (Persona minimap).
-		if (PRIM->TME && (GSUtil::GetPrimClass(PRIM->PRIM) == GS_PRIM_CLASS::GS_SPRITE_CLASS || m_vt.m_eq.z))
+		m_km_trace_skipped = pcsx2gs::g_nativeLivePair && pcsx2gs::NativeTraceSkip();
+		if (!m_km_trace_skipped)
 		{
-			if (!PRIM->FST) // STQ's
-			{
-				const bool is_sprite = GSUtil::GetPrimClass(PRIM->PRIM) == GS_PRIM_CLASS::GS_SPRITE_CLASS;
-				// ST's have the lowest 9 bits (or greater depending on exponent difference) rounding down (from hardware tests).
-				for (int i = idx_buff.tail - 1; i >= 0; i--)
-				{
-					GSVertex* v = &vtx_buff.buff[idx_buff.buff[i]];
-
-					// Only Q on the second vertex is valid
-					if (!(i & 1) && is_sprite)
-						v->RGBAQ.Q = vtx_buff.buff[idx_buff.buff[i + 1]].RGBAQ.Q;
-
-					int T = std::bit_cast<int>(v->ST.T);
-					int Q = std::bit_cast<int>(v->RGBAQ.Q);
-					int S = std::bit_cast<int>(v->ST.S);
-					const int expS = (S >> 23) & 0xff;
-					const int expT = (T >> 23) & 0xff;
-					const int expQ = (Q >> 23) & 0xff;
-					int max_exp = std::max(expS, expQ);
-
-					u32 mask = CalcMask(expS, max_exp);
-					S &= ~mask;
-					v->ST.S = std::bit_cast<float>(S);
-					max_exp = std::max(expT, expQ);
-					mask = CalcMask(expT, max_exp);
-					T &= ~mask;
-					v->ST.T = std::bit_cast<float>(T);
-					Q &= ~0xff;
-
-					if (!is_sprite || (i & 1))
-						v->RGBAQ.Q = std::bit_cast<float>(Q);
-
-					m_vt.m_min.t.x = std::min(m_vt.m_min.t.x, (v->ST.S / v->RGBAQ.Q) * (1 << m_context->TEX0.TW));
-					m_vt.m_min.t.y = std::min(m_vt.m_min.t.y, (v->ST.T / v->RGBAQ.Q) * (1 << m_context->TEX0.TH));
-				}
-			}
+			if (m_km_virtual)
+				KamiteMaterialise(3);
+			KamiteTraceVertices();
 		}
 
 		// Skip draw if Z test is enabled, but set to fail all pixels.
@@ -2641,6 +2752,8 @@ void GSState::FlushPrim()
 
 		if (GSConfig.ShouldDump(s_n, g_perfmon.GetFrame()))
 		{
+			if (m_km_virtual)
+				KamiteMaterialise(4);
 			if (GSConfig.SaveInfo)
 			{
 				// Only dump registers/vertices if we are drawing.
@@ -2654,7 +2767,13 @@ void GSState::FlushPrim()
 		}
 
 		if (!skip_draw)
+		{
 			Draw();
+			if (pcsx2gs::g_pixelProbeFrame >= 0)
+				pcsx2gs::PixelProbe("draw");
+		}
+		else if (m_km_trace_skipped)
+			pcsx2gs::NativeTraceDone(*this);
 
 		g_perfmon.Put(GSPerfMon::Draw, 1);
 		g_perfmon.Put(GSPerfMon::Prim, idx_buff.tail / GSUtil::GetVertexCount(PRIM->PRIM));
@@ -2671,6 +2790,7 @@ void GSState::FlushPrim()
 
 		idx_buff.tail = 0;
 		vtx_buff.head = 0;
+		m_km_virtual = false;
 
 		if (unused > 0)
 		{
@@ -2952,7 +3072,11 @@ void GSState::Write(const u8* mem, int len)
 			// received all data in one piece, no need to buffer it
 			InvalidateVideoMem(blit, r);
 
+			const int km_x = m_tr.x, km_y = m_tr.y;
+			const u64 km_t = pcsx2gs::tex::Fed() ? pcsx2gs::tex::Ticks() : 0;
 			psm.wi(m_mem, m_tr.x, m_tr.y, mem, m_tr.total, blit, m_tr.m_pos, m_tr.m_reg);
+			if (km_t)
+				pcsx2gs::tex::Write(blit.DPSM, km_x, km_y, mem, m_tr.total, blit, m_tr.m_pos, m_tr.m_reg, m_tr.x, m_tr.y, km_t);
 
 			m_tr.start = m_tr.end = m_tr.total;
 
@@ -3062,6 +3186,9 @@ void GSState::Move()
 
 	if (m_env.TRXDIR.XDIR == 3)
 		return;
+
+	if (pcsx2gs::tex::Fed())
+		pcsx2gs::tex::Move(m_env.BITBLTBUF, m_env.TRXPOS, m_env.TRXREG);
 
 	int sx = m_env.TRXPOS.SSAX;
 	int sy = m_env.TRXPOS.SSAY;
@@ -3654,6 +3781,7 @@ int GSState::Defrost(const freezeData* fd)
 {
 	if (!fd || !fd->data || fd->size == 0)
 		return -1;
+	m_km_virtual = false;
 
 	u8* data = fd->data;
 
@@ -3789,6 +3917,11 @@ int GSState::Defrost(const freezeData* fd)
 
 	// Force CLUT to be reloaded.
 	m_mem.m_clut.Reset();
+	if (pcsx2gs::tex::Fed())
+	{
+		pcsx2gs::tex::Load(m_mem.m_vm8, GSLocalMemory::m_vmsize);
+		pcsx2gs::tex::Reset();
+	}
 	(PRIM->CTXT == 0) ? ApplyTEX0<0>(m_context->TEX0) : ApplyTEX0<1>(m_context->TEX0);
 
 	g_perfmon.SetFrame(0);
@@ -4161,36 +4294,16 @@ __forceinline bool AreTrianglesQuadNonAA(const GSVertex* RESTRICT vin, const u16
 }
 
 template<bool shuffle_check>
-bool GSState::TrianglesAreQuadsImpl()
+static bool VerticesAreQuads(const GSVertex* RESTRICT v, const u16* RESTRICT index, const size_t count)
 {
-	// are_quads: triangles form axis-aligned quads and they line up end-to-end.
-	// In a shuffle check we want the bboxes
-	// to line up end-to-end when we shift the coordinates by 8 pixels horizontally.
-	// Special case: when only 2 triangles, the quad need not be axis aligned.
-	
-	bool& quad_check_valid = shuffle_check ? m_quad_check_valid_shuffle : m_quad_check_valid;
-	bool& are_quads = shuffle_check ? m_are_quads_shuffle : m_are_quads;
-
-	// Check if the result is cached.
-	if (quad_check_valid)
-		return are_quads;
-
-	quad_check_valid = true;
-	are_quads = true;
-
-	if (m_index->tail % 6 != 0)
-	{
-		are_quads = false;
+	if (count % 6 != 0)
 		return false;
-	}
+
+	bool are_quads = true;
 
 	constexpr GSVector4i offset = shuffle_check ? GSVector4i::cxpr(8 << 4, 0, 8 << 4, 0) : GSVector4i::cxpr(0);
 
-	const GSVertex* RESTRICT v = m_vertex->buff;
-	const u16* RESTRICT index = m_index->buff;
-	const size_t count = m_index->tail;
-
-	if (m_index->tail == 6)
+	if (count == 6)
 	{
 		// Non-axis aligned check when only two triangles
 		are_quads = AreTrianglesQuadNonAA(v, &index[0], &index[3]);
@@ -4243,6 +4356,26 @@ bool GSState::TrianglesAreQuadsImpl()
 
 			prev_bbox = bbox;
 		}
+	}
+
+	return are_quads;
+}
+
+bool pcsx2gs::TrianglesAreQuads(const GSVertex* v, const u16* index, size_t count)
+{
+	return VerticesAreQuads<false>(v, index, count);
+}
+
+template<bool shuffle_check>
+bool GSState::TrianglesAreQuadsImpl()
+{
+	bool& quad_check_valid = shuffle_check ? m_quad_check_valid_shuffle : m_quad_check_valid;
+	bool& are_quads = shuffle_check ? m_are_quads_shuffle : m_are_quads;
+
+	if (!quad_check_valid)
+	{
+		quad_check_valid = true;
+		are_quads = VerticesAreQuads<shuffle_check>(m_vertex->buff, m_index->buff, m_index->tail);
 	}
 
 	return are_quads;
@@ -5859,6 +5992,9 @@ __forceinline void GSState::VertexKick(u32 skip)
 	GSIndexBuff& idx_buff = *m_index;
 	static_assert(n > 0);
 	pxAssert(vtx_buff.tail < m_max_vertex_count + 3);
+	s_km_vertices++;
+	if (m_km_virtual) [[unlikely]]
+		KamiteMaterialise(1);
 
 	if constexpr (prim == GS_INVALID)
 	{

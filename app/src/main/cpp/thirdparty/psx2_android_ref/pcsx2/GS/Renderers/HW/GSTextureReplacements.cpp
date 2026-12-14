@@ -519,6 +519,12 @@ bool GSTextureReplacements::HasAnyReplacementTextures()
 	return !s_replacement_texture_filenames.empty();
 }
 
+bool GSTextureReplacements::HasReplacementTexture(const GSTextureCache::HashCacheKey& hash)
+{
+	const TextureName name(CreateTextureName(hash, 0));
+	return s_replacement_texture_filenames.find(name) != s_replacement_texture_filenames.end();
+}
+
 bool GSTextureReplacements::HasReplacementTextureWithOtherPalette(const GSTextureCache::HashCacheKey& hash)
 {
 	const TextureName name(CreateTextureName(hash.WithRemovedCLUTHash(), 0));

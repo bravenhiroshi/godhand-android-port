@@ -6,9 +6,14 @@
 
 #include "kamite/native/native.h"
 #include "kamite/native/draw_list.h"
+#include "kamite/native/effect_draws.h"
+#include "kamite/native/hud_draws.h"
+#include "kamite/native/screen_draws.h"
 #include "kamite/native/undo_log.h"
 #include "kamite/native/ee_ctx.h"
 #include "kamite/native/libvu0_core.h"
+#include "kamite/native/motion_core.h"
+#include "kamite/hud_layout.h"
 #include "kamite/frame_patches.h"
 #include "kamite/texture_slots.h"
 
@@ -1442,7 +1447,7 @@ namespace kamite::native::packet
         // 0x31A650's work from its plan (queuePlan), readable: the link 0x14FF00 makes. The slot becomes a NEXT tag to
         // the packet; the packet's last tag becomes a NEXT to what the slot linked to before, its QWC / flags kept.
         template <class Env>
-        void linkPacket(Env &env, const Link &link, uint32_t packet)
+        void linkPacket(Env &env, const Link &link, uint32_t packet, bool list = true)
         {
             const uint64_t before = e::read32(env, (link.slot + 4u) & PS2_RAM_MASK); // lwu: the slot's old address
             e::write64(env, link.slot, (static_cast<uint64_t>(packet) << 32) | 0x20000000u);
@@ -1451,7 +1456,7 @@ namespace kamite::native::packet
             // Step b3 A (draw_list.h Source::Queue): every packet the queue natives link (0x31A650 / 0x31A600 /
             // 0x14FF00 / 0x14C5A0), read in place when double-buffered. A one-tag packet (head = tail) is not listed.
             if constexpr (std::is_same_v<Env, RealEnv>)
-                if (draw_list::g_on && (packet & PS2_RAM_MASK) != link.tail)
+                if (list && draw_list::g_on && (packet & PS2_RAM_MASK) != link.tail)
                 {
                     uint32_t off, halfOff;
                     if (plainRam(packet, 8u, off) && plainRam(kFrameHalf, 4u, halfOff))
@@ -1592,7 +1597,29 @@ namespace kamite::native::packet
             if (q.inRange)
             {
                 env.call(); // jal func_0014FF00
-                linkPacket(env, q.plan, e::u32(ctx, e::a3));
+                uint32_t head = 0u, headHalf = 0u;
+                const uint32_t ra = e::u32(ctx, e::ra);
+                bool screen = screen_draws::g_enabled && screen_draws::writer(ra);
+                if constexpr (std::is_same_v<Env, RealEnv>)
+                {
+                    uint32_t off;
+                    if (screen_draws::g_enabled && ra == 0x2FF894u && plainRam(e::u32(ctx, e::a3), screen_draws::kFanBytes, off))
+                        screen = screen_draws::pictureFan(env.at(off, screen_draws::kFanBytes));
+                }
+                const bool hud = std::is_same_v<Env, RealEnv> && (screen || (hud_draws::g_enabled && hud_draws::writer(ra))) &&
+                                 plainRam(e::u32(ctx, e::a3), 16u, head) && plainRam(kFrameHalf, 4u, headHalf) && q.plan.tail >= head;
+                linkPacket(env, q.plan, e::u32(ctx, e::a3), !hud);
+                if (hud)
+                    (screen ? screen_draws::queued : hud_draws::queued)(head, q.plan.tail, e::read64(env, head), e::read32(env, headHalf));
+                if constexpr (std::is_same_v<Env, RealEnv>)
+                    if (!screen && effect_draws::g_enabled && (e::u32(ctx, e::ra) == 0x2FF894u || e::u32(ctx, e::ra) == 0x14F8CCu))
+                    {
+                        const uint32_t packet = e::u32(ctx, e::a3);
+                        uint32_t off, halfOff;
+                        const uint32_t size = plainRam(packet, 4u, off) ? ((e::read32(env, off) & 0xFFFFu) + 1u) * 16u : 0u;
+                        if ((packet & PS2_RAM_MASK) == q.plan.tail && plainRam(packet, size, off) && plainRam(kFrameHalf, 4u, halfOff))
+                            effect_draws::queuedPacket(off, env.at(off, size), size, e::read32(env, halfOff));
+                    }
             }
             returnToCaller(ctx);
             return true;
@@ -4549,14 +4576,21 @@ namespace kamite::native::packet
                     putOffset(at, size, in);
             }
             template <uint32_t N>
-            KM_NATIVE_INLINE void read(uint32_t address, void *out) { read(address, N, out); }
+            KM_NATIVE_INLINE void read(uint32_t address, void *out)
+            {
+                uint32_t at;
+                if (span(address, N, at))
+                    std::memcpy(out, env.at(at, N), N);
+                else
+                    std::memset(out, 0, N);
+            }
             template <uint32_t N>
             KM_NATIVE_INLINE void write(uint32_t address, const void *in) { write(address, N, in); }
             template <class V>
             KM_NATIVE_INLINE V get(uint32_t address)
             {
                 V v;
-                read(address, sizeof(V), &v);
+                read<sizeof(V)>(address, &v);
                 return v;
             }
             uint8_t u8(uint32_t a) { return get<uint8_t>(a); }
@@ -4571,7 +4605,7 @@ namespace kamite::native::packet
             void w32(uint32_t a, uint32_t v) { write(a, 4u, &v); }
             void w64(uint32_t a, uint64_t v) { write(a, 8u, &v); }
             // lq / sq: the address's low 4 bits cleared
-            void lq(uint32_t a, uint8_t (&v)[16]) { read(a & ~0xFu, 16u, v); }
+            void lq(uint32_t a, uint8_t (&v)[16]) { read<16u>(a & ~0xFu, v); }
             void sq(uint32_t a, const uint8_t (&v)[16]) { write(a & ~0xFu, 16u, v); }
             // BlockTxn's: func_00154240's block (it declines one that is odd or not plain), and its packet word
             void setBlock(uint32_t address)
@@ -5837,6 +5871,10 @@ namespace kamite::native::packet
             returnToCaller(ctx);
             return true;
         }
+
+#include "kamite/native/effects_billboard.inc"
+#include "kamite/native/effects_trail.inc"
+#include "kamite/native/hud_quad.inc"
     }
 
     void registerFunctions()
@@ -5965,6 +6003,29 @@ namespace kamite::native::packet
             fn.returns = 0u; // void
             fn.maxBytes = 1u << 20;
             fn.maxRanges = 16384u;
+            registerFunction(fn);
+        }
+        {
+            auto fn = NativeFunction{"func_002FEC38", kBillboard, "effects", true, &billboard<RealEnv>, &billboard<ShadowEnv>,
+                                     nullptr};
+            fn.flags = NativeFunction::kRenderPath | NativeFunction::kChargeAtEnd;
+            fn.returns = 0u;
+            fn.deadStack = kBillboardWindow;
+            registerFunction(fn);
+        }
+        {
+            auto fn = NativeFunction{"func_002EC398", kTrail, "effects", true, &trail<RealEnv>, &trail<ShadowEnv>, nullptr};
+            fn.flags = NativeFunction::kRenderPath | NativeFunction::kChargeAtEnd;
+            fn.returns = 0u;
+            fn.deadStack = kTrailWindow;
+            fn.maxRanges = 1024u;
+            registerFunction(fn);
+        }
+        {
+            auto fn = NativeFunction{"Gp_draw_polyFT4", kHudQuad, "hud", true, &hudQuad<RealEnv>, &hudQuad<ShadowEnv>, nullptr};
+            fn.flags = NativeFunction::kRenderPath | NativeFunction::kChargeAtEnd;
+            fn.returns = NativeFunction::kReturnsV0;
+            fn.deadStack = kHudQuadWindow;
             registerFunction(fn);
         }
     }

@@ -1,4 +1,7 @@
+#include "runtime/gs/gs_frame_list.h"
 #include "runtime/gs/gs_frontend.h"
+#include "runtime/ps2_native_draw.h"
+#include "runtime/ps2_native_screen.h"
 #include "runtime/gs/gs_cpu_backend.h"
 #include "runtime/gs/gs_recording.h"
 #include "runtime/gs/gs_threaded_backend.h"
@@ -62,6 +65,7 @@ namespace
 }
 
 void ps2xGsReleaseStall();
+bool ps2xGsReadbackServing();
 
 // GIF tag continuation. The GIF keeps a tag's remaining NLOOP across DMA transfers: games build long REGLIST/PACKED
 // packets in a scratchpad double buffer and send them in chunks where only the first chunk carries the GIFtag
@@ -387,6 +391,7 @@ void GS::init(uint8_t *vram, uint32_t vramSize, GSRegisters *privRegs)
 void GS::reset()
 {
     std::lock_guard<std::recursive_mutex> lock(m_stateMutex);
+    ps2x::gs::frame::reset();
     std::memset(m_ctx, 0, sizeof(m_ctx));
     m_prim = {};
     m_primRegister = {};
@@ -922,6 +927,12 @@ void GS::processGIFPacket(const uint8_t *data, uint32_t sizeBytes)
     std::lock_guard<std::recursive_mutex> lock(m_stateMutex);
     if (!data || sizeBytes < 16 || !m_backend)
         return;
+    if (m_rawGif && ps2x::gs::frame::on())
+    {
+        thread_local std::vector<uint8_t> chunk;
+        while (ps2x::gs::frame::take(chunk, false))
+            m_backend->RawGif(chunk.data(), static_cast<uint32_t>(chunk.size()));
+    }
 
     if (gsSignalStallEnabled())
     {
@@ -931,6 +942,52 @@ void GS::processGIFPacket(const uint8_t *data, uint32_t sizeBytes)
         if (g_stall.active && !t_stallReplaying)
         {
             g_stall.queue.emplace_back(data, data + sizeBytes);
+            return;
+        }
+    }
+
+    {
+        NativeDraw draw;
+        if (const uint32_t side = nativeDrawPacketSize(data, sizeBytes, &draw))
+        {
+            draw.vertices = reinterpret_cast<const NativeDrawVertex *>(data + 16u + 8u * kNativeDrawHeadWords);
+            if (draw.program == kNativeDrawScreen)
+                ps2x::gs::frame::screen(draw);
+            else
+                ps2x::gs::frame::record(draw);
+            if (draw.packetOmitted)
+            {
+                const uint64_t tagLo = draw.tag[0];
+                const uint32_t nloop = static_cast<uint32_t>(tagLo & 0x7FFFu);
+                if (draw.program != kNativeDrawScreen && (g_gifCont.active || !m_rawGif || gsFullParse()))
+                {
+                    thread_local std::vector<uint8_t> rebuilt;
+                    rebuilt.clear();
+                    appendNativeDrawRebuiltPacket(rebuilt, draw);
+                    draw.packetOmitted = false;
+                    m_backend->NativeDrawBegin(draw);
+                    ps2x::gs::frame::recordPacket(true);
+                    processGIFPacket(rebuilt.data(), static_cast<uint32_t>(rebuilt.size()));
+                    ps2x::gs::frame::recordPacket(false);
+                    m_backend->NativeDrawEnd();
+                    return;
+                }
+                m_curQ = 1.0f;
+                recordGifTagDebugEventUnlocked(16u + 48u * draw.count, nloop, static_cast<uint8_t>((tagLo >> 58) & 0x3u),
+                                               static_cast<uint32_t>((tagLo >> 60) & 0xFu));
+                if (((tagLo >> 46) & 1u) != 0u)
+                    writeRegisterUnlocked(GS_REG_PRIM, (tagLo >> 47) & 0x7FF);
+                m_backend->NativeDrawRaw(data, side, draw);
+                m_backend->NativeDrawEnd();
+                m_backend->Flush();
+                return;
+            }
+            m_backend->NativeDrawRaw(data, side, draw);
+            ps2x::gs::frame::recordPacket(draw.program != kNativeDrawScreen);
+            if (sizeBytes > side)
+                processGIFPacket(data + side, sizeBytes - side);
+            ps2x::gs::frame::recordPacket(false);
+            m_backend->NativeDrawEnd();
             return;
         }
     }
@@ -964,7 +1021,7 @@ void GS::processGIFPacket(const uint8_t *data, uint32_t sizeBytes)
         }
     });
 
-    const bool skim = m_rawGif && !gsFullParse();
+    const bool skim = m_rawGif && !gsFullParse() && !ps2x::gs::frame::on();
     uint32_t offset = 0;
     while (offset + 16 <= sizeBytes)
     {
@@ -989,6 +1046,7 @@ void GS::processGIFPacket(const uint8_t *data, uint32_t sizeBytes)
             tagHi = loadLE64(data + offset + 8);
             offset += 16;
             m_curQ = 1.0f;
+            ps2x::gs::frame::tag(tagLo);
             nloop = static_cast<uint32_t>(tagLo & 0x7FFF);
         }
 
@@ -1338,6 +1396,8 @@ bool GS::tryProcessNativeImageUploadPacket(const uint8_t *data, uint32_t sizeByt
 
 void GS::writeRegisterPacked(uint8_t regDesc, uint64_t lo, uint64_t hi)
 {
+    if (((0x343Eu >> regDesc) & 1u) != 0u)
+        ps2x::gs::frame::packed(regDesc, lo, hi);
     switch (regDesc)
     {
     case 0x00:
@@ -1549,11 +1609,22 @@ void GS::vblank()
     regs.imr = p.imr;
     regs.busdir = p.busdir;
     regs.siglblid = p.siglblid;
+    if (ps2x::gs::frame::on())
+    {
+        std::lock_guard<std::recursive_mutex> lock(m_stateMutex);
+        ps2x::gs::frame::vsync(regs.regset1, regs.csr);
+        thread_local std::vector<uint8_t> chunk;
+        while (ps2x::gs::frame::take(chunk, true))
+            m_backend->RawGif(chunk.data(), static_cast<uint32_t>(chunk.size()));
+        m_backend->VSync(regs);
+        return;
+    }
     m_backend->VSync(regs);
 }
 
 void GS::writeRegisterUnlocked(uint8_t regAddr, uint64_t value)
 {
+    ps2x::gs::frame::reg(regAddr, value);
     const bool interestingReg =
         regAddr == GS_REG_PRIM ||
         regAddr == GS_REG_RGBAQ ||
@@ -1894,6 +1965,8 @@ void GS::writeRegisterUnlocked(uint8_t regAddr, uint64_t value)
             command.trxreg = m_trxreg;
             command.direction = m_trxdir;
             m_backend->BeginTransfer(command);
+            if (m_trxdir == 1u && ps2x::gs::frame::on() && ps2xGsReadbackServing())
+                ps2x::gs::frame::readStarts(true);
         }
         recordTransferDebugEventUnlocked();
         break;
@@ -2151,6 +2224,7 @@ void GS::processImageData(const uint8_t *data, uint32_t sizeBytes)
             std::fprintf(trace, "%02x", data[i]);
         std::fputc(0x0A, trace);
     }
+    ps2x::gs::frame::image(data, sizeBytes);
     if (m_backend && !m_rawGif)
         m_backend->UploadImage(data, sizeBytes);
 }
@@ -2171,7 +2245,18 @@ bool GS::clearActiveFramebuffer(uint32_t rgba)
 uint32_t GS::consumeLocalToHostBytes(uint8_t *dst, uint32_t maxBytes)
 {
     std::lock_guard<std::recursive_mutex> lock(m_stateMutex);
-    return m_backend ? m_backend->ConsumeLocalToHostBytes(dst, maxBytes) : 0u;
+    ps2x::gs::frame::readStarts(false);
+    if (!m_backend)
+        return 0u;
+    if (m_rawGif && ps2x::gs::frame::readHooked())
+    {
+        thread_local std::vector<uint8_t> chunk;
+        while (ps2x::gs::frame::take(chunk, true))
+            m_backend->RawGif(chunk.data(), static_cast<uint32_t>(chunk.size()));
+    }
+    const uint32_t got = m_backend->ConsumeLocalToHostBytes(dst, maxBytes);
+    ps2x::gs::frame::readServed(dst, got);
+    return got;
 }
 
 void GS::setRasterBackend(std::unique_ptr<GSRasterBackend> backend)

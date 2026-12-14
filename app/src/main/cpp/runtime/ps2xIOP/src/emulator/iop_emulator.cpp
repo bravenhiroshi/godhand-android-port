@@ -8,7 +8,9 @@
 #include <unordered_map>
 #include "imports/iop_cdvd.h"
 #include "devices/iop_sio2.h"
-#include "devices/iop_spu2.h"
+#include "ps2x/iop/iop_native.h"
+#include "ps2x/iop/iop_pad_device.h"
+#include "ps2x/iop/iop_spu2_device.h"
 #include "core/iop_cpu.h"
 #include "core/iop_blocks.h"
 #include "imports/iop_heaplib.h"
@@ -170,10 +172,15 @@ namespace ps2x::iop::detail
             ioman.reset();
             sio2.reset();
             memory.attachSio2(&sio2);
-            spu2.reset();
-            spu2.setAudioSink([this](std::span<const int16_t> samples) { host.submitAudio(samples); });
+            spu2 = spu2Device();
+            if (spu2)
+            {
+                spu2->reset();
+                spu2->attachIopRam(memory.ramData(), IopMemory::RamSize);
+                spu2->setAudioSink([this](std::span<const int16_t> samples) { host.submitAudio(samples); });
+            }
             host.resetAudio();
-            memory.attachSpu2(&spu2, &totalCycles);
+            memory.attachSpu2(spu2, &totalCycles);
             pendingDmaInterrupts.clear();
             nextDmaDue = 0u;
             pendingGuestCallbacks.clear();
@@ -441,12 +448,170 @@ namespace ps2x::iop::detail
             return ImportDisposition::Missing;
         }
 
+        // IOP natives (iop_native.h).
+        struct NativeSite
+        {
+            const NativeEntry *entry = nullptr;
+            uint32_t original = 0u;
+            uint32_t base = 0u;
+        };
+        struct ReturnWatch
+        {
+            const CpuState *cpu = nullptr;
+            uint32_t ra = 0u, sp = 0u, pc = 0u;
+        };
+        std::unordered_map<uint32_t, NativeSite> nativeSites;
+        std::vector<ReturnWatch> returnWatches;
+
+        struct ServicesForNatives final : NativeServices
+        {
+            ServicesForNatives(IopRpcBridge &bridge, const IopImportRegistry &registry, IopMemory &mem, const IopKernel &k, IopHost &h)
+                : rpc(bridge), imports(registry), memory(mem), kernel(k), host(h)
+            {
+            }
+            uint32_t sifSetDma(uint32_t descriptors, uint32_t count) override { return rpc.nativeSetDma(descriptors, count); }
+            [[nodiscard]] uint32_t sifNextDmaId() const override { return rpc.nextDmaId(); }
+            [[nodiscard]] bool sifDmaAccepts(uint32_t descriptors, uint32_t count) const override
+            {
+                return rpc.dmaAccepts(descriptors, count);
+            }
+            [[nodiscard]] uint32_t importTarget(const char *library, uint16_t ordinal) const override
+            {
+                return imports.resolve(library, ordinal);
+            }
+            [[nodiscard]] bool spu2Read16(uint32_t address, uint16_t &value) override
+            {
+                if (!ps2x::iop::spu2Owns(address & 0x1FFFFFFFu) || (address & 1u) != 0u)
+                    return false;
+                value = memory.read16(address);
+                return true;
+            }
+            [[nodiscard]] bool spu2Write16(uint32_t address, uint16_t value) override
+            {
+                if (!ps2x::iop::spu2Owns(address & 0x1FFFFFFFu) || (address & 1u) != 0u)
+                    return false;
+                memory.write16(address, value);
+                return true;
+            }
+            [[nodiscard]] int32_t semaphoreCount(int32_t id) const override { return kernel.semaphoreCount(id); }
+            [[nodiscard]] bool threadView(int32_t id, ThreadView &out) const override
+            {
+                const IopThread *thread = kernel.threadById(id);
+                if (!thread)
+                    return false;
+                out.id = thread->id;
+                out.state = static_cast<uint8_t>(thread->state);
+                out.entry = thread->entry;
+                out.option = thread->option;
+                out.priority = thread->priority;
+                out.pc = thread->cpu.pc;
+                out.gpr = thread->cpu.gpr;
+                out.waitId = thread->waitId;
+                out.waitBits = thread->waitBits;
+                out.waitMode = thread->waitMode;
+                return true;
+            }
+            [[nodiscard]] bool eventFlagBits(int32_t id, uint32_t &bits) const override { return kernel.eventFlagBits(id, bits); }
+            [[nodiscard]] size_t padCommand(uint32_t port, const uint8_t *command, uint8_t *response, size_t length) override
+            {
+                std::fill(response, response + length, uint8_t{0xFFu});
+                PadDevice *device = padDevice();
+                if (!device)
+                    return 0u;
+                bool connected = false;
+                return device->command(port, std::span<const uint8_t>(command, length), std::span<uint8_t>(response, length), host,
+                                       connected);
+            }
+            IopRpcBridge &rpc;
+            const IopImportRegistry &imports;
+            IopMemory &memory;
+            const IopKernel &kernel;
+            IopHost &host;
+        };
+
+        void applyNatives(const Module &module)
+        {
+            for (const NativeModule &native : nativeModules())
+            {
+                bool match = !native.signature.empty();
+                for (const auto &[offset, expected] : native.signature)
+                    match = match && offset < module.size && memory.read32(module.base + offset) == expected;
+                if (!match)
+                    continue;
+                for (const NativeEntry &entry : native.entries)
+                {
+                    const uint32_t pc = module.base + entry.offset;
+                    const uint32_t original = memory.read32(pc);
+                    if (original == kNativeMarker)
+                        continue;
+                    nativeSites[pc] = NativeSite{&entry, original, module.base};
+                    memory.write32(pc, kNativeMarker);
+                }
+                std::ostringstream out;
+                out << "[IOP] natives: " << native.name << " at base=0x" << std::hex << module.base << std::dec << ", "
+                    << native.entries.size() << " function(s)";
+                log(LogLevel::Info, out.str());
+                return;
+            }
+        }
+
+        void setNativeMarkers(bool on)
+        {
+            for (const auto &[pc, site] : nativeSites)
+                memory.write32(pc, on ? kNativeMarker : site.original);
+        }
+
+        bool runNative(CpuState &cpu, const NativeSite &site)
+        {
+            ServicesForNatives services(rpc, imports, memory, kernel, host);
+            NativeCall call{cpu.gpr, memory.ramData(), IopMemory::RamSize, site.base, totalCycles, memory.interruptControl(), &services};
+            const NativeResult result = site.entry->fn(call);
+            ++totalInstructions;
+            ++totalCycles;
+            if (result == NativeResult::Done)
+            {
+                cpu.gpr[0] = 0u;
+                cpu.pc = cpu.gpr[31];
+                cpu.branchPending = false;
+                return !cpu.stopped;
+            }
+            if (site.entry->onReturn)
+                returnWatches.push_back(ReturnWatch{&cpu, cpu.gpr[31], cpu.gpr[29], cpu.pc});
+            const uint32_t pc = cpu.pc;
+            memory.write32(pc, site.original);
+            const bool running = cpuCore.executeInstruction(cpu);
+            memory.write32(pc, kNativeMarker);
+            schedulePendingDma();
+            return running;
+        }
+
+        void checkReturnWatches(CpuState &cpu)
+        {
+            for (size_t i = 0; i < returnWatches.size(); ++i)
+            {
+                const ReturnWatch watch = returnWatches[i];
+                if (watch.cpu != &cpu || cpu.pc != watch.ra || cpu.gpr[29] != watch.sp)
+                    continue;
+                returnWatches.erase(returnWatches.begin() + static_cast<std::ptrdiff_t>(i));
+                if (const auto site = nativeSites.find(watch.pc); site != nativeSites.end() && site->second.entry->onReturn)
+                {
+                    ServicesForNatives services(rpc, imports, memory, kernel, host);
+                    NativeCall call{cpu.gpr, memory.ramData(), IopMemory::RamSize, site->second.base, totalCycles,
+                                    memory.interruptControl(), &services};
+                    site->second.entry->onReturn(call);
+                }
+                return;
+            }
+        }
+
         bool step(CpuState &cpu)
         {
             if (__builtin_expect(cpu.stopped, 0))
                 return false;
             if (__builtin_expect(cpu.pc == kThreadReturnSentinel || cpu.pc == kCallReturnSentinel, 0))
             {
+                if (!returnWatches.empty())
+                    checkReturnWatches(cpu);
                 cpu.stopped = true;
                 return false;
             }
@@ -566,8 +731,15 @@ namespace ps2x::iop::detail
                 }
             }
 
-            // Single fetch for both import stub check and instruction decode.
+            // Single fetch for native site, import stub check, and instruction decode.
+            if (__builtin_expect(!returnWatches.empty(), 0))
+                checkReturnWatches(cpu);
             const uint32_t instruction = memory.read32(cpu.pc);
+            if (__builtin_expect(instruction == kNativeMarker, 0))
+            {
+                if (const auto site = nativeSites.find(cpu.pc); site != nativeSites.end())
+                    return runNative(cpu, site->second);
+            }
             const auto import = __builtin_expect(instruction == 0x03E00008u, 0) ? imports.decode(cpu.pc) : std::nullopt;
             if (import)
             {
@@ -605,7 +777,7 @@ namespace ps2x::iop::detail
                 const char *v = std::getenv("PS2X_IOP_BLOCKS");
                 return !(v && *v == '0');
             }();
-            const bool allowBlocks = s_iopBlocksEnabled && histPeriod == 0u && tracePcs.empty();
+            const bool allowBlocks = s_iopBlocksEnabled && histPeriod == 0u && tracePcs.empty() && returnWatches.empty();
             while (!cpu.stopped && !cpu.yielded && totalInstructions - start < instructionBudget)
             {
                 if (allowBlocks && !cpu.branchPending && (cpu.pc & 3u) == 0u &&
@@ -1235,7 +1407,8 @@ namespace ps2x::iop::detail
                     if (totalCycles == before)
                         ++totalCycles;
                 }
-                spu2.advanceTo(totalCycles);
+                if (spu2)
+                    spu2->advanceTo(totalCycles);
             }
             catch (...)
             {
@@ -1330,6 +1503,7 @@ namespace ps2x::iop::detail
             result.moduleId = module.id;
             result.startResult = static_cast<int32_t>(startResult);
             modules[module.id] = std::move(module);
+            applyNatives(modules[result.moduleId]);
 
             std::ostringstream out;
             out << "[IOP] loaded IRX id=" << result.moduleId
@@ -1370,6 +1544,8 @@ namespace ps2x::iop::detail
             if (it == modules.end())
                 return false;
             // A removable IRX normally exposes a stop entry through module metadata. We do not guess it; terminate owned execution and release the image cleanly.
+            for (auto site = nativeSites.begin(); site != nativeSites.end();)
+                site = site->first - it->second.base < it->second.size ? nativeSites.erase(site) : std::next(site);
             kernel.terminateThreadsInRange(it->second.base, it->second.size);
             rpc.removeServersInRange(it->second.base, it->second.size);
             imports.eraseRange(it->second.base, it->second.size);
@@ -1397,7 +1573,18 @@ namespace ps2x::iop::detail
                    eeCycleCarry, secrMcCommandHandler, secrMcDevIdHandler, checkKelfPathCallback);
             nextDmaDue = 0u;
             ar.section(fourcc("IMEM"));
+            if constexpr (!Ar::kLoading)
+                setNativeMarkers(false);
             memory.serialize(ar);
+            if constexpr (!Ar::kLoading)
+                setNativeMarkers(true);
+            else
+            {
+                nativeSites.clear();
+                returnWatches.clear();
+                for (const auto &[id, module] : modules)
+                    applyNatives(module);
+            }
             ar.section(fourcc("IKRN"));
             kernel.serialize(ar);
             ar.section(fourcc("ICDV"));
@@ -1411,24 +1598,39 @@ namespace ps2x::iop::detail
             intrman.serialize(ar);
             timrman.serialize(ar);
             ioman.serialize(ar);
-            ar.section(fourcc("ISIO"));
-            sio2.serialize(ar);
-            // Multitap slots and pads B-D (optional: states saved before the multitap have no IMTP section).
             if constexpr (Ar::kLoading)
             {
-                if (ar.nextSectionIs(fourcc("IMTP")))
+                if (ar.nextSectionIs(fourcc("ISIO")))
                 {
-                    ar.section(fourcc("IMTP"));
-                    sio2.serializeMultitap(ar);
+                    ar.section(fourcc("ISIO"));
+                    sio2.importIopEraSection(ar);
+                    if (ar.nextSectionIs(fourcc("IMTP")))
+                    {
+                        ar.section(fourcc("IMTP"));
+                        IopSio2::skipIopEraMultitap(ar);
+                    }
+                }
+                else
+                {
+                    ar.section(fourcc("ISI2"));
+                    sio2.serialize(ar);
                 }
             }
             else
             {
-                ar.section(fourcc("IMTP"));
-                sio2.serializeMultitap(ar);
+                ar.section(fourcc("ISI2"));
+                sio2.serialize(ar);
             }
-            ar.section(fourcc("ISPU"));
-            spu2.serialize(ar);
+            if constexpr (Ar::kLoading)
+            {
+                if (ar.nextSectionIs(fourcc("ISPU")))
+                {
+                    ar.section(fourcc("ISPU"));
+                    if (!spu2)
+                        throw ps2x::state::Error("the state has an SPU2 section and this build has no SPU2");
+                    spu2->importIopSection(ar);
+                }
+            }
             ar.section(fourcc("IIMP"));
             imports.serialize(ar);
             // The vblank edges are counted from the IOP time of the last one serviced. It was not saved: after a load
@@ -1471,6 +1673,8 @@ namespace ps2x::iop::detail
             if constexpr (Ar::kLoading)
             {
                 eeSyncCycle = totalCycles;
+                if (spu2)
+                    spu2->attachIopRam(memory.ramData(), IopMemory::RamSize);
                 pendingServerCalls.clear(); // a state is never saved with one (save blocker); threads come from the file
                 host.resetAudio();
                 activeCpu = nullptr;
@@ -1494,7 +1698,7 @@ namespace ps2x::iop::detail
         IopTimrman timrman;
         IopIoman ioman;
         IopSio2 sio2;
-        IopSpu2 spu2;
+        Spu2Device *spu2 = nullptr;
         IopCpuCore cpuCore;
         IopBlockCache blockCache;
         IopImportRegistry imports;

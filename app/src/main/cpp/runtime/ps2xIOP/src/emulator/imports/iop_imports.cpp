@@ -43,17 +43,21 @@ namespace ps2x::iop::detail
     void IopImportRegistry::reset()
     {
         m_libraries.clear();
+        m_decodeCache.clear();
     }
 
     std::optional<IopImportCall> IopImportRegistry::decode(uint32_t pc) const
     {
+        const uint32_t physicalPc = IopMemory::physicalAddress(pc);
+        if (const auto cached = m_decodeCache.find(physicalPc); cached != m_decodeCache.end())
+            return cached->second;
+
         if (m_memory.read32(pc) != 0x03E00008u)
             return std::nullopt;
         const uint32_t delay = m_memory.read32(pc + 4u);
         if ((delay & 0xFFFF0000u) != 0x24000000u)
             return std::nullopt;
 
-        const uint32_t physicalPc = IopMemory::physicalAddress(pc);
         const uint32_t searchBegin = physicalPc > 0x10000u ? physicalPc - 0x10000u : 0u;
         for (uint32_t candidate = physicalPc & ~3u; candidate >= searchBegin + 20u; candidate -= 4u)
         {
@@ -89,13 +93,16 @@ namespace ps2x::iop::detail
             }
             if (valid)
             {
-                return IopImportCall{
+                IopImportCall call{
                     trimLibraryName(name),
                     static_cast<uint16_t>(delay & 0xFFFFu),
                     m_memory.read16(table + 8u),
                 };
+                m_decodeCache.emplace(physicalPc, call);
+                return call;
             }
         }
+        m_decodeCache.emplace(physicalPc, std::nullopt);
         return std::nullopt;
     }
 
@@ -190,6 +197,13 @@ namespace ps2x::iop::detail
                 library = m_libraries.erase(library);
             else
                 ++library;
+        }
+        for (auto it = m_decodeCache.begin(); it != m_decodeCache.end();)
+        {
+            if (it->first >= base && it->first < base + size)
+                it = m_decodeCache.erase(it);
+            else
+                ++it;
         }
     }
 }

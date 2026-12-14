@@ -126,6 +126,9 @@ public:
 
 	u32 operator[](size_t i) const { return m_buff32[i]; }
 
+	const u16* KamiteBuffer() const { return m_clut; }
+	u32 KamiteCBP(int i) const { return m_CBP[i & 1]; }
+
 	operator const u32*() const { return m_buff32; }
 	operator const u64*() const { return m_buff64; }
 };

@@ -15,9 +15,12 @@
 #include "GSAlignedClass.h"
 
 class GSDumpBase;
+namespace pcsx2gs::native { struct HW; }
 
 class GSState : public GSAlignedClass<32>
 {
+	friend struct pcsx2gs::native::HW;
+
 public:
 	GSState();
 	virtual ~GSState();
@@ -302,6 +305,16 @@ public:
 	bool m_texflush_flag = false;
 	bool m_isPackedUV_HackFlag = false;
 	bool m_channel_shuffle = false;
+	u32 m_km_draw_class = 1;
+	u32 m_km_flush_indices = 0;
+	u32 KamitePendingIndices() const { return m_index->tail; }
+	bool m_km_trace_skipped = false;
+	static u64 s_km_vertices;
+	void KamiteTraceVertices();
+	bool m_km_virtual = false;
+	u32 m_km_virtual_v = 0, m_km_virtual_i = 0;
+	void KamiteMaterialise(u8 why);
+	bool KamiteRecordPacket(const u64* tag, u32 count);
 	bool m_using_temp_z = false;
 	bool m_temp_z_full_copy = false;
 	bool m_in_target_draw = false;

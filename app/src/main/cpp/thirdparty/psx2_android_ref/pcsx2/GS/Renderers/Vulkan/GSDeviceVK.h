@@ -25,9 +25,12 @@
 #include <vector>
 
 class VKSwapChain;
+struct KamiteNativeVK;
 
 class GSDeviceVK final : public GSDevice
 {
+	friend struct KamiteNativeVK;
+
 public:
 	enum : u32
 	{

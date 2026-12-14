@@ -1,8 +1,11 @@
 #include "runtime/gs/gs_pcsx2_backend.h"
+#include "runtime/ps2_native_screen.h"
 #include "runtime/gs/gs_aspect.h"
+#include "runtime/gs/gs_frame_list.h"
 #include "runtime/performance_profiler.h"
 
 #include <cinttypes>
+#include <cstddef>
 #include <condition_variable>
 #include <ctime>
 #include <mutex>
@@ -51,6 +54,14 @@ namespace
     void(*g_setFrameskip)(int32_t) = nullptr;
     void(*g_setUltraPotato)(int32_t) = nullptr;
     void(*g_flushShaderCache)(int) = nullptr;
+    void(*g_setOption)(const char *, const char *) = nullptr;
+    void(*g_nativeDraw)(const Pcsx2GsNativeDraw *) = nullptr;
+    void(*g_nativeDrawEnd)() = nullptr;
+    uint32_t(*g_nativeReport)(char *, uint32_t) = nullptr;
+    uint32_t(*g_nativeOn)() = nullptr;
+    std::atomic<bool> g_nativeOnNow{false};
+    uint32_t(*g_nativeEvidence)(const char *) = nullptr;
+    uint32_t(*g_nativePictures)(const char *) = nullptr;
     std::atomic<bool> g_pendingShaderFlush{false};
     std::atomic<bool> g_pendingShaderFlushWait{false};
     std::mutex g_shaderFlushMutex;
@@ -365,6 +376,13 @@ bool GSPcsx2Backend::Requested()
         g_setUltraPotato = pcsx2gs_set_ultra_potato;
         g_updateWindow = pcsx2gs_update_window;
         g_flushShaderCache = pcsx2gs_flush_shader_cache;
+        g_setOption = pcsx2gs_set_option;
+        g_nativeDraw = pcsx2gs_native_draw;
+        g_nativeDrawEnd = pcsx2gs_native_draw_end;
+        g_nativeReport = pcsx2gs_native_report;
+        g_nativeOn = pcsx2gs_native_on;
+        g_nativeEvidence = pcsx2gs_native_evidence;
+        g_nativePictures = pcsx2gs_native_pictures;
         if (!g_api)
         {
             void *module = dlopen("libpcsx2gs.so", RTLD_NOW | RTLD_GLOBAL);
@@ -388,6 +406,20 @@ bool GSPcsx2Backend::Requested()
                 const auto flushCache = reinterpret_cast<void(*)(int)>(dlsym(module, "pcsx2gs_flush_shader_cache"));
                 if (flushCache)
                     g_flushShaderCache = flushCache;
+                if (const auto setOption = reinterpret_cast<void(*)(const char *, const char *)>(dlsym(module, "pcsx2gs_set_option")))
+                    g_setOption = setOption;
+                if (const auto nativeDraw = reinterpret_cast<void(*)(const Pcsx2GsNativeDraw *)>(dlsym(module, "pcsx2gs_native_draw")))
+                    g_nativeDraw = nativeDraw;
+                if (const auto nativeDrawEnd = reinterpret_cast<void(*)()>(dlsym(module, "pcsx2gs_native_draw_end")))
+                    g_nativeDrawEnd = nativeDrawEnd;
+                if (const auto nativeReport = reinterpret_cast<uint32_t(*)(char *, uint32_t)>(dlsym(module, "pcsx2gs_native_report")))
+                    g_nativeReport = nativeReport;
+                if (const auto nativeOn = reinterpret_cast<uint32_t(*)()>(dlsym(module, "pcsx2gs_native_on")))
+                    g_nativeOn = nativeOn;
+                if (const auto nativeEvidence = reinterpret_cast<uint32_t(*)(const char *)>(dlsym(module, "pcsx2gs_native_evidence")))
+                    g_nativeEvidence = nativeEvidence;
+                if (const auto nativePictures = reinterpret_cast<uint32_t(*)(const char *)>(dlsym(module, "pcsx2gs_native_pictures")))
+                    g_nativePictures = nativePictures;
             }
         }
         if (g_api)
@@ -415,6 +447,13 @@ bool GSPcsx2Backend::Requested()
         const auto getApi = reinterpret_cast<Pcsx2GsGetApiFn>(GetProcAddress(module, "pcsx2gs_get_api"));
         g_api = getApi ? getApi(PCSX2GS_API_VERSION) : nullptr;
         g_setAspect = reinterpret_cast<void(__cdecl *)(uint32_t)>(GetProcAddress(module, "pcsx2gs_set_aspect"));
+        g_setOption = reinterpret_cast<void(__cdecl *)(const char *, const char *)>(GetProcAddress(module, "pcsx2gs_set_option"));
+        g_nativeDraw = reinterpret_cast<void(__cdecl *)(const Pcsx2GsNativeDraw *)>(GetProcAddress(module, "pcsx2gs_native_draw"));
+        g_nativeDrawEnd = reinterpret_cast<void(__cdecl *)()>(GetProcAddress(module, "pcsx2gs_native_draw_end"));
+        g_nativeReport = reinterpret_cast<uint32_t(__cdecl *)(char *, uint32_t)>(GetProcAddress(module, "pcsx2gs_native_report"));
+        g_nativeOn = reinterpret_cast<uint32_t(__cdecl *)()>(GetProcAddress(module, "pcsx2gs_native_on"));
+        g_nativeEvidence = reinterpret_cast<uint32_t(__cdecl *)(const char *)>(GetProcAddress(module, "pcsx2gs_native_evidence"));
+        g_nativePictures = reinterpret_cast<uint32_t(__cdecl *)(const char *)>(GetProcAddress(module, "pcsx2gs_native_pictures"));
         if (!g_api)
         {
             std::fprintf(stderr, "[gs] pcsx2gs.dll has no matching pcsx2gs_get_api (version %u); using the built-in GS\n",
@@ -521,6 +560,26 @@ void GSPcsx2Backend::SetOsd(const char *top, uint32_t topRgba, float topAlpha, c
 {
     if (g_api && g_child)
         g_api->set_osd(top, topRgba, topAlpha, bottom);
+}
+
+bool GSPcsx2Backend::SetOption(const char *key, const char *value)
+{
+    if (g_setOption && ps2x::gs::frame::liveOption(key, value))
+        return true;
+    ps2x::gs::frame::option(key, value);
+    if (!g_setOption)
+        return false;
+    g_setOption(key, value);
+    return true;
+}
+
+void GSPcsx2Backend::SetScale(float scale)
+{
+    if (scale < 0.25f)
+        return;
+    if (g_setOption && ps2x::gs::frame::liveOption("scale", std::to_string(scale).c_str()))
+        return;
+    g_pendingScale.store(scale, std::memory_order_relaxed);
 }
 
 void GSPcsx2Backend::SetMenu(void *draw, void *user)
@@ -685,6 +744,17 @@ bool GSPcsx2Backend::EnsureOpen()
         }
     }
     params.options = options.c_str();
+    ps2x::gs::frame::option("scale", std::to_string(params.scale).c_str());
+    for (size_t at = 0; at < options.size();)
+    {
+        const size_t end = options.find(';', at), eq = options.find('=', at);
+        if (end == std::string::npos)
+            break;
+        if (eq != std::string::npos && eq < end)
+            ps2x::gs::frame::option(options.substr(at, eq - at).c_str(), options.substr(eq + 1, end - eq - 1).c_str());
+        at = end + 1;
+    }
+    ps2x::gs::frame::option("settled", "1");
 #if defined(__ANDROID__)
     __android_log_print(ANDROID_LOG_INFO, "GodHandNative", "EnsureOpen: calling g_api->open (hwnd=%p, %ux%u, scale=%.1f, res=%s)...",
                         params.hwnd, params.width, params.height, params.scale, params.resources ? params.resources : "");
@@ -750,6 +820,41 @@ void GSPcsx2Backend::GsReset()
 {
     Reset();
 }
+
+static_assert(sizeof(NativeDrawVertex) == sizeof(Pcsx2GsNativeVertex) && offsetof(NativeDrawVertex, z) == offsetof(Pcsx2GsNativeVertex, z) &&
+                  offsetof(NativeDrawVertex, fog) == offsetof(Pcsx2GsNativeVertex, fog),
+              "native draw vertex layout");
+static_assert(sizeof(NativeScreenOp) == sizeof(Pcsx2GsScreenOp) && offsetof(NativeScreenOp, table) == offsetof(Pcsx2GsScreenOp, table) &&
+                  kScreenFill == PCSX2GS_SCREEN_FILL && kScreenMovie == PCSX2GS_SCREEN_MOVIE && kScreenFanWords == PCSX2GS_SCREEN_FAN_WORDS && kScreenFillAt == PCSX2GS_SCREEN_FILL_AT && kNativeDrawScreen == PCSX2GS_SCREEN_PROGRAM,
+              "screen effect layout");
+
+void GSPcsx2Backend::NativeDrawBegin(const NativeDraw &draw)
+{
+    if (!g_nativeDraw || !EnsureOpen())
+        return;
+    Pcsx2GsNativeDraw d{};
+    d.program = draw.program;
+    d.kick_pc = draw.kickPc;
+    d.count = draw.count;
+    d.has_prim = draw.hasPrim ? 1u : 0u;
+    d.prim = draw.prim;
+    d.vertices = reinterpret_cast<const Pcsx2GsNativeVertex *>(draw.vertices);
+    d.tag[0] = draw.tag[0];
+    d.tag[1] = draw.tag[1];
+    d.packet_omitted = draw.packetOmitted ? 1u : 0u;
+    g_nativeDraw(&d);
+}
+
+void GSPcsx2Backend::NativeDrawEnd()
+{
+    if (g_nativeDrawEnd && EnsureOpen())
+        g_nativeDrawEnd();
+}
+
+bool gsPcsx2NativeOn() { return g_nativeOnNow.load(std::memory_order_relaxed); }
+uint32_t gsPcsx2NativeReport(char *dst, uint32_t size) { return g_nativeReport ? g_nativeReport(dst, size) : 0u; }
+uint32_t gsPcsx2NativeEvidence(const char *base) { return g_nativeEvidence ? g_nativeEvidence(base) : 0u; }
+uint32_t gsPcsx2NativePictures(const char *base) { return g_nativePictures ? g_nativePictures(base) : 0u; }
 
 void GSPcsx2Backend::BeginTransfer(const GSTransferCommand &command)
 {
@@ -954,6 +1059,7 @@ void GSPcsx2Backend::VSync(const GSVSyncRegs &regs)
 
     const auto presentStart = std::chrono::steady_clock::now();
     g_api->vsync(reinterpret_cast<const Pcsx2GsPrivRegs *>(&regs));
+    g_nativeOnNow.store(g_nativeOn && g_nativeOn() != 0u, std::memory_order_relaxed);
     WriteFrameTime(presentStart);
     g_presents.fetch_add(1u, std::memory_order_relaxed);
 
@@ -1549,6 +1655,8 @@ void GSPcsx2Backend::AttachHostWindow(void *) {}
 void GSPcsx2Backend::HostTick() {}
 bool GSPcsx2Backend::Active() { return false; }
 void GSPcsx2Backend::SetOsd(const char *, uint32_t, float, const char *) {}
+bool GSPcsx2Backend::SetOption(const char *, const char *) { return false; }
+void GSPcsx2Backend::SetScale(float) {}
 void GSPcsx2Backend::SetMenu(void *, void *) {}
 void GSPcsx2Backend::SetMenuInput(const void *) {}
 void GSPcsx2Backend::SetHostUiVisible(bool) {}
@@ -1560,6 +1668,12 @@ bool GSPcsx2Backend::EnsureOpen() { return false; }
 void GSPcsx2Backend::Initialize(uint8_t *, uint32_t) {}
 void GSPcsx2Backend::Reset() {}
 void GSPcsx2Backend::GsReset() {}
+void GSPcsx2Backend::NativeDrawBegin(const NativeDraw &) {}
+void GSPcsx2Backend::NativeDrawEnd() {}
+bool gsPcsx2NativeOn() { return false; }
+uint32_t gsPcsx2NativeReport(char *, uint32_t) { return 0u; }
+uint32_t gsPcsx2NativeEvidence(const char *) { return 0u; }
+uint32_t gsPcsx2NativePictures(const char *) { return 0u; }
 void GSPcsx2Backend::BeginTransfer(const GSTransferCommand &) {}
 uint32_t GSPcsx2Backend::ConsumeLocalToHostBytes(uint8_t *, uint32_t) { return 0u; }
 void GSPcsx2Backend::SnapshotVram(std::vector<uint8_t> &out) const { out.clear(); }

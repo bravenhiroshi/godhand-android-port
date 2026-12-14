@@ -41,6 +41,8 @@ target_include_directories(pcsx2_flags INTERFACE
     "${P}/3rdparty/include"
     "${P}/3rdparty/vulkan/include"
     "${CMAKE_CURRENT_SOURCE_DIR}/../adrenotools/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../src"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../runtime/ps2xRuntime/include"
 )
 
 # 1. fmt
@@ -138,5 +140,18 @@ target_link_libraries(pcsx2_gs_host PRIVATE pcsx2_flags)
 target_link_libraries(pcsx2_gs_host PUBLIC pcsx2gs_api)
 
 # 7. Final pcsx2gs SHARED library
-add_library(pcsx2gs SHARED compat/Bridge.cpp)
+set(KAMITE_TEXTURE_SOURCES
+    compat/NativeTextures.cpp
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../src/kamite/render/textures/gs_memory.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../src/kamite/render/textures/gs_clut.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../src/kamite/render/textures/texture.cpp"
+)
+add_library(pcsx2gs SHARED
+    compat/Bridge.cpp
+    compat/NativeRender.cpp
+    compat/NativeRenderVK.cpp
+    compat/NativeScreen.cpp
+    compat/NativeFrame.cpp
+    ${KAMITE_TEXTURE_SOURCES}
+)
 target_link_libraries(pcsx2gs PRIVATE pcsx2_flags pcsx2gs_api pcsx2_gs pcsx2_gs_host log android z)

@@ -40,10 +40,13 @@ namespace kamite::native::draw_list
     // Upload records a live native queued with nothing collecting them (packet.cpp txnQueueKind; EE thread; dev report
     // "uploads unlisted": 0 expected since the Txn collects its own, Nov 25)
     extern uint64_t g_uploadsUnlisted;
+    constexpr uint32_t kReadAtKick = 0xFFFFFFFFu;
+    constexpr uint32_t kScreenAtKick = 0xFFFFFFFEu;
     // After a native committed (game thread): `count` packets it queued for frame half `half`, each as its head tag's
     // address, its tail tag's address and the head tag's first 8 bytes as now in RAM.
     void listPackets(uint32_t half, const uint32_t *heads, const uint32_t *tails, const uint64_t *headTags, uint32_t count,
-                     Source source = Source::Proven);
+                     Source source = Source::Proven, const uint32_t *records = nullptr);
+    void dropRecords();
 
     // Rung 3 step b3 B (K, Nov 24): func_00155D60's native (game thread) before it changes a node packet's +0x30 in the
     // half the game is not building (cObj_setMeshValue / objScroll_Set_test write both halves; the other half's packet

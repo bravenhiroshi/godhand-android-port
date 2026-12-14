@@ -1,4 +1,5 @@
 #include "runtime/ps2_vu1_native.h"
+#include "runtime/ps2_vu1_hooks.h"
 #include "runtime/ps2_vu1.h"
 #include "runtime/gs/ps2_gif_arbiter.h"
 #include "runtime/gs/gs_frontend.h"
@@ -100,7 +101,11 @@ namespace
     {
         uint32_t pc = 0;
         Vu1NativeProgram program = nullptr;
+        uint32_t entry = 0;
     };
+    constexpr uint32_t kVu1DeclineEntries = 16u;
+    std::atomic<uint64_t> g_vu1Declines[kVu1DeclineEntries][kVu1DeclineCount];
+    thread_local uint32_t t_vu1LastDecline = kVu1DeclineNone;
 
     struct Vu1NativeRegistry
     {
@@ -131,12 +136,13 @@ namespace
         if (found != natives.byImage.end())
             return found->second.empty() ? nullptr : &found->second;
         std::vector<Vu1NativeSlot> slots;
-        for (const Vu1NativeEntry &entry : natives.entries)
+        for (uint32_t e = 0; e < natives.entries.size(); ++e)
         {
+            const Vu1NativeEntry &entry = natives.entries[e];
             if ((entry.checked || natives.mode == 1) && entry.codeEnd <= codeSize && vu1NativeCodeHash(vuCode, entry) == entry.codeHash)
             {
                 for (uint32_t i = 0; i < entry.entryCount; ++i)
-                    slots.push_back({entry.entryPcs[i], entry.program});
+                    slots.push_back({entry.entryPcs[i], entry.program, e});
             }
         }
         for (const Vu1NativeEntry &entry : natives.entries)
@@ -1621,6 +1627,8 @@ bool VU1InterpreterAccess::runLoop(VU1Interpreter &vu, uint8_t *vuCode, uint32_t
             {
                 if (runNative(vu, slot.program, vuCode, vuData, dataSize, gs, memory, maxCycles))
                     return true;
+                if (slot.entry < kVu1DeclineEntries && t_vu1LastDecline < kVu1DeclineCount)
+                    g_vu1Declines[slot.entry][t_vu1LastDecline].fetch_add(1u, std::memory_order_relaxed);
                 break;
             }
         }
@@ -1628,17 +1636,23 @@ bool VU1InterpreterAccess::runLoop(VU1Interpreter &vu, uint8_t *vuCode, uint32_t
     return runLoopWith(vu, vuCode, codeSize, vuData, dataSize, gs, memory, maxCycles, compiled);
 }
 
+namespace ps2x::vu1hooks
+{
+    std::atomic<NativeDrawSink> g_nativeDrawSink{nullptr};
+    std::atomic<void *> g_nativeDrawUser{nullptr};
+}
+
 namespace
 {
-    void nativeVu1Kick(void *user, uint32_t qwordAddress, uint32_t /*kickPc*/)
+    void nativeVu1Kick(void *user, uint32_t qwordAddress, uint32_t kickPc)
     {
-        VU1InterpreterAccess::nativeKick(*static_cast<VU1Interpreter *>(user), qwordAddress);
+        VU1InterpreterAccess::nativeKick(*static_cast<VU1Interpreter *>(user), qwordAddress, kickPc);
     }
 }
 
-void VU1InterpreterAccess::nativeKick(VU1Interpreter &vu, uint32_t qwordAddress)
+void VU1InterpreterAccess::nativeKick(VU1Interpreter &vu, uint32_t qwordAddress, uint32_t kickPc)
 {
-    vu.startXgkick(qwordAddress);
+    vu.startXgkick(qwordAddress, kickPc);
     while (vu.m_xgkick.active)
         xgkickAdvance(vu, 2u * (VU1Interpreter::XgkickPipeline::kBufferSize / 16u) + 2u);
 }
@@ -1646,6 +1660,7 @@ void VU1InterpreterAccess::nativeKick(VU1Interpreter &vu, uint32_t qwordAddress)
 bool VU1InterpreterAccess::runNative(VU1Interpreter &vu, Vu1NativeProgram program, const uint8_t *vuCode, uint8_t *vuData,
                                      uint32_t dataSize, GS &gs, PS2Memory *memory, uint32_t maxCycles)
 {
+    t_vu1LastDecline = kVu1DeclineMidProgram;
     if (vu.pipelinesPending() || vu.m_state.branchPending || vu.m_state.ebit)
         return false;
     vu.m_activeVuData = vuData;
@@ -1660,13 +1675,33 @@ bool VU1InterpreterAccess::runNative(VU1Interpreter &vu, Vu1NativeProgram progra
     run.budget = maxCycles;
     run.kick = &nativeVu1Kick;
     run.user = &vu;
+    if (g_nativeDrawTransport.load(std::memory_order_relaxed))
+    {
+        run.draw = [](void *, const NativeDraw &d)
+        {
+            PendingNativeDraw &p = t_pendingNativeDraw;
+            p.vertices.assign(d.vertices, d.vertices + d.count);
+            p.draw = d;
+            p.draw.vertices = p.vertices.data();
+            p.valid = true;
+        };
+        run.drawUser = nullptr;
+    }
+    else
+    {
+        run.draw = ps2x::vu1hooks::g_nativeDrawSink.load(std::memory_order_acquire);
+        run.drawUser = ps2x::vu1hooks::g_nativeDrawUser.load(std::memory_order_relaxed);
+    }
 #if defined(GODHAND_PGO_GEN)
     const int64_t diagStartNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
                                     std::chrono::steady_clock::now().time_since_epoch())
                                     .count();
 #endif
     if (!program(run))
+    {
+        t_vu1LastDecline = run.decline;
         return false;
+    }
 #if defined(GODHAND_PGO_GEN)
     g_vu1AotCalls.fetch_add(1u, std::memory_order_relaxed);
     const int64_t diagEndNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
@@ -2236,4 +2271,72 @@ void ps2xRequestVu1Trace(uint32_t fields)
 bool ps2xVu1LastRunHitBudget()
 {
     return t_vu1BudgetHit;
+}
+
+namespace ps2x::vu1hooks
+{
+    namespace
+    {
+        std::atomic<UploadHook> g_uploadHook{nullptr};
+        std::atomic<Path1Filter> g_path1Filter{nullptr};
+    }
+
+    void setNativeDrawSink(NativeDrawSink sink, void *user)
+    {
+        g_nativeDrawUser.store(user, std::memory_order_relaxed);
+        g_nativeDrawSink.store(sink, std::memory_order_release);
+    }
+
+    void setNativeDrawTransport(bool on) { g_nativeDrawTransport.store(on, std::memory_order_relaxed); }
+    void setNativeDrawOmit(bool on) { g_nativeDrawOmit.store(on, std::memory_order_relaxed); }
+    void setNativeDrawRead(bool on) { g_nativeDrawRead.store(on, std::memory_order_relaxed); }
+    uint64_t nativeDrawsOmitted() { return g_nativeDrawsOmitted.load(std::memory_order_relaxed); }
+    uint64_t nativeDrawsSent() { return g_nativeDrawsSent.load(std::memory_order_relaxed); }
+    uint64_t nativeDrawsCut() { return g_nativeDrawsCut.load(std::memory_order_relaxed); }
+    uint64_t nativeDrawsSentBy(uint32_t program) { return g_nativeDrawsSentBy[program & 7u].load(std::memory_order_relaxed); }
+    uint64_t nativeDrawsCutBy(uint32_t program) { return g_nativeDrawsCutBy[program & 7u].load(std::memory_order_relaxed); }
+
+    std::string nativeDrawsReport()
+    {
+        std::string text;
+        char line[256];
+        std::snprintf(line, sizeof(line), "read at XGKICK (step 2: the AOT's packets as records) %llu, another shape (left as packets) %llu, by kick:",
+                      static_cast<unsigned long long>(g_nativeReads.load(std::memory_order_relaxed)),
+                      static_cast<unsigned long long>(g_nativeReadOther.load(std::memory_order_relaxed)));
+        text += line;
+        for (uint32_t i = 0; i < kNativeReadPcs; ++i)
+            if (const uint64_t n = g_nativeReadsByPc[i].load(std::memory_order_relaxed))
+            {
+                std::snprintf(line, sizeof(line), " 0x%04X %llu", i * 8u, static_cast<unsigned long long>(n));
+                text += line;
+            }
+        text += "\n";
+        const Vu1NativeRegistry &natives = vu1NativeRegistry();
+        for (uint32_t e = 0; e < natives.entries.size() && e < kVu1DeclineEntries; ++e)
+        {
+            std::string counts;
+            for (uint32_t why = 1; why < kVu1DeclineCount; ++why)
+                if (const uint64_t n = g_vu1Declines[e][why].load(std::memory_order_relaxed))
+                {
+                    std::snprintf(line, sizeof(line), "%s%s %llu", counts.empty() ? "" : ", ", kVu1DeclineNames[why],
+                                  static_cast<unsigned long long>(n));
+                    counts += line;
+                }
+            if (!counts.empty())
+                text += std::string("hand-backs, ") + (natives.entries[e].name ? natives.entries[e].name : "?") + ": " + counts + "\n";
+        }
+        return text;
+    }
+
+    void setUploadHook(UploadHook hook) { g_uploadHook.store(hook, std::memory_order_release); }
+
+    void runUploadHook(uint8_t *code, uint32_t codeSize, uint32_t byteAddress, uint32_t size)
+    {
+        if (const UploadHook hook = g_uploadHook.load(std::memory_order_acquire))
+            hook(code, codeSize, byteAddress, size);
+    }
+
+    void setPath1Filter(Path1Filter filter) { g_path1Filter.store(filter, std::memory_order_release); }
+
+    Path1Filter path1Filter() { return g_path1Filter.load(std::memory_order_acquire); }
 }

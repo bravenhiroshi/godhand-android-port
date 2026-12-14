@@ -3,6 +3,7 @@
 #include "ps2x/state_io.h"
 #include "runtime/ps2_vu1.h"
 #include "runtime/ps2_vu1_native.h"
+#include "runtime/ps2_vu1_hooks.h"
 #include "runtime/gs/ps2_gif_arbiter.h"
 #include "runtime/gs/gs_frontend.h"
 #include "runtime/ps2_memory.h"
@@ -1116,6 +1117,68 @@ inline void VU1Interpreter::progressXgkick()
     }
 }
 
+struct PendingNativeDraw
+{
+    bool valid = false;
+    NativeDraw draw;
+    std::vector<NativeDrawVertex> vertices;
+};
+inline thread_local PendingNativeDraw t_pendingNativeDraw;
+inline std::atomic<bool> g_nativeDrawTransport{false};
+inline std::atomic<bool> g_nativeDrawOmit{false};
+inline std::atomic<uint64_t> g_nativeDrawsOmitted{0};
+inline std::atomic<uint64_t> g_nativeDrawsSent{0}, g_nativeDrawsCut{0};
+inline std::atomic<uint64_t> g_nativeDrawsSentBy[8], g_nativeDrawsCutBy[8];
+constexpr uint32_t kNativeDrawRead = 0u;
+constexpr uint32_t kNativeReadPcs = 0x4000u / 8u;
+inline std::atomic<uint64_t> g_nativeReads{0}, g_nativeReadOther{0};
+inline std::atomic<uint64_t> g_nativeReadsByPc[kNativeReadPcs];
+inline std::atomic<bool> g_nativeDrawRead{false};
+
+inline bool readNativeDraw(const uint8_t *packet, uint32_t bytes, uint32_t kickPc, PendingNativeDraw &out)
+{
+    if (bytes < 16u + 48u)
+        return false;
+    uint64_t tag, regs;
+    std::memcpy(&tag, packet, 8);
+    std::memcpy(&regs, packet + 8, 8);
+    const uint32_t count = static_cast<uint32_t>(tag & 0x7FFFu);
+    if (count == 0u || bytes != 16u + 48u * count || ((tag >> 58) & 3u) != 0u || ((tag >> 60) & 0xFu) != 3u ||
+        (regs & 0xFFFu) != 0x412u)
+        return false;
+    out.vertices.resize(count);
+    const uint8_t *p = packet + 16;
+    for (uint32_t i = 0; i < count; ++i, p += 48)
+    {
+        uint64_t w[6];
+        std::memcpy(w, p, 48);
+        NativeDrawVertex &v = out.vertices[i];
+        const uint32_t sb = static_cast<uint32_t>(w[0]), tb = static_cast<uint32_t>(w[0] >> 32), qb = static_cast<uint32_t>(w[1]);
+        std::memcpy(&v.s, &sb, 4);
+        std::memcpy(&v.t, &tb, 4);
+        std::memcpy(&v.q, &qb, 4);
+        v.rgba = static_cast<uint32_t>(w[2] & 0xFFu) | static_cast<uint32_t>((w[2] >> 32) & 0xFFu) << 8 |
+                 static_cast<uint32_t>(w[3] & 0xFFu) << 16 | static_cast<uint32_t>((w[3] >> 32) & 0xFFu) << 24;
+        v.x = static_cast<uint16_t>(w[4]);
+        v.y = static_cast<uint16_t>(w[4] >> 32);
+        v.z = static_cast<uint32_t>((w[5] >> 4) & 0xFFFFFFu);
+        v.fog = static_cast<uint8_t>(w[5] >> 36);
+        v.adc = static_cast<uint8_t>((w[5] >> 47) & 1u);
+        v.pad = 0u;
+    }
+    out.draw = NativeDraw{};
+    out.draw.program = kNativeDrawRead;
+    out.draw.kickPc = kickPc;
+    out.draw.hasPrim = ((tag >> 46) & 1u) != 0u;
+    out.draw.prim = (tag >> 47) & 0x7FFu;
+    out.draw.count = count;
+    out.draw.tag[0] = tag;
+    out.draw.tag[1] = regs;
+    out.draw.vertices = out.vertices.data();
+    out.valid = false;
+    return true;
+}
+
 inline void VU1Interpreter::finishXgkick()
 {
     if (!m_xgkick.active)
@@ -1130,16 +1193,92 @@ inline void VU1Interpreter::finishXgkick()
             return;
         }
     }
+    const bool native = t_pendingNativeDraw.valid && t_pendingNativeDraw.draw.kickPc == m_xgkick.kickPc;
+    t_pendingNativeDraw.valid = false;
+    thread_local std::vector<uint8_t> original;
+    const ps2x::vu1hooks::Path1Filter filter = m_activeVuData ? ps2x::vu1hooks::path1Filter() : nullptr;
+    if (native && filter)
+        original.assign(m_xgkick.packet.data(), m_xgkick.packet.data() + m_xgkick.totalBytes);
+    if (!native && !filter && m_xgkick.totalBytes == 16u && g_nativeDrawOmit.load(std::memory_order_relaxed))
+    {
+        uint16_t loops;
+        std::memcpy(&loops, m_xgkick.packet.data(), 2);
+        if ((loops & 0x7FFFu) == 0u)
+        {
+            m_xgkick.active = false;
+            return;
+        }
+    }
+    bool read = false;
+    if (!native && !filter && g_nativeDrawTransport.load(std::memory_order_relaxed) &&
+        g_nativeDrawRead.load(std::memory_order_relaxed))
+    {
+        read = readNativeDraw(m_xgkick.packet.data(), m_xgkick.totalBytes, m_xgkick.kickPc, t_pendingNativeDraw);
+        if (read)
+        {
+            g_nativeReads.fetch_add(1u, std::memory_order_relaxed);
+            g_nativeReadsByPc[(m_xgkick.kickPc / 8u) % kNativeReadPcs].fetch_add(1u, std::memory_order_relaxed);
+        }
+        else
+            g_nativeReadOther.fetch_add(1u, std::memory_order_relaxed);
+    }
+    thread_local std::vector<uint8_t> before, extra;
+    before.clear();
+    extra.clear();
+    if (filter)
+        filter(m_xgkick.packet.data(), m_xgkick.totalBytes, m_xgkick.sourceAddress, m_activeVuData, m_activeVuDataSize,
+               m_xgkick.kickPc, before, extra);
+    if (native || read)
+    {
+        if (!filter || (before.empty() && extra.empty() &&
+                        std::memcmp(original.data(), m_xgkick.packet.data(), m_xgkick.totalBytes) == 0))
+        {
+            const bool omit = !read && g_nativeDrawOmit.load(std::memory_order_relaxed) &&
+                              m_xgkick.totalBytes == 16u + 48u * t_pendingNativeDraw.draw.count &&
+                              std::memcmp(m_xgkick.packet.data(), t_pendingNativeDraw.draw.tag, 16) == 0;
+            thread_local std::vector<uint8_t> joined;
+            joined.clear();
+            t_pendingNativeDraw.draw.packetOmitted = omit;
+            appendNativeDrawPacket(joined, t_pendingNativeDraw.draw);
+            if (omit)
+                g_nativeDrawsOmitted.fetch_add(1u, std::memory_order_relaxed);
+            else
+                joined.insert(joined.end(), m_xgkick.packet.data(), m_xgkick.packet.data() + m_xgkick.totalBytes);
+            g_nativeDrawsSent.fetch_add(1u, std::memory_order_relaxed);
+            g_nativeDrawsSentBy[t_pendingNativeDraw.draw.program & 7u].fetch_add(1u, std::memory_order_relaxed);
+            if (m_activeMemory)
+                m_activeMemory->submitGifPacket(GifPathId::Path1, joined.data(), static_cast<uint32_t>(joined.size()));
+            else if (m_activeGs)
+                m_activeGs->processGIFPacket(joined.data(), static_cast<uint32_t>(joined.size()));
+            m_xgkick.active = false;
+            return;
+        }
+        g_nativeDrawsCut.fetch_add(1u, std::memory_order_relaxed);
+        g_nativeDrawsCutBy[t_pendingNativeDraw.draw.program & 7u].fetch_add(1u, std::memory_order_relaxed);
+    }
     if (m_activeMemory)
+    {
+        if (!before.empty())
+            m_activeMemory->submitGifPacket(GifPathId::Path1, before.data(), static_cast<uint32_t>(before.size()));
         m_activeMemory->submitGifPacket(GifPathId::Path1, m_xgkick.packet.data(), m_xgkick.totalBytes);
+        if (!extra.empty())
+            m_activeMemory->submitGifPacket(GifPathId::Path1, extra.data(), static_cast<uint32_t>(extra.size()));
+    }
     else if (m_activeGs)
+    {
+        if (!before.empty())
+            m_activeGs->processGIFPacket(before.data(), static_cast<uint32_t>(before.size()));
         m_activeGs->processGIFPacket(m_xgkick.packet.data(), m_xgkick.totalBytes);
+        if (!extra.empty())
+            m_activeGs->processGIFPacket(extra.data(), static_cast<uint32_t>(extra.size()));
+    }
     m_xgkick.active = false;
 }
 
 inline void VU1Interpreter::resetXgkick()
 {
     m_xgkick.sourceAddress = 0u;
+    m_xgkick.kickPc = 0u;
     m_xgkick.totalBytes = 0u;
     m_xgkick.copiedBytes = 0u;
     m_xgkick.currentTagEnd = 0u;
@@ -1149,7 +1288,7 @@ inline void VU1Interpreter::resetXgkick()
     m_xgkick.currentTagEop = false;
 }
 
-inline void VU1Interpreter::startXgkick(uint32_t qwordAddress)
+inline void VU1Interpreter::startXgkick(uint32_t qwordAddress, uint32_t kickPc)
 {
     if (m_unit != Unit::VU1 || !m_activeVuData || m_activeVuDataSize < 16u)
         return;
@@ -1157,6 +1296,7 @@ inline void VU1Interpreter::startXgkick(uint32_t qwordAddress)
     const uint32_t mask = m_activeVuDataSize - 1u;
     const uint32_t sourceAddress = (qwordAddress * 16u) & mask;
     resetXgkick();
+    m_xgkick.kickPc = kickPc;
 
 #if defined(__aarch64__) || defined(_M_ARM64)
     if (!packetSink)
@@ -2550,7 +2690,7 @@ inline void VU1Interpreter::execLower(uint32_t instr, uint8_t *vuData, uint32_t 
                 return;
             }
             case 0x6C: // XGKICK - send GIF packet from VU1 data memory
-                startXgkick(static_cast<uint32_t>(static_cast<uint16_t>(m_state.vi[viS])));
+                startXgkick(static_cast<uint32_t>(static_cast<uint16_t>(m_state.vi[viS])), m_state.pc);
                 return;
             case 0x70: // ESADD
             {
@@ -4208,10 +4348,10 @@ struct VU1InterpreterAccess
         return true;
     }
 
-    static VU1_FORCE_INLINE void xgkickStart(VU1Interpreter &vu, Vu1FastCtx &ctx, uint64_t cycle, int32_t vi)
+    static VU1_FORCE_INLINE void xgkickStart(VU1Interpreter &vu, Vu1FastCtx &ctx, uint64_t cycle, int32_t vi, uint32_t pc = 0u)
     {
         vu.m_cycle = cycle;
-        vu.startXgkick(static_cast<uint32_t>(static_cast<uint16_t>(vi)));
+        vu.startXgkick(static_cast<uint32_t>(static_cast<uint16_t>(vi)), pc);
         ctx.xgkickDone = cycle;
     }
 
@@ -4565,7 +4705,7 @@ struct VU1InterpreterAccess
         return ended ? StepResult::Ended : StepResult::Continue;
     }
 
-    static void nativeKick(VU1Interpreter &vu, uint32_t qwordAddress);
+    static void nativeKick(VU1Interpreter &vu, uint32_t qwordAddress, uint32_t kickPc = 0u);
     static bool runNative(VU1Interpreter &vu, Vu1NativeProgram program, const uint8_t *vuCode, uint8_t *vuData,
                           uint32_t dataSize, GS &gs, PS2Memory *memory, uint32_t maxCycles);
 };

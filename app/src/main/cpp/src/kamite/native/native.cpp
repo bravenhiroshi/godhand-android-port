@@ -8,9 +8,15 @@
 #include "kamite/git_commit.h"
 #endif
 #include "kamite/native/draw_list.h"
+#include "kamite/render/native_render.h"
+
+#include "kamite/audio/cri_native.h"
+#include "kamite/audio/snd_native.h"
+#include "kamite/sio/pad_native.h"
 
 #include "kamite/frame_patches.h"
 #include "kamite/function_hooks.h"
+#include "ps2_iop_transport.h"
 #if defined(__ANDROID__)
 #include <android/log.h>
 #endif
@@ -37,6 +43,11 @@
 #endif
 
 extern uint64_t g_ps2xEeDeferred;   // EeScheduler.cpp: checkpoint cycles not yet accounted
+
+namespace kamite::game::effects
+{
+    void registerMoveNatives();
+}
 
 namespace kamite::native
 {
@@ -262,8 +273,22 @@ namespace kamite::native
         motion::registerFunctions();
         collision::registerFunctions();
         cloth::registerFunctions();
+        kamite::game::effects::registerMoveNatives();
+        // Native IOP audio and pad handlers, registered before the IOP boots.
+        audio::cri_native::install(nullptr, nullptr, false);
+        audio::snd_native::install(nullptr, nullptr, false);
+        sio::pad_native::install(nullptr, nullptr, false);
+        {
+            const char *value = std::getenv("KAMITE_DTX_SYNC");
+            if (value && *value ? *value != '0' : true)
+            {
+                FunctionHooks::instance().observeEntry(0x00332778u, "dtx_sync",
+                                                       [](uint8_t *, R5900Context *, PS2Runtime *rt) { PS2IopTransport::synchronize(rt); });
+            }
+        }
         // Rung 3 step b's draw list (draw_list.h): live in every build unless KAMITE_NATIVE_DRAWLIST=0.
         draw_list::begin(runtime.memory().getRDRAM());
+        render::native_render::begin(false);
 
 #if !defined(KAMITE_RELEASE)
         const bool replaying = replayCase() != nullptr;
@@ -385,9 +410,13 @@ namespace kamite::native
 
     void flush()
     {
+        audio::cri_native::end();
+        audio::snd_native::end();
+        sio::pad_native::end();
 #if !defined(KAMITE_RELEASE)
         chain_digest::end();
         draw_list::end();
+        render::native_render::end();
         if (g_shadowing)
             shadow::writeSummary();
         if (g_fillFilled != 0u || g_fillNoBounds != 0u || g_fillArgIn != 0u)

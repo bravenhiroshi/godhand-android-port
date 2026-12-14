@@ -24,8 +24,10 @@
 #include "godhand/hang_dump.h"
 #include "godhand/freeze_watchdog.h"
 #include "godhand/hle_bindings.h"
+#include "kamite/audio/spu2.h"
 #include "kamite/native/native.h"
 #include "kamite/render/vu1_programs.h"
+#include "kamite/sio/controllers.h"
 #include "godhand/host_window.h"
 #include "godhand/log.h"
 #include "godhand/movie_watchdog.h"
@@ -710,6 +712,8 @@ int main(int argc, char *argv[])
 #endif
         ps2_host_display::setStartMaximized(!headless && envFlag("GODHAND_START_MAXIMIZED", false));
         ps2_host_display::setStartFullscreen(!headless && envFlag("GODHAND_START_FULLSCREEN", false));
+        kamite::audio::installSpu2();
+        kamite::sio::installControllers();
         if (!runtime.initialize(godhand::kGameTitle))
         {
             GH_ERROR(Boot, "runtime initialization failed");
@@ -960,7 +964,7 @@ void bootAndroidRuntime(ANativeWindow* win, int width, int height, int rendererI
     setDefaultEnv("PS2X_IOP_THREAD", "1");
     setDefaultEnv("PS2X_MTVU", "1");
     setEnv("PS2X_MTVU_STREAM", "0");
-    setEnv("PS2X_MTVU_VBLANK_WAIT", "0");
+    setDefaultEnv("PS2X_MTVU_VBLANK_WAIT", "1");
     setDefaultEnv("PS2X_GS_ASYNC_PRESENT", "1");
     setDefaultEnv("PS2X_GS_ASYNC_READBACK", "0"); // Disable hardware readbacks on mobile: God Hand flare depth is stubbed in function_hooks.cpp
     setDefaultEnv("PS2X_PGS_COALESCE", "1");
@@ -979,6 +983,8 @@ void bootAndroidRuntime(ANativeWindow* win, int width, int height, int rendererI
     PS2Runtime runtime;
     GSPcsx2Backend::AttachHostWindow(static_cast<void*>(win));
     ps2_host_display::setStartFullscreen(true);
+    kamite::audio::installSpu2();
+    kamite::sio::installControllers();
 
     __android_log_print(ANDROID_LOG_INFO, "GodHandRecomp", "Attached host window, initializing runtime...");
     if (!runtime.initialize(godhand::kGameTitle)) {

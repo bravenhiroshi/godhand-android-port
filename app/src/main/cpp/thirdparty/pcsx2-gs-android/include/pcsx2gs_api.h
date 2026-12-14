@@ -159,6 +159,64 @@ void pcsx2gs_flush_shader_cache(int wait_for_disk);
 int pcsx2gs_warm_vulkan(const char *resources, const char *cache,
                         void (*progress_cb)(int done, int total, void *user), void *user);
 
+typedef struct Pcsx2GsNativeVertex
+{
+    float s, t, q;
+    uint32_t rgba;
+    uint16_t x, y;
+    uint32_t z;
+    uint8_t fog;
+    uint8_t adc;
+    uint16_t pad;
+} Pcsx2GsNativeVertex;
+
+typedef struct Pcsx2GsNativeDraw
+{
+    uint32_t program;
+    uint32_t kick_pc;
+    uint32_t count;
+    uint32_t has_prim;
+    uint64_t prim;
+    const Pcsx2GsNativeVertex *vertices;
+    uint64_t tag[2];
+    uint32_t packet_omitted;
+    uint32_t pad;
+} Pcsx2GsNativeDraw;
+
+enum
+{
+    PCSX2GS_SCREEN_PROGRAM = 7,
+    PCSX2GS_SCREEN_DEPTH_BLUR = 1,
+    PCSX2GS_SCREEN_LAST_PICTURE,
+    PCSX2GS_SCREEN_TONE,
+    PCSX2GS_SCREEN_GLOW_PICK,
+    PCSX2GS_SCREEN_GLOW_BLUR_X,
+    PCSX2GS_SCREEN_GLOW_BLUR_Y,
+    PCSX2GS_SCREEN_GLOW_ADD,
+    PCSX2GS_SCREEN_HAZE,
+    PCSX2GS_SCREEN_ZOOM,
+    PCSX2GS_SCREEN_SHOW,
+    PCSX2GS_SCREEN_CLEAR,
+    PCSX2GS_SCREEN_FAN,
+    PCSX2GS_SCREEN_FILL,
+    PCSX2GS_SCREEN_MOVIE,
+    PCSX2GS_SCREEN_FILL_AT = 252,
+    PCSX2GS_SCREEN_FAN_WORDS = 14
+};
+typedef struct Pcsx2GsScreenOp
+{
+    uint32_t kind, value, count, pad;
+    uint32_t table[256];
+} Pcsx2GsScreenOp;
+
+void pcsx2gs_set_option(const char *key, const char *value);
+uint32_t pcsx2gs_native_on(void);
+void pcsx2gs_native_draw(const Pcsx2GsNativeDraw *draw);
+void pcsx2gs_native_draw_end(void);
+uint32_t pcsx2gs_native_evidence(const char *base);
+uint32_t pcsx2gs_native_pictures(const char *base);
+uint32_t pcsx2gs_native_report(char *dst, uint32_t size);
+
 #ifdef __cplusplus
 }
 #endif
