@@ -136,8 +136,9 @@ GSThreadedBackend::GSThreadedBackend(std::unique_ptr<GSRasterBackend> inner)
     m_rawGif = m_inner && m_inner->WantsRawGif();
     const char *compact = std::getenv("PS2X_GS_COMPACT_QUEUE");
     m_compactQueue = !compact || *compact != '0';
-    // Keep 64 chunks (4 MB) burst capacity so heavy VIF/GIF frame kicks do not stall EEThread mid-frame;
-    // display-ahead latency is capped at VSync granularity via GSThreadedBackend::PendingVSyncCount().
+    // 64 chunks (4 MB) in flight by default instead of 8: the game thread produces draws in bursts (each VU1 job's
+    // XGKICK output) and waited for room ~8.6% of the time in Urban Reign's heaviest 4-fighter map while this thread
+    // sat idle the rest of the frame (37.6/40.2 -> 44.6 FPS; 256 gives the same as 64).
     m_queueChunkLimit = 64u;
     if (const char *limit = std::getenv("PS2X_GS_QUEUE_CHUNKS"))
         m_queueChunkLimit = static_cast<size_t>(std::clamp(std::atoi(limit), 1, static_cast<int>(kMaxPendingChunks)));

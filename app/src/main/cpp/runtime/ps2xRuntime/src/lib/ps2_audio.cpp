@@ -268,7 +268,6 @@ struct PS2AudioBackend::Impl
     };
     std::vector<TrackedSound> activeSounds;
     static constexpr size_t kRingSamples = 65536u;
-    static constexpr size_t kRingMask = kRingSamples - 1u;
     std::array<int16_t, kRingSamples> ring{};
     size_t read = 0u;
     size_t queued = 0u;
@@ -358,8 +357,8 @@ struct PS2AudioBackend::Impl
                 const double frac = owner->readFraction;
                 for (size_t channel = 0u; channel < 2u; ++channel)
                 {
-                    const double a = owner->ring[(owner->read + channel) & kRingMask];
-                    const double b = owner->ring[(owner->read + 2u + channel) & kRingMask];
+                    const double a = owner->ring[(owner->read + channel) % kRingSamples];
+                    const double b = owner->ring[(owner->read + 2u + channel) % kRingSamples];
                     const int32_t sample = static_cast<int32_t>(a + (b - a) * frac);
                     owner->lastOutput[channel] = static_cast<int16_t>((sample * fade + owner->fadeSource[channel] * (kFadeFrames - fade)) / kFadeFrames);
                 }
@@ -367,7 +366,7 @@ struct PS2AudioBackend::Impl
                 while (owner->readFraction >= 1.0 && owner->queued >= 4u)
                 {
                     owner->readFraction -= 1.0;
-                    owner->read = (owner->read + 2u) & kRingMask;
+                    owner->read = (owner->read + 2u) % kRingSamples;
                     owner->queued -= 2u;
                 }
             }
@@ -377,10 +376,10 @@ struct PS2AudioBackend::Impl
                 const int32_t fade = owner->fadePosition;
                 for (size_t channel = 0u; channel < 2u; ++channel)
                 {
-                    const int32_t sample = owner->ring[(owner->read + channel) & kRingMask];
+                    const int32_t sample = owner->ring[(owner->read + channel) % kRingSamples];
                     owner->lastOutput[channel] = static_cast<int16_t>((sample * fade + owner->fadeSource[channel] * (kFadeFrames - fade)) / kFadeFrames);
                 }
-                owner->read = (owner->read + 2u) & kRingMask;
+                owner->read = (owner->read + 2u) % kRingSamples;
                 owner->queued -= 2u;
                 owner->readFraction = 0.0;
             }
@@ -641,15 +640,15 @@ void PS2AudioBackend::submitPcm(std::span<const int16_t> samples)
         // preventing the audible ~15-second music skip on LTPO / variable-rate screens.
         const size_t excess = (m_impl->queued + samples.size()) - Impl::kRingSamples;
         const size_t drop = std::min(m_impl->queued, excess);
-        m_impl->read = (m_impl->read + drop) & Impl::kRingMask;
+        m_impl->read = (m_impl->read + drop) % Impl::kRingSamples;
         m_impl->queued -= drop;
         m_impl->droppedFrames += drop / 2u;
         m_impl->fadePosition = 0;
         m_impl->fadeSource = m_impl->lastOutput;
     }
-    const size_t write = (m_impl->read + m_impl->queued) & Impl::kRingMask;
+    const size_t write = (m_impl->read + m_impl->queued) % Impl::kRingSamples;
     for (size_t i = 0u; i < samples.size(); ++i)
-        m_impl->ring[(write + i) & Impl::kRingMask] = samples[i];
+        m_impl->ring[(write + i) % Impl::kRingSamples] = samples[i];
     m_impl->queued += samples.size();
     if (m_impl->statsEnabled)
     {

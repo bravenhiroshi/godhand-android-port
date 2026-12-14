@@ -751,7 +751,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun expectedWarmSignature(): String {
-        return "v6|res=${effectiveWarmResIdx()}|up=${if (settings.ultraPotatoMode) 1 else 0}"
+        return "v4|res=${effectiveWarmResIdx()}|up=${if (settings.ultraPotatoMode) 1 else 0}"
     }
 
     private fun startShaderPrecompilation(autoBootOnSuccess: Boolean = false) {

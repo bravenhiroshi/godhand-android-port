@@ -2745,11 +2745,12 @@ void EeScheduler::processDueDeadlines()
             const bool asyncActive = ps2x::asyncvif::active(m_runtime.memory());
             const bool strictVblankWait = ps2x::asyncvif::vblankWaitEnabled() && asyncActive;
 #if defined(__ANDROID__)
-            // Allow normal VU1 burst overlap (< 24 jobs) while strictly capping ahead-of-display VSync drift at 2 frames
-            // so input/video never lag behind audio if the GPU dips.
+            // Bound ahead-of-display frame/job drift without stalling normal multi-packet combat bursts.
+            // Fast frames (< 24 VU1 jobs and < 3 queued GS VSyncs) incur 0 wait; only true runaway backlog
+            // pauses briefly (max 8 ms) using wake-on-threshold condition variables.
             const bool boundedBackpressure = !strictVblankWait && asyncActive &&
                                              (ps2_async_vif_get_queue_depth() >= 24u ||
-                                              GSThreadedBackend::PendingVSyncCount() >= 2u);
+                                              GSThreadedBackend::PendingVSyncCount() >= 3u);
             if (vblankDue && (strictVblankWait || boundedBackpressure))
 #else
             if (vblankDue && strictVblankWait)
@@ -2762,7 +2763,7 @@ void EeScheduler::processDueDeadlines()
                     if (strictVblankWait)
                         return ps2x::asyncvif::pipelineBusy(m_runtime.memory());
                     return ps2_async_vif_get_queue_depth() >= 20u ||
-                           GSThreadedBackend::PendingVSyncCount() >= 2u;
+                           GSThreadedBackend::PendingVSyncCount() >= 3u;
                 };
                 while (stillWaiting())
                 {
@@ -2795,7 +2796,7 @@ void EeScheduler::processDueDeadlines()
                     }
                     else
                     {
-                        GSThreadedBackend::WaitPendingVSyncBelow(2u, std::chrono::microseconds(500));
+                        GSThreadedBackend::WaitPendingVSyncBelow(3u, std::chrono::microseconds(500));
                     }
                 }
                 const auto waitedNs = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() - waitStart).count();
