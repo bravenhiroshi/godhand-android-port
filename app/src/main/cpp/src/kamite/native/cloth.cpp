@@ -1399,7 +1399,7 @@ namespace kamite::native::cloth
             registerFunction(fn);
         }
         {
-            NativeFunction fn{"func_00106BF8", kBend2, "cloth", false, &bend2Native<RealEnv>, &bend2Native<ShadowEnv>, nullptr};
+            NativeFunction fn{"func_00106BF8", kBend2, "cloth", true, &bend2Native<RealEnv>, &bend2Native<ShadowEnv>, nullptr};
             fn.flags = NativeFunction::kRenderPath | NativeFunction::kChargeAtEnd;
             fn.returns = NativeFunction::kReturnsV0;
             registerFunction(fn);

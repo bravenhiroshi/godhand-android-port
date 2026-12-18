@@ -27,14 +27,20 @@ namespace ps2x::asyncvif
 {
     namespace
     {
+        constexpr uint64_t kNoLiveFrame = ~uint64_t(0);
 #if defined(__ANDROID__)
-        constexpr size_t kMaxQueuedJobs = 48u;
-        constexpr size_t kMaxQueuedGifBytes = 6u * 1024u * 1024u;
+        constexpr uint32_t kDefaultMaxQueuedJobs = 12u;
+        constexpr uint32_t kDefaultMaxQueuedGifBytes = 6u * 1024u * 1024u;
 #else
-        constexpr size_t kMaxQueuedJobs = 64u;
-        constexpr size_t kMaxQueuedGifBytes = 8u * 1024u * 1024u;
+        constexpr uint32_t kDefaultMaxQueuedJobs = 64u;
+        constexpr uint32_t kDefaultMaxQueuedGifBytes = 8u * 1024u * 1024u;
 #endif
+        std::atomic<uint32_t> g_maxQueuedJobs{kDefaultMaxQueuedJobs};
+        std::atomic<uint32_t> g_maxQueuedGifBytes{kDefaultMaxQueuedGifBytes};
         std::atomic<uint32_t> s_queueDepth{0u};
+        std::atomic<uint64_t> s_currentGameFrame{0u};
+        std::atomic<uint64_t> s_runningLiveFrame{kNoLiveFrame};
+        std::atomic<uint64_t> s_oldestLiveListedFrame{kNoLiveFrame};
         std::atomic<ListedObserver> s_listedObserver{nullptr};
         std::atomic<const GifObservers *> s_gifObservers{nullptr};
 
@@ -43,7 +49,26 @@ namespace ps2x::asyncvif
             std::vector<Item> items;
             uint32_t mxcsr = 0u;
             uint32_t fbrst = 0u;
+            uint64_t enqueueFrameSeq = 0u;
+            bool hasLiveListed = false;
         };
+
+        inline void recomputeOldestLiveFrameLocked(const std::deque<Job> &jobs)
+        {
+            uint64_t oldest = s_runningLiveFrame.load(std::memory_order_relaxed);
+            for (const Job &j : jobs)
+            {
+                if (j.hasLiveListed)
+                {
+                    if (j.enqueueFrameSeq < oldest)
+                        oldest = j.enqueueFrameSeq;
+                    break;
+                }
+            }
+            s_oldestLiveListedFrame.store(oldest, std::memory_order_release);
+        }
+
+        void detachLiveListedJobLocked(Job &j);
 
         struct GifPacketRef
         {
@@ -119,11 +144,25 @@ namespace ps2x::asyncvif
             bool wakeWorker = false;
             {
                 std::unique_lock<std::mutex> lock(stage.mutex);
-                if (stage.queuedBytes >= kMaxQueuedGifBytes)
+                uint32_t maxGifBytes = g_maxQueuedGifBytes.load(std::memory_order_relaxed);
+                if (maxGifBytes < 1024u)
+                    maxGifBytes = 1024u;
+                if (!stage.chunks.empty() && stage.queuedBytes >= maxGifBytes && !stage.stop)
                 {
                     WaiterCountGuard wg(stage.idleWaiters);
-                    stage.idleCv.wait_for(lock, std::chrono::milliseconds(20), [&]
-                                          { return stage.queuedBytes < kMaxQueuedGifBytes; });
+                    while (!stage.chunks.empty() && stage.queuedBytes >= maxGifBytes && !stage.stop)
+                    {
+                        stage.idleCv.wait_for(lock, std::chrono::milliseconds(5), [&]
+                                              {
+                                                  uint32_t limit = g_maxQueuedGifBytes.load(std::memory_order_relaxed);
+                                                  if (limit < 1024u)
+                                                      limit = 1024u;
+                                                  return stage.stop || stage.chunks.empty() || stage.queuedBytes < limit;
+                                              });
+                        maxGifBytes = g_maxQueuedGifBytes.load(std::memory_order_relaxed);
+                        if (maxGifBytes < 1024u)
+                            maxGifBytes = 1024u;
+                    }
                 }
                 stage.queuedBytes += stage.current.data.size();
                 stage.chunks.push_back(std::move(stage.current));
@@ -321,6 +360,8 @@ namespace ps2x::asyncvif
                     job = std::move(worker.jobs.front());
                     worker.jobs.pop_front();
                     s_queueDepth.store(static_cast<uint32_t>(worker.jobs.size()), std::memory_order_release);
+                    s_runningLiveFrame.store(job.hasLiveListed ? job.enqueueFrameSeq : kNoLiveFrame, std::memory_order_release);
+                    recomputeOldestLiveFrameLocked(worker.jobs);
                     worker.busy = true;
                     wakeIdleAfterPop = worker.idleWaiters > 0u;
                 }
@@ -353,6 +394,18 @@ namespace ps2x::asyncvif
                     memory.m_gifArbiter->drain();
                 if (s_vu1ReaderReady.load(std::memory_order_acquire))
                     s_vu1Completed.store(s_vu1CycleReader(), std::memory_order_release);
+                if (job.hasLiveListed)
+                {
+                    bool wakeBeforePublish = false;
+                    {
+                        std::lock_guard<std::mutex> lock(worker.mutex);
+                        s_runningLiveFrame.store(kNoLiveFrame, std::memory_order_release);
+                        recomputeOldestLiveFrameLocked(worker.jobs);
+                        wakeBeforePublish = worker.idleWaiters > 0u;
+                    }
+                    if (wakeBeforePublish)
+                        worker.idleCv.notify_all();
+                }
                 publishGif(worker.gif);
                 traceEvent('E');
                 if (stats)
@@ -400,6 +453,8 @@ namespace ps2x::asyncvif
                 {
                     std::lock_guard<std::mutex> lock(worker.mutex);
                     worker.busy = false;
+                    s_runningLiveFrame.store(kNoLiveFrame, std::memory_order_release);
+                    recomputeOldestLiveFrameLocked(worker.jobs);
                     wakeIdleDone = worker.idleWaiters > 0u;
                 }
                 if (wakeIdleDone)
@@ -622,36 +677,174 @@ namespace ps2x::asyncvif
             job.fbrst = s_fbrstProvider ? s_fbrstProvider() : 0u;
         }
         traceEvent('K', static_cast<uint32_t>(job.items.size()));
+        for (const Item &item : job.items)
+        {
+            if (item.listed.live)
+            {
+                job.hasLiveListed = true;
+                break;
+            }
+        }
+        job.enqueueFrameSeq = s_currentGameFrame.load(std::memory_order_acquire);
         bool wakeWorker = false;
         {
             std::unique_lock<std::mutex> lock(worker->mutex);
-            if (worker->jobs.size() >= kMaxQueuedJobs)
+            uint32_t maxJobs = g_maxQueuedJobs.load(std::memory_order_relaxed);
+            if (maxJobs == 0u)
+                maxJobs = 1u;
+            if (worker->jobs.size() >= maxJobs && !worker->stop)
             {
                 const auto waitStart = std::chrono::steady_clock::now();
                 WaiterCountGuard wg(worker->idleWaiters);
-                int loops = 0;
-                while (worker->jobs.size() >= kMaxQueuedJobs && !worker->stop && loops < 10)
+                while (worker->jobs.size() >= maxJobs && !worker->stop)
                 {
-                    worker->idleCv.wait_for(lock, std::chrono::milliseconds(2), [&]
-                                            { return worker->stop || worker->jobs.size() < kMaxQueuedJobs; });
-                    ++loops;
+                    worker->idleCv.wait_for(lock, std::chrono::milliseconds(5), [&]
+                                            {
+                                                uint32_t limit = g_maxQueuedJobs.load(std::memory_order_relaxed);
+                                                if (limit == 0u)
+                                                    limit = 1u;
+                                                return worker->stop || worker->jobs.size() < limit;
+                                            });
+                    maxJobs = g_maxQueuedJobs.load(std::memory_order_relaxed);
+                    if (maxJobs == 0u)
+                        maxJobs = 1u;
                 }
                 const auto waitedNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
                                           std::chrono::steady_clock::now() - waitStart).count();
                 if (waitedNs > 0)
                     g_perfHostWaitNs.fetch_add(static_cast<uint64_t>(waitedNs), std::memory_order_relaxed);
             }
+            // Under queue backpressure (2+ jobs already waiting), snapshot zero-copy listed pieces into
+            // ownedBytes immediately so EE frame flips never stall on or race with queued guest RDRAM pointers.
+            if (job.hasLiveListed && worker->jobs.size() >= 2u)
+                detachLiveListedJobLocked(job);
             worker->jobs.push_back(std::move(job));
             s_queueDepth.store(static_cast<uint32_t>(worker->jobs.size()), std::memory_order_release);
+            recomputeOldestLiveFrameLocked(worker->jobs);
             wakeWorker = worker->workWaiters > 0u;
         }
         if (wakeWorker)
             worker->workCv.notify_one();
     }
 
+    void setQueueLimits(uint32_t maxQueuedJobs, uint32_t maxQueuedGifBytes)
+    {
+        if (maxQueuedJobs < 1u)
+            maxQueuedJobs = 1u;
+        if (maxQueuedGifBytes < 64u * 1024u)
+            maxQueuedGifBytes = 64u * 1024u;
+        g_maxQueuedJobs.store(maxQueuedJobs, std::memory_order_release);
+        g_maxQueuedGifBytes.store(maxQueuedGifBytes, std::memory_order_release);
+        if (Worker *worker = s_worker.load(std::memory_order_acquire))
+        {
+            worker->idleCv.notify_all();
+            worker->gif.idleCv.notify_all();
+        }
+    }
+
+    void getQueueLimits(uint32_t &outMaxQueuedJobs, uint32_t &outMaxQueuedGifBytes)
+    {
+        outMaxQueuedJobs = g_maxQueuedJobs.load(std::memory_order_acquire);
+        outMaxQueuedGifBytes = g_maxQueuedGifBytes.load(std::memory_order_acquire);
+    }
+
+    namespace
+    {
+        void detachLiveListedJobLocked(Job &j)
+        {
+            if (!j.hasLiveListed)
+                return;
+            for (Item &item : j.items)
+            {
+                if (!item.listed.live)
+                    continue;
+                size_t totalBytes = 0u;
+                for (const ps2x::listed::Piece &p : item.listed.pieces)
+                    totalBytes += p.len;
+                item.listed.ownedBytes.resize(totalBytes);
+                size_t off = 0u;
+                for (ps2x::listed::Piece &p : item.listed.pieces)
+                {
+                    if (p.len > 0u && p.src)
+                        std::memcpy(item.listed.ownedBytes.data() + off, p.src, p.len);
+                    p.src = item.listed.ownedBytes.data() + off;
+                    off += p.len;
+                }
+            }
+            j.hasLiveListed = false;
+        }
+    }
+
+    void notifyGameFrame()
+    {
+        const uint64_t cur = s_currentGameFrame.fetch_add(1u, std::memory_order_acq_rel) + 1u;
+        if (cur < 2u)
+            return;
+        const uint64_t oldest = s_oldestLiveListedFrame.load(std::memory_order_acquire);
+        if (oldest == kNoLiveFrame || (cur - oldest) < 2u)
+            return;
+        Worker *worker = s_worker.load(std::memory_order_acquire);
+        if (!worker)
+            return;
+        std::unique_lock<std::mutex> lock(worker->mutex);
+        const uint64_t cutoffFrame = cur - 2u;
+        bool detachedAny = false;
+        for (Job &j : worker->jobs)
+        {
+            if (j.hasLiveListed && j.enqueueFrameSeq <= cutoffFrame)
+            {
+                detachLiveListedJobLocked(j);
+                detachedAny = true;
+            }
+        }
+        if (detachedAny)
+            recomputeOldestLiveFrameLocked(worker->jobs);
+        const uint64_t running = s_runningLiveFrame.load(std::memory_order_acquire);
+        if (!worker->stop && running != kNoLiveFrame && running <= cutoffFrame)
+        {
+            const auto waitStart = std::chrono::steady_clock::now();
+            WaiterCountGuard wg(worker->idleWaiters);
+            // Never return while VUThread is actively reading un-copied guest RDRAM pointers from this
+            // frame half; returning early allows EE to overwrite live DMA/vertex data and corrupts VU1.
+            worker->idleCv.wait(lock, [&]
+                                {
+                                    if (worker->stop)
+                                        return true;
+                                    const uint64_t curRun = s_runningLiveFrame.load(std::memory_order_acquire);
+                                    return curRun == kNoLiveFrame || curRun > cutoffFrame;
+                                });
+            const auto waitedNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                                      std::chrono::steady_clock::now() - waitStart).count();
+            if (waitedNs > 0)
+                g_perfHostWaitNs.fetch_add(static_cast<uint64_t>(waitedNs), std::memory_order_relaxed);
+        }
+    }
+
+    bool safeForZeroCopyListed()
+    {
+        const uint64_t oldest = s_oldestLiveListedFrame.load(std::memory_order_acquire);
+        if (oldest == kNoLiveFrame)
+            return true;
+        const uint64_t cur = s_currentGameFrame.load(std::memory_order_acquire);
+        return cur <= oldest || (cur - oldest) < 2u;
+    }
+
     extern "C" uint32_t ps2_async_vif_get_queue_depth()
     {
         return s_queueDepth.load(std::memory_order_acquire);
+    }
+
+    extern "C" void ps2_async_vif_set_queue_limits(uint32_t maxQueuedJobs, uint32_t maxQueuedGifBytes)
+    {
+        ps2x::asyncvif::setQueueLimits(maxQueuedJobs, maxQueuedGifBytes);
+    }
+
+    extern "C" void ps2_async_vif_get_queue_limits(uint32_t *outMaxQueuedJobs, uint32_t *outMaxQueuedGifBytes)
+    {
+        if (outMaxQueuedJobs)
+            *outMaxQueuedJobs = g_maxQueuedJobs.load(std::memory_order_acquire);
+        if (outMaxQueuedGifBytes)
+            *outMaxQueuedGifBytes = g_maxQueuedGifBytes.load(std::memory_order_acquire);
     }
 
     namespace
@@ -909,11 +1102,15 @@ namespace ps2x::asyncvif
         if (worker->thread.joinable())
             worker->thread.join();
         s_queueDepth.store(0u, std::memory_order_release);
+        s_queueDepth.store(0u, std::memory_order_release);
+        s_runningLiveFrame.store(kNoLiveFrame, std::memory_order_release);
+        s_oldestLiveListedFrame.store(kNoLiveFrame, std::memory_order_release);
         {
             std::lock_guard<std::mutex> lock(worker->gif.mutex);
             worker->gif.stop = true;
         }
         worker->gif.workCv.notify_all();
+        worker->gif.idleCv.notify_all();
         if (worker->gif.thread.joinable())
             worker->gif.thread.join();
         delete worker;

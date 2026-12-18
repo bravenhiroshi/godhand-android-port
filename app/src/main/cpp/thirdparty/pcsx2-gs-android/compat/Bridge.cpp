@@ -106,7 +106,13 @@ namespace
         options.GetSkipCountFunctionId = -1;
         options.SkipDuplicateFrames = false;
         options.TriFilter = TriFiltering::Off;
+#if defined(__ANDROID__)
+        // On Android unified memory, Full preloading caches up to 1 GB of textures and drives RSS to OOM.
+        // Partial still preloads <=512x512 / <=1024x256 textures cleanly while keeping RSS bounded.
+        options.TexturePreloading = TexturePreloadingLevel::Partial;
+#else
         options.TexturePreloading = TexturePreloadingLevel::Full;
+#endif
         // SkipDraw: Cleanly strips the depth-of-field blur quad without corrupting framebuffers
         const char *skipDrawEnv = std::getenv("PS2X_SKIPDRAW");
 #if defined(__ANDROID__)
@@ -267,7 +273,7 @@ namespace
             // blinking meshes, and FBO feedback blit stalls.
             options.DisableFramebufferFetch = false;
             options.EnableAdrenoFramebufferFetch = true;
-            options.OverrideTextureBarriers = 1;
+            options.OverrideTextureBarriers = 2; // Auto: use framebuffer fetch / real barrier only, never force fallback memory barrier
             options.AccurateBlendingUnit = AccBlendLevel::Minimum;
             options.UserHacks_DisableSafeFeatures = true;
             options.UserHacks_DisableDepthSupport = false;
@@ -294,7 +300,7 @@ namespace
                 options.Renderer = GSRendererType::OGL;
                 options.DisableFramebufferFetch = false;
                 options.EnableAdrenoFramebufferFetch = true;
-                options.OverrideTextureBarriers = 1;
+                options.OverrideTextureBarriers = 2; // Auto: use framebuffer fetch / real barrier only
                 options.AccurateBlendingUnit = AccBlendLevel::Minimum;
                 options.UserHacks_DisableSafeFeatures = true;
                 options.UserHacks_DisableDepthSupport = false;

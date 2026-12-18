@@ -246,20 +246,13 @@ namespace godhand
 
             // 1. Guest EE Kernel & Thread Snapshot
             const EeKernelSnapshot snapshot = runtime->eeScheduler().snapshot();
-            LOG_FREEZE("EE Kernel State: Seq=%llu, Cycle=%llu, RunningThreadId=%d",
+            const int32_t liveTid = g_perfCurrentEeThreadId.load(std::memory_order_relaxed);
+            const uint32_t liveSchedPc = g_perfLastSchedulerPc.load(std::memory_order_relaxed);
+            const uint32_t liveActivePc = g_perfLastActiveGuestPc.load(std::memory_order_relaxed);
+            LOG_FREEZE("EE Kernel State: Seq=%llu, Cycle=%llu, RunningThreadId=%d (live=%d), SchedPC=0x%08X, ActivePC=0x%08X, RSS=%ld MB",
                        static_cast<unsigned long long>(snapshot.sequence),
                        static_cast<unsigned long long>(snapshot.eeCycle),
-                       snapshot.runningThreadId);
-
-            if (const R5900Context *ctx = runtime->eeScheduler().currentContext())
-            {
-                const uint32_t ra = GPR_U32(ctx, 31);
-                const uint32_t sp = GPR_U32(ctx, 29);
-                LOG_FREEZE("Current EE Context: PC=%s, RA=%s, SP=0x%08X",
-                           guestLabel(ctx->pc).c_str(),
-                           guestLabel(ra).c_str(),
-                           sp);
-            }
+                       snapshot.runningThreadId, liveTid, liveSchedPc, liveActivePc, getProcessRssMb());
 
             LOG_FREEZE("Active Guest Threads (%zu total):", snapshot.threads.size());
             for (const EeThreadSnapshot &t : snapshot.threads)
@@ -278,12 +271,21 @@ namespace godhand
             };
 
             LOG_FREEZE("DMA Controller Status:");
+            char busyDma[64]{};
+            size_t busyDmaOff = 0;
             for (const auto &channel : kDmaChannels)
             {
                 const uint32_t chcr = runtime->memory().readIORegister(channel.base);
                 const uint32_t madr = runtime->memory().readIORegister(channel.base + 0x10u);
                 const uint32_t qwc = runtime->memory().readIORegister(channel.base + 0x20u);
                 const bool isBusy = (chcr & 0x100u) != 0;
+                if (isBusy && busyDmaOff + 1 < sizeof(busyDma))
+                {
+                    const int n = std::snprintf(busyDma + busyDmaOff, sizeof(busyDma) - busyDmaOff,
+                                                "%s%s", (busyDmaOff > 0 ? "," : ""), channel.name);
+                    if (n > 0)
+                        busyDmaOff = std::min(sizeof(busyDma) - 1, busyDmaOff + static_cast<size_t>(n));
+                }
                 LOG_FREEZE("  DMA %-7s @0x%08X: CHCR=0x%08X %s MADR=0x%08X QWC=0x%04X",
                            channel.name, channel.base, chcr,
                            isBusy ? ">>> STUCK BUSY (STR=1) <<<" : "      IDLE", madr, qwc);
@@ -301,14 +303,15 @@ namespace godhand
                        static_cast<unsigned long long>(gs.pmode),
                        static_cast<unsigned long long>(gs.smode2));
 
-            // 4. Live PC Sampling (100 samples across 50ms) to pinpoint exact loop / spinlock
+            // 4. Live PC Sampling (100 samples across 50ms) to pinpoint exact loop / spinlock safely via atomics
             LOG_FREEZE("Sampling Live EE PC over 50ms to detect spinlock location...");
             std::map<uint32_t, int> samples;
             for (int i = 0; i < 100; ++i)
             {
-                if (const R5900Context *ctx = runtime->eeScheduler().currentContext())
+                const uint32_t sampledPc = g_perfLastSchedulerPc.load(std::memory_order_relaxed);
+                if (sampledPc != 0u)
                 {
-                    ++samples[ctx->pc];
+                    ++samples[sampledPc];
                 }
                 std::this_thread::sleep_for(std::chrono::microseconds(500));
             }
@@ -326,6 +329,33 @@ namespace godhand
             {
                 const float pct = static_cast<float>(hot[i].first) * 1.0f;
                 LOG_FREEZE("  #%zu: %3d%% at %s", i + 1, static_cast<int>(pct), guestLabel(hot[i].second).c_str());
+            }
+
+            {
+                const uint32_t topHotPc = hot.empty() ? liveSchedPc : hot[0].second;
+                char thrSummary[384]{};
+                size_t thrOff = 0;
+                for (const EeThreadSnapshot &t : snapshot.threads)
+                {
+                    if (t.status == EeThreadStatus::Dormant)
+                        continue;
+                    const int n = std::snprintf(thrSummary + thrOff, sizeof(thrSummary) - thrOff,
+                                                "%sT%d:%s(%s/%d)", (thrOff > 0 ? " " : ""),
+                                                t.id, statusName(t.status), waitName(t.waitReason), t.waitId);
+                    if (n <= 0 || thrOff + static_cast<size_t>(n) >= sizeof(thrSummary))
+                        break;
+                    thrOff += static_cast<size_t>(n);
+                }
+                char persistNote[640];
+                std::snprintf(persistNote, sizeof(persistNote),
+                              "[FREEZE-DIAG >= %lld ms] RSS:%ldMB Thr:%d TopPC:0x%08X DMA:%s | %s",
+                              static_cast<long long>(stallDurationMs),
+                              getProcessRssMb(),
+                              liveTid,
+                              topHotPc,
+                              (busyDma[0] ? busyDma : "idle"),
+                              (thrSummary[0] ? thrSummary : "no-thr"));
+                godhand_perf_log_note(persistNote);
             }
 
             LOG_FREEZE("================================================================================");
@@ -400,7 +430,7 @@ namespace godhand
                     break;
 
 #if defined(__ANDROID__)
-                if (!godhand_perf_is_surface_valid())
+                if (!godhand_perf_is_surface_valid() || g_perfEmulationPaused.load(std::memory_order_acquire))
                 {
                     notifyFrameHeartbeat();
                     isStalled = false;
@@ -428,25 +458,41 @@ namespace godhand
                         isStalled = true;
                         dumpedFullDiag = false;
                         stallStartTimeMs = (nowNs / 1000000) - stallMs;
-                        uint32_t eePc = 0u;
-                        int runningId = -1;
+                        uint32_t eePc = g_perfLastSchedulerPc.load(std::memory_order_relaxed);
+                        if (eePc == 0u)
+                            eePc = g_perfLastActiveGuestPc.load(std::memory_order_relaxed);
+                        int runningId = g_perfCurrentEeThreadId.load(std::memory_order_relaxed);
                         const char *waitStr = "?";
                         int waitId = -1;
                         if (rt)
                         {
-                            if (const R5900Context *ctx = rt->eeScheduler().currentContext())
-                                eePc = ctx->pc;
                             const EeKernelSnapshot snap = rt->eeScheduler().snapshot();
-                            runningId = snap.runningThreadId;
+                            if (snap.runningThreadId != 0)
+                                runningId = snap.runningThreadId;
                             for (const EeThreadSnapshot &t : snap.threads)
                             {
-                                if (t.id == snap.runningThreadId || t.status == EeThreadStatus::Running)
+                                if (t.id == runningId || t.status == EeThreadStatus::Running)
                                 {
                                     waitStr = (t.status == EeThreadStatus::Running) ? "RUN" : waitName(t.waitReason);
                                     waitId = t.waitId;
                                     if (eePc == 0u)
                                         eePc = t.pc;
                                     break;
+                                }
+                            }
+                            if (std::strcmp(waitStr, "?") == 0 && !snap.threads.empty())
+                            {
+                                // All EE threads waiting/idle: surface first waiting thread so waitId/reason is visible
+                                for (const EeThreadSnapshot &t : snap.threads)
+                                {
+                                    if (t.status == EeThreadStatus::Waiting || t.status == EeThreadStatus::WaitingSuspended)
+                                    {
+                                        waitStr = waitName(t.waitReason);
+                                        waitId = t.waitId;
+                                        if (eePc == 0u)
+                                            eePc = t.pc;
+                                        break;
+                                    }
                                 }
                             }
                         }
@@ -456,9 +502,9 @@ namespace godhand
                         ps2_audio_get_stats(&audFill, &audUnderruns);
                         char note[256];
                         std::snprintf(note, sizeof(note),
-                                      "[WATCHDOG] EE/Audio Stall >= %lld ms | PC: 0x%08X | Thr:%d(%s/%d) | VU1:Q%u VSyncQ:%u | Aud:%u%% U:%u",
+                                      "[WATCHDOG] EE/Audio Stall >= %lld ms | PC: 0x%08X | Thr:%d(%s/%d) | VU1:Q%u VSyncQ:%u | Aud:%u%% U:%u | RSS:%ldMB",
                                       static_cast<long long>(stallMs), eePc, runningId, waitStr, waitId,
-                                      vuQ, vsyncQ, audFill, audUnderruns);
+                                      vuQ, vsyncQ, audFill, audUnderruns, getProcessRssMb());
                         LOG_FREEZE_WARN("%s", note);
                         godhand_perf_log_note(note);
                     }
@@ -482,15 +528,15 @@ namespace godhand
                         // Spinlock Unstick Safeguard: If EE is spinning in func_0030AC40 waiting on VBlank counter (no movie)
                         if (rt)
                         {
-                            const R5900Context *ctx = rt->eeScheduler().currentContext();
+                            const uint32_t schedPc = g_perfLastSchedulerPc.load(std::memory_order_relaxed);
                             const uint8_t moviePolls = rt->memory().read8(0x5E79D0u + 0x90u);
-                            if (ctx && moviePolls == 0u &&
-                                ((ctx->pc >= 0x0030AD98u && ctx->pc <= 0x0030ADF0u) || ctx->pc == 0x002B4BC0u))
+                            if (schedPc != 0u && moviePolls == 0u &&
+                                ((schedPc >= 0x0030AD98u && schedPc <= 0x0030ADF0u) || schedPc == 0x002B4BC0u))
                             {
                                 uint32_t currentVblank = rt->memory().read32(0x753D80u);
                                 rt->memory().write32(0x753D80u, currentVblank + 2);
                                 LOG_FREEZE_WARN(">>> Watchdog auto-unsticking EE VBlank spinlock at 0x%08X (advanced vblank %u -> %u) <<<",
-                                                ctx->pc, currentVblank, currentVblank + 2);
+                                                schedPc, currentVblank, currentVblank + 2);
                                 godhand_perf_log_note("[WATCHDOG] Auto-unstuck VBlank spinlock >= 2500 ms");
                                 notifyFrameHeartbeat();
                             }

@@ -27,6 +27,10 @@ namespace kamite::native::screen_draws
     bool pictureFan(const uint8_t *packet); // an effect writer's packet (0x2FF748), kFanBytes of it: a fan of the last shown picture or its copy
     void queued(uint32_t head, uint32_t tail, uint64_t headTag, uint32_t half);
     uint32_t recordAt(const uint8_t *ram, uint32_t head, uint32_t tail);
+    // After a state load (draw_list::loaded, game thread): drop old chain state, check draw shape, and re-list packet.
+    void loaded();
+    bool readable(const uint8_t *ram, uint32_t head, uint32_t tail);
+    void reloaded(uint32_t head, uint32_t tail, uint64_t headTag, uint32_t half);
     constexpr uint32_t kRecord = 0xC0000000u;
     bool replace(PS2Memory &memory, uint32_t record);
     void appendOp(std::vector<uint8_t> &out, const NativeScreenOp &op, bool packetFollows = false); // as a side packet
@@ -43,6 +47,7 @@ namespace kamite::native::screen_draws
     public:
         bool direct(const uint8_t *gif, uint32_t size); // a DIRECT's data
         bool end(Packet &out);
+        bool drew() const { return !quads.empty(); }
 
     private:
         // One rectangle: a sprite's (or a strip's) two corners, its strips side by side joined by their scissors.

@@ -1619,7 +1619,7 @@ bool VU1InterpreterAccess::runLoop(VU1Interpreter &vu, uint8_t *vuCode, uint32_t
         !allowCompiled ? nullptr
         : vu.m_unit == VU1Interpreter::Unit::VU1 ? lookupCompiledVu1Program(vuCode, codeSize, memory)
                                                   : lookupCompiledVu0Program(vuCode, codeSize, memory);
-    if (compiled && vu.m_unit == VU1Interpreter::Unit::VU1 && t_vu1Natives)
+    if (vu.m_unit == VU1Interpreter::Unit::VU1 && t_vu1Natives)
     {
         for (const Vu1NativeSlot &slot : *t_vu1Natives)
         {

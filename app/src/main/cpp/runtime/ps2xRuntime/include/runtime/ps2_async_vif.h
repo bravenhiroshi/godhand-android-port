@@ -59,6 +59,10 @@ namespace ps2x::asyncvif
     void enqueue(PS2Memory &memory, std::vector<Item> &&items);
     void sync(PS2Memory &memory);
     void stop(PS2Memory &memory);
+    void setQueueLimits(uint32_t maxQueuedJobs, uint32_t maxQueuedGifBytes);
+    void getQueueLimits(uint32_t &outMaxQueuedJobs, uint32_t &outMaxQueuedGifBytes);
+    void notifyGameFrame();
+    bool safeForZeroCopyListed();
 
     struct Vu1TimingHooks
     {
@@ -86,3 +90,6 @@ namespace ps2x::asyncvif
     void saveTimingState(ps2x::state::Writer &out);
     void loadTimingState(ps2x::state::Reader &in);
 }
+
+extern "C" void ps2_async_vif_set_queue_limits(uint32_t maxQueuedJobs, uint32_t maxQueuedGifBytes);
+extern "C" void ps2_async_vif_get_queue_limits(uint32_t *outMaxQueuedJobs, uint32_t *outMaxQueuedGifBytes);

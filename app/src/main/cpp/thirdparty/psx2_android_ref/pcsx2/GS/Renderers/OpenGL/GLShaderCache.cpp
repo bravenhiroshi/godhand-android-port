@@ -61,7 +61,7 @@ bool GLShaderCache::CacheIndexKey::operator!=(const CacheIndexKey& key) const
 
 bool GLShaderCache::Open()
 {
-	m_program_binary_supported = GLAD_GL_ARB_get_program_binary;
+	m_program_binary_supported = GLAD_GL_ARB_get_program_binary || GLAD_GL_OES_get_program_binary || GLAD_GL_ES_VERSION_3_0;
 	if (m_program_binary_supported)
 	{
 		// check that there's at least one format and the extension isn't being "faked"
@@ -424,7 +424,7 @@ std::optional<GLProgram> GLShaderCache::CompileAndAddProgram(const CacheIndexKey
 	std::vector<u8> prog_data;
 	u32 prog_format = 0;
 	if (!prog->GetBinary(&prog_data, &prog_format))
-		return std::nullopt;
+		return prog;
 
 #ifdef PCSX2_DEVBUILD
 	const float binary_time = timer.GetTimeMilliseconds();
@@ -523,7 +523,7 @@ std::optional<GLProgram> GLShaderCache::CompileAndAddComputeProgram(
 	std::vector<u8> prog_data;
 	u32 prog_format = 0;
 	if (!prog->GetBinary(&prog_data, &prog_format))
-		return std::nullopt;
+		return prog;
 
 #ifdef PCSX2_DEVBUILD
 	const float binary_time = timer.GetTimeMilliseconds();

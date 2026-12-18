@@ -25,8 +25,29 @@ void MtxInitRotVec_0x147728(uint8_t* __restrict rdram, R5900Context* __restrict 
 #endif
 
 
+    if (__builtin_expect(ctx->pc != 0x147728u, 0)) {
+        switch (ctx->pc) {
+            case 0x147798u: goto label_147798;
+            case 0x1477a8u: goto label_1477a8;
+            case 0x1477c0u: goto label_1477c0;
+            case 0x1477d0u: goto label_1477d0;
+            case 0x1477e8u: goto label_1477e8;
+            case 0x1477f8u: goto label_1477f8;
+            case 0x147808u: goto label_147808;
+            case 0x147820u: goto label_147820;
+            case 0x147830u: goto label_147830;
+            case 0x147840u: goto label_147840;
+            case 0x147858u: goto label_147858;
+            case 0x147868u: goto label_147868;
+            case 0x147878u: goto label_147878;
+            case 0x147890u: goto label_147890;
+            default: break;
+        }
+    }
+
 #if defined(__aarch64__) || defined(_M_ARM64)
-    ctx->pc = 0x147728u;
+    if (__builtin_expect(ctx->pc == 0x147728u, 1)) {
+        ctx->pc = 0x147728u;
     const uint32_t a0 = GPR_U32(ctx, 4);
     const uint32_t a1 = GPR_U32(ctx, 5);
     const uint32_t order = GPR_U32(ctx, 6) & 0xFFu;
@@ -88,35 +109,16 @@ void MtxInitRotVec_0x147728(uint8_t* __restrict rdram, R5900Context* __restrict 
     vst1q_f32(reinterpret_cast<float*>(&q), c2); WRITE128(ADD32(a0, 32), q);
     vst1q_f32(reinterpret_cast<float*>(&q), c3); WRITE128(ADD32(a0, 48), q);
 
-    const uint32_t jumpTarget = GPR_U32(ctx, 31);
-    ctx->pc = jumpTarget;
-    #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
-    (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x14789Cu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
-    return;
-    #else
-    return;
-    #endif
-#else
-
-    if (__builtin_expect(ctx->pc != 0x147728u, 0)) {
-        switch (ctx->pc) {
-            case 0x147798u: goto label_147798;
-            case 0x1477a8u: goto label_1477a8;
-            case 0x1477c0u: goto label_1477c0;
-            case 0x1477d0u: goto label_1477d0;
-            case 0x1477e8u: goto label_1477e8;
-            case 0x1477f8u: goto label_1477f8;
-            case 0x147808u: goto label_147808;
-            case 0x147820u: goto label_147820;
-            case 0x147830u: goto label_147830;
-            case 0x147840u: goto label_147840;
-            case 0x147858u: goto label_147858;
-            case 0x147868u: goto label_147868;
-            case 0x147878u: goto label_147878;
-            case 0x147890u: goto label_147890;
-            default: break;
-        }
+        const uint32_t jumpTarget = GPR_U32(ctx, 31);
+        ctx->pc = jumpTarget;
+        #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
+        (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x14789Cu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
+        return;
+        #else
+        return;
+        #endif
     }
+#endif
 
 
     // 0x147728: 0x27bdffd0  addiu       $sp, $sp, -0x30
@@ -456,5 +458,4 @@ label_147894:
     // 0x1478a4: 0x0  nop
     // NOP
     ctx->pc = 0x1478a8u;
-#endif
 }

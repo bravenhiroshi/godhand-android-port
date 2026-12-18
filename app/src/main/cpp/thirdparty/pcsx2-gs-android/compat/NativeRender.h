@@ -105,6 +105,7 @@ namespace pcsx2gs::native
 	void End();                                 // the batch closes (the GS flushed it, or it kept no triangle)
 	std::string Report();                       // render.txt's native rasterizer and diff lines
 	u32 Evidence(const char* base);             // the first differing draws as PNGs: <base>.render.<k>.{gs,native,diff}.png
+	void Prepare(GSDeviceVK* dev); // GSDeviceVK::Create: compile layouts and core pipelines ahead of frame 1
 	void ReleaseDevice(GSDeviceVK* dev, bool gpu_idle); // GSDeviceVK::Destroy: before (false) and after (true) the GPU is idle
 
 	// The picture digest (the live grill's Q5 (c); dev replays, pcsx2gs_set_option("native_picture", "1")).

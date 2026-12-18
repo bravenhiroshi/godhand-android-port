@@ -12,6 +12,7 @@
 #include "ps2_runtime_macros.h"
 #include "runtime/ps2_save_state.h"
 #include "runtime/ee_scheduler.h"
+#include "runtime/ps2_async_vif.h"
 #include "ps2_runtime.h"
 // Guest RAM ranges the runtime reserves for itself (RPC/TLS/boot-mode pools, callback stacks, legacy pools); only
 // constants, checked against the DLL slot hole below.
@@ -1325,6 +1326,7 @@ namespace godhand
                 [](uint8_t *rdram, R5900Context *ctx, PS2Runtime *rt) {
                     godhand_perf_record_game_frame();
                     godhand::notifyFrameHeartbeat();
+                    ps2x::asyncvif::notifyGameFrame();
                     static uint32_t s_affinityReassertCounter = 0;
                     if (++s_affinityReassertCounter >= 120) {
                         s_affinityReassertCounter = 0;

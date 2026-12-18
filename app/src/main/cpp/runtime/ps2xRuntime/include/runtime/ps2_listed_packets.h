@@ -50,12 +50,14 @@ namespace ps2x::listed
     {
         std::vector<Segment> segments;
         std::vector<Piece> pieces;
+        std::vector<uint8_t> ownedBytes; // fallback snapshot if EE advances >= 2 frames while queued
         bool live = false; // some packet's bytes are not in the gathered chain (Segment::live): read them from pieces
         bool empty() const { return segments.empty(); }
         void clear()
         {
             segments.clear();
             pieces.clear();
+            ownedBytes.clear();
             live = false;
         }
         size_t listedBytes() const // the live packets' bytes (not in the gathered chain)

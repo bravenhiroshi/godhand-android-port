@@ -25,9 +25,17 @@ void sceVu0MulMatrix_0x30a2e0(uint8_t* __restrict rdram, R5900Context* __restric
 #endif
 
 
+    if (__builtin_expect(ctx->pc != 0x30a2e0u, 0)) {
+        switch (ctx->pc) {
+            case 0x30a2f4u: goto label_30a2f4;
+            default: break;
+        }
+    }
+
 #if defined(__aarch64__) || defined(_M_ARM64)
     if (__builtin_expect(ctx->pc == 0x30a2e0u, 1)) {
-        const uint32_t a0 = GPR_U32(ctx, 4);
+        {
+            const uint32_t a0 = GPR_U32(ctx, 4);
         const uint32_t a1 = GPR_U32(ctx, 5);
         const uint32_t a2 = GPR_U32(ctx, 6);
         uint8_t* const dstPtr = ps2TryFastSpan(rdram, a0, 64u);
@@ -64,7 +72,7 @@ void sceVu0MulMatrix_0x30a2e0(uint8_t* __restrict rdram, R5900Context* __restric
             ps2FastReturn(rdram, ctx, runtime, 0x30A320u);
             return;
         }
-    }
+        }
     ctx->pc = 0x30a2e0u;
 
     uint32_t a0 = GPR_U32(ctx, 4);
@@ -104,21 +112,14 @@ void sceVu0MulMatrix_0x30a2e0(uint8_t* __restrict rdram, R5900Context* __restric
 
     const uint32_t jumpTarget = GPR_U32(ctx, 31);
     ctx->pc = jumpTarget;
-    #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
-    (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x30A320u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
-    return;
-    #else
-    return;
-    #endif
-#else
-
-    if (__builtin_expect(ctx->pc != 0x30a2e0u, 0)) {
-        switch (ctx->pc) {
-            case 0x30a2f4u: goto label_30a2f4;
-            default: break;
-        }
+        #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
+        (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x30A320u, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
+        return;
+        #else
+        return;
+        #endif
     }
-
+#endif
 
     // 0x30a2e0: 0xd8a40000  lqc2        $vf4, 0x0($a1)
     ctx->vu0_vf[4] = _mm_castsi128_ps(READ128_PC(ADD32(GPR_U32(ctx, 5), 0), 0x30a2e0u));
@@ -177,5 +178,4 @@ label_30a2f4:
         #endif
     }
     ctx->pc = 0x30A328u;
-#endif
 }

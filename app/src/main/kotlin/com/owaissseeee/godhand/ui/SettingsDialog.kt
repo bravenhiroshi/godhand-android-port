@@ -115,7 +115,8 @@ class SettingsDialog(
             "SOUND",
             "SAVES",
             "CHEATS",
-            "LOGS"
+            "LOGS",
+            "DEVELOPER"
         )
         val tabsContainer = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
@@ -408,6 +409,10 @@ class SettingsDialog(
                 tabTitleTv.text = "LOGS"
                 tabSubtitleTv.text = "Real-time engine diagnostics, performance telemetry & spike logs"
             }
+            6 -> {
+                tabTitleTv.text = "DEVELOPER"
+                tabSubtitleTv.text = "Real-time async VIF / VU1 queue caps & backpressure tuning"
+            }
         }
 
         buildTabContent()
@@ -422,6 +427,7 @@ class SettingsDialog(
             3 -> buildSavesTab()
             4 -> buildCheatsTab()
             5 -> buildLogsTab()
+            6 -> buildDeveloperTab()
         }
     }
 
@@ -1564,6 +1570,94 @@ class SettingsDialog(
         ))
 
         fetchSessionLogs() // Instantaneous! 0 ms!
+    }
+
+    // ==========================================
+    // 6. DEVELOPER TAB
+    // ==========================================
+    private fun buildDeveloperTab() {
+        addSectionHeader("ASYNC VIF / VU1 QUEUE LIMITS (REAL-TIME)")
+
+        val statusTv = TextView(context).apply {
+            textSize = 11f
+            setTextColor(0xFF94A3B8.toInt())
+            setPadding(4.dpToPx(), 2.dpToPx(), 4.dpToPx(), 8.dpToPx())
+        }
+        fun refreshStatusText() {
+            val depth = try { NativeBridge.getAsyncVifQueueDepth() } catch (_: Throwable) { 0 }
+            val jobs = settings.devMaxQueuedJobs
+            val gifMb = (settings.devMaxQueuedGifKb / 1024).coerceIn(1, 32)
+            statusTv.text = "Live VU1 Queue: Q$depth  |  Active Limits: kMaxQueuedJobs=$jobs, kMaxQueuedGifBytes=${gifMb} MB (Defaults: 12 / 6 MB)"
+        }
+        refreshStatusText()
+        contentContainer.addView(statusTv)
+
+        addSliderRow(
+            "kMaxQueuedJobs (Async VU1 Job Cap)",
+            settings.devMaxQueuedJobs,
+            min = 1,
+            max = 128,
+            unit = " jobs"
+        ) { jobs ->
+            settings.devMaxQueuedJobs = jobs
+            NativeBridge.setAsyncVifQueueLimits(jobs, settings.devMaxQueuedGifKb * 1024)
+            refreshStatusText()
+        }
+
+        val currentGifMb = (settings.devMaxQueuedGifKb / 1024).coerceIn(1, 32)
+        addSliderRow(
+            "kMaxQueuedGifBytes (GIF Staging Cap)",
+            currentGifMb,
+            min = 1,
+            max = 32,
+            unit = " MB"
+        ) { mb ->
+            val kb = mb * 1024
+            settings.devMaxQueuedGifKb = kb
+            NativeBridge.setAsyncVifQueueLimits(settings.devMaxQueuedJobs, kb * 1024)
+            refreshStatusText()
+        }
+
+        val btnRow = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, 8.dpToPx(), 0, 4.dpToPx())
+        }
+        val btnReset = Button(context).apply {
+            text = "RESET DEFAULTS (12 / 6 MB)"
+            textSize = 11f
+            setTextColor(0xFFD4AF37.toInt())
+            background = GradientDrawable().apply {
+                setColor(0xFF1E293B.toInt())
+                cornerRadius = 6f.dpToPx()
+                setStroke(1.dpToPx(), 0xFFD4AF37.toInt())
+            }
+            setPadding(12.dpToPx(), 8.dpToPx(), 12.dpToPx(), 8.dpToPx())
+            setOnClickListener {
+                settings.devMaxQueuedJobs = 12
+                settings.devMaxQueuedGifKb = 6144
+                NativeBridge.setAsyncVifQueueLimits(12, 6144 * 1024)
+                buildTabContent()
+            }
+        }
+        val btnRefresh = Button(context).apply {
+            text = "REFRESH LIVE QUEUE"
+            textSize = 11f
+            setTextColor(0xFFE2E8F0.toInt())
+            background = GradientDrawable().apply {
+                setColor(0xFF1E293B.toInt())
+                cornerRadius = 6f.dpToPx()
+                setStroke(1.dpToPx(), 0xFF475569.toInt())
+            }
+            setPadding(12.dpToPx(), 8.dpToPx(), 12.dpToPx(), 8.dpToPx())
+            setOnClickListener { refreshStatusText() }
+        }
+        btnRow.addView(btnReset, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply { marginEnd = 10.dpToPx() })
+        btnRow.addView(btnRefresh, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ))
+        contentContainer.addView(btnRow)
     }
 
     // ==========================================

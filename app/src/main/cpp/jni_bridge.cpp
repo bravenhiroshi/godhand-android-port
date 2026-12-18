@@ -879,6 +879,40 @@ extern "C" {
     bool godhand_perf_get_session_spike_log(char* outBuf, size_t outSize);
     void godhand_perf_clear_session_spike_log();
     void godhand_perf_log_note(const char* note);
+    void godhand_reassert_thread_affinities();
+    void godhand_set_emulation_paused(bool paused);
+    void ps2_async_vif_set_queue_limits(uint32_t maxQueuedJobs, uint32_t maxQueuedGifBytes);
+    uint32_t ps2_async_vif_get_queue_depth();
+}
+
+JNIEXPORT void JNICALL
+Java_com_owaissseeee_godhand_NativeBridge_setEmulationPaused(
+    JNIEnv* /*env*/, jobject /*thiz*/, jboolean paused)
+{
+    godhand_set_emulation_paused(paused == JNI_TRUE);
+}
+
+JNIEXPORT void JNICALL
+Java_com_owaissseeee_godhand_NativeBridge_reassertThreadAffinities(
+    JNIEnv* /*env*/, jobject /*thiz*/)
+{
+    godhand_reassert_thread_affinities();
+}
+
+JNIEXPORT void JNICALL
+Java_com_owaissseeee_godhand_NativeBridge_setAsyncVifQueueLimits(
+    JNIEnv* /*env*/, jobject /*thiz*/, jint maxJobs, jint maxGifBytes)
+{
+    const uint32_t jobs = maxJobs > 0 ? static_cast<uint32_t>(maxJobs) : 1u;
+    const uint32_t bytes = maxGifBytes > 65536 ? static_cast<uint32_t>(maxGifBytes) : 65536u;
+    ps2_async_vif_set_queue_limits(jobs, bytes);
+}
+
+JNIEXPORT jint JNICALL
+Java_com_owaissseeee_godhand_NativeBridge_getAsyncVifQueueDepth(
+    JNIEnv* /*env*/, jobject /*thiz*/)
+{
+    return static_cast<jint>(ps2_async_vif_get_queue_depth());
 }
 
 JNIEXPORT void JNICALL

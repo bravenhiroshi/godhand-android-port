@@ -669,11 +669,16 @@ namespace kamite
             PS2Runtime::RecompiledFunction fn = runtime->lookupFunction(address);
             if (!fn)
                 return;
-            const R5900Context saved = *ctx;
+            struct ContextRestore
+            {
+                R5900Context *dst;
+                R5900Context saved;
+                ~ContextRestore() { *dst = saved; }
+            } restore{ctx, *ctx};
+            ctx->pc = address;
             SET_GPR_U32(ctx, 4, a0);
             ctx->f[12] = f12;
             fn(rdram, ctx, runtime);
-            *ctx = saved;
         }
         // The held vblank is the second half of the 30 FPS frame in which the old step ran its last frame: the current
         // motion (the old one, or the one the change set) goes on (moveMotion 0x157C18, cObjBase_addNullSpeed_Rotation
@@ -1398,6 +1403,13 @@ namespace kamite
             static auto s_prevFrameStart = std::chrono::steady_clock::now();
             const auto now = std::chrono::steady_clock::now();
             g_perfFrameStartNs.store(std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count(), std::memory_order_relaxed);
+            if (g_perfEeResetAfterPause.exchange(false, std::memory_order_acq_rel)) {
+                s_prevFrameStart = now;
+                g_perfAccumEeIdleCycles.exchange(0u, std::memory_order_relaxed);
+                g_perfHostWaitNs.exchange(0u, std::memory_order_relaxed);
+                g_perfLastEeWorkMs.store(0.0f, std::memory_order_relaxed);
+                g_perfLastEeIdleMs.store(0.0f, std::memory_order_relaxed);
+            }
             const float wallMs = std::chrono::duration<float, std::milli>(now - s_prevFrameStart).count();
             s_prevFrameStart = now;
 

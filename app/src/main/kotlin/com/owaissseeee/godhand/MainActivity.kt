@@ -773,10 +773,6 @@ class MainActivity : ComponentActivity() {
                 if (!cacheDir.exists()) cacheDir.mkdirs()
                 processor.ensureResourcesCopied()
                 val markerFile = File(cacheDir, ".shader_precompiled_v2")
-                val existingSig = try { if (markerFile.exists()) markerFile.readText().trim() else "" } catch (_: Exception) { "" }
-                if (existingSig != targetSig) {
-                    try { File(cacheDir, "ghr_warm_vulkan.bin").delete() } catch (_: Exception) {}
-                }
                 val ok = NativeBridge.warmVulkanShaders(
                     resDir.absolutePath,
                     cacheDir.absolutePath,

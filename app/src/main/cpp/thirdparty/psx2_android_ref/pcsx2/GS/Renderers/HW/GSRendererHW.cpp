@@ -105,6 +105,8 @@ void GSRendererHW::UpdateSettings(const Pcsx2Config::GSOptions& old_config)
 	GSRenderer::UpdateSettings(old_config);
 	m_mipmap = GSConfig.HWMipmap;
 	SetTCOffset();
+	if (g_gs_device && GSConfig.UpscaleMultiplier != old_config.UpscaleMultiplier)
+		g_gs_device->PurgePool();
 }
 
 void GSRendererHW::VSync(u32 field, bool registers_written, bool idle_frame)
@@ -141,7 +143,12 @@ void GSRendererHW::VSync(u32 field, bool registers_written, bool idle_frame)
 		GL_INS("HW: No draws or transfers, not aging TC");
 	}
 
-	if (g_texture_cache->GetHashCacheMemoryUsage() > 1024 * 1024 * 1024)
+#if defined(__ANDROID__)
+	static constexpr u64 MAX_HASH_CACHE_MEMORY_BYTES = 128ull * 1024ull * 1024ull;
+#else
+	static constexpr u64 MAX_HASH_CACHE_MEMORY_BYTES = 1024ull * 1024ull * 1024ull;
+#endif
+	if (g_texture_cache->GetHashCacheMemoryUsage() > MAX_HASH_CACHE_MEMORY_BYTES)
 	{
 		Host::AddKeyedOSDMessage("HashCacheOverflow",
 			fmt::format(TRANSLATE_FS("GS", "Hash cache has used {:.2f} MB of VRAM, disabling."),

@@ -1520,7 +1520,7 @@ namespace
     PS2Runtime::RecompiledFunction anyFunction(uint32_t address)
     {
         const uint32_t phys = address & 0x01FFFFFFu;
-        if (__builtin_expect(phys < 0x00800000u, 1))
+        if (__builtin_expect(phys < 0x00800000u && (phys & 3u) == 0u, 1))
         {
             if (__builtin_expect(!g_fastJumpTableInitialized.load(std::memory_order_relaxed), 0)) {
                 initFastJumpTable();
@@ -1657,15 +1657,26 @@ PS2Runtime::RecompiledFunction PS2Runtime::lookupFunction(uint32_t address)
         return fn;
     }
 
-    std::cerr << "Error: No exact recompiled function for guest PC 0x" << std::hex << address
-              << " tableBase=0x" << g_ps2RecompiledFunctionTableBase
-              << " tableEnd=0x" << g_ps2RecompiledFunctionTableEnd
-              << " codeRegion=" << (m_memory.isCodeAddress(address) ? "yes" : "no")
-              << " trace=" << formatDispatchHistory()
-              << std::dec << std::endl;
+    static std::atomic<uint32_t> s_missingLogCount{0u};
+    static std::atomic<uint32_t> s_lastLoggedPc{0u};
+    const uint32_t prevLoggedPc = s_lastLoggedPc.exchange(address, std::memory_order_relaxed);
+    const uint32_t logIdx = (prevLoggedPc != address || s_missingLogCount.load(std::memory_order_relaxed) < 4u)
+                                ? s_missingLogCount.fetch_add(1u, std::memory_order_relaxed)
+                                : 64u;
+    if (logIdx < 24u)
+    {
+        std::cerr << "Error: No exact recompiled function for guest PC 0x" << std::hex << address
+                  << " tableBase=0x" << g_ps2RecompiledFunctionTableBase
+                  << " tableEnd=0x" << g_ps2RecompiledFunctionTableEnd
+                  << " codeRegion=" << (m_memory.isCodeAddress(address) ? "yes" : "no")
+                  << " trace=" << formatDispatchHistory()
+                  << std::dec << '\n';
+    }
 
     static RecompiledFunction missingFunction = [](uint8_t *rdram, R5900Context *ctx, PS2Runtime *runtime)
     {
+        static std::atomic<uint32_t> s_spinPc{0u};
+        static std::atomic<uint32_t> s_spinHits{0u};
         const uint32_t badPc = ctx->pc;
         runtime->reportMissingFunction(rdram,
                                        ctx,
@@ -1673,6 +1684,21 @@ PS2Runtime::RecompiledFunction PS2Runtime::lookupFunction(uint32_t address)
                                        0u,
                                        PS2Runtime::GuestBranchKind::IndirectJump,
                                        "dispatch");
+        if (ctx->pc == badPc)
+        {
+            const uint32_t prevSpinPc = s_spinPc.exchange(badPc, std::memory_order_relaxed);
+            const uint32_t hits = (prevSpinPc == badPc)
+                                      ? (s_spinHits.fetch_add(1u, std::memory_order_relaxed) + 1u)
+                                      : (s_spinHits.store(1u, std::memory_order_relaxed), 1u);
+            if (hits >= 64u && (hits & 0x3Fu) == 0u)
+            {
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            }
+        }
+        else
+        {
+            s_spinHits.store(0u, std::memory_order_relaxed);
+        }
     };
 
     return missingFunction;

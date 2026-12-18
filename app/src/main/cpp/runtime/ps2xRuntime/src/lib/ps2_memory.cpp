@@ -2277,7 +2277,8 @@ bool PS2Memory::writeIORegister(uint32_t address, uint32_t value)
                     static thread_local std::vector<ps2x::dma::ChainPiece> listedPieces;
                     const ps2x::listed::Lookup listedLookup =
                         channelBase == 0x10009000u ? g_listedLookup.load(std::memory_order_relaxed) : nullptr;
-                    const bool listedLive = listedLookup && g_listedLive.load(std::memory_order_relaxed);
+                    const bool listedLive = listedLookup && g_listedLive.load(std::memory_order_relaxed) &&
+                                            ps2x::asyncvif::safeForZeroCopyListed();
                     size_t chainBytes = 0u;
                     const bool chainKept = ps2x::dma::walkChain(
                         walk, tieEnabled, transferTagData, m_rdram, m_scratchpad,

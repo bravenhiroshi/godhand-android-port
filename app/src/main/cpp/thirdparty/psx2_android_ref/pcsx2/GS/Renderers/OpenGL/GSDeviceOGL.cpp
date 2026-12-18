@@ -28,12 +28,21 @@ static constexpr u32 g_vs_vb_index        = 2;
 static constexpr u32 g_vs_cb_index        = 1;
 static constexpr u32 g_ps_cb_index        = 0;
 
+#if defined(__ANDROID__)
+static constexpr u32 VERTEX_BUFFER_SIZE = 16 * 1024 * 1024;
+static constexpr u32 INDEX_BUFFER_SIZE = 8 * 1024 * 1024;
+static constexpr u32 VERTEX_UNIFORM_BUFFER_SIZE = 4 * 1024 * 1024;
+static constexpr u32 FRAGMENT_UNIFORM_BUFFER_SIZE = 4 * 1024 * 1024;
+static constexpr u32 VERTEX_PUSH_CONSTANT_BUFFER_SIZE = 1024 * 1024;
+static constexpr u32 TEXTURE_UPLOAD_BUFFER_SIZE = 64 * 1024 * 1024;
+#else
 static constexpr u32 VERTEX_BUFFER_SIZE = 32 * 1024 * 1024;
 static constexpr u32 INDEX_BUFFER_SIZE = 16 * 1024 * 1024;
 static constexpr u32 VERTEX_UNIFORM_BUFFER_SIZE = 8 * 1024 * 1024;
 static constexpr u32 FRAGMENT_UNIFORM_BUFFER_SIZE = 8 * 1024 * 1024;
 static constexpr u32 VERTEX_PUSH_CONSTANT_BUFFER_SIZE = 1024 * 1024;
 static constexpr u32 TEXTURE_UPLOAD_BUFFER_SIZE = 128 * 1024 * 1024;
+#endif
 
 namespace ReplaceGL
 {
@@ -415,7 +424,7 @@ bool GSDeviceOGL::Create(GSVSyncMode vsync_mode, bool allow_present_throttle)
 
 		m_vertex_stream_buffer = GLStreamBuffer::Create(GL_ARRAY_BUFFER, VERTEX_BUFFER_SIZE);
 		m_index_stream_buffer = GLStreamBuffer::Create(GL_ELEMENT_ARRAY_BUFFER, INDEX_BUFFER_SIZE);
-		m_expand_index_stream_buffer = GLStreamBuffer::Create(GL_ARRAY_BUFFER, INDEX_BUFFER_SIZE);
+		m_expand_index_stream_buffer = GLStreamBuffer::Create(GL_ARRAY_BUFFER, m_features.aa1 ? INDEX_BUFFER_SIZE : 4096);
 		m_vertex_uniform_stream_buffer = GLStreamBuffer::Create(GL_UNIFORM_BUFFER, VERTEX_UNIFORM_BUFFER_SIZE);
 		m_fragment_uniform_stream_buffer = GLStreamBuffer::Create(GL_UNIFORM_BUFFER, FRAGMENT_UNIFORM_BUFFER_SIZE);
 		m_vertex_push_constants_stream_buffer = GLStreamBuffer::Create(GL_UNIFORM_BUFFER, VERTEX_PUSH_CONSTANT_BUFFER_SIZE);
@@ -3011,6 +3020,50 @@ void GSDeviceOGL::OMSetRenderTargets(GSTexture* rt, GSTexture* ds_as_rt, GSTextu
 	}
 	else
 		OMAttachDs();
+
+	if (m_is_gles && (rt_changed || ds_as_rt_changed || ds_changed) && (rt || ds_as_rt || ds))
+	{
+		static u32 s_glesFboDiagCount = 0;
+		static bool s_glesMismatchChecked = false;
+		static bool s_glesDetachMismatchedDs = false;
+		const bool size_mismatch = rt && ds && rt->GetSize() != ds->GetSize();
+		if (size_mismatch && s_glesDetachMismatchedDs)
+		{
+			OMAttachDs();
+			GLState::ds_written = false;
+		}
+		else if ((size_mismatch && !s_glesMismatchChecked) || s_glesFboDiagCount < 8)
+		{
+			if (size_mismatch)
+				s_glesMismatchChecked = true;
+			const GLenum status = glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER);
+			if (status != GL_FRAMEBUFFER_COMPLETE)
+			{
+				if (s_glesFboDiagCount < 8)
+				{
+					Console.ErrorFmt("GLES: Incomplete FBO (status=0x{:x}) rt={}x{} ds={}x{}",
+						status,
+						rt ? rt->GetWidth() : 0, rt ? rt->GetHeight() : 0,
+						ds ? ds->GetWidth() : 0, ds ? ds->GetHeight() : 0);
+					++s_glesFboDiagCount;
+				}
+				if (size_mismatch)
+				{
+					s_glesDetachMismatchedDs = true;
+					OMAttachDs();
+					GLState::ds_written = false;
+				}
+			}
+			else if (s_glesFboDiagCount < 8)
+			{
+				if (const GLenum err = glGetError(); err != GL_NO_ERROR)
+				{
+					Console.ErrorFmt("GLES: glGetError=0x{:x} in OMSetRenderTargets", err);
+					++s_glesFboDiagCount;
+				}
+			}
+		}
+	}
 
 	if (rt || ds_as_rt || ds)
 	{

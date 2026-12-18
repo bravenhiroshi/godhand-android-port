@@ -32,7 +32,8 @@ class SettingsRepository(context: Context) {
                k.endsWith("_idx_v6") || k.endsWith("_idx_v7") ||
                k.endsWith("_mode") || k.endsWith("_slot") || k.endsWith("_multiplier") || k.endsWith("_lock") || k.endsWith("_costume") ||
                k == "cheat_speed_modifier" || k == "cheat_gene_costume" || k == "cheat_olivia_costume" ||
-               k == "cheat_play_as_character" || k == "vibration_strength"
+               k == "cheat_play_as_character" || k == "vibration_strength" ||
+               k == "dev_max_queued_jobs" || k == "dev_max_queued_gif_kb"
     }
 
     private fun getSafeFloat(key: String, def: Float): Float {
@@ -289,6 +290,15 @@ class SettingsRepository(context: Context) {
     var perfSpikeLoggingEnabled: Boolean
         get() = prefs.getBoolean("perf_spike_logging", false) // Default OFF: avoids spike string formatting overhead
         set(value) = putBoolean("perf_spike_logging", value)
+
+    // --- Developer Options ---
+    var devMaxQueuedJobs: Int
+        get() = getSafeInt("dev_max_queued_jobs", 12).coerceIn(1, 128)
+        set(value) = putInt("dev_max_queued_jobs", value.coerceIn(1, 128))
+
+    var devMaxQueuedGifKb: Int
+        get() = getSafeInt("dev_max_queued_gif_kb", 6144).coerceIn(512, 32768)
+        set(value) = putInt("dev_max_queued_gif_kb", value.coerceIn(512, 32768))
 
     // --- Vibration & Haptics ---
     var vibrationEnabled: Boolean

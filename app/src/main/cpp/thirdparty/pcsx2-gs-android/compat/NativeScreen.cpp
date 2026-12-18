@@ -203,6 +203,8 @@ namespace
 
 	bool EnsureDevice(GSDeviceVK* dev)
 	{
+		if (!dev || dev->GetRenderAPI() != RenderAPI::Vulkan)
+			return false;
 		if (s.dev == dev)
 			return !s.failed;
 		s.dev = dev;

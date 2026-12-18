@@ -2529,6 +2529,7 @@ bool GSDeviceVK::Create(GSVSyncMode vsync_mode, bool allow_present_throttle)
 
 	InitializeState();
 	pcsx2gs::screen::Prepare(this);
+	pcsx2gs::native::Prepare(this);
 
 	if (m_window_info.type != WindowInfo::Type::Surfaceless)
 		StartWarmup(true);
@@ -5751,7 +5752,9 @@ VkPipeline GSDeviceVK::GetTFXPipeline(const PipelineSelector& p)
 		return result;
 	}
 	if (pipeline != VK_NULL_HANDLE)
+	{
 		m_warm_list.Learn(&p);
+	}
 	return result;
 }
 
@@ -5875,12 +5878,20 @@ void GSDeviceVK::StartWarmup(bool background)
 				freeColclip.ps.colclip = 1;
 				pushSanitized(freeColclip);
 			}
-			if (!m_features.dual_source_blend && sel.ps.blend_mix != 0)
+			if (sel.ps.blend_mix != 0 &&
+			    (!m_features.dual_source_blend || GSConfig.AccurateBlendingUnit <= AccBlendLevel::Minimum))
 			{
 				PipelineSelector noMix = sel;
 				noMix.ps.blend_mix = 0;
 				noMix.ps.no_color1 = 1;
 				pushSanitized(noMix);
+			}
+			if (!m_features.vs_expand && sel.vs.expand != GSHWDrawConfig::VSExpand::None)
+			{
+				PipelineSelector noExpand = sel;
+				noExpand.vs.point_size = (sel.vs.expand == GSHWDrawConfig::VSExpand::Point) ? 1u : 0u;
+				noExpand.vs.expand = GSHWDrawConfig::VSExpand::None;
+				pushSanitized(noExpand);
 			}
 		}
 		std::sort(items.begin(), items.end());

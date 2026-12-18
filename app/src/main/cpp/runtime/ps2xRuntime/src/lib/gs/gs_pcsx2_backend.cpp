@@ -985,11 +985,11 @@ void GSPcsx2Backend::VSync(const GSVSyncRegs &regs)
         g_shaderFlushCv.notify_all();
     }
 
-    if (!g_surfaceValid.load(std::memory_order_acquire))
+    if (!g_surfaceValid.load(std::memory_order_acquire) || g_perfEmulationPaused.load(std::memory_order_acquire))
     {
-        // Surface is detached in background; sleep ~16ms and skip presenting to prevent errors
+        // Surface is detached or activity is paused in background; sleep and skip presenting
         g_perfResetAfterPause.store(true, std::memory_order_release);
-        std::this_thread::sleep_for(std::chrono::milliseconds(16));
+        std::this_thread::sleep_for(std::chrono::milliseconds(g_perfEmulationPaused.load(std::memory_order_relaxed) ? 50 : 16));
         return;
     }
 
@@ -1488,6 +1488,9 @@ void godhand_perf_record_spike(
         } else if (rec.gsPresentTimeMs >= 20.0f && rec.gsPresentTimeMs >= rec.eeTimeMs) {
             std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
                           "FREEZE: Vulkan Swapchain / GPU (%.1f ms | PC: 0x%08X)", rec.gsPresentTimeMs, rec.topGuestPc);
+        } else if (rec.vu1QueueDepth >= 2u && rec.eeTimeMs < 15.0f) {
+            std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
+                          "FREEZE: VU1 Queue / Sync Backpressure (Q:%u | PC: 0x%08X)", rec.vu1QueueDepth, rec.topGuestPc);
         } else {
             std::snprintf(rec.bottleneckReason, sizeof(rec.bottleneckReason),
                           "ENGINE FREEZE / STALL (PC: 0x%08X | RawGif: %.1f | Nat: %.1f)", rec.topGuestPc, rawGifMs, nativeDrawMs);

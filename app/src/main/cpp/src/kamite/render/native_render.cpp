@@ -41,7 +41,9 @@ namespace kamite::render::native_render
         const std::string mode = value ? value : "";
         const char *api = std::getenv("PS2X_PCSX2_API");
         const bool dx11 = api && std::string(api) == "dx11";
-        g_live = (mode == "live" || mode.empty()) && !dx11;
+        const char *ren = std::getenv("GODHAND_RENDERER");
+        const bool gles = ren && std::string(ren) == "gles";
+        g_live = (mode == "live" || mode.empty()) && !dx11 && !gles;
 #if !defined(KAMITE_RELEASE)
         g_shadow = mode == "shadow";
 #endif

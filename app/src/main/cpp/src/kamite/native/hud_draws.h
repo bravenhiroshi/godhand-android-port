@@ -24,6 +24,9 @@ namespace kamite::native::hud_draws
     void queued(uint32_t head, uint32_t tail, uint64_t headTag, uint32_t half);
     // draw_list's lookup (game thread, the chain's walk): the record of the packet as it is now; 0: it runs as it is.
     uint32_t recordAt(const uint8_t *ram, uint32_t head, uint32_t tail);
+    // After a state load (draw_list::loaded, game thread): check draw shape and re-list 2D/HUD packet.
+    bool readable(const uint8_t *ram, uint32_t head, uint32_t tail);
+    void reloaded(uint32_t head, uint32_t tail, uint64_t headTag, uint32_t half);
     // effect_draws' VU-thread side, for the records with this bit.
     constexpr uint32_t kRecord = 0x80000000u;
     bool replace(PS2Memory &memory, uint32_t record);

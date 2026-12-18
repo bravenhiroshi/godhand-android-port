@@ -1,3 +1,6 @@
+
+
+
 // Rung 5 builds 1c and 1d: the native rasterizer inside pcsx2gs's Vulkan device, and its diff against the GS (the tech
 // deck's claude/rung5-map.md; NativeRender.h says what is borrowed and what is the native draw's own). Dev builds only
 // send native draws (KAMITE_NATIVE_RENDER=shadow); in shadow the native draw renders into scratch copies of the targets
@@ -762,6 +765,8 @@ namespace
 
 	bool EnsureDevice(GSDeviceVK* dev)
 	{
+		if (!dev || dev->GetRenderAPI() != RenderAPI::Vulkan)
+			return false;
 		if (s.dev == dev)
 			return !s.failed;
 		s.dev = dev;
@@ -1357,6 +1362,10 @@ namespace
 			else
 				dev->BeginRenderPass(rp, area);
 		}
+		// Upload vertex/index stream buffers before allocating from the frame descriptor pool,
+		// because wrapping either stream buffer submits the command buffer and advances m_current_frame.
+		dev->IASetVertexBuffer(verts.data(), sizeof(GSVertex), verts.size());
+		dev->IASetIndexBuffer(idx.data(), idx.size());
 		VkDescriptorSet frame_ds = VK_NULL_HANDLE;
 		if (!s.push_desc)
 		{
@@ -1369,8 +1378,6 @@ namespace
 					return;
 			}
 		}
-		dev->IASetVertexBuffer(verts.data(), sizeof(GSVertex), verts.size());
-		dev->IASetIndexBuffer(idx.data(), idx.size());
 		const VkCommandBuffer cmd = dev->GetCurrentCommandBuffer();
 		const VkViewport vp = {0.0f, 0.0f, static_cast<float>(rtsize.x), static_cast<float>(rtsize.y), 0.0f, 1.0f};
 		vkCmdSetViewport(cmd, 0, 1, &vp);
@@ -1938,6 +1945,10 @@ pcsx2gs::native::DrawResult pcsx2gs::native::Draw(const GsDraw& gs)
 								 VK_ATTACHMENT_LOAD_OP_LOAD),
 			GSVector4i(0, 0, srt->GetWidth(), srt->GetHeight()));
 
+	// Upload vertex/index stream buffers before allocating from the frame descriptor pool,
+	// because wrapping either stream buffer submits the command buffer and advances m_current_frame.
+	dev->IASetVertexBuffer(verts.data(), sizeof(GSVertex), verts.size());
+	dev->IASetIndexBuffer(idx.data(), idx.size());
 	VkDescriptorSet frame_ds = VK_NULL_HANDLE;
 	if (!s.push_desc)
 	{
@@ -1950,8 +1961,6 @@ pcsx2gs::native::DrawResult pcsx2gs::native::Draw(const GsDraw& gs)
 				return Declined(D_PIPELINE);
 		}
 	}
-	dev->IASetVertexBuffer(verts.data(), sizeof(GSVertex), verts.size());
-	dev->IASetIndexBuffer(idx.data(), idx.size());
 	const VkCommandBuffer cmd = dev->GetCurrentCommandBuffer();
 	if (rt_cleared || ds_cleared)
 	{
@@ -2937,6 +2946,49 @@ u32 pcsx2gs::native::Evidence(const char* base)
 		GSPng::Save(GSPng::RGBA_PNG, stem + ".diff.png", diff.data(), static_cast<int>(w), static_cast<int>(h), static_cast<int>(w * 4), 0);
 	}
 	return n;
+}
+
+void pcsx2gs::native::Prepare(GSDeviceVK* dev)
+{
+	if (!EnsureDevice(dev) || !g_vulkan_shader_cache)
+		return;
+	// Warm the core native_draw.glsl pipelines used immediately on gameplay entry so first-draw
+	// SPIR-V compilation does not stall frame 0.
+	static constexpr u32 kWarmConfigs[][6] = {
+		// {iip, persp, atst, blend, fog, tfx}
+		{1, 1, 0, B_NONE, 0, 0},
+		{1, 1, 0, B_NONE, 1, 0},
+		{1, 1, 1, B_NONE, 0, 0},
+		{1, 1, 1, B_NONE, 1, 0},
+		{1, 1, 0, B_MIX,  0, 0},
+		{1, 1, 0, B_MIX,  1, 0},
+		{1, 1, 1, B_MIX,  1, 0},
+		{1, 1, 0, B_ADD,  0, 0},
+		{1, 1, 0, B_NONE, 1, 1},
+		{1, 1, 0, B_MIX,  1, 1},
+		{0, 1, 0, B_NONE, 0, 0},
+		{0, 1, 0, B_MIX,  0, 0},
+		{1, 0, 0, B_MIX,  0, 0},
+		{1, 0, 0, B_ADD,  0, 0},
+	};
+	for (const auto& cfg : kWarmConfigs)
+	{
+		PipeKey k = {};
+		k.iip = cfg[0];
+		k.persp = cfg[1];
+		k.atst = cfg[2];
+		k.blend = cfg[3];
+		k.fog = cfg[4];
+		k.tfx = cfg[5];
+		k.zwe = (cfg[3] == B_NONE) ? 1u : 0u;
+		k.ztst = ZTST_GEQUAL;
+		k.color = 1u;
+		k.blend_const = (cfg[3] == B_MIX) ? 1u : 0u;
+		k.rta = 0u;
+		k.af = 0u;
+		k.lod = 0u;
+		(void)GetPipeline(k);
+	}
 }
 
 void pcsx2gs::native::ReleaseDevice(GSDeviceVK* dev, bool gpu_idle)

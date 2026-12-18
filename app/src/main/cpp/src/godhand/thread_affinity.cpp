@@ -344,12 +344,13 @@ static void applyAffinity(ThreadRole role, const char* name, int requestedNice) 
             case ThreadRole::EE_MAIN:
             case ThreadRole::VU1_WORKER:
             case ThreadRole::GS_RENDERER:
+            case ThreadRole::GIF_WORKER:
                 for (int bc : big_cores)
                     CPU_SET(bc, &mask);
                 targetNice = (role == ThreadRole::EE_MAIN) ? -20 :
-                             (role == ThreadRole::VU1_WORKER) ? -20 : -19;
+                             (role == ThreadRole::VU1_WORKER) ? -20 :
+                             (role == ThreadRole::GS_RENDERER) ? -19 : -16;
                 break;
-            case ThreadRole::GIF_WORKER:
             case ThreadRole::IOP_WORKER:
             case ThreadRole::AUDIO_SPU2:
             case ThreadRole::HOST_PUMP:
@@ -361,8 +362,7 @@ static void applyAffinity(ThreadRole role, const char* name, int requestedNice) 
                     for (int bc : big_cores)
                         CPU_SET(bc, &mask);
                 }
-                targetNice = (role == ThreadRole::GIF_WORKER) ? -16 :
-                             (role == ThreadRole::IOP_WORKER) ? -15 :
+                targetNice = (role == ThreadRole::IOP_WORKER) ? -15 :
                              (role == ThreadRole::AUDIO_SPU2) ? -16 : -2;
                 break;
         }

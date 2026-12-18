@@ -25,8 +25,16 @@ void MtxInitRotY_0x147988(uint8_t* __restrict rdram, R5900Context* __restrict ct
 #endif
 
 
+    if (__builtin_expect(ctx->pc != 0x147988u, 0)) {
+        switch (ctx->pc) {
+            case 0x1479b8u: goto label_1479b8;
+            default: break;
+        }
+    }
+
 #if defined(__aarch64__) || defined(_M_ARM64)
-    ctx->pc = 0x147988u;
+    if (__builtin_expect(ctx->pc == 0x147988u, 1)) {
+        ctx->pc = 0x147988u;
     const uint32_t a0 = GPR_U32(ctx, 4);
     const float th = ctx->f[12];
     const float s = std::sinf(th);
@@ -41,22 +49,16 @@ void MtxInitRotY_0x147988(uint8_t* __restrict rdram, R5900Context* __restrict ct
     vst1q_f32(reinterpret_cast<float*>(&q), row2); WRITE128(ADD32(a0, 32), q);
     vst1q_f32(reinterpret_cast<float*>(&q), row3); WRITE128(ADD32(a0, 48), q);
 
-    const uint32_t jumpTarget = GPR_U32(ctx, 31);
-    ctx->pc = jumpTarget;
-    #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
-    (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x1479BCu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
-    return;
-    #else
-    return;
-    #endif
-#else
-
-    if (__builtin_expect(ctx->pc != 0x147988u, 0)) {
-        switch (ctx->pc) {
-            case 0x1479b8u: goto label_1479b8;
-            default: break;
-        }
+        const uint32_t jumpTarget = GPR_U32(ctx, 31);
+        ctx->pc = jumpTarget;
+        #if defined(PS2X_STRICT_RETURN_DIAGNOSTICS) && PS2X_STRICT_RETURN_DIAGNOSTICS
+        (void)runtime->dispatchGuestBranch(rdram, ctx, jumpTarget, 0x1479BCu, 0u, PS2Runtime::GuestBranchKind::Return, "JR $ra");
+        return;
+        #else
+        return;
+        #endif
     }
+#endif
 
 
     // 0x147988: 0x27bdfff0  addiu       $sp, $sp, -0x10
@@ -107,5 +109,4 @@ label_1479b8:
     // 0x1479c4: 0x0  nop
     // NOP
     ctx->pc = 0x1479c8u;
-#endif
 }
