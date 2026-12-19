@@ -93,6 +93,7 @@ namespace
     std::atomic<bool> s_enabledByDefault{false};
     std::atomic<bool> s_gpuByDefault{false};
     std::atomic<uint32_t> g_gsPendingVSyncs{0u};
+    std::atomic<const char *> g_gsLiveStage{"idle"};
     std::mutex g_gsVsyncWaitMutex;
     std::condition_variable g_gsVsyncWaitCv;
 
@@ -367,6 +368,7 @@ void GSThreadedBackend::WorkerLoop()
         {
             std::lock_guard<std::mutex> exec(m_execMutex);
             Execute(chunk, draw);
+            g_gsLiveStage.store("idle", std::memory_order_relaxed);
         }
         {
             std::lock_guard<std::mutex> lock(m_queueMutex);
@@ -436,10 +438,12 @@ void GSThreadedBackend::Execute(const std::vector<uint8_t> &chunk, GSPrimitiveBa
             m_inner->Present(readAt<GSPresentationRequest>(payload));
             break;
         case Op::Call:
+            g_gsLiveStage.store("call", std::memory_order_relaxed);
             (*readAt<const std::function<void()> *>(payload))();
             break;
         case Op::RawGif:
         {
+            g_gsLiveStage.store("RawGif", std::memory_order_relaxed);
             const auto gifStart = std::chrono::steady_clock::now();
             // PCSX2's GIF parser loads whole qwords with aligned vector loads; the queue packs records at any byte.
             if ((reinterpret_cast<uintptr_t>(payload) & 15u) != 0u)
@@ -459,6 +463,7 @@ void GSThreadedBackend::Execute(const std::vector<uint8_t> &chunk, GSPrimitiveBa
             break;
         }
         case Op::VSync:
+            g_gsLiveStage.store("VSync", std::memory_order_relaxed);
             m_inner->VSync(readAt<GSVSyncRegs>(payload));
             {
                 uint32_t cur = g_gsPendingVSyncs.load(std::memory_order_relaxed);
@@ -648,6 +653,11 @@ void GSThreadedBackend::VSync(const GSVSyncRegs &regs)
 uint32_t GSThreadedBackend::PendingVSyncCount() noexcept
 {
     return g_gsPendingVSyncs.load(std::memory_order_acquire);
+}
+
+extern "C" const char *godhand_gs_live_stage()
+{
+    return g_gsLiveStage.load(std::memory_order_relaxed);
 }
 
 void GSThreadedBackend::WaitPendingVSyncBelow(uint32_t maxPending, std::chrono::microseconds timeout) noexcept

@@ -12,8 +12,10 @@
 
 #include "common/Console.h"
 #include "common/Error.h"
+#include "common/Path.h"
 #include "common/ScopedGuard.h"
 #include "common/StringUtil.h"
+#include <chrono>
 
 #include "imgui.h"
 #include "IconsFontAwesome.h"
@@ -765,6 +767,47 @@ bool GSDeviceOGL::Create(GSVSyncMode vsync_mode, bool allow_present_throttle)
 	if (!CreateImGuiProgram())
 		return false;
 
+	// Pre-warm previously seen TFX pipelines from the preloaded RAM shader cache before gameplay starts.
+	if (!GSConfig.DisableShaderCache && !EmuFolders::Cache.empty())
+	{
+		const std::string warm_path = Path::Combine(EmuFolders::Cache, "gl_warm.bin");
+		if (std::FILE* fp = std::fopen(warm_path.c_str(), "rb"))
+		{
+			u32 magic = 0;
+			u32 count = 0;
+			constexpr u32 kWarmMagic = 0x314D5747u; // "GWM1"
+			if (std::fread(&magic, sizeof(magic), 1, fp) == 1 && magic == kWarmMagic &&
+				std::fread(&count, sizeof(count), 1, fp) == 1 && count > 0 && count <= 4096u)
+			{
+				const auto warm_start = std::chrono::steady_clock::now();
+				u32 warmed = 0;
+				ProgramSelector psel{};
+				for (u32 i = 0; i < count; ++i)
+				{
+					if (std::fread(&psel, sizeof(psel), 1, fp) != 1)
+						break;
+					if (m_programs.find(psel) != m_programs.end())
+						continue;
+					const std::string vs(GetVSSource(psel.vs));
+					const std::string ps(GetPSSource(psel.ps));
+					GLProgram prog;
+					if (m_shader_cache.GetProgram(&prog, vs, ps, {}, false))
+					{
+						m_programs.emplace(psel, std::move(prog));
+						++warmed;
+					}
+				}
+#if defined(__ANDROID__)
+				const float warm_ms = std::chrono::duration<float, std::milli>(std::chrono::steady_clock::now() - warm_start).count();
+				__android_log_print(ANDROID_LOG_INFO, "pcsx2-gs", "GLES warmup: preloaded %u/%u pipelines in %.1f ms",
+					warmed, count, warm_ms);
+#endif
+				(void)warmed;
+			}
+			std::fclose(fp);
+		}
+	}
+
 	m_gpu_pipeline_statistics_supported = (GLAD_GL_ARB_pipeline_statistics_query != 0);
 
 	// Basic to ensure structures are correctly packed
@@ -927,7 +970,8 @@ bool GSDeviceOGL::CheckFeatures()
 
 	// Don't use PBOs when we don't have ARB_buffer_storage, orphaning buffers probably ends up worse than just
 	// using the normal texture update routines and letting the driver take care of it.
-	m_bugs.buggy_pbo = !GLAD_GL_VERSION_4_4 && !GLAD_GL_ARB_buffer_storage && !GLAD_GL_EXT_buffer_storage;
+	m_has_buffer_storage = GLAD_GL_VERSION_4_4 || GLAD_GL_ARB_buffer_storage || GLAD_GL_EXT_buffer_storage;
+	m_bugs.buggy_pbo = !m_has_buffer_storage;
 	if (m_bugs.buggy_pbo)
 		Console.Warning("GL: Not using PBOs for texture uploads because buffer_storage is unavailable.");
 
@@ -992,7 +1036,7 @@ bool GSDeviceOGL::CheckFeatures()
 		m_features.depth_feedback |= GSConfig.DepthFeedbackMode == GSDepthFeedbackMode::Auto;
 	}
 
-	if (GLAD_GL_VERSION_4_3 || GLAD_GL_ARB_shader_storage_buffer_object)
+	if (GLAD_GL_VERSION_4_3 || GLAD_GL_ARB_shader_storage_buffer_object || (m_is_gles && GLAD_GL_ES_VERSION_3_1))
 	{
 		GLint max_vertex_ssbos = 0;
 		glGetIntegerv(GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, &max_vertex_ssbos);
@@ -1025,7 +1069,7 @@ bool GSDeviceOGL::CheckFeatures()
 	if (m_is_gles)
 	{
 		__android_log_print(ANDROID_LOG_INFO, "pcsx2-gs",
-			"GLES features: renderer='%s' ver='%s' clip_control=%d fbfetch_ext=%d fbfetch_arm=%d conservative_depth=%d norm16=%d buffer_storage=%d stencil=%d depth_fb=%d rgba16_blend=%d",
+			"GLES features: renderer='%s' ver='%s' clip_control=%d fbfetch_ext=%d fbfetch_arm=%d conservative_depth=%d norm16=%d buffer_storage=%d buggy_pbo=%d vs_expand=%d stencil=%d depth_fb=%d rgba16_blend=%d",
 			renderer,
 			reinterpret_cast<const char*>(glGetString(GL_VERSION)) ? reinterpret_cast<const char*>(glGetString(GL_VERSION)) : "",
 			GLAD_GL_EXT_clip_control ? 1 : 0,
@@ -1033,7 +1077,9 @@ bool GSDeviceOGL::CheckFeatures()
 			GLAD_GL_ARM_shader_framebuffer_fetch ? 1 : 0,
 			GLAD_GL_EXT_conservative_depth ? 1 : 0,
 			GLAD_GL_EXT_texture_norm16 ? 1 : 0,
-			GLAD_GL_EXT_buffer_storage ? 1 : 0,
+			m_has_buffer_storage ? 1 : 0,
+			m_bugs.buggy_pbo ? 1 : 0,
+			m_features.vs_expand ? 1 : 0,
 			m_features.stencil_buffer ? 1 : 0,
 			m_features.depth_feedback ? 1 : 0,
 			m_rgba16_unorm_hw_blend ? 1 : 0);
@@ -1165,24 +1211,57 @@ void GSDeviceOGL::SetSwapInterval()
 	if (m_window_info.type == WindowInfo::Type::Surfaceless)
 		return;
 
+#if defined(__ANDROID__)
+	// On Android SurfaceView, Mailbox maps cleanly to swap interval 0 (no blocking wait inside eglSwapBuffers).
+	const s32 interval = (m_vsync_mode == GSVSyncMode::FIFO) ? 1 : 0;
+#else
 	// OpenGL does not support mailbox, only effectively FIFO.
 	// Fall back to manual throttling in this case.
 	m_vsync_mode = (m_vsync_mode == GSVSyncMode::Mailbox) ? GSVSyncMode::FIFO : m_vsync_mode;
 
 	// Window framebuffer has to be bound to call SetSwapInterval.
 	const s32 interval = static_cast<s32>(m_vsync_mode == GSVSyncMode::FIFO);
+#endif
 	GLint current_fbo = 0;
 	glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, &current_fbo);
 	glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
 
 	if (!m_gl_context->SetSwapInterval(interval))
 		WARNING_LOG("GL: Failed to set swap interval to {}", interval);
+#if defined(__ANDROID__)
+	else
+		__android_log_print(ANDROID_LOG_INFO, "pcsx2-gs", "GLES SetSwapInterval: mode=%d interval=%d",
+			static_cast<int>(m_vsync_mode), interval);
+#endif
 
 	glBindFramebuffer(GL_DRAW_FRAMEBUFFER, current_fbo);
 }
 
 void GSDeviceOGL::DestroyResources()
 {
+	if (!GSConfig.DisableShaderCache && !EmuFolders::Cache.empty() && !m_programs.empty())
+	{
+		const std::string warm_path = Path::Combine(EmuFolders::Cache, "gl_warm.bin");
+		if (std::FILE* fp = std::fopen(warm_path.c_str(), "wb"))
+		{
+			constexpr u32 kWarmMagic = 0x314D5747u; // "GWM1"
+			const u32 count = static_cast<u32>(std::min<size_t>(m_programs.size(), 4096u));
+			std::fwrite(&kWarmMagic, sizeof(kWarmMagic), 1, fp);
+			std::fwrite(&count, sizeof(count), 1, fp);
+			u32 written = 0;
+			for (const auto& [psel, prog] : m_programs)
+			{
+				(void)prog;
+				if (written >= count)
+					break;
+				std::fwrite(&psel, sizeof(psel), 1, fp);
+				++written;
+			}
+			std::fclose(fp);
+		}
+	}
+
+	m_shader_cache.FlushPendingBinaries();
 	m_shader_cache.Close();
 
 	if (m_palette_ss != 0)
@@ -1231,8 +1310,8 @@ void GSDeviceOGL::DestroyResources()
 	m_vertex_push_constants_stream_buffer.reset();
 
 	glBindVertexArray(0);
-	if (m_expand_ibo != 0)
-		glDeleteVertexArrays(1, &m_expand_ibo);
+	if (m_expand_vao != 0)
+		glDeleteVertexArrays(1, &m_expand_vao);
 	if (m_vao != 0)
 		glDeleteVertexArrays(1, &m_vao);
 	if (m_dummy_vao != 0)
@@ -1359,6 +1438,44 @@ void GSDeviceOGL::EndPresent()
 		PopTimestampQuery();
 
 	m_gl_context->SwapBuffers();
+
+	static std::chrono::steady_clock::time_point s_last_present{};
+	static u32 s_last_warm_saved_count = 0;
+	const auto now = std::chrono::steady_clock::now();
+	const float frame_ms = s_last_present.time_since_epoch().count()
+		? std::chrono::duration<float, std::milli>(now - s_last_present).count()
+		: 0.0f;
+	s_last_present = now;
+
+	// Defer glGetProgramBinary off active combat draws: drain at most 2 per light frame.
+	if (frame_ms > 0.0f && frame_ms < 10.0f)
+	{
+		m_shader_cache.DrainPendingBinaries(2);
+		// Periodically snapshot gl_warm.bin when new programs accumulate so even force-killed sessions keep warm list.
+		if (!GSConfig.DisableShaderCache && !EmuFolders::Cache.empty() &&
+			m_programs.size() >= s_last_warm_saved_count + 16u)
+		{
+			s_last_warm_saved_count = static_cast<u32>(m_programs.size());
+			const std::string warm_path = Path::Combine(EmuFolders::Cache, "gl_warm.bin");
+			if (std::FILE* fp = std::fopen(warm_path.c_str(), "wb"))
+			{
+				constexpr u32 kWarmMagic = 0x314D5747u; // "GWM1"
+				const u32 count = static_cast<u32>(std::min<size_t>(m_programs.size(), 4096u));
+				std::fwrite(&kWarmMagic, sizeof(kWarmMagic), 1, fp);
+				std::fwrite(&count, sizeof(count), 1, fp);
+				u32 written = 0;
+				for (const auto& [psel, prog] : m_programs)
+				{
+					(void)prog;
+					if (written >= count)
+						break;
+					std::fwrite(&psel, sizeof(psel), 1, fp);
+					++written;
+				}
+				std::fclose(fp);
+			}
+		}
+	}
 
 	if (m_gpu_timing_enabled)
 		KickTimestampQuery();
@@ -1632,11 +1749,11 @@ void GSDeviceOGL::CommitClear(GSTexture* t, bool use_write_fbo)
 
 	if (T->GetState() == GSTexture::State::Invalidated)
 	{
-		if (GLAD_GL_VERSION_4_3)
+		if (GLAD_GL_VERSION_4_3 || (m_is_gles && GLAD_GL_ES_VERSION_3_0))
 		{
 			if (T->IsDepthStencil())
 			{
-				const GLenum attachments[] = {GL_DEPTH_STENCIL_ATTACHMENT};
+				const GLenum attachments[] = {static_cast<GLenum>(m_features.framebuffer_fetch ? GL_DEPTH_ATTACHMENT : GL_DEPTH_STENCIL_ATTACHMENT)};
 				glInvalidateFramebuffer(GL_DRAW_FRAMEBUFFER, std::size(attachments), attachments);
 			}
 			else
@@ -2647,6 +2764,8 @@ void GSDeviceOGL::IASetVertexBuffer(const void* vertices, size_t count, size_t a
 	m_vertex.start = res.index_aligned * align_multiplier;
 	m_vertex.count = count;
 	m_vertex_stream_buffer->Unmap(size);
+	if (m_features.vs_expand && !m_has_buffer_storage && size > 0)
+		glBindBufferRange(GL_SHADER_STORAGE_BUFFER, g_vs_vb_index, m_vertex_stream_buffer->GetGLBufferId(), 0, size);
 }
 
 void GSDeviceOGL::SetIndexBuffer(std::unique_ptr<GLStreamBuffer>& buffer, const void* index, size_t count)
@@ -3138,11 +3257,25 @@ void GSDeviceOGL::SetupPipeline(const ProgramSelector& psel)
 		return;
 	}
 
+#if defined(__ANDROID__)
+	const auto compile_start = std::chrono::steady_clock::now();
+#endif
 	const std::string vs(GetVSSource(psel.vs));
 	const std::string ps(GetPSSource(psel.ps));
 
 	GLProgram prog;
-	m_shader_cache.GetProgram(&prog, vs, ps);
+	m_shader_cache.GetProgram(&prog, vs, ps, {}, true);
+#if defined(__ANDROID__)
+	const float compile_ms = std::chrono::duration<float, std::milli>(std::chrono::steady_clock::now() - compile_start).count();
+	if (compile_ms >= 10.0f)
+	{
+		__android_log_print(ANDROID_LOG_WARN, "pcsx2-gs",
+			"GLES shader stall: %.1f ms (vs=0x%x ps_lo=0x%llx ps_hi=0x%llx)",
+			compile_ms, psel.vs.key,
+			static_cast<unsigned long long>(psel.ps.key_lo),
+			static_cast<unsigned long long>(psel.ps.key_hi));
+	}
+#endif
 	it = m_programs.emplace(psel, std::move(prog)).first;
 	it->second.Bind();
 }

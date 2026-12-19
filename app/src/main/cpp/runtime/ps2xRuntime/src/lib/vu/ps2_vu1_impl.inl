@@ -1336,7 +1336,7 @@ inline void VU1Interpreter::startXgkick(uint32_t qwordAddress, uint32_t kickPc)
                 break;
         }
 
-        if (valid && totalBytes > 0u)
+        if (valid && totalBytes > 0u && totalBytes <= m_activeVuDataSize)
         {
             if (__builtin_expect(sourceAddress + totalBytes <= m_activeVuDataSize, 1))
             {

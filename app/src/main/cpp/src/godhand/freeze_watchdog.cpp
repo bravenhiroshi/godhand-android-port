@@ -13,6 +13,8 @@
 #endif
 
 extern "C" void ps2_audio_get_stats(uint32_t *outQueuedPct, uint32_t *outUnderruns);
+extern "C" const char *godhand_gs_live_stage();
+extern "C" const char *godhand_vu_live_stage();
 #if defined(__ANDROID__)
 extern "C" bool godhand_perf_is_surface_valid();
 #endif
@@ -333,10 +335,17 @@ namespace godhand
 
             {
                 const uint32_t topHotPc = hot.empty() ? liveSchedPc : hot[0].second;
+                uint32_t runPc = 0u;
+                uint32_t runRa = 0u;
                 char thrSummary[384]{};
                 size_t thrOff = 0;
                 for (const EeThreadSnapshot &t : snapshot.threads)
                 {
+                    if (t.status == EeThreadStatus::Running)
+                    {
+                        runPc = t.pc;
+                        runRa = t.ra;
+                    }
                     if (t.status == EeThreadStatus::Dormant)
                         continue;
                     const int n = std::snprintf(thrSummary + thrOff, sizeof(thrSummary) - thrOff,
@@ -346,13 +355,20 @@ namespace godhand
                         break;
                     thrOff += static_cast<size_t>(n);
                 }
-                char persistNote[640];
+                const uint32_t vbCur = runtime->memory().read32(0x753D80u);
+                const uint32_t vbReq = runtime->memory().read8(0x747A09u);
+                const uint32_t intcMask = runtime->memory().readIORegister(0x1000F010u);
+                char persistNote[768];
                 std::snprintf(persistNote, sizeof(persistNote),
-                              "[FREEZE-DIAG >= %lld ms] RSS:%ldMB Thr:%d TopPC:0x%08X DMA:%s | %s",
+                              "[FREEZE-DIAG >= %lld ms] RSS:%ldMB Thr:%d TopPC:0x%08X RunPC:0x%08X/0x%08X VB:%u/%u IM:0x%X GS:%s VU:%s DMA:%s | %s",
                               static_cast<long long>(stallDurationMs),
                               getProcessRssMb(),
                               liveTid,
                               topHotPc,
+                              runPc, runRa,
+                              vbCur, vbReq, intcMask,
+                              godhand_gs_live_stage(),
+                              godhand_vu_live_stage(),
                               (busyDma[0] ? busyDma : "idle"),
                               (thrSummary[0] ? thrSummary : "no-thr"));
                 godhand_perf_log_note(persistNote);

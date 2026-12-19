@@ -38,6 +38,7 @@ namespace ps2x::asyncvif
         std::atomic<uint32_t> g_maxQueuedJobs{kDefaultMaxQueuedJobs};
         std::atomic<uint32_t> g_maxQueuedGifBytes{kDefaultMaxQueuedGifBytes};
         std::atomic<uint32_t> s_queueDepth{0u};
+        std::atomic<const char *> s_vuLiveStage{"idle"};
         std::atomic<uint64_t> s_currentGameFrame{0u};
         std::atomic<uint64_t> s_runningLiveFrame{kNoLiveFrame};
         std::atomic<uint64_t> s_oldestLiveListedFrame{kNoLiveFrame};
@@ -149,6 +150,7 @@ namespace ps2x::asyncvif
                     maxGifBytes = 1024u;
                 if (!stage.chunks.empty() && stage.queuedBytes >= maxGifBytes && !stage.stop)
                 {
+                    s_vuLiveStage.store("wait_gif", std::memory_order_relaxed);
                     WaiterCountGuard wg(stage.idleWaiters);
                     while (!stage.chunks.empty() && stage.queuedBytes >= maxGifBytes && !stage.stop)
                     {
@@ -163,6 +165,7 @@ namespace ps2x::asyncvif
                         if (maxGifBytes < 1024u)
                             maxGifBytes = 1024u;
                     }
+                    s_vuLiveStage.store("busy", std::memory_order_relaxed);
                 }
                 stage.queuedBytes += stage.current.data.size();
                 stage.chunks.push_back(std::move(stage.current));
@@ -363,6 +366,7 @@ namespace ps2x::asyncvif
                     s_runningLiveFrame.store(job.hasLiveListed ? job.enqueueFrameSeq : kNoLiveFrame, std::memory_order_release);
                     recomputeOldestLiveFrameLocked(worker.jobs);
                     worker.busy = true;
+                    s_vuLiveStage.store("busy", std::memory_order_relaxed);
                     wakeIdleAfterPop = worker.idleWaiters > 0u;
                 }
                 if (wakeIdleAfterPop)
@@ -453,6 +457,7 @@ namespace ps2x::asyncvif
                 {
                     std::lock_guard<std::mutex> lock(worker.mutex);
                     worker.busy = false;
+                    s_vuLiveStage.store("idle", std::memory_order_relaxed);
                     s_runningLiveFrame.store(kNoLiveFrame, std::memory_order_release);
                     recomputeOldestLiveFrameLocked(worker.jobs);
                     wakeIdleDone = worker.idleWaiters > 0u;
@@ -832,6 +837,11 @@ namespace ps2x::asyncvif
     extern "C" uint32_t ps2_async_vif_get_queue_depth()
     {
         return s_queueDepth.load(std::memory_order_acquire);
+    }
+
+    extern "C" const char *godhand_vu_live_stage()
+    {
+        return s_vuLiveStage.load(std::memory_order_relaxed);
     }
 
     extern "C" void ps2_async_vif_set_queue_limits(uint32_t maxQueuedJobs, uint32_t maxQueuedGifBytes)

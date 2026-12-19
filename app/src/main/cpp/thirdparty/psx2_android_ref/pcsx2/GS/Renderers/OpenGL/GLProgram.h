@@ -22,6 +22,7 @@ public:
 	static void ResetLastProgram();
 
 	bool IsValid() const { return m_program_id != 0; }
+	GLuint GetID() const { return m_program_id; }
 
 	bool Compile(const std::string_view vertex_shader, const std::string_view fragment_shader);
 

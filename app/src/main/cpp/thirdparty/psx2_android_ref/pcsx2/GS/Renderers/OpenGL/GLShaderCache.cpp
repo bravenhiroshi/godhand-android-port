@@ -14,6 +14,9 @@
 #include "common/Path.h"
 #include "common/StringUtil.h"
 #include "common/Timer.h"
+#if defined(__ANDROID__)
+#include <android/log.h>
+#endif
 
 namespace {
 #pragma pack(push, 1)
@@ -83,9 +86,17 @@ bool GLShaderCache::Open()
 		const std::string blob_filename = GetBlobFileName();
 
 		if (ReadExisting(index_filename, blob_filename))
+		{
+			StartWriterThread();
 			return true;
+		}
 
-		return CreateNew(index_filename, blob_filename);
+		if (CreateNew(index_filename, blob_filename))
+		{
+			StartWriterThread();
+			return true;
+		}
+		return false;
 	}
 
 	return true;
@@ -171,37 +182,169 @@ bool GLShaderCache::ReadExisting(const std::string& index_filename, const std::s
 	std::fseek(m_blob_file, 0, SEEK_END);
 	const u32 blob_file_size = static_cast<u32>(std::ftell(m_blob_file));
 
-	for (;;)
 	{
-		CacheIndexEntry entry;
-		if (std::fread(&entry, sizeof(entry), 1, m_index_file) != 1 ||
-			(entry.file_offset + entry.blob_size) > blob_file_size)
+		std::lock_guard<std::mutex> lock(m_index_mutex);
+		for (;;)
 		{
-			if (std::feof(m_index_file))
-				break;
+			CacheIndexEntry entry;
+			if (std::fread(&entry, sizeof(entry), 1, m_index_file) != 1 ||
+				(entry.file_offset + entry.blob_size) > blob_file_size)
+			{
+				if (std::feof(m_index_file))
+					break;
 
-			Console.Error("Failed to read entry from '%s', corrupt file?", index_filename.c_str());
-			m_index.clear();
-			std::fclose(m_blob_file);
-			m_blob_file = nullptr;
-			std::fclose(m_index_file);
-			m_index_file = nullptr;
-			return false;
+				Console.Error("Failed to read entry from '%s', corrupt file?", index_filename.c_str());
+				m_index.clear();
+				std::fclose(m_blob_file);
+				m_blob_file = nullptr;
+				std::fclose(m_index_file);
+				m_index_file = nullptr;
+				return false;
+			}
+
+			const CacheIndexKey key{entry.vertex_source_hash_low, entry.vertex_source_hash_high, entry.vertex_source_length,
+				entry.fragment_source_hash_low, entry.fragment_source_hash_high, entry.fragment_source_length};
+			const CacheIndexData data{entry.file_offset, entry.blob_size, entry.blob_format};
+			m_index.emplace(key, data);
 		}
-
-		const CacheIndexKey key{entry.vertex_source_hash_low, entry.vertex_source_hash_high, entry.vertex_source_length,
-			entry.fragment_source_hash_low, entry.fragment_source_hash_high, entry.fragment_source_length};
-		const CacheIndexData data{entry.file_offset, entry.blob_size, entry.blob_format};
-		m_index.emplace(key, data);
 	}
 
+	constexpr u32 kMaxPreloadBytes = 64u * 1024u * 1024u;
+	m_preloaded_blobs.clear();
+	if (blob_file_size > 0 && blob_file_size <= kMaxPreloadBytes)
+	{
+		m_preloaded_blobs.resize(blob_file_size);
+		if (std::fseek(m_blob_file, 0, SEEK_SET) != 0 ||
+			std::fread(m_preloaded_blobs.data(), 1, blob_file_size, m_blob_file) != blob_file_size)
+		{
+			Console.Warning("Failed to preload shader cache blob file into memory; falling back to disk reads.");
+			m_preloaded_blobs.clear();
+		}
+	}
+
+#if defined(__ANDROID__)
+	__android_log_print(ANDROID_LOG_INFO, "pcsx2-gs",
+		"GLShaderCache: loaded %zu entries (%u KB preloaded in RAM)",
+		m_index.size(), static_cast<unsigned>(m_preloaded_blobs.size() / 1024u));
+#endif
 	Console.WriteLn("Read %zu entries from '%s'", m_index.size(), index_filename.c_str());
 	return true;
 }
 
+void GLShaderCache::StartWriterThread()
+{
+	if (m_writer_thread.joinable() || !m_blob_file || !m_index_file)
+		return;
+	m_writer_stop = false;
+	m_writer_thread = std::thread([this]() {
+		for (;;)
+		{
+			PendingDiskWrite item;
+			{
+				std::unique_lock<std::mutex> lock(m_writer_mutex);
+				m_writer_cv.wait(lock, [this]() { return m_writer_stop || !m_write_queue.empty(); });
+				if (m_write_queue.empty())
+				{
+					if (m_writer_stop)
+						break;
+					continue;
+				}
+				item = std::move(m_write_queue.front());
+				m_write_queue.pop_front();
+				WriteToBlobFile(item.key, item.data, item.format);
+				if (m_write_queue.empty())
+				{
+					if (m_blob_file)
+						std::fflush(m_blob_file);
+					if (m_index_file)
+						std::fflush(m_index_file);
+				}
+			}
+		}
+	});
+}
+
+void GLShaderCache::StopWriterThread()
+{
+	if (!m_writer_thread.joinable())
+		return;
+	{
+		std::lock_guard<std::mutex> lock(m_writer_mutex);
+		m_writer_stop = true;
+	}
+	m_writer_cv.notify_all();
+	m_writer_thread.join();
+}
+
+void GLShaderCache::EnqueueBinaryWrite(const CacheIndexKey& key, std::vector<u8>&& prog_data, u32 prog_format)
+{
+	if (prog_data.empty() || !m_blob_file || !m_index_file)
+		return;
+	if (!m_writer_thread.joinable())
+	{
+		WriteToBlobFile(key, prog_data, prog_format);
+		return;
+	}
+	{
+		std::lock_guard<std::mutex> lock(m_writer_mutex);
+		m_write_queue.push_back(PendingDiskWrite{key, std::move(prog_data), prog_format});
+	}
+	m_writer_cv.notify_one();
+}
+
+void GLShaderCache::DrainPendingBinaries(size_t max_count)
+{
+	if (max_count == 0 || m_pending_binaries.empty() || !m_program_binary_supported || !m_blob_file)
+		return;
+
+	size_t processed = 0;
+	while (processed < max_count && !m_pending_binaries.empty())
+	{
+		const PendingBinarySave pending = m_pending_binaries.back();
+		m_pending_binaries.pop_back();
+		++processed;
+
+		if (pending.program_id == 0 || !glIsProgram(pending.program_id))
+			continue;
+
+		{
+			std::lock_guard<std::mutex> lock(m_index_mutex);
+			if (m_index.find(pending.key) != m_index.end())
+				continue;
+		}
+
+		GLint binary_size = 0;
+		glGetProgramiv(pending.program_id, GL_PROGRAM_BINARY_LENGTH, &binary_size);
+		if (binary_size <= 0)
+			continue;
+
+		std::vector<u8> prog_data(static_cast<size_t>(binary_size));
+		GLenum format = 0;
+		GLsizei written_size = 0;
+		glGetProgramBinary(pending.program_id, binary_size, &written_size, &format, prog_data.data());
+		if (written_size <= 0 || glGetError() != GL_NO_ERROR)
+			continue;
+
+		prog_data.resize(static_cast<size_t>(written_size));
+		EnqueueBinaryWrite(pending.key, std::move(prog_data), static_cast<u32>(format));
+	}
+}
+
+void GLShaderCache::FlushPendingBinaries()
+{
+	DrainPendingBinaries(static_cast<size_t>(-1));
+}
+
 void GLShaderCache::Close()
 {
-	m_index.clear();
+	FlushPendingBinaries();
+	StopWriterThread();
+	m_pending_binaries.clear();
+	m_preloaded_blobs.clear();
+	{
+		std::lock_guard<std::mutex> lock(m_index_mutex);
+		m_index.clear();
+	}
 	if (m_index_file)
 	{
 		std::fclose(m_index_file);
@@ -216,12 +359,33 @@ void GLShaderCache::Close()
 
 bool GLShaderCache::Recreate()
 {
-	Close();
+	StopWriterThread();
+	m_pending_binaries.clear();
+	m_preloaded_blobs.clear();
+	{
+		std::lock_guard<std::mutex> lock(m_index_mutex);
+		m_index.clear();
+	}
+	if (m_index_file)
+	{
+		std::fclose(m_index_file);
+		m_index_file = nullptr;
+	}
+	if (m_blob_file)
+	{
+		std::fclose(m_blob_file);
+		m_blob_file = nullptr;
+	}
 
 	const std::string index_filename = GetIndexFileName();
 	const std::string blob_filename = GetBlobFileName();
 
-	return CreateNew(index_filename, blob_filename);
+	if (CreateNew(index_filename, blob_filename))
+	{
+		StartWriterThread();
+		return true;
+	}
+	return false;
 }
 
 GLShaderCache::CacheIndexKey GLShaderCache::GetCacheKey(
@@ -269,7 +433,8 @@ std::string GLShaderCache::GetBlobFileName() const
 }
 
 std::optional<GLProgram> GLShaderCache::GetProgram(
-	const std::string_view vertex_shader, const std::string_view fragment_shader, const PreLinkCallback& callback)
+	const std::string_view vertex_shader, const std::string_view fragment_shader, const PreLinkCallback& callback,
+	bool defer_binary_save)
 {
 	if (!m_program_binary_supported || !m_blob_file)
 	{
@@ -286,24 +451,49 @@ std::optional<GLProgram> GLShaderCache::GetProgram(
 	}
 
 	const auto key = GetCacheKey(vertex_shader, fragment_shader);
-	auto iter = m_index.find(key);
-	if (iter == m_index.end())
-		return CompileAndAddProgram(key, vertex_shader, fragment_shader, callback);
-
-	std::vector<u8> data(iter->second.blob_size);
-	if (std::fseek(m_blob_file, iter->second.file_offset, SEEK_SET) != 0 ||
-		std::fread(data.data(), 1, iter->second.blob_size, m_blob_file) != iter->second.blob_size)
+	CacheIndexData entry_data{};
+	bool found = false;
 	{
-		Console.Error("Read blob from file failed");
-		return {};
+		std::lock_guard<std::mutex> lock(m_index_mutex);
+		auto iter = m_index.find(key);
+		if (iter != m_index.end())
+		{
+			entry_data = iter->second;
+			found = true;
+		}
 	}
+	if (!found)
+		return CompileAndAddProgram(key, vertex_shader, fragment_shader, callback, defer_binary_save);
 
 #ifdef PCSX2_DEVBUILD
 	Common::Timer timer;
 #endif
-
 	GLProgram prog;
-	if (prog.CreateFromBinary(data.data(), static_cast<u32>(data.size()), iter->second.blob_format))
+	bool loaded = false;
+	if (!m_preloaded_blobs.empty() &&
+		static_cast<size_t>(entry_data.file_offset) + entry_data.blob_size <= m_preloaded_blobs.size())
+	{
+		loaded = prog.CreateFromBinary(
+			m_preloaded_blobs.data() + entry_data.file_offset, entry_data.blob_size, entry_data.blob_format);
+	}
+	else
+	{
+		std::vector<u8> data(entry_data.blob_size);
+		bool read_ok = false;
+		{
+			std::lock_guard<std::mutex> lock(m_writer_mutex);
+			read_ok = (std::fseek(m_blob_file, entry_data.file_offset, SEEK_SET) == 0 &&
+				std::fread(data.data(), 1, entry_data.blob_size, m_blob_file) == entry_data.blob_size);
+		}
+		if (!read_ok)
+		{
+			Console.Error("Read blob from file failed");
+			return {};
+		}
+		loaded = prog.CreateFromBinary(data.data(), static_cast<u32>(data.size()), entry_data.blob_format);
+	}
+
+	if (loaded)
 	{
 #ifdef PCSX2_DEVBUILD
 		Console.WriteLn("Time to create program from binary: %.2fms", timer.GetTimeMilliseconds());
@@ -317,13 +507,13 @@ std::optional<GLProgram> GLShaderCache::GetProgram(
 	if (!Recreate())
 		return CompileProgram(vertex_shader, fragment_shader, callback, false);
 	else
-		return CompileAndAddProgram(key, vertex_shader, fragment_shader, callback);
+		return CompileAndAddProgram(key, vertex_shader, fragment_shader, callback, defer_binary_save);
 }
 
 bool GLShaderCache::GetProgram(GLProgram* out_program, const std::string_view vertex_shader,
-	const std::string_view fragment_shader, const PreLinkCallback& callback /* = */)
+	const std::string_view fragment_shader, const PreLinkCallback& callback /* = */, bool defer_binary_save)
 {
-	auto prog = GetProgram(vertex_shader, fragment_shader, callback);
+	auto prog = GetProgram(vertex_shader, fragment_shader, callback, defer_binary_save);
 	if (!prog)
 		return false;
 
@@ -359,7 +549,10 @@ bool GLShaderCache::WriteToBlobFile(const CacheIndexKey& key, const std::vector<
 		return false;
 	}
 
-	m_index.emplace(key, data);
+	{
+		std::lock_guard<std::mutex> lock(m_index_mutex);
+		m_index.emplace(key, data);
+	}
 	return true;
 }
 
@@ -406,7 +599,8 @@ std::optional<GLProgram> GLShaderCache::CompileComputeProgram(
 }
 
 std::optional<GLProgram> GLShaderCache::CompileAndAddProgram(const CacheIndexKey& key,
-	const std::string_view vertex_shader, const std::string_view fragment_shader, const PreLinkCallback& callback)
+	const std::string_view vertex_shader, const std::string_view fragment_shader, const PreLinkCallback& callback,
+	bool defer_binary_save)
 {
 #ifdef PCSX2_DEVBUILD
 	Common::Timer timer;
@@ -421,6 +615,12 @@ std::optional<GLProgram> GLShaderCache::CompileAndAddProgram(const CacheIndexKey
 	timer.Reset();
 #endif
 
+	if (defer_binary_save)
+	{
+		m_pending_binaries.push_back(PendingBinarySave{key, prog->GetID()});
+		return prog;
+	}
+
 	std::vector<u8> prog_data;
 	u32 prog_format = 0;
 	if (!prog->GetBinary(&prog_data, &prog_format))
@@ -431,7 +631,7 @@ std::optional<GLProgram> GLShaderCache::CompileAndAddProgram(const CacheIndexKey
 	timer.Reset();
 #endif
 
-	WriteToBlobFile(key, prog_data, prog_format);
+	EnqueueBinaryWrite(key, std::move(prog_data), prog_format);
 
 #ifdef PCSX2_DEVBUILD
 	const float write_time = timer.GetTimeMilliseconds();
@@ -459,24 +659,49 @@ std::optional<GLProgram> GLShaderCache::GetComputeProgram(const std::string_view
 	}
 
 	const auto key = GetCacheKey(glsl, std::string_view());
-	auto iter = m_index.find(key);
-	if (iter == m_index.end())
-		return CompileAndAddComputeProgram(key, glsl, callback);
-
-	std::vector<u8> data(iter->second.blob_size);
-	if (std::fseek(m_blob_file, iter->second.file_offset, SEEK_SET) != 0 ||
-		std::fread(data.data(), 1, iter->second.blob_size, m_blob_file) != iter->second.blob_size)
+	CacheIndexData entry_data{};
+	bool found = false;
 	{
-		Console.Error("Read blob from file failed");
-		return {};
+		std::lock_guard<std::mutex> lock(m_index_mutex);
+		auto iter = m_index.find(key);
+		if (iter != m_index.end())
+		{
+			entry_data = iter->second;
+			found = true;
+		}
 	}
+	if (!found)
+		return CompileAndAddComputeProgram(key, glsl, callback);
 
 #ifdef PCSX2_DEVBUILD
 	Common::Timer timer;
 #endif
-
 	GLProgram prog;
-	if (prog.CreateFromBinary(data.data(), static_cast<u32>(data.size()), iter->second.blob_format))
+	bool loaded = false;
+	if (!m_preloaded_blobs.empty() &&
+		static_cast<size_t>(entry_data.file_offset) + entry_data.blob_size <= m_preloaded_blobs.size())
+	{
+		loaded = prog.CreateFromBinary(
+			m_preloaded_blobs.data() + entry_data.file_offset, entry_data.blob_size, entry_data.blob_format);
+	}
+	else
+	{
+		std::vector<u8> data(entry_data.blob_size);
+		bool read_ok = false;
+		{
+			std::lock_guard<std::mutex> lock(m_writer_mutex);
+			read_ok = (std::fseek(m_blob_file, entry_data.file_offset, SEEK_SET) == 0 &&
+				std::fread(data.data(), 1, entry_data.blob_size, m_blob_file) == entry_data.blob_size);
+		}
+		if (!read_ok)
+		{
+			Console.Error("Read blob from file failed");
+			return {};
+		}
+		loaded = prog.CreateFromBinary(data.data(), static_cast<u32>(data.size()), entry_data.blob_format);
+	}
+
+	if (loaded)
 	{
 #ifdef PCSX2_DEVBUILD
 		Console.WriteLn("Time to create program from binary: %.2fms", timer.GetTimeMilliseconds());
@@ -530,7 +755,7 @@ std::optional<GLProgram> GLShaderCache::CompileAndAddComputeProgram(
 	timer.Reset();
 #endif
 
-	WriteToBlobFile(key, prog_data, prog_format);
+	EnqueueBinaryWrite(key, std::move(prog_data), prog_format);
 
 #ifdef PCSX2_DEVBUILD
 	const float write_time = timer.GetTimeMilliseconds();

@@ -6,11 +6,15 @@
 
 #include "common/HashCombine.h"
 
+#include <condition_variable>
 #include <cstdio>
+#include <deque>
 #include <functional>
+#include <mutex>
 #include <optional>
 #include <string>
 #include <string_view>
+#include <thread>
 #include <unordered_map>
 #include <vector>
 
@@ -24,11 +28,13 @@ public:
 
 	bool Open();
 	void Close();
+	void DrainPendingBinaries(size_t max_count);
+	void FlushPendingBinaries();
 
 	std::optional<GLProgram> GetProgram(const std::string_view vertex_shader, const std::string_view fragment_shader,
-		const PreLinkCallback& callback = {});
+		const PreLinkCallback& callback = {}, bool defer_binary_save = false);
 	bool GetProgram(GLProgram* out_program, const std::string_view vertex_shader,
-		const std::string_view fragment_shader, const PreLinkCallback& callback = {});
+		const std::string_view fragment_shader, const PreLinkCallback& callback = {}, bool defer_binary_save = false);
 
 	std::optional<GLProgram> GetComputeProgram(const std::string_view glsl, const PreLinkCallback& callback = {});
 	bool GetComputeProgram(GLProgram* out_program, const std::string_view glsl, const PreLinkCallback& callback = {});
@@ -77,20 +83,46 @@ private:
 	bool Recreate();
 
 	bool WriteToBlobFile(const CacheIndexKey& key, const std::vector<u8>& prog_data, u32 prog_format);
+	void StartWriterThread();
+	void StopWriterThread();
+	void EnqueueBinaryWrite(const CacheIndexKey& key, std::vector<u8>&& prog_data, u32 prog_format);
 
 	std::optional<GLProgram> CompileProgram(const std::string_view vertex_shader,
 		const std::string_view fragment_shader, const PreLinkCallback& callback, bool set_retrievable);
 	std::optional<GLProgram> CompileAndAddProgram(const CacheIndexKey& key, const std::string_view vertex_shader,
-		const std::string_view fragment_shader, const PreLinkCallback& callback);
+		const std::string_view fragment_shader, const PreLinkCallback& callback, bool defer_binary_save);
 
 	std::optional<GLProgram> CompileComputeProgram(
 		const std::string_view glsl, const PreLinkCallback& callback, bool set_retrievable);
 	std::optional<GLProgram> CompileAndAddComputeProgram(
 		const CacheIndexKey& key, const std::string_view glsl, const PreLinkCallback& callback);
 
+	struct PendingBinarySave
+	{
+		CacheIndexKey key;
+		GLuint program_id = 0;
+	};
+
+	struct PendingDiskWrite
+	{
+		CacheIndexKey key;
+		std::vector<u8> data;
+		u32 format = 0;
+	};
+
 	std::FILE* m_index_file = nullptr;
 	std::FILE* m_blob_file = nullptr;
 
+	std::mutex m_index_mutex;
 	CacheIndex m_index;
+	std::vector<u8> m_preloaded_blobs;
+	std::vector<PendingBinarySave> m_pending_binaries;
+
+	std::mutex m_writer_mutex;
+	std::condition_variable m_writer_cv;
+	std::deque<PendingDiskWrite> m_write_queue;
+	std::thread m_writer_thread;
+	bool m_writer_stop = false;
+
 	bool m_program_binary_supported = false;
 };
