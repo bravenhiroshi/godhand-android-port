@@ -21,6 +21,9 @@
 #include <cinttypes>
 #include <fstream>
 #include <sstream>
+#if defined(__ANDROID__)
+#include <android/log.h>
+#endif
 
 static constexpr u32 g_vs_pc_index        = 4;
 static constexpr u32 g_vs_ib_index        = 3;
@@ -147,6 +150,8 @@ namespace Emulate_DSA
 	// Texture entry point
 	static void GLAPIENTRY BindTextureUnit(GLuint unit, GLuint texture)
 	{
+		if (unit < std::size(GLState::tex_unit))
+			GLState::tex_unit[unit] = texture;
 		glActiveTexture(GL_TEXTURE0 + unit);
 		glBindTexture(GL_TEXTURE_2D, texture);
 	}
@@ -723,7 +728,15 @@ bool GSDeviceOGL::Create(GSVSyncMode vsync_mode, bool allow_present_throttle)
 	// gl_position.z could range from [0, 1]
 	// Change depth convention
 	if (GLAD_GL_VERSION_4_5 || GLAD_GL_ARB_clip_control)
+	{
 		glClipControl(GL_LOWER_LEFT, GL_ZERO_TO_ONE);
+		m_has_clip_control = true;
+	}
+	else if (m_is_gles && GLAD_GL_EXT_clip_control && glClipControlEXT)
+	{
+		glClipControlEXT(GL_LOWER_LEFT, GL_ZERO_TO_ONE);
+		m_has_clip_control = true;
+	}
 
 	// ****************************************************************
 	// HW renderer shader
@@ -824,6 +837,7 @@ bool GSDeviceOGL::CheckFeatures()
 	const char* const vendor = vendor_string ? vendor_string : "";
 	const char* const renderer = renderer_string ? renderer_string : "";
 	const bool is_mali = std::strstr(vendor, "ARM") || std::strstr(renderer, "Mali");
+	m_is_mali = is_mali;
 	if (std::strstr(vendor, "Advanced Micro Devices") || std::strstr(vendor, "ATI Technologies Inc.") ||
 		std::strstr(vendor, "ATI"))
 	{
@@ -968,7 +982,7 @@ bool GSDeviceOGL::CheckFeatures()
 	m_features.prefer_new_textures = false;
 	if (is_mali)
 		m_features.prefer_new_textures = true;
-	m_features.stencil_buffer = true;
+	m_features.stencil_buffer = !m_is_gles || !m_features.framebuffer_fetch;
 	m_features.test_and_sample_depth = true;
 	// Auto select chooses depth-as-rt as it appears to be more compatible across hardware.
 	m_features.depth_feedback = GSConfig.DepthFeedbackMode == GSDepthFeedbackMode::Depth;
@@ -1003,6 +1017,28 @@ bool GSDeviceOGL::CheckFeatures()
 		m_rgba16_unorm_hw_blend = false;
 	else
 		m_rgba16_unorm_hw_blend = true;
+
+	if (m_is_gles)
+		m_rgba16_unorm_hw_blend = false; // Avoid non-core GL_RGBA16 ColorClip targets; use ColorHDR (RGBA16F)
+
+#if defined(__ANDROID__)
+	if (m_is_gles)
+	{
+		__android_log_print(ANDROID_LOG_INFO, "pcsx2-gs",
+			"GLES features: renderer='%s' ver='%s' clip_control=%d fbfetch_ext=%d fbfetch_arm=%d conservative_depth=%d norm16=%d buffer_storage=%d stencil=%d depth_fb=%d rgba16_blend=%d",
+			renderer,
+			reinterpret_cast<const char*>(glGetString(GL_VERSION)) ? reinterpret_cast<const char*>(glGetString(GL_VERSION)) : "",
+			GLAD_GL_EXT_clip_control ? 1 : 0,
+			GLAD_GL_EXT_shader_framebuffer_fetch ? 1 : 0,
+			GLAD_GL_ARM_shader_framebuffer_fetch ? 1 : 0,
+			GLAD_GL_EXT_conservative_depth ? 1 : 0,
+			GLAD_GL_EXT_texture_norm16 ? 1 : 0,
+			GLAD_GL_EXT_buffer_storage ? 1 : 0,
+			m_features.stencil_buffer ? 1 : 0,
+			m_features.depth_feedback ? 1 : 0,
+			m_rgba16_unorm_hw_blend ? 1 : 0);
+	}
+#endif
 
 	m_features.aa1 = GSConfig.HWAA1 && m_features.vs_expand && m_features.feedback_loops();
 
@@ -1816,7 +1852,7 @@ std::string GSDeviceOGL::GenGlslHeader(const std::string_view entry, GLenum type
 	else
 		header += "#define HAS_FRAMEBUFFER_FETCH 0\n";
 
-	if (m_is_gles && GLAD_GL_EXT_conservative_depth)
+	if (m_is_gles && GLAD_GL_EXT_conservative_depth && !m_is_mali && m_has_clip_control)
 	{
 		header += "#extension GL_EXT_conservative_depth : enable\n";
 		header += "#define PS_HAS_CONSERVATIVE_DEPTH 1\n";
@@ -1852,7 +1888,7 @@ std::string GSDeviceOGL::GenGlslHeader(const std::string_view entry, GLenum type
 		header += "#define DEPTH_FEEDBACK_SUPPORT 2\n"; // Depth as RT
 	}
 
-	if (!m_is_gles && (GLAD_GL_VERSION_4_5 || GLAD_GL_ARB_clip_control))
+	if (m_has_clip_control)
 		header += "#define HAS_CLIP_CONTROL 1\n";
 	else
 		header += "#define HAS_CLIP_CONTROL 0\n";
@@ -2055,7 +2091,9 @@ void GSDeviceOGL::CopyRect(GSTexture* sTex, GSTexture* dTex, const GSVector4i& r
 	else
 	{
 		const bool draw_in_depth = sTex->IsDepthStencil();
-		const GLenum attachment = draw_in_depth ? GL_DEPTH_STENCIL_ATTACHMENT : GL_COLOR_ATTACHMENT0;
+		const GLenum attachment = draw_in_depth
+			? (m_features.framebuffer_fetch ? GL_DEPTH_ATTACHMENT : GL_DEPTH_STENCIL_ATTACHMENT)
+			: GL_COLOR_ATTACHMENT0;
 
 		// Bind attachments.
 		glBindFramebuffer(GL_READ_FRAMEBUFFER, m_fbo_read);
@@ -3024,18 +3062,12 @@ void GSDeviceOGL::OMSetRenderTargets(GSTexture* rt, GSTexture* ds_as_rt, GSTextu
 	if (m_is_gles && (rt_changed || ds_as_rt_changed || ds_changed) && (rt || ds_as_rt || ds))
 	{
 		static u32 s_glesFboDiagCount = 0;
-		static bool s_glesMismatchChecked = false;
-		static bool s_glesDetachMismatchedDs = false;
+		static u32 s_glesMismatchChecks = 0;
 		const bool size_mismatch = rt && ds && rt->GetSize() != ds->GetSize();
-		if (size_mismatch && s_glesDetachMismatchedDs)
-		{
-			OMAttachDs();
-			GLState::ds_written = false;
-		}
-		else if ((size_mismatch && !s_glesMismatchChecked) || s_glesFboDiagCount < 8)
+		if ((size_mismatch && s_glesMismatchChecks < 4) || s_glesFboDiagCount < 8)
 		{
 			if (size_mismatch)
-				s_glesMismatchChecked = true;
+				++s_glesMismatchChecks;
 			const GLenum status = glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER);
 			if (status != GL_FRAMEBUFFER_COMPLETE)
 			{
@@ -3049,7 +3081,6 @@ void GSDeviceOGL::OMSetRenderTargets(GSTexture* rt, GSTexture* ds_as_rt, GSTextu
 				}
 				if (size_mismatch)
 				{
-					s_glesDetachMismatchedDs = true;
 					OMAttachDs();
 					GLState::ds_written = false;
 				}
