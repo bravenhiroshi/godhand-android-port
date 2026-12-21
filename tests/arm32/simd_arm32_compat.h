@@ -50,5 +50,11 @@ static inline void ps2x_arm32_set_mxcsr_rounding(uint32_t mxcsr)
     __asm__ volatile("vmsr fpscr, %0" : : "r"(fpscr) : "memory");
 }
 
+#ifdef _mm_getcsr
+#undef _mm_getcsr
+#endif
+#ifdef _mm_setcsr
+#undef _mm_setcsr
+#endif
 #define _mm_getcsr() ps2x_arm32_get_mxcsr_rounding()
 #define _mm_setcsr(value) ps2x_arm32_set_mxcsr_rounding((uint32_t)(value))
