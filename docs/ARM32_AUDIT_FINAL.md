@@ -451,3 +451,170 @@ Gate 0 is not passed. There are concrete ARM32 blockers in the SIMD and floating
 The next safe action is **not** to edit the source yet. First complete the remaining repository-wide source scan and the NDK atomic test. After those results are documented, the first implementation change should be an isolated ARM32 compile-smoke configuration and an explicit ARMv7 SIMD/FPSCR compatibility layer, with the existing ARM64 build preserved.
 
 **No source code, build configuration, ISO, or generated game data was changed or committed by this audit.**
+
+
+---
+
+# 11. Gate 0 Closure — Final Verification Attempt (2026-12-22)
+
+**Decision: GATE 0 REMAINS NOT PASSED.** This section supersedes any interpretation that the previous report's sampled inspections were a complete repository-wide audit. The closure attempt was read-only and did not modify source, build configuration, generated game code, ISO data, or any default branch.
+
+## 11.1 Exact repository snapshot and inventory evidence
+
+- Repository: `bravenhiroshi/godhand-android-port`
+- Branch inspected: `work/arm32-port`
+- Starting branch HEAD: `805b4b79ccc492b9bc8c500ff5318385eefefbdc`
+- The recursive Git tree endpoint returned **26,899 entries** with `truncated=false`.
+- Within the selected Android C++ runtime/generated/PCSX2/GS scope, the path inventory contained **1,275 candidate source/build files** matching C/C++ headers/sources, assembly, CMake, Gradle and related extensions. This includes third-party trees and is a candidate inventory, not a claim that all 1,275 were read.
+- The inventory reconfirmed 65 game unity wrappers, 81 module unity wrappers, and 11 generated VU1 source files.
+
+**Important distinction:** enumerating paths is not equivalent to inspecting file contents. The closure environment did not obtain a local checkout or a complete content dump of the repository. Consequently, the requested exhaustive source scan cannot be certified.
+
+## 11.2 Why exhaustive generated/runtime/PCSX2 scanning could not be completed
+
+Three retrieval routes were tested:
+
+1. **Local repository checkout:** `git clone --filter=blob:none --no-checkout --single-branch --branch work/arm32-port https://github.com/bravenhiroshi/godhand-android-port.git` failed with `Could not resolve host: github.com`. The container has no usable DNS/network route to GitHub.
+2. **GitHub code search connector:** exact searches were attempted for `GSSetSoftwareRendering`, `GSRendererType::SW`, `VIXL_INCLUDE_TARGET_A64`, `_mm_getcsr`, `_mm_setcsr`, `reinterpret_cast<uint32_t`, `uintptr_t`, `MAP_FIXED`, `mmap(`, `__m128`, `_mm256_`, and `__aarch64__`. Every query returned zero results. This is not valid negative evidence: the repository's code-search index is unavailable/unindexed in this connector context, as also observed in the prior audit.
+3. **Git tree API:** the recursive tree was available and complete (`truncated=false`), but it returns paths and object metadata, not the full contents of every file. Fetching a representative subset does not satisfy the user's all-files requirement.
+
+The selected files that were re-fetched in this closure attempt are listed in Section 11.4. They confirm some earlier findings but do not close the source inventory. A reliable next environment must have either (a) a local read-only clone of the exact commit with recursive submodules initialized, or (b) a source archive/content service that can provide every blob in the tree. A repository-wide scanner should then emit path, line number, containing function and surrounding code for each match, followed by manual review of nontrivial hits.
+
+## 11.3 Software renderer and VIXL — final call-site status
+
+The following files were re-fetched from `work/arm32-port`:
+
+- `app/src/main/cpp/thirdparty/psx2_android_ref/pcsx2/GS/GS.cpp`
+- `app/src/main/cpp/thirdparty/pcsx2-gs-android/compat/Bridge.cpp`
+- `app/src/main/cpp/thirdparty/pcsx2-gs-android/CMakeLists.txt`
+
+Confirmed from `GS.cpp`:
+- `OpenGSRenderer()` contains renderer selection logic; `GSRendererType::SW` is handled separately from the hardware renderer.
+- `GSSetSoftwareRendering(bool, GSInterlaceMode)` is defined at line 941.
+- In the inspected file, the other `GSRendererType::SW` references include renderer-state checks and the selection inside `GSSetSoftwareRendering()`.
+- Android `GSAllocateWrappedMemory()` begins at line 1047; the initial mapping is at line 1074 and fixed segment remapping at line 1086.
+
+Confirmed from `Bridge.cpp`:
+- The inspected Android `Open()` path chooses OGL for the explicit GLES selection and uses a Vulkan-to-OGL fallback for Vulkan startup.
+- The inspected OGL failure path returns failure; no SW fallback is visible in that function.
+
+Confirmed from the existing Phase 2/Final source inventory and the re-fetched CMake graph:
+- The current GS CMake target still contains the software renderer/JIT source set and links/adds VIXL for the AArch64 code-generator implementation.
+- The AArch64 code generator emits A64 machine instructions; an ARMv7 process cannot execute those generated instructions.
+
+**Still UNVERIFIED:**
+- A repository-wide list of every call to `GSSetSoftwareRendering()`, every assignment of `GSRendererType::SW`, and every reference to SW renderer symbols. The search service returned zero results and cannot be used as a proof of absence.
+- Whether any JNI/UI/runtime callback outside the inspected Bridge path can request software rendering.
+- Whether common SW types or `GSVertexSW::InitStatic()` remain required by the hardware renderer after excluding the SW rasterizer.
+- Whether VIXL has any additional references outside the inspected CMake target and ARM64 code-generator sources.
+
+**Closure decision:** VIXL/SW sources must not yet be removed. The GLES startup path appears not to call the SW renderer, but the all-callers/symbol-graph proof requested for a safe exclusion has not been completed. Keep this as a conditional design proposal, not an approved source change.
+
+## 11.4 Additional files re-fetched in this closure attempt
+
+The following exact branch files were fetched again and scanned for the named constructs:
+
+| File | Inspection performed |
+|---|---|
+| `app/src/main/cpp/thirdparty/psx2_android_ref/pcsx2/GS/GS.cpp` | All lines scanned for `GSSetSoftwareRendering`, `GSRendererType::SW`, `GSAllocateWrappedMemory`, `mmap`, `MAP_FIXED`. |
+| `app/src/main/cpp/thirdparty/pcsx2-gs-android/compat/Bridge.cpp` | Full 1,157-line file scanned for `reinterpret_cast`; renderer-open path reviewed previously. |
+| `app/src/main/cpp/thirdparty/pcsx2-gs-android/CMakeLists.txt` | Full 158-line file fetched; confirms this is the GS build-graph file, but its full transitive graph has not been reconstructed here. |
+| `app/src/main/cpp/runtime/ps2xRuntime/src/lib/ps2_memory.cpp` | Full 3,825-line file scanned for atomic declarations/comments and `reinterpret_cast`; the memory operations identified in the prior report were reconfirmed. |
+| `app/src/main/cpp/jni_bridge.cpp` | Full 1,251-line file scanned for `reinterpret_cast` and the four ISO directory-record reads were reconfirmed at lines 193–194 and 238–239. |
+| `app/src/main/cpp/runtime/ps2xRuntime/src/lib/vu/ps2_vu1_core.cpp` | Full 2,343-line file scanned for atomic declarations and MXCSR access; `_mm_getcsr/_mm_setcsr` reconfirmed at lines 1761, 1764 and 1895. |
+
+This is an exact list of the additional full-file inspections performed during closure. It is not the complete runtime/PCSX2 inventory requested.
+
+## 11.5 NDK r28.2.13676358 atomic test — environment proof
+
+**Result: NOT RUN. No compile or link result exists.**
+
+The execution environment was checked for:
+- `ANDROID_HOME`
+- `ANDROID_SDK_ROOT`
+- `ANDROID_NDK_HOME`
+- `ANDROID_NDK_ROOT`
+- common SDK/NDK install directories
+- `armv7a-linux-androideabi26-clang`
+- Android `adb`
+
+All Android SDK/NDK variables were empty; no NDK `source.properties` was found in the checked standard locations; neither the ARMv7 NDK compiler nor `adb` was available. Only host Clang 17 targeting `x86_64-unknown-linux-gnu` was present. This cannot validate the requested NDK r28.2.13676358/libc++ target.
+
+Remote build fallback was also checked:
+- The repository tree contains no `.github/workflows/*` workflow files.
+- The GitHub Actions push-run query for starting commit `805b4b79ccc492b9bc8c500ff5318385eefefbdc` returned no workflow runs.
+- The available GitHub connector exposes workflow read/log/re-run operations but no workflow-dispatch operation.
+- The container cannot resolve GitHub hosts, so downloading the official NDK or accessing a hosted build service from this environment is not possible.
+
+Therefore none of the following was tested:
+- The exact `std::atomic<uint64_t>::is_always_lock_free` static assertion with NDK r28.2.13676358 and `armeabi-v7a`.
+- NDK libc++ headers/ABI behavior.
+- ARM32 linking with/without `libatomic`.
+- Undefined `__atomic_*` symbols or link-map requirements.
+- Runtime atomic behavior on a 32-bit Android process.
+
+**Evidence required to close this item:** run the isolated compile/link test in an environment with NDK r28.2.13676358 installed, preserve compiler command lines and full logs, inspect the resulting ELF and undefined symbols, and run the binary on an ARM32 Android process. Do not infer this result from the earlier Clang builtin probe.
+
+## 11.6 Pointer, overflow, alignment and mapping issue disposition
+
+The prior findings were rechecked against the full contents of the relevant files where available:
+
+| Finding | Current disposition | What closes it |
+|---|---|---|
+| ISO directory fields read through unaligned `uint32_t*` casts in `jni_bridge.cpp:193–194,238–239` | Confirmed source defect; no patch made | Bounds-checked little-endian load/`memcpy`; test records at every possible byte alignment and truncated record lengths |
+| `GSAllocateWrappedMemory` uses `size * repeat` for allocation/mapping | Confirmed unchecked multiplication in Android path | Checked multiplication before create/map; tests for overflow and invalid parameters |
+| `MAP_FIXED` segment remap failure is logged but mapping routine continues | Confirmed failure-handling defect in inspected path | Abort, unmap/close all partial resources and return failure; fault-injection test |
+| `PS2Memory::initialize` uses `ramSize + 64u` | Conditional overflow risk; default RAM size is not near overflow | Trace all callers and validate size before addition |
+| QWC transfer arithmetic and region bounds | Conditional 32-bit overflow risk; caller constraints not completely traced | Trace producer limits; subtraction-based bounds checks; boundary tests |
+| `memset` over `GSRegisters` containing atomic members | Confirmed questionable object initialization pattern in inspected code | Initialize atomic members explicitly and avoid bytewise clearing of live atomic objects |
+| SIMD vector pointer casts in `read128/write128` | Correctness depends on chosen ARM32 vector ABI and aliasing rules | Implement a defined ARM32 representation and compare against `memcpy` reference across alignments |
+| General pointer-to-integer truncation, mmap, cache maintenance, syscalls and executable memory across all runtime/PCSX2 | Not fully audited | Full local source scan plus manual review of every hit |
+
+No source fix was made because this task is read-only.
+
+## 11.7 Dependency and prebuilt library closure
+
+The dependency inventory from Phase 1/2 remains useful, but this closure attempt did **not** complete a full transitive link-graph proof. In particular:
+- No complete target-level `compile_commands.json` or verbose link command for an ARM32 GLES configuration exists, because that configuration has not been built.
+- No ARM32 ELF archive/shared-library inventory exists.
+- No complete proof was obtained that every library linked by the GLES target is source-built or available as `armeabi-v7a`.
+- The prior evidence that current prebuilts are under `arm64-v8a` and `x86_64` remains a known build blocker for any direct link dependency, but the final ARM32 GLES link dependency set is not yet closed.
+- The absence of a root `.gitmodules` file and the gitlink/submodule reproducibility concerns from Phase 2 remain open until a full checkout with submodules can be inspected.
+
+**Required proof:** after source-level closure, generate the actual ARM32 GLES target build graph and verbose link line; classify every direct/transitive library as (a) source-built for ARM32, (b) verified ARM32 prebuilt, or (c) excluded with proof it is not referenced. Inspect every packaged native library with `llvm-readelf -h` and verify ELF32/ARM. No ARM64 library may be packaged or linked into the ARM32 target.
+
+## 11.8 Final blocker, risk and verification matrix
+
+### Proven current-source blockers
+
+1. ARM32 falls into x86 intrinsic include paths in `simd_arm64_compat.h` and `ps2_memory.h`; there is no complete ARMv7 SIMD compatibility implementation.
+2. The VU1 runtime helper and generated VU1 AOT code use extensive SSE vector types/intrinsics without an established ARMv7 implementation.
+3. The non-AArch64 VU1 path calls x86 MXCSR functions `_mm_getcsr/_mm_setcsr`; ARM32 needs explicit FPSCR rounding-control handling or a verified abstraction.
+4. The existing PCSX2 SW JIT sources emit AArch64 machine code and cannot execute in an ARMv7 process.
+5. The current project build configuration and prebuilt dependency arrangement documented in Phase 1/2 is ARM64-oriented; no proven ARM32 GLES link has been produced.
+
+### Confirmed source correctness defects requiring fixes before release
+
+1. Unaligned typed ISO directory-record reads in `jni_bridge.cpp`.
+2. Shared-memory ring mapping does not fail safely after an individual `MAP_FIXED` remap failure.
+3. Shared-memory allocation length multiplication is unchecked.
+
+### Unverified/high risks
+
+1. Actual NDK r28.2 atomic trait, linking and runtime behavior.
+2. All generated game/module function intrinsic use beyond the sampled bodies.
+3. Complete SW renderer caller/symbol inventory and safe VIXL exclusion.
+4. All runtime/PCSX2 pointer-width, overflow, aliasing, alignment, syscall and cache-maintenance assumptions.
+5. Complete GLES target dependency closure and absence of ARM64 prebuilts in its final link/package set.
+6. Actual GLES 3.2 driver extension/shader compatibility on the Redmi 9C.
+7. Full correctness/performance of an ARMv7 NEON implementation for PS2 VU arithmetic, including lane order, rounding, saturation, NaN behavior and memory alignment.
+
+## 11.9 Gate 0 closure decision
+
+<badge color="danger">BELUM LULUS — FINAL VERIFICATION INCOMPLETE</badge>
+
+Gate 0 cannot be marked passed. The repository tree was enumerated completely, selected critical files were re-fetched and checked, and the environment limitations were verified. However, the full content of all 65 game unity wrappers, all 81 module unity wrappers and every included generated function was not scanned; the entire runtime/PCSX2 source set was not read; all software-renderer call sites were not enumerated; a complete dependency/link graph was not produced; and the required NDK r28.2.13676358 compile/link test was not run.
+
+No ARM32 build, APK packaging, ABI verification or device test has been performed as part of this closure attempt. The project remains technically worth investigating, but no readiness claim can be made from the current evidence.
+
+**No source code, CMake, Gradle, generated game data, ISO, or default branch was modified. The only permitted repository change for this task is this report update.**
