@@ -21,6 +21,8 @@ jobs:
 
       - name: Install Android SDK and pinned NDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install NDK r28.2 and CMake
         shell: bash
