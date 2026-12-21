@@ -64,6 +64,10 @@ jobs:
           "$TOOL/llvm-readelf" -hW "$BIN" | tee build/arm32-gate1/audit/elf-header.txt
           "$TOOL/llvm-readelf" -dW "$BIN" | tee build/arm32-gate1/audit/elf-dynamic.txt
           "$TOOL/llvm-nm" -u "$BIN" | tee build/arm32-gate1/audit/undefined-symbols.txt
+          if grep -Eq " U (__atomic_|__sync_)" build/arm32-gate1/audit/undefined-symbols.txt; then
+            echo "Unexpected unresolved atomic helper symbol." >&2
+            exit 1
+          fi
           "$TOOL/llvm-readelf" -sW "$BIN" | grep -E '__atomic|__sync' | tee build/arm32-gate1/audit/atomic-symbols.txt || true
           "$TOOL/llvm-objdump" -d "$BIN" | tee build/arm32-gate1/audit/disassembly.txt
           grep -q "Class:.*ELF32" build/arm32-gate1/audit/elf-header.txt
