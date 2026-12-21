@@ -68,7 +68,7 @@ jobs:
           "$TOOL/llvm-objdump" -d "$BIN" | tee build/arm32-gate1/audit/disassembly.txt
           grep -q "Class:.*ELF32" build/arm32-gate1/audit/elf-header.txt
           grep -q "Machine:.*ARM" build/arm32-gate1/audit/elf-header.txt
-          grep -Eq '\\b(vmrs|vmsr)\\b' build/arm32-gate1/audit/disassembly.txt
+          grep -Eq '(vmrs|vmsr)' build/arm32-gate1/audit/disassembly.txt
           echo "ELF32 ARM verified; FPSCR VFP instructions present."
 
       - name: Upload build and audit evidence
