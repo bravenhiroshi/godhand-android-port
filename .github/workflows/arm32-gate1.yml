@@ -1,0 +1,81 @@
+name: ARM32 Gate 1 proof of concept
+
+on:
+  push:
+    branches: [work/arm32-port]
+    paths:
+      - "tests/arm32/**"
+      - ".github/workflows/arm32-gate1.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  arm32-ndk-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout isolated branch
+        uses: actions/checkout@v4
+
+      - name: Install Android SDK and pinned NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install NDK r28.2 and CMake
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "ndk;28.2.13676358" "cmake;3.22.1"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+          cat "$ANDROID_HOME/ndk/28.2.13676358/source.properties"
+          "$ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" --version
+
+      - name: Fetch pinned SIMDe dependency for isolated test
+        shell: bash
+        run: |
+          git clone --filter=blob:none https://github.com/simd-everywhere/simde.git "$RUNNER_TEMP/simde"
+          git -C "$RUNNER_TEMP/simde" checkout 2e5224981e9123b8fe89a9833a978556d636a565
+          git -C "$RUNNER_TEMP/simde" rev-parse HEAD
+
+      - name: Configure Android armeabi-v7a
+        shell: bash
+        run: |
+          cmake -S tests/arm32 -B build/arm32-gate1 -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=armeabi-v7a \
+            -DANDROID_PLATFORM=android-26 \
+            -DANDROID_STL=c++_shared \
+            -DSIMDE_INCLUDE_DIR="$RUNNER_TEMP/simde" \
+            -DCMAKE_BUILD_TYPE=Debug
+
+      - name: Compile original runtime and generated VU1 translation units, then link probe
+        shell: bash
+        run: |
+          cmake --build build/arm32-gate1 --target arm32_project_runtime_objects arm32_gate1_probe --verbose 2>&1 | tee build-arm32.log
+
+      - name: Verify ELF32 ARM, atomic symbols, and FPSCR instructions
+        shell: bash
+        run: |
+          TOOL="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          BIN="build/arm32-gate1/arm32_gate1_probe"
+          mkdir -p build/arm32-gate1/audit
+          "$TOOL/llvm-readelf" -hW "$BIN" | tee build/arm32-gate1/audit/elf-header.txt
+          "$TOOL/llvm-readelf" -dW "$BIN" | tee build/arm32-gate1/audit/elf-dynamic.txt
+          "$TOOL/llvm-nm" -u "$BIN" | tee build/arm32-gate1/audit/undefined-symbols.txt
+          "$TOOL/llvm-readelf" -sW "$BIN" | grep -E '__atomic|__sync' | tee build/arm32-gate1/audit/atomic-symbols.txt || true
+          "$TOOL/llvm-objdump" -d "$BIN" | tee build/arm32-gate1/audit/disassembly.txt
+          grep -q "Class:.*ELF32" build/arm32-gate1/audit/elf-header.txt
+          grep -q "Machine:.*ARM" build/arm32-gate1/audit/elf-header.txt
+          grep -Eq '\\b(vmrs|vmsr)\\b' build/arm32-gate1/audit/disassembly.txt
+          echo "ELF32 ARM verified; FPSCR VFP instructions present."
+
+      - name: Upload build and audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm32-gate1-proof
+          path: |
+            build-arm32.log
+            build/arm32-gate1/
+          if-no-files-found: warn
