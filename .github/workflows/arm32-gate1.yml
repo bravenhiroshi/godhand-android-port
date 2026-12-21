@@ -30,7 +30,7 @@ jobs:
           sdkmanager "ndk;28.2.13676358" "cmake;3.22.1"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
           cat "$ANDROID_HOME/ndk/28.2.13676358/source.properties"
-          "$ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" --version
+          "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi26-clang++" --version
 
       - name: Fetch pinned SIMDe dependency for isolated test
         shell: bash
