@@ -5,9 +5,9 @@
 **Branch:** `work/arm32-port`  
 **Target:** Android `armeabi-v7a`, API 26, ARMv7 + NEON  
 **Build environment:** GitHub Actions Ubuntu 24.04; Android NDK r28.2.13676358 (r28c); Android Clang 19.0.1  
-**Primary successful proof run:** [GitHub Actions run #6](https://github.com/bravenhiroshi/godhand-android-port/actions/runs/50856764631)  
-**Build artifact:** [arm32-gate1-proof](https://github.com/bravenhiroshi/godhand-android-port/actions/runs/50856764631/artifacts/17462420998)  
-**Built source snapshot:** `dbede0cf7ea7a9884257d35872bf9ed6abab0142`
+**Primary successful proof run:** [GitHub Actions run #8](https://github.com/bravenhiroshi/godhand-android-port/actions/runs/50856919238)  
+**Build artifact:** [arm32-gate1-proof](https://github.com/bravenhiroshi/godhand-android-port/actions/runs/50856919238/artifacts/17462435913)  
+**Built source snapshot:** `fa96824eaae02eb51d5a866ca811db95c588f569`
 
 ## 1. Executive result
 
@@ -150,11 +150,9 @@ The first CI attempts exposed workflow setup/matcher issues, not source compile 
 - Initial SDK setup requested the removed SDK package `tools`; changed to `platform-tools`.
 - The next setup step used `yes | sdkmanager --licenses`, which exited on a broken pipe; removed because the setup action had already accepted licenses.
 - The first completed source compile succeeded, but an over-escaped grep pattern failed to recognize the VFP mnemonics in disassembly.
-- The matcher was corrected. Run #6 completed all steps successfully: NDK install, SIMDe fetch, CMake configure, original source compilation, probe link, ELF/symbol/disassembly checks, and artifact upload.
+- The matcher was corrected. Run #6 completed all steps successfully. A final rerun after the test-shim warning cleanup and the explicit unresolved-atomic-symbol check also completed successfully as **run #8**. Run #8 built commit `fa96824eaae02eb51d5a866ca811db95c588f569`; all nine workflow steps passed, including NDK install, SIMDe fetch, CMake configure, original source compilation, probe link, ELF/symbol/disassembly checks, and artifact upload.
 
-Run #6 artifact: [arm32-gate1-proof](https://github.com/bravenhiroshi/godhand-android-port/actions/runs/50856764631/artifacts/17462420998).
-
-A subsequent run against the latest test-shim cleanup and unresolved-atomic-symbol check was started separately; its completion is not required to interpret run #6's successful proof, but its result should be checked before extending the harness.
+Final artifact: [arm32-gate1-proof](https://github.com/bravenhiroshi/godhand-android-port/actions/runs/50856919238/artifacts/17462435913).
 
 ## 11. Change boundary
 
